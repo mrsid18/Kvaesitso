@@ -90,4 +90,16 @@ class MinimalSearchRulesTest {
         assertEquals(emptyList<String>(), names("xq"))
         assertEquals(labels, names(""))
     }
+
+    @Test
+    fun hidesWeakMatchesNextToAnExactOne() {
+        fun names(query: String, vararg labels: String) =
+            withoutWeakMatches(query, labels.toList()).map { labels[it] }
+        assertEquals(listOf("Goli"), names("goli", "Goli", "Google", "Pete · Great 3 piece sectional couch living"))
+        assertEquals(listOf("Goli Grading", "Mangoli"), names("goli", "Goli Grading", "Mangoli", "Google"))
+        assertEquals(listOf("Gmail", "Google Maps"), names("gm", "Gmail", "Nekogram", "Gemini", "Google Maps", "Grimaldi's Pizzeria"))
+        assertEquals(listOf("YTM Desktop", "YT Music"), names("ytm", "YTM Desktop", "YT Music", "NYTimes"))
+        // Without an exact match the guesses stay
+        assertEquals(listOf("Google"), names("goli", "Google"))
+    }
 }

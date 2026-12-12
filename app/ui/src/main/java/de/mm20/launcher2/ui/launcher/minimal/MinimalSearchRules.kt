@@ -80,14 +80,44 @@ internal fun searchNote(
 }
 
 /**
+ * Indices of the matches worth showing. Once a name has a word that starts with [query], only names
+ * that contain it or that it abbreviates are left; the engine also finds its letters scattered over
+ * long titles, and scores those just as high.
+ */
+internal fun withoutWeakMatches(query: String, labels: List<String>): List<Int> {
+    val q = query.trim()
+    val words = labels.map { label -> label.split(NonWord).filter { it.isNotEmpty() } }
+    val exact = q.isNotEmpty() && labels.indices.any { i ->
+        labels[i].startsWith(q, ignoreCase = true) || words[i].any { it.startsWith(q, ignoreCase = true) }
+    }
+    if (!exact) return labels.indices.toList()
+    return labels.indices.filter { labels[it].contains(q, ignoreCase = true) || abbreviates(q, words[it]) }
+}
+
+private val NonWord = Regex("[^\\p{L}\\p{N}]+")
+
+/** Whether [query] is made of the starts of consecutive [words], like "gm" or "goma" for Google Maps. */
+private fun abbreviates(query: String, words: List<String>): Boolean {
+    fun from(rest: String, word: Int): Boolean {
+        if (rest.isEmpty()) return true
+        if (word >= words.size) return false
+        val common = words[word].commonPrefixWith(rest, ignoreCase = true).length
+        return (1..common).any { from(rest.drop(it), word + 1) }
+    }
+    return words.indices.any { from(query, it) }
+}
+
+/**
  * Indices of the [labels] that match [query], best first: names that start with it, then by
  * Kvaesitso's own score, then in the order given. All strings must be normalized.
  */
 internal fun filterLabels(query: String, labels: List<String>): List<Int> {
     if (query.isEmpty()) return labels.indices.toList()
-    return labels.indices
+    val matches = labels.indices
         .map { it to ResultScore.from(query, listOf(labels[it])).score }
         .filter { (_, score) -> score >= 0.8f } // the threshold of Kvaesitso's app search
+    return withoutWeakMatches(query, matches.map { labels[it.first] })
+        .map { matches[it] }
         .sortedWith(
             compareByDescending<Pair<Int, Float>> { (i, _) -> labels[i].startsWith(query) }
                 .thenByDescending { (_, score) -> score }

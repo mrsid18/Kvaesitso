@@ -262,21 +262,20 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 }
             }
         }
-        val bestIndex = if (query.isBlank()) null else {
-            bestMatchIndex(
-                query,
-                candidates.map { it.label },
-                candidates.map { m ->
-                    m.item.score.takeUnless { it.isUnspecified }
-                        ?: ResultScore.from(query.trim(), listOf(m.label))
-                }.map { it.score },
-            )
+        val scores = candidates.map { m ->
+            (m.item.score.takeUnless { it.isUnspecified }
+                ?: ResultScore.from(query.trim(), listOf(m.label))).score
         }
-        val best = bestIndex?.let { candidates[it] }
+        val strong = withoutWeakMatches(query, candidates.map { it.label })
+        val matches = strong.map { candidates[it] }
+        val bestIndex = if (query.isBlank()) null
+        else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] })
+        val best = bestIndex?.let { matches[it] }
         val others = if (query.isBlank()) favorites.map { Match(it, null, false) }
-        else candidates.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
+        else matches.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
         val hasMore = query.isNotBlank() && (
-                candidates.size - (if (best != null) 1 else 0) > MaxMatches ||
+                // "All results" also has the weak matches left out here
+                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > MaxMatches ||
                         searchVM.articleResults.isNotEmpty() || searchVM.privateSpaceAppResults.isNotEmpty())
 
         val actions = searchVM.searchActionResults
