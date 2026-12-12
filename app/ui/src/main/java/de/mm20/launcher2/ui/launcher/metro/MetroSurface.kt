@@ -124,7 +124,7 @@ internal fun metroInk(background: State<Color>): Color {
 
 internal fun MetroCorners.shape() = RoundedCornerShape(topLeft.dp, topRight.dp, bottomRight.dp, bottomLeft.dp)
 
-private val MetroFont = GoogleSansFlex(mapOf("wdth" to 85f))
+internal val MetroFont = GoogleSansFlex(mapOf("wdth" to 85f))
 
 @Composable
 internal fun MetroText(
@@ -150,6 +150,16 @@ internal fun MetroText(
 }
 
 @Composable
+internal fun Modifier.metroPressScale(interaction: MutableInteractionSource): Modifier {
+    val pressed by interaction.collectIsPressedAsState()
+    val scale = animateFloatAsState(if (pressed) 0.975f else 1f, tween(100), label = "Metro press")
+    return graphicsLayer {
+        scaleX = scale.value
+        scaleY = scale.value
+    }
+}
+
+@Composable
 internal fun Modifier.metroPress(
     label: String,
     shape: Shape,
@@ -161,13 +171,8 @@ internal fun Modifier.metroPress(
     onClick: () -> Unit,
 ): Modifier {
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
     val focused by interaction.collectIsFocusedAsState()
-    val scale = animateFloatAsState(if (pressed) 0.975f else 1f, tween(100), label = "Metro press")
-    return graphicsLayer {
-        scaleX = scale.value
-        scaleY = scale.value
-    }
+    return metroPressScale(interaction)
         .then(if (focused) Modifier.border(2.dp, ink, shape) else Modifier)
         .semantics { contentDescription = label }
         .then(if (onHold == null) {

@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.search.common.list
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -50,6 +51,7 @@ fun ListItem(
     item: SavableSearchable,
     highlight: Boolean = false,
     showDetails: Boolean,
+    interactionSource: MutableInteractionSource? = null,
     onShowDetails: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -89,6 +91,7 @@ fun ListItem(
                             .fillMaxWidth()
                             .heightIn(max = 9999.dp) // we have infinite space, but there is an inner scroll that needs a constraint
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = {
                                     if (!viewModel.launch(context, bounds)) {
@@ -107,6 +110,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = { onShowDetails(true) },
                                 onLongClick = { onShowDetails(true) }
@@ -122,6 +126,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = {
                                     if (!viewModel.launch(context, bounds)) {
@@ -141,6 +146,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = { onShowDetails(true) },
                                 onLongClick = { onShowDetails(true) }
@@ -156,6 +162,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = { onShowDetails(true) },
                                 onLongClick = { onShowDetails(true) }),
@@ -171,6 +178,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = {
                                     if (!viewModel.launch(context, bounds)) {
@@ -189,6 +197,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = {
                                     if (!viewModel.launch(context, bounds)) {
@@ -207,6 +216,7 @@ fun ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .combinedClickable(
+                                interactionSource = interactionSource,
                                 enabled = !showDetails,
                                 onClick = {
                                     if (!viewModel.launch(context, bounds)) {

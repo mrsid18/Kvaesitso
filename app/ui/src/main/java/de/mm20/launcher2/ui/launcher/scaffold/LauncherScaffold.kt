@@ -123,6 +123,7 @@ import de.mm20.launcher2.ui.ktx.toPixels
 import de.mm20.launcher2.ui.launcher.SharedLauncherActivity
 import de.mm20.launcher2.ui.launcher.helper.WallpaperBlur
 import de.mm20.launcher2.ui.launcher.metro.MetroHomeComponent
+import de.mm20.launcher2.ui.launcher.metro.MetroSearchComponent
 import de.mm20.launcher2.ui.launcher.metro.metroLayoutTween
 import de.mm20.launcher2.ui.launcher.scaffold.animation.Offset3D
 import de.mm20.launcher2.ui.launcher.scaffold.animation.PushScaffoldAnimationController
@@ -175,7 +176,7 @@ internal data class ScaffoldConfiguration(
     /**
      * Search component that is activated when the search bar is tapped.
      */
-    val searchComponent: SearchComponent,
+    val searchComponent: ScaffoldComponent,
     val swipeUp: ScaffoldGesture? = null,
     val swipeDown: ScaffoldGesture? = null,
     val swipeLeft: ScaffoldGesture? = null,
@@ -229,6 +230,7 @@ internal data class ScaffoldConfiguration(
      * so that the user is locked out and the launcher is soft-bricked
      */
     fun isUseless(): Boolean {
+        if (homeComponent is MetroHomeComponent && finderComponent != null) return false
         return (searchBarStyle == SearchBarStyle.Hidden || homeComponent.hasDarkSurface) &&
                 listOfNotNull(
                     swipeUp,
@@ -240,7 +242,7 @@ internal data class ScaffoldConfiguration(
                     homeButton,
                 ).none {
                     if (homeComponent.hasDarkSurface) {
-                        it.component is SearchComponent || it.component is LauncherSettingsComponent
+                        it.component == searchComponent || it.component is LauncherSettingsComponent
                     } else {
                         it.component.showSearchBar
                     }
@@ -722,7 +724,7 @@ internal class LauncherScaffoldState(
     }
 
     suspend fun onSearchBarTap() {
-        if (currentComponent is SearchComponent) return
+        if (currentComponent == config.searchComponent) return
         openSearch()
     }
 
@@ -843,7 +845,7 @@ internal class LauncherScaffoldState(
             if (gesture.orientation == null) {
                 animateOffset3DTo(
                     Offset3D.Zero,
-                    animationSpec = if (gesture == Gesture.TapFinder) metroLayoutTween() else tween(100),
+                    animationSpec = if (gesture == Gesture.TapFinder || component is MetroSearchComponent) metroLayoutTween() else tween(100),
                 )
             } else {
                 animateOffset3DTo(
@@ -863,7 +865,7 @@ internal class LauncherScaffoldState(
 
         if (component.hapticFeedback) onHapticFeedback(HapticFeedbackType.LongPress)
 
-        if (component is SearchComponent && gesture != Gesture.TapSearchBar) {
+        if (component == config.searchComponent && gesture != Gesture.TapSearchBar) {
             openSearch()
             return
         }
@@ -873,7 +875,7 @@ internal class LauncherScaffoldState(
         transitionToPage(ScaffoldPage.Secondary, component) {
             animateOffset3DTo(
                 Offset3D(z = 1f),
-                animationSpec = if (gesture == Gesture.TapFinder) metroLayoutTween() else tween(350),
+                animationSpec = if (gesture == Gesture.TapFinder || component is MetroSearchComponent) metroLayoutTween() else tween(350),
             )
             isSettledOnSecondaryPage = true
         }
@@ -915,11 +917,11 @@ internal class LauncherScaffoldState(
     }
 
     private suspend fun openSearch() {
-        if (currentComponent != null && currentComponent !is SearchComponent) {
+        if (currentComponent != null && currentComponent != config.searchComponent) {
             navigateBack(fast = true)
         }
 
-        if (config.homeComponent is SearchComponent) {
+        if (config.homeComponent == config.searchComponent) {
             return
         }
 
@@ -927,7 +929,7 @@ internal class LauncherScaffoldState(
         // This allows to close the search with a reversed swipe
         val gestures =
             listOf(Gesture.SwipeDown, Gesture.SwipeUp, Gesture.SwipeLeft, Gesture.SwipeRight)
-        val gesture = gestures.find { config[it]?.component is SearchComponent }
+        val gesture = gestures.find { config[it]?.component == config.searchComponent }
 
         if (gesture == null) {
             performTapGesture(Gesture.TapSearchBar)
@@ -972,6 +974,20 @@ internal class LauncherScaffoldState(
 
     suspend fun openFinder() {
         if (currentGesture == null && config.finderComponent != null) performTapGesture(Gesture.TapFinder)
+    }
+
+    suspend fun searchFromFinder(letters: String) {
+        val search = config.searchComponent as? MetroSearchComponent ?: return
+        if (currentComponent != config.finderComponent || !isSettledOnSecondaryPage || isLocked) return
+        reset()
+        search.seedFromFinder(letters)
+        performTapGesture(Gesture.TapSearchBar)
+    }
+
+    suspend fun finderFromSearch() {
+        if (currentComponent !is MetroSearchComponent || !isSettledOnSecondaryPage || isLocked) return
+        reset()
+        openFinder()
     }
 
     suspend fun dismissFinder() {
@@ -1101,12 +1117,13 @@ internal fun LauncherScaffold(
                 widthPx, heightPx, touchSlop, rubberbandThreshold, minFlingVelocity, config,
                 saver = listSaver(
                     save = {
-                        val finderOpen = config.finderComponent != null && it.currentComponent == config.finderComponent
+                        val transientMetroPage = it.currentComponent is MetroSearchComponent ||
+                            config.finderComponent != null && it.currentComponent == config.finderComponent
                         val metroStart = it.currentComponent == null && config.homeComponent is MetroHomeComponent
                         listOf(
-                            if (finderOpen) null else it.currentGesture,
-                            !finderOpen && it.isSearchBarHidden,
-                            !finderOpen && !metroStart && it.isLocked,
+                            if (transientMetroPage) null else it.currentGesture,
+                            !transientMetroPage && it.isSearchBarHidden,
+                            !transientMetroPage && !metroStart && it.isLocked,
                         )
                     },
                     restore = {
@@ -1212,8 +1229,8 @@ internal fun LauncherScaffold(
             DisposableEffect(activity, state) {
                 activity.onMetroHomeIntent = {
                     if (state.leaveMetroOverlay?.invoke() == true) true else {
-                        (state.currentComponent == config.finderComponent).also { finderOpen ->
-                            if (finderOpen) scope.launch { state.dismissFinder() }
+                        (state.currentComponent == config.finderComponent || state.currentComponent is MetroSearchComponent).also { metroPage ->
+                            if (metroPage) scope.launch { state.reset() }
                         }
                     }
                 }
@@ -1692,7 +1709,7 @@ private fun SecondaryPage(
             .offset { IntOffset(x = state.size.width.toInt(), y = 0) }
     ) {
         for ((k, v) in composables) {
-            if (k == component || k == config.finderComponent) continue
+            if (k == component || k == config.finderComponent || k is MetroSearchComponent) continue
             v.invoke(modifier, insets, state)
         }
     }
@@ -1706,7 +1723,7 @@ private fun Modifier.homePageAnimation(
     val component = state.currentComponent ?: return this.background(backgroundColor)
 
     // Keep the sheet opaque under the finder fade rather than exposing the wallpaper.
-    if (dir == Gesture.TapFinder) return this
+    if (dir == Gesture.TapFinder || dir == Gesture.TapSearchBar && component is MetroSearchComponent) return this
 
     if (state.currentAnimation == ScaffoldAnimation.Rubberband) {
         return this then component.homePageModifier(

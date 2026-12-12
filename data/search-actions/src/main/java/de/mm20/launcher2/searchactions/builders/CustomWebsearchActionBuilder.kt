@@ -29,6 +29,7 @@ data class CustomWebsearchActionBuilder(
             icon = icon,
             customIcon = customIcon,
             iconColor = iconColor,
+            isWebSearch = true,
         )
     }
 

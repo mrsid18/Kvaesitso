@@ -9,6 +9,7 @@ data class WebsearchAction(
     override val label: String,
     val query: String,
 ): SearchAction {
+    override val isWebSearch = true
     override val icon: SearchActionIcon = SearchActionIcon.WebSearch
     override val iconColor: Int = 0
     override val customIcon: String? = null

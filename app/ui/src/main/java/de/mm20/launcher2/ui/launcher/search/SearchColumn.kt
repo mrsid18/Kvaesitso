@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.profiles.Profile
@@ -60,6 +61,7 @@ import de.mm20.launcher2.ui.launcher.sheets.HiddenItemsSheet
 import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
 import de.mm20.launcher2.ui.locals.LocalGridSettings
 import de.mm20.launcher2.ui.theme.transparency.transparency
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.zip
@@ -72,6 +74,7 @@ fun SearchColumn(
     reverse: Boolean = false,
     userScrollEnabled: Boolean = true,
     onHideKeyboard: () -> Unit = {},
+    metroEmpty: Boolean = false,
 ) {
 
     val columns = LocalGridSettings.current.columnCount
@@ -82,17 +85,24 @@ fun SearchColumn(
     val viewModel: SearchVM = viewModel()
 
     val favoritesVM: SearchFavoritesVM = viewModel()
-    val favorites by favoritesVM.favorites.collectAsState(emptyList())
+    val favorites by favoritesVM.favorites.collectSearchState(emptyList(), metroEmpty)
 
     val hideFavs by viewModel.hideFavorites
-    val favoritesEnabled by viewModel.favoritesEnabled.collectAsState(false)
-    val allAppsEnabled by viewModel.allAppsEnabled.collectAsState(false)
+    val favoritesEnabled by viewModel.favoritesEnabled.collectSearchState(false, metroEmpty)
+    val allAppsSetting by viewModel.allAppsEnabled.collectSearchState(false, metroEmpty)
+    val allAppsEnabled = allAppsSetting && (!metroEmpty || viewModel.allAppsReady)
 
     val apps = viewModel.appResults
     val workApps = viewModel.workAppResults
     val privateApps = viewModel.privateSpaceAppResults
-    val profiles by viewModel.profiles.collectAsState(emptyList())
-    val profileStates by viewModel.profileStates.collectAsState(emptyMap())
+    val profiles by viewModel.profiles.collectSearchState(emptyList(), metroEmpty)
+    val profileStates by viewModel.profileStates.collectSearchState(emptyMap(), metroEmpty)
+    val separateWork = if (metroEmpty) viewModel.separateWorkProfile.collectAsStateWithLifecycle(true).value else true
+    val personalApps = if (metroEmpty && !separateWork) {
+        val personal = apps.toList()
+        val work = workApps.toList()
+        remember(personal, work) { (personal + work).sorted() }
+    } else apps
 
     val appShortcuts = viewModel.appShortcutResults
     val contacts = viewModel.contactResults
@@ -110,18 +120,18 @@ fun SearchColumn(
     val query by viewModel.searchQuery
     val isSearchEmpty by viewModel.isSearchEmpty
 
-    val missingCalendarPermission by viewModel.missingCalendarPermission.collectAsState(false)
-    val missingShortcutsPermission by viewModel.missingAppShortcutPermission.collectAsState(false)
-    val missingContactsPermission by viewModel.missingContactsPermission.collectAsState(false)
-    val missingLocationPermission by viewModel.missingLocationPermission.collectAsState(false)
-    val missingFilesPermission by viewModel.missingFilesPermission.collectAsState(false)
-    val hasProfilesPermission by viewModel.hasProfilesPermission.collectAsState(false)
+    val missingCalendarPermission by viewModel.missingCalendarPermission.collectSearchState(false, metroEmpty)
+    val missingShortcutsPermission by viewModel.missingAppShortcutPermission.collectSearchState(false, metroEmpty)
+    val missingContactsPermission by viewModel.missingContactsPermission.collectSearchState(false, metroEmpty)
+    val missingLocationPermission by viewModel.missingLocationPermission.collectSearchState(false, metroEmpty)
+    val missingFilesPermission by viewModel.missingFilesPermission.collectSearchState(false, metroEmpty)
+    val hasProfilesPermission by viewModel.hasProfilesPermission.collectSearchState(false, metroEmpty)
 
-    val pinnedTags by favoritesVM.pinnedTags.collectAsState(emptyList())
-    val selectedTag by favoritesVM.selectedTag.collectAsState(null)
-    val compactTags by favoritesVM.compactTags.collectAsState(false)
-    val favoritesEditButton by favoritesVM.showEditButton.collectAsState(false)
-    val favoritesTagsExpanded by favoritesVM.tagsExpanded.collectAsState(false)
+    val pinnedTags by favoritesVM.pinnedTags.collectSearchState(emptyList(), metroEmpty)
+    val selectedTag by favoritesVM.selectedTag.collectSearchState(null, metroEmpty)
+    val compactTags by favoritesVM.compactTags.collectSearchState(false, metroEmpty)
+    val favoritesEditButton by favoritesVM.showEditButton.collectSearchState(false, metroEmpty)
+    val favoritesTagsExpanded by favoritesVM.tagsExpanded.collectSearchState(false, metroEmpty)
 
     val expandedCategory: SearchCategory? by viewModel.expandedCategory
 
@@ -137,7 +147,7 @@ fun SearchColumn(
 
     val showFilters by viewModel.showFilters
 
-    LaunchedEffect(profiles) {
+    LaunchedEffect(profiles, separateWork) {
         var previousState: Profile.State? = null
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             viewModel.profileStates.map { it[Profile.Type.Private] }.collect {
@@ -145,10 +155,13 @@ fun SearchColumn(
                 if (it == previousState) return@collect
                 previousState = it
 
-                viewModel.search("")
+                if (!metroEmpty || viewModel.isSearchEmpty.value) viewModel.search("")
 
                 if (it?.locked == false && !it.hidden) {
-                    val index = profiles.indexOfFirst { p -> p.type == Profile.Type.Private }
+                    val profileList = if (metroEmpty) profiles.filter { p ->
+                        profileStates[p.type]?.hidden == false && (separateWork || p.type != Profile.Type.Work)
+                    } else profiles
+                    val index = profileList.indexOfFirst { p -> p.type == Profile.Type.Private }
                     if (index != -1) {
                         selectedAppProfileIndex = index
                     }
@@ -215,14 +228,14 @@ fun SearchColumn(
 
                 if (isSearchEmpty && profiles.size > 1 && allAppsEnabled) {
                     val visibleProfiles by derivedStateOf {
-                        profiles.filter { profileStates[it.type]?.hidden == false }
+                        profiles.filter { profileStates[it.type]?.hidden == false && (separateWork || it.type != Profile.Type.Work) }
                     }
                     val selectedProfile = visibleProfiles.getOrNull(selectedAppProfileIndex) ?: visibleProfiles.firstOrNull()
                     AppResults(
                         apps = when (selectedProfile?.type) {
                             Profile.Type.Private -> privateApps
                             Profile.Type.Work -> workApps
-                            else -> apps
+                            else -> personalApps
                         },
                         highlightedItem = bestMatch as? Application,
                         profiles = visibleProfiles,
@@ -242,9 +255,9 @@ fun SearchColumn(
                         selectedIndex = selectedAppIndex,
                         onSelect = { selectedAppIndex = it },
                     )
-                } else if (!isSearchEmpty || allAppsEnabled) {
+                } else if ((!isSearchEmpty && !metroEmpty) || allAppsEnabled) {
                     AppResults(
-                        apps = apps,
+                        apps = personalApps,
                         highlightedItem = bestMatch as? Application,
                         columns = columns,
                         reverse = reverse,
@@ -254,7 +267,7 @@ fun SearchColumn(
                     )
                 }
 
-                if (!isSearchEmpty) {
+                if (!isSearchEmpty && !metroEmpty) {
 
                     ShortcutResults(
                         shortcuts = appShortcuts,
@@ -393,6 +406,9 @@ fun SearchColumn(
         onDismiss = { sheetManager.dismissHiddenItemsSheet() })
 }
 
+@Composable
+private fun <T> Flow<T>.collectSearchState(initial: T, metro: Boolean) =
+    if (metro) collectAsStateWithLifecycle(initial) else collectAsState(initial)
 
 fun LazyListScope.SingleResult(
     highlight: Boolean = false,
@@ -413,4 +429,3 @@ fun LazyListScope.SingleResult(
         }
     }
 }
-

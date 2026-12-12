@@ -2,13 +2,19 @@ package de.mm20.launcher2.ui.launcher.search
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.mm20.launcher2.appshortcuts.AppShortcutRepository
+import de.mm20.launcher2.data.customattrs.CustomAttributesRepository
+import de.mm20.launcher2.data.customattrs.utils.withCustomLabels
 import de.mm20.launcher2.devicepose.DevicePoseProvider
+import de.mm20.launcher2.ktx.getSerialNumber
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
@@ -18,6 +24,7 @@ import de.mm20.launcher2.preferences.search.FileSearchSettings
 import de.mm20.launcher2.preferences.search.LocationSearchSettings
 import de.mm20.launcher2.preferences.search.SearchFilterSettings
 import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
+import de.mm20.launcher2.preferences.search.WikipediaSearchSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.profiles.Profile
 import de.mm20.launcher2.profiles.ProfileManager
@@ -42,7 +49,11 @@ import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.launcher.metro.MetroSearchGroup
+import de.mm20.launcher2.ui.launcher.metro.MetroSearchResults
+import de.mm20.launcher2.ui.launcher.metro.metroAppsReady
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
@@ -50,6 +61,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
@@ -61,11 +73,14 @@ class SearchVM : ViewModel(), KoinComponent {
     private val searchableRepository: SavableSearchableRepository by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val profileManager: ProfileManager by inject()
+    private val appShortcutRepository: AppShortcutRepository by inject()
+    private val customAttributesRepository: CustomAttributesRepository by inject()
 
     private val fileSearchSettings: FileSearchSettings by inject()
     private val contactSearchSettings: ContactSearchSettings by inject()
     private val calendarSearchSettings: CalendarSearchSettings by inject()
     private val shortcutSearchSettings: ShortcutSearchSettings by inject()
+    private val wikipediaSearchSettings: WikipediaSearchSettings by inject()
     private val searchUiSettings: SearchUiSettings by inject()
     private val locationSearchSettings: LocationSearchSettings by inject()
     private val devicePoseProvider: DevicePoseProvider by inject()
@@ -120,6 +135,7 @@ class SearchVM : ViewModel(), KoinComponent {
     val hideFavorites = mutableStateOf(false)
 
     val allAppsEnabled = searchUiSettings.allApps
+    internal val separateWorkProfile = searchUiSettings.separateWorkProfile
 
     val showFilters = mutableStateOf(false)
 
@@ -133,6 +149,12 @@ class SearchVM : ViewModel(), KoinComponent {
     val filterBarItems = searchFilterSettings.filterBarItems
 
     val bestMatch = mutableStateOf<Searchable?>(null)
+
+    private var metroSearch = false
+    internal var metroResults by mutableStateOf<MetroSearchResults<Searchable>?>(null)
+        private set
+    internal var allAppsReady by mutableStateOf(false)
+        private set
 
     val selectedAppProfileType = mutableStateOf(Profile.Type.Personal)
 
@@ -167,9 +189,40 @@ class SearchVM : ViewModel(), KoinComponent {
         search("")
     }
 
+    internal fun beginMetroSearch(query: String) {
+        metroSearch = true
+        filters.value = defaultFilters.value
+        search(query, forceRestart = true)
+    }
+
+    internal fun endMetroSearch() {
+        metroSearch = false
+        metroResults = null
+        reset()
+    }
+
+    internal fun metroShortcutChips(context: Context, app: Application, showHidden: Boolean) = combine(
+        appShortcutRepository.findMany(
+            user = app.user, packageName = app.componentName.packageName,
+            manifest = true, dynamic = true, pinned = true, limit = Int.MAX_VALUE,
+        ).withCustomLabels(customAttributesRepository),
+        if (showHidden) flowOf(emptyList()) else searchableRepository.getKeys(maxVisibility = VisibilityLevel.Hidden),
+        shortcutSearchSettings.enabled,
+        shortcutSearchSettings.blocklist,
+        permissionsManager.hasPermission(PermissionGroup.AppShortcuts),
+    ) { shortcuts, hidden, enabled, blocklist, allowed ->
+        if (!enabled || !allowed || shortcuts.isEmpty() ||
+            "${app.componentName.packageName}:${app.user.getSerialNumber(context)}" in blocklist
+        ) emptyList()
+        else shortcuts.asSequence().filterNot { it.key in hidden }.distinctBy { it.key }.take(3).toList()
+    }.flowOn(Dispatchers.Default)
+
     private var searchJob: Job? = null
     fun search(query: String, forceRestart: Boolean = false) {
         if (searchQuery.value == query && !forceRestart) return
+        // Keep the last results on screen until new ones arrive. They carry their own query, so Enter ignores them.
+        if (query.isEmpty() || searchQuery.value == query) metroResults = null
+        if (query.isNotEmpty()) allAppsReady = false
         if (searchQuery.value != query) {
             showFilters.value = false
         }
@@ -249,16 +302,20 @@ class SearchVM : ViewModel(), KoinComponent {
                         workAppResults.updateItems(workApps)
                         privateSpaceAppResults.updateItems(privateApps)
                         hiddenResults.updateItems(hiddenItems)
+                        allAppsReady = true
                     }
 
             } else {
                 val hiddenItemKeys = if (!filters.hiddenItems) searchableRepository.getKeys(
                     maxVisibility = VisibilityLevel.Hidden,
                 ) else flowOf(emptyList())
+                val sources = if (metroSearch && filters.articles && !wikipediaSearchSettings.enabled.first()) {
+                    filters.copy(articles = false)
+                } else filters
                 searchService.search(
                     query,
-                    filters = filters,
-                    previousResults,
+                    filters = sources,
+                    initialResults = if (metroSearch) null else previousResults,
                 )
                     .combine(hiddenItemKeys) { results, hiddenKeys -> results to hiddenKeys }
                     .collectLatest { (results, hiddenKeys) ->
@@ -314,11 +371,41 @@ class SearchVM : ViewModel(), KoinComponent {
                         calculatorResults.updateItems(results.calculators)
                         unitConverterResults.updateItems(results.unitConverters)
 
-                        if (results.searchActions != null) {
-                            searchActionResults.updateItems(results.searchActions!!)
+                        if (metroSearch || results.searchActions != null) {
+                            searchActionResults.updateItems(results.searchActions)
                         }
 
-                        if (launchOnEnter.value) {
+                        if (metroSearch) {
+                            // Apps rank first. Wait for them so another result is never the best match for a moment.
+                            if (!metroAppsReady(sources.apps, results.apps)) return@collectLatest
+                            metroResults = MetroSearchResults(
+                                query,
+                                mapOf(
+                                    MetroSearchGroup.Apps to appResults.toList(),
+                                    MetroSearchGroup.Shortcuts to appShortcutResults.toList(),
+                                    MetroSearchGroup.Calendar to calendarResults.toList(),
+                                    MetroSearchGroup.Places to locationResults.toList(),
+                                    MetroSearchGroup.Contacts to contactResults.toList(),
+                                    MetroSearchGroup.Wikipedia to articleResults.toList(),
+                                    MetroSearchGroup.Websites to websiteResults.toList(),
+                                    MetroSearchGroup.Files to fileResults.toList(),
+                                    MetroSearchGroup.Calculator to calculatorResults.toList(),
+                                    MetroSearchGroup.UnitConverter to unitConverterResults.toList(),
+                                    MetroSearchGroup.Actions to searchActionResults.toList(),
+                                ),
+                                // Places may never emit without a location fix; don't block the empty state on it.
+                                initialResultsReady = (!sources.apps || results.apps != null) &&
+                                    (!sources.shortcuts || results.shortcuts != null) &&
+                                    (!sources.events || results.calendars != null) &&
+                                    (!sources.contacts || results.contacts != null) &&
+                                    (!sources.articles || results.wikipedia != null) &&
+                                    (!sources.websites || results.websites != null) &&
+                                    (!sources.files || results.files != null) &&
+                                    (!sources.tools || results.calculators != null && results.unitConverters != null) &&
+                                    results.searchActions != null,
+                                isWebSearch = { it is SearchAction && it.isWebSearch },
+                            )
+                        } else if (launchOnEnter.value) {
                             bestMatch.value = when {
                                 appResults.isNotEmpty() -> appResults.first()
                                 appShortcutResults.isNotEmpty() -> appShortcutResults.first()

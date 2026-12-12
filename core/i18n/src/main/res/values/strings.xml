@@ -2,6 +2,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="metro_home">Metro home</string>
     <string name="metro_find_app">Find an app</string>
+    <string name="metro_search_everything">Search everything</string>
+    <string name="metro_letter_keys">Letter keys</string>
+    <string name="metro_search_hint">Type to search</string>
+    <string name="metro_search_best_match">Best match</string>
+    <string name="metro_search_no_results">No results</string>
+    <string name="metro_search_web">Search the web</string>
+    <string name="metro_search_web_with">Search the web with %1$s</string>
+    <string name="metro_search_hidden_items">Show hidden items</string>
+    <string name="metro_search_apps">Apps</string>
+    <string name="metro_search_work_apps">Work apps</string>
+    <string name="metro_search_shortcuts">Shortcuts</string>
+    <string name="metro_search_calendar">Calendar</string>
+    <string name="metro_search_contacts">Contacts</string>
+    <string name="metro_search_files">Files</string>
+    <string name="metro_search_places">Places</string>
+    <string name="metro_search_wikipedia">Wikipedia</string>
+    <string name="metro_search_websites">Websites</string>
+    <string name="metro_search_calculator">Calculator</string>
+    <string name="metro_search_unit_converter">Unit converter</string>
+    <string name="metro_search_actions">Search actions</string>
     <string name="metro_weather">Weather</string>
     <string name="metro_start">Start</string>
     <string name="metro_back">Back</string>

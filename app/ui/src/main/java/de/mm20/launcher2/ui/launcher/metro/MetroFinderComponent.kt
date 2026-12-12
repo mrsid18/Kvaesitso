@@ -114,6 +114,17 @@ internal class MetroFinderComponent : ScaffoldComponent() {
                     if (launcher.launch(context, app.app, bounds)) scope.launch { state.dismissFinder() }
                 }
 
+                val search = stringResource(R.string.metro_search_everything)
+                val searchShape = RoundedCornerShape(6.dp)
+                Box(
+                    Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                        .metroPress(search, searchShape, enabled = canUseFinder) {
+                            scope.launch { state.searchFromFinder(query) }
+                        }
+                        .background(MetroControl, searchShape).padding(horizontal = 12.dp, vertical = 4.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) { MetroText(search, 17, lines = 2) }
+
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 4.dp, end = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

@@ -50,6 +50,7 @@ import de.mm20.launcher2.ui.component.NavBarEffects
 import de.mm20.launcher2.ui.ktx.animateTo
 import de.mm20.launcher2.ui.launcher.metro.MetroFinderComponent
 import de.mm20.launcher2.ui.launcher.metro.MetroHomeComponent
+import de.mm20.launcher2.ui.launcher.metro.MetroSearchComponent
 import de.mm20.launcher2.ui.launcher.scaffold.Gesture
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffold
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldAnimation
@@ -70,6 +71,7 @@ import de.mm20.launcher2.ui.launcher.scaffold.components.ScreenOffComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.SecretComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.WidgetsComponent
+import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheetManager
 import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheets
 import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
@@ -91,6 +93,7 @@ abstract class SharedLauncherActivity(
 ) : BaseActivity() {
 
     private val viewModel: LauncherScaffoldVM by viewModels()
+    private val searchViewModel: SearchVM by viewModels()
 
     internal val enterHomeTransitionManager = EnterHomeTransitionManager()
 
@@ -278,11 +281,13 @@ abstract class SharedLauncherActivity(
                                         backgroundColor = backgroundColor,
                                     )
                                 } else {
-                                    val searchComponent = SearchComponent(
+                                    val metro = metroOnHomeScreen == true
+                                    val searchComponent = if (metro) {
+                                        MetroSearchComponent(searchViewModel, openKeyboard = searchBarAutofocus)
+                                    } else SearchComponent(
                                         reverse = reverseSearchResults,
                                         openKeyboard = searchBarAutofocus,
                                     )
-                                    val metro = metroOnHomeScreen == true
                                     val finder = if (metro) MetroFinderComponent() else null
 
                                     fun getScaffoldGesture(

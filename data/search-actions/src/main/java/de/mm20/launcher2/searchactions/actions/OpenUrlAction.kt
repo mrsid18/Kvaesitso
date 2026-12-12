@@ -12,6 +12,7 @@ data class OpenUrlAction(
     override val icon: SearchActionIcon = SearchActionIcon.Website,
     override val iconColor: Int = 0,
     override val customIcon: String? = null,
+    override val isWebSearch: Boolean = false,
 ) : SearchAction {
 
 
