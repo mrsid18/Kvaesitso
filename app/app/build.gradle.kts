@@ -61,6 +61,13 @@ android {
             applicationIdSuffix = ".debug"
             isDebuggable = true
         }
+        create("metro") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".metro"
+            versionNameSuffix = "-metro"
+            signingConfig = signingConfigs.getByName("debug")
+        }
         create("nightly") {
             initWith(getByName("release"))
             matchingFallbacks += "release"

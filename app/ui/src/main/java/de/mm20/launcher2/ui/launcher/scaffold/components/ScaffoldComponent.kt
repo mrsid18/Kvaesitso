@@ -18,6 +18,9 @@ internal abstract class ScaffoldComponent {
      */
     open val drawBackground: Boolean = true
 
+    /** The component paints its own dark background, including behind the system bars. */
+    open val hasDarkSurface: Boolean = false
+
     /**
      * Show the search bar on this component, if search bar style is hidden.
      * For other styles, the search bar is always shown.

@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.GestureAction
@@ -47,6 +48,8 @@ import de.mm20.launcher2.ui.base.BaseActivity
 import de.mm20.launcher2.ui.base.ProvideCompositionLocals
 import de.mm20.launcher2.ui.component.NavBarEffects
 import de.mm20.launcher2.ui.ktx.animateTo
+import de.mm20.launcher2.ui.launcher.metro.MetroFinderComponent
+import de.mm20.launcher2.ui.launcher.metro.MetroHomeComponent
 import de.mm20.launcher2.ui.launcher.scaffold.Gesture
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffold
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldAnimation
@@ -151,6 +154,9 @@ abstract class SharedLauncherActivity(
                         val searchBarColor by viewModel.searchBarColor.collectAsState()
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
                         val widgetsOnHomeScreen by viewModel.widgetsOnHomeScreen.collectAsState()
+                        val metroOnHomeScreen = if (mode == LauncherActivityMode.Launcher) {
+                            viewModel.metroOnHomeScreen.collectAsStateWithLifecycle().value
+                        } else false
                         val wallpaperBlur by viewModel.wallpaperBlur.collectAsState()
                         val wallpaperBlurRadius by viewModel.wallpaperBlurRadius.collectAsState()
 
@@ -158,7 +164,9 @@ abstract class SharedLauncherActivity(
 
                         val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
 
-                        if (gestures == null || widgetsOnHomeScreen == null) return@ProvideCompositionLocals
+                        if (gestures == null || widgetsOnHomeScreen == null ||
+                            (mode == LauncherActivityMode.Launcher && metroOnHomeScreen == null)
+                        ) return@ProvideCompositionLocals
 
                         LaunchedEffect(fixedRotation) {
                             requestedOrientation = if (fixedRotation) {
@@ -240,6 +248,7 @@ abstract class SharedLauncherActivity(
                                 hideStatus,
                                 hideNav,
                                 widgetsOnHomeScreen,
+                                metroOnHomeScreen,
                                 searchBarAutofocus,
                                 wallpaperBlur,
                                 wallpaperBlurRadius,
@@ -273,6 +282,8 @@ abstract class SharedLauncherActivity(
                                         reverse = reverseSearchResults,
                                         openKeyboard = searchBarAutofocus,
                                     )
+                                    val metro = metroOnHomeScreen == true
+                                    val finder = if (metro) MetroFinderComponent() else null
 
                                     fun getScaffoldGesture(
                                         action: GestureAction?,
@@ -291,7 +302,7 @@ abstract class SharedLauncherActivity(
                                             )
 
                                             is GestureAction.Widgets ->
-                                                if (widgetsOnHomeScreen == true && action.target == WidgetScreenTarget.Default) {
+                                                if (!metro && widgetsOnHomeScreen == true && action.target == WidgetScreenTarget.Default) {
                                                     null
                                                 } else {
                                                     ScaffoldGesture(
@@ -352,13 +363,16 @@ abstract class SharedLauncherActivity(
                                     val gestures = gestures!!
 
                                     val config = ScaffoldConfiguration(
-                                        homeComponent = if (widgetsOnHomeScreen == true) {
-                                            ClockAndWidgetsHomeComponent
-                                        } else {
-                                            ClockHomeComponent
+                                        homeComponent = when {
+                                            metro -> MetroHomeComponent()
+                                            widgetsOnHomeScreen == true -> ClockAndWidgetsHomeComponent
+                                            else -> ClockHomeComponent
                                         },
                                         searchComponent = searchComponent,
-                                        swipeUp = getScaffoldGesture(
+                                        finderComponent = finder,
+                                        swipeUp = if (finder != null && !gestures.swipeUpCustomized &&
+                                            gestures.swipeUpAction == GestureAction.Widgets()
+                                        ) ScaffoldGesture(finder, ScaffoldAnimation.Push) else getScaffoldGesture(
                                             gestures.swipeUpAction,
                                             gestures.swipeUpApp,
                                             Gesture.SwipeUp,
@@ -471,9 +485,11 @@ abstract class SharedLauncherActivity(
      */
     var pauseOnHome = false
     var isNewIntent = false
+    internal var onMetroHomeIntent: (() -> Boolean)? = null
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        isNewIntent = true
+        isNewIntent = !(intent.action == Intent.ACTION_MAIN && onMetroHomeIntent?.invoke() == true)
     }
 
     override fun onPause() {

@@ -12,13 +12,13 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 
-internal class LauncherSettingsDataSerializer(private val context: Context) : Serializer<LauncherSettingsData> {
+internal val launcherSettingsJson = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+    coerceInputValues = true
+}
 
-    internal val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
-        coerceInputValues = true
-    }
+internal class LauncherSettingsDataSerializer(private val context: Context) : Serializer<LauncherSettingsData> {
 
     override val defaultValue: LauncherSettingsData
         get() = LauncherSettingsData(context)
@@ -26,7 +26,7 @@ internal class LauncherSettingsDataSerializer(private val context: Context) : Se
     @OptIn(ExperimentalSerializationApi::class)
     override suspend fun readFrom(input: InputStream): LauncherSettingsData {
         try {
-            return json.decodeFromStream(input)
+            return launcherSettingsJson.decodeFromStream(input)
         } catch (e: IllegalArgumentException) {
             throw (CorruptionException("Cannot read json.", e))
         } catch (e: SerializationException) {
@@ -37,6 +37,6 @@ internal class LauncherSettingsDataSerializer(private val context: Context) : Se
     }
 
     override suspend fun writeTo(t: LauncherSettingsData, output: OutputStream) {
-        json.encodeToStream(t, output)
+        launcherSettingsJson.encodeToStream(t, output)
     }
 }

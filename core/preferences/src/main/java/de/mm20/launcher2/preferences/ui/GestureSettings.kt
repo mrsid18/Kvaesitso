@@ -14,6 +14,7 @@ data class GestureSettingsData(
     val doubleTap: GestureAction,
     val longPress: GestureAction,
     val homeButton: GestureAction,
+    val swipeUpCustomized: Boolean,
 )
 
 class GestureSettings internal constructor(
@@ -28,6 +29,7 @@ class GestureSettings internal constructor(
             doubleTap = it.gesturesDoubleTap,
             longPress = it.gesturesLongPress,
             homeButton = it.gesturesHomeButton,
+            swipeUpCustomized = it.gesturesSwipeUpCustomized,
         )
     }.distinctUntilChanged()
 ) {
@@ -72,7 +74,7 @@ class GestureSettings internal constructor(
 
     fun setSwipeUp(action: GestureAction) {
         dataStore.update {
-            it.copy(gesturesSwipeUp = action)
+            it.copy(gesturesSwipeUp = action, gesturesSwipeUpCustomized = true)
         }
     }
 

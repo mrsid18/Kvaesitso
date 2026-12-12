@@ -68,6 +68,8 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
 
     val widgetsOnHomeScreen = uiSettings.homeScreenWidgets
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+    val metroOnHomeScreen = uiSettings.homeScreenMetro
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     val autoFocusSearch = uiSettings.openKeyboardOnSearch
 
@@ -115,6 +117,7 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
                 swipeRightAction = swipeRightAction,
                 swipeDownAction = swipeDownAction,
                 swipeUpAction = swipeUpAction,
+                swipeUpCustomized = settings.swipeUpCustomized,
                 longPressAction = longPressAction,
                 doubleTapAction = doubleTapAction,
                 homeButtonAction = homeButtonAction,
@@ -134,6 +137,7 @@ data class GestureState(
     val swipeRightAction: GestureAction = GestureAction.NoAction,
     val swipeDownAction: GestureAction = GestureAction.NoAction,
     val swipeUpAction: GestureAction = GestureAction.NoAction,
+    val swipeUpCustomized: Boolean = false,
     val longPressAction: GestureAction = GestureAction.NoAction,
     val doubleTapAction: GestureAction = GestureAction.NoAction,
     val homeButtonAction: GestureAction = GestureAction.NoAction,
@@ -145,4 +149,3 @@ data class GestureState(
     val doubleTapApp: SavableSearchable? = null,
     val homeButtonApp: SavableSearchable? = null,
 )
-

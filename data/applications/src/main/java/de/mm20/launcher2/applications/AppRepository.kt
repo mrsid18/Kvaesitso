@@ -23,7 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.launch
@@ -38,6 +38,9 @@ interface AppRepository : SearchableRepository<Application> {
     ): Flow<Application?>
 
     fun findMany(): Flow<ImmutableList<Application>>
+
+    /** True after the first scan of the unlocked profiles, even if it finds no apps. */
+    val initialScanComplete: Flow<Boolean>
 }
 
 internal class AppRepositoryImpl(
@@ -52,6 +55,7 @@ internal class AppRepositoryImpl(
         context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
 
     private val installedApps = MutableStateFlow<List<LauncherApp>>(emptyList())
+    override val initialScanComplete = MutableStateFlow(false)
 
     private val profiles = profileManager.unlockedProfiles
 
@@ -88,37 +92,35 @@ internal class AppRepositoryImpl(
         }
 
         scope.launch {
-            profiles.runningFold<List<Profile>, Pair<List<Profile>?, List<Profile>?>>(null to null) { acc, value ->
-                acc.second to value
-            }.collectLatest { (prev, curr) ->
-                if (curr == null) return@collectLatest
-                if (prev == null) {
-                    curr.forEach { addProfile(it) }
-                } else {
-                    val added = curr - prev
-                    val removed = prev - curr
-                    added.forEach { addProfile(it) }
-                    removed.forEach { removeProfile(it) }
+            profiles.filter { initialScanComplete.value || it.isNotEmpty() }
+                .runningFold<List<Profile>, Pair<List<Profile>?, List<Profile>?>>(null to null) { acc, value ->
+                    acc.second to value
+                }.collect { (prev, curr) ->
+                    if (curr == null) return@collect
+                    if (prev == null) {
+                        curr.forEach { addProfile(it) }
+                        initialScanComplete.value = true
+                    } else {
+                        val added = curr - prev
+                        val removed = prev - curr
+                        added.forEach { addProfile(it) }
+                        removed.forEach { removeProfile(it) }
+                    }
                 }
-            }
         }
     }
 
     private suspend fun addProfile(profile: Profile) {
         mutex.withLock {
-            val apps = installedApps.value.toMutableList()
+            val apps = installedApps.value.filterNot { it.user == profile.userHandle }.toMutableList()
             apps.addAll(getApplications(null, profile.userHandle))
             installedApps.value = apps
         }
     }
 
-    private fun removeProfile(profile: Profile) {
-        scope.launch {
-            mutex.withLock {
-                val apps = installedApps.value.toMutableList()
-                apps.removeAll { it.user == profile.userHandle }
-                installedApps.value = apps
-            }
+    private suspend fun removeProfile(profile: Profile) {
+        mutex.withLock {
+            installedApps.value = installedApps.value.filterNot { it.user == profile.userHandle }
         }
     }
 

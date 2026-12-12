@@ -62,6 +62,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -121,12 +122,14 @@ import de.mm20.launcher2.ui.component.SearchBarLevel
 import de.mm20.launcher2.ui.ktx.toPixels
 import de.mm20.launcher2.ui.launcher.SharedLauncherActivity
 import de.mm20.launcher2.ui.launcher.helper.WallpaperBlur
+import de.mm20.launcher2.ui.launcher.metro.metroLayoutTween
 import de.mm20.launcher2.ui.launcher.scaffold.animation.Offset3D
 import de.mm20.launcher2.ui.launcher.scaffold.animation.PushScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.animation.RubberbandScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.animation.ScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.animation.ZoomInScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.scaffold.components.LauncherSettingsComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.launcher.search.filters.KeyboardFilterBar
@@ -212,18 +215,20 @@ internal data class ScaffoldConfiguration(
      */
     val finishOnBack: Boolean = false,
     val darkSearchBar: Boolean = false,
+    val finderComponent: ScaffoldComponent? = null,
 ) {
     val searchBarTap = ScaffoldGesture(
         component = searchComponent,
         animation = ScaffoldAnimation.ZoomIn,
     )
+    val finderTap = finderComponent?.let { ScaffoldGesture(it, ScaffoldAnimation.ZoomIn) }
 
     /**
      * Returns true if the given config prevents the user from accessing search or settings,
      * so that the user is locked out and the launcher is soft-bricked
      */
     fun isUseless(): Boolean {
-        return searchBarStyle == SearchBarStyle.Hidden &&
+        return (searchBarStyle == SearchBarStyle.Hidden || homeComponent.hasDarkSurface) &&
                 listOfNotNull(
                     swipeUp,
                     swipeDown,
@@ -232,7 +237,13 @@ internal data class ScaffoldConfiguration(
                     doubleTap,
                     longPress,
                     homeButton,
-                ).none { it.component.showSearchBar }
+                ).none {
+                    if (homeComponent.hasDarkSurface) {
+                        it.component is SearchComponent || it.component is LauncherSettingsComponent
+                    } else {
+                        it.component.showSearchBar
+                    }
+                }
     }
 }
 
@@ -246,6 +257,7 @@ private operator fun ScaffoldConfiguration.get(gesture: Gesture): ScaffoldGestur
         Gesture.LongPress -> longPress
         Gesture.HomeButton -> homeButton
         Gesture.TapSearchBar -> searchBarTap
+        Gesture.TapFinder -> finderTap
     }
 }
 
@@ -257,6 +269,7 @@ enum class Gesture(val orientation: Orientation?) {
     DoubleTap(null),
     LongPress(null),
     TapSearchBar(null),
+    TapFinder(null),
     HomeButton(null),
 }
 
@@ -336,16 +349,22 @@ internal class LauncherScaffoldState(
     var isSearchBarFocused by mutableStateOf(config.homeComponent is SearchComponent)
 
     val statusBarScrim by derivedStateOf {
-        !isAtTop
+        !hasDarkSurface && !isAtTop
     }
 
     val navBarScrim by derivedStateOf {
-        !isAtBottom
+        !hasDarkSurface && !isAtBottom
+    }
+
+    private val hasDarkSurface by derivedStateOf {
+        if (currentProgress < 0.5f) config.homeComponent.hasDarkSurface
+        else currentComponent?.hasDarkSurface == true
     }
 
     val darkStatusBarIcons by derivedStateOf {
         val isLightBackground = config.backgroundColor.luminance() > 0.5f
         when {
+            hasDarkSurface -> false
             statusBarScrim -> isLightBackground
             currentProgress < 0.5f && !config.homeComponent.drawBackground -> {
                 config.darkStatusBarIcons
@@ -363,6 +382,7 @@ internal class LauncherScaffoldState(
     val darkNavBarIcons by derivedStateOf {
         val isLightBackground = config.backgroundColor.luminance() > 0.5f
         when {
+            hasDarkSurface -> false
             navBarScrim -> isLightBackground
             currentProgress < 0.5f && !config.homeComponent.drawBackground -> {
                 config.darkNavBarIcons
@@ -674,6 +694,7 @@ internal class LauncherScaffoldState(
                 animateOffset3DTo(
                     target = settleTarget,
                     initialVelocity = Offset3D(velocity.x, velocity.y, 0f),
+                    animationSpec = if (gesture.component == config.finderComponent) metroLayoutTween() else spring(),
                 )
             }
         } else {
@@ -733,7 +754,7 @@ internal class LauncherScaffoldState(
         val anim = currentAnimation ?: return
 
         when (gesture) {
-            Gesture.TapSearchBar, Gesture.DoubleTap, Gesture.LongPress -> {
+            Gesture.TapSearchBar, Gesture.TapFinder, Gesture.DoubleTap, Gesture.LongPress -> {
                 currentOffset3D = Offset3D(z = progress)
             }
 
@@ -821,12 +842,16 @@ internal class LauncherScaffoldState(
             if (gesture.orientation == null) {
                 animateOffset3DTo(
                     Offset3D.Zero,
-                    animationSpec = tween(100),
+                    animationSpec = if (gesture == Gesture.TapFinder) metroLayoutTween() else tween(100),
                 )
             } else {
                 animateOffset3DTo(
                     Offset3D.Zero,
-                    animationSpec = if (fast) tween(150) else spring(),
+                    animationSpec = when {
+                        component == config.finderComponent -> metroLayoutTween()
+                        fast -> tween(150)
+                        else -> spring()
+                    },
                 )
             }
         }
@@ -847,7 +872,7 @@ internal class LauncherScaffoldState(
         transitionToPage(ScaffoldPage.Secondary, component) {
             animateOffset3DTo(
                 Offset3D(z = 1f),
-                animationSpec = tween(350),
+                animationSpec = if (gesture == Gesture.TapFinder) metroLayoutTween() else tween(350),
             )
             isSettledOnSecondaryPage = true
         }
@@ -941,6 +966,17 @@ internal class LauncherScaffoldState(
                 animateOffset3DTo(currentOffset3D.copy(x = targetOffset.x, y = targetOffset.y))
                 isSettledOnSecondaryPage = true
             }
+        }
+    }
+
+    suspend fun openFinder() {
+        if (currentGesture == null && config.finderComponent != null) performTapGesture(Gesture.TapFinder)
+    }
+
+    suspend fun dismissFinder() {
+        if (config.finderComponent != null && currentComponent == config.finderComponent) {
+            offsetAnimatable.stop()
+            reset()
         }
     }
 
@@ -1063,10 +1099,11 @@ internal fun LauncherScaffold(
                 widthPx, heightPx, touchSlop, rubberbandThreshold, minFlingVelocity, config,
                 saver = listSaver(
                     save = {
+                        val finderOpen = config.finderComponent != null && it.currentComponent == config.finderComponent
                         listOf(
-                            it.currentGesture,
-                            it.isSearchBarHidden,
-                            it.isLocked,
+                            if (finderOpen) null else it.currentGesture,
+                            !finderOpen && it.isSearchBarHidden,
+                            !finderOpen && it.isLocked,
                         )
                     },
                     restore = {
@@ -1165,6 +1202,17 @@ internal fun LauncherScaffold(
                     activity.pauseTime = System.currentTimeMillis()
                     activity.pauseOnHome = !state.isSettledOnSecondaryPage
                 }
+            }
+        }
+
+        if (activity is SharedLauncherActivity && config.finderComponent != null) {
+            DisposableEffect(activity, state) {
+                activity.onMetroHomeIntent = {
+                    (state.currentComponent == config.finderComponent).also { finderOpen ->
+                        if (finderOpen) scope.launch { state.dismissFinder() }
+                    }
+                }
+                onDispose { activity.onMetroHomeIntent = null }
             }
         }
 
@@ -1355,17 +1403,23 @@ internal fun LauncherScaffold(
                         ) {
                             detectTapGestures(
                                 onDoubleTap = config.doubleTap?.let {
-                                    { scope.launch { state.onDoubleTap() } }
+                                    {
+                                        if (!config.homeComponent.hasDarkSurface || state.currentComponent == null) {
+                                            scope.launch { state.onDoubleTap() }
+                                        }
+                                    }
                                 },
                                 onLongPress = config.longPress?.let {
                                     { offset ->
-                                        if (offset.y < (size.height - systemGestureBottomInset).toFloat()) {
+                                        if (offset.y < (size.height - systemGestureBottomInset).toFloat() &&
+                                            (!config.homeComponent.hasDarkSurface || state.currentComponent == null)
+                                        ) {
                                             scope.launch { state.onLongPress() }
                                         }
                                     }
                                 },
                                 onTap = {
-                                    wallpaperManager.sendWallpaperCommand(
+                                    if (!config.homeComponent.hasDarkSurface) wallpaperManager.sendWallpaperCommand(
                                         view.windowToken,
                                         WallpaperManager.COMMAND_TAP,
                                         it.x.toInt(),
@@ -1387,7 +1441,7 @@ internal fun LauncherScaffold(
                     insets = systemBarInsets
                         .let { if (config.homeComponent.hasIme) it.union(WindowInsets.ime) else it }
                         .let {
-                            if (config.searchBarStyle == SearchBarStyle.Hidden) it else it.add(
+                            if (config.searchBarStyle == SearchBarStyle.Hidden || config.homeComponent.hasDarkSurface) it else it.add(
                                 searchBarInsets
                             )
                         }
@@ -1403,11 +1457,11 @@ internal fun LauncherScaffold(
                     .fillMaxSize(),
                 insets = systemBarInsets
                     .let { if (state.currentComponent?.hasIme == true) it.union(WindowInsets.ime) else it }
-                    .add(searchBarInsets).add(filterBarInsets)
+                    .let { if (state.currentComponent?.hasDarkSurface == true) it else it.add(searchBarInsets).add(filterBarInsets) }
                     .asPaddingValues(),
             )
 
-            Box(
+            if (!config.homeComponent.hasDarkSurface || state.currentComponent?.showSearchBar == true) Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .searchBarAnimation(
@@ -1591,6 +1645,7 @@ private fun SecondaryPage(
             config.longPress?.component,
             config.homeButton?.component,
             config.searchComponent,
+            config.finderComponent,
         )
     }
 
@@ -1632,7 +1687,7 @@ private fun SecondaryPage(
             .offset { IntOffset(x = state.size.width.toInt(), y = 0) }
     ) {
         for ((k, v) in composables) {
-            if (k == component) continue
+            if (k == component || k == config.finderComponent) continue
             v.invoke(modifier, insets, state)
         }
     }
@@ -1644,6 +1699,9 @@ private fun Modifier.homePageAnimation(
 ): Modifier {
     val dir = state.currentGesture ?: return this.background(backgroundColor)
     val component = state.currentComponent ?: return this.background(backgroundColor)
+
+    // Keep the sheet opaque under the finder fade rather than exposing the wallpaper.
+    if (dir == Gesture.TapFinder) return this
 
     if (state.currentAnimation == ScaffoldAnimation.Rubberband) {
         return this then component.homePageModifier(
@@ -1743,6 +1801,7 @@ private fun Modifier.secondaryPageAnimation(
             )
         }
         .composed {
+            if (component.hasDarkSurface) return@composed Modifier
             val shape = MaterialTheme.shapes.extraLarge.let {
                 if (state.currentProgress < 0.95f) {
                     it
@@ -1792,14 +1851,16 @@ private fun Modifier.searchBarAnimation(
     val systemBarInset =
         if (config.searchBarPosition == SearchBarPosition.Top) insets.calculateTopPadding() else insets.calculateBottomPadding()
 
-    val offset = if (config.searchBarStyle == SearchBarStyle.Hidden) {
+    val offset = if (config.searchBarStyle == SearchBarStyle.Hidden || config.homeComponent.hasDarkSurface) {
         offsetFactor * (1 - progress).pow(2) * (128.dp + systemBarInset)
     } else {
         0.dp
     }
 
     val modifier =
-        if (component?.showSearchBar == false && config.searchBarStyle == SearchBarStyle.Hidden) {
+        if (component?.showSearchBar == false &&
+            (config.searchBarStyle == SearchBarStyle.Hidden || config.homeComponent.hasDarkSurface)
+        ) {
             Modifier.alpha(0f)
         } else {
             Modifier.offset(y = offset)

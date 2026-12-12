@@ -130,6 +130,10 @@ class SearchableItemVM : ListItemViewModel(), KoinComponent {
 
     fun launch(context: Context, bounds: IntRect? = null): Boolean {
         val searchable = searchable.value ?: return false
+        return launch(context, searchable, bounds)
+    }
+
+    internal fun launch(context: Context, searchable: SavableSearchable, bounds: IntRect?): Boolean {
         val view = (context as? AppCompatActivity)?.window?.decorView
         val options = if (bounds != null && view != null) {
             ActivityOptionsCompat.makeScaleUpAnimation(

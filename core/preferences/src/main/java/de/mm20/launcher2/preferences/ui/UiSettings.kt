@@ -4,6 +4,7 @@ import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.LauncherDataStore
+import de.mm20.launcher2.preferences.MetroTileConfig
 import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.SearchBarColors
 import de.mm20.launcher2.preferences.SearchBarStyle
@@ -366,6 +367,26 @@ class UiSettings internal constructor(
     fun setHomeScreenWidgets(widgets: Boolean) {
         launcherDataStore.update {
             it.copy(homeScreenWidgets = widgets)
+        }
+    }
+
+    val homeScreenMetro
+        get() = launcherDataStore.data.map { it.homeScreenMetro }.distinctUntilChanged()
+
+    fun setHomeScreenMetro(enabled: Boolean) {
+        launcherDataStore.update { it.copy(homeScreenMetro = enabled) }
+    }
+
+    val metroTiles
+        get() = launcherDataStore.data.map { it.metroTiles }.distinctUntilChanged()
+
+    fun setMetroTiles(transform: (List<MetroTileConfig>) -> List<MetroTileConfig>) {
+        launcherDataStore.update { it.copy(metroTiles = transform(it.metroTiles.orEmpty())) }
+    }
+
+    fun initializeMetroTiles(tiles: List<MetroTileConfig>) {
+        launcherDataStore.update {
+            if (it.metroTiles == null) it.copy(metroTiles = tiles) else it
         }
     }
 

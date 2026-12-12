@@ -64,6 +64,8 @@ data class LauncherSettingsData internal constructor(
     val homeScreenDock: Boolean = false,
     val homeScreenDockRows: Int = 1,
     val homeScreenWidgets: Boolean = false,
+    val homeScreenMetro: Boolean = true,
+    val metroTiles: List<MetroTileConfig>? = null,
 
     val favoritesEnabled: Boolean = true,
     val favoritesFrequentlyUsed: Boolean = true,
@@ -155,6 +157,7 @@ data class LauncherSettingsData internal constructor(
     val gesturesSwipeLeft: GestureAction = GestureAction.NoAction,
     val gesturesSwipeRight: GestureAction = GestureAction.NoAction,
     val gesturesSwipeUp: GestureAction = GestureAction.Widgets(),
+    val gesturesSwipeUpCustomized: Boolean = false,
     val gesturesDoubleTap: GestureAction = GestureAction.ScreenLock,
     val gesturesLongPress: GestureAction = GestureAction.NoAction,
     val gesturesHomeButton: GestureAction = GestureAction.NoAction,

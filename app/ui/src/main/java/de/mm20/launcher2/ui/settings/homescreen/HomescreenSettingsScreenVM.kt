@@ -166,6 +166,10 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHomeScreenWidgets(widgetsOnHomeScreen)
     }
 
+    val homeScreenMetro = uiSettings.homeScreenMetro
+
+    fun setHomeScreenMetro(enabled: Boolean) = uiSettings.setHomeScreenMetro(enabled)
+
     companion object : KoinComponent {
         val Factory = viewModelFactory {
             initializer {
