@@ -412,17 +412,13 @@ abstract class SharedLauncherActivity(
                                         wallpaperBlurRadius = if (wallpaperBlur) wallpaperBlurRadius.dp else 0.dp,
                                     )
 
-                                    // Offers search and settings without a search bar, so never useless
+                                    // Has buttons for search and all apps, so never useless without gestures
                                     if (minimalHome == true) return@remember gestureConfig.copy(
                                         homeComponent = MinimalHomeComponent,
                                         searchComponent = minimalSearch,
-                                        swipeUp = ScaffoldGesture(
+                                        appsPage = ScaffoldGesture(
                                             component = MinimalAppsComponent,
                                             animation = ScaffoldAnimation.Push,
-                                        ),
-                                        swipeDown = ScaffoldGesture(
-                                            component = minimalSearch,
-                                            animation = ScaffoldAnimation.Rubberband,
                                         ),
                                         searchBarStyle = SearchBarStyle.Hidden,
                                         // A stutter at the end of a swipe reads as no fling at all

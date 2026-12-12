@@ -122,7 +122,6 @@ import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.scaffold.Gesture
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.Job
@@ -495,7 +494,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         }
                         BottomLabel(stringResource(R.string.minimal_all_apps), label, Modifier.align(Alignment.CenterEnd).padding(start = 24.dp)) {
                             close()
-                            scope.launch { state.navigateToPage(Gesture.SwipeUp) }
+                            scope.launch { state.openApps() }
                         }
                     }
                 }

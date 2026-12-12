@@ -183,6 +183,10 @@ internal data class ScaffoldConfiguration(
     val longPress: ScaffoldGesture? = null,
     val homeButton: ScaffoldGesture? = null,
     /**
+     * Page with all apps that home opens with a button, see [LauncherScaffoldState.openApps]
+     */
+    val appsPage: ScaffoldGesture? = null,
+    /**
      * Position of the search bar
      */
     val searchBarPosition: SearchBarPosition = SearchBarPosition.Top,
@@ -307,9 +311,21 @@ internal class LauncherScaffoldState(
     }
 
     private fun getAnimationController(gesture: Gesture?): ScaffoldAnimationController? {
-        val animation = gesture?.let { config[it]?.animation }
+        val animation = gesture?.let { pageFor(it)?.animation }
         return getAnimationController(animation)
     }
+
+    /**
+     * True if the page was opened with [openApps]. It moves like a swipe up, whatever that is set to.
+     */
+    private var isAppsPage by mutableStateOf(false)
+
+    private fun pageFor(gesture: Gesture): ScaffoldGesture? =
+        if (isAppsPage) config.appsPage else config[gesture]
+
+    /** The gesture to restore the open page with. [openApps] isn't one. */
+    val savedGesture: Gesture?
+        get() = currentGesture.takeIf { !isAppsPage }
 
     private val initialOffset3D: Offset3D = initialGesture?.let { gesture ->
         getAnimationController(config[gesture]?.animation)?.initialOffset(gesture, size)
@@ -470,12 +486,12 @@ internal class LauncherScaffoldState(
 
     val currentAnimation by derivedStateOf {
         val dir = currentGesture ?: return@derivedStateOf null
-        config[dir]?.animation
+        pageFor(dir)?.animation
     }
 
     val currentComponent by derivedStateOf {
         val dir = currentGesture ?: return@derivedStateOf null
-        config[dir]?.component
+        pageFor(dir)?.component
     }
 
     /**
@@ -520,12 +536,13 @@ internal class LauncherScaffoldState(
     fun onDrag(offset: Offset) {
         if (isLocked || currentZOffset > 0f) return
         if (currentGesture == null || (!isSettledOnSecondaryPage && currentOffset.x.absoluteValue <= touchSlop && currentOffset.y.absoluteValue <= touchSlop)) {
+            isAppsPage = false
             currentGesture = getSwipeDirection(config, offset)
         }
 
         val direction = currentGesture ?: return
 
-        val gesture = config[direction] ?: return
+        val gesture = pageFor(direction) ?: return
         val controller = getAnimationController(gesture.animation) ?: return
 
         val previousTargetPage = controller.calculateTargetPage(
@@ -642,7 +659,7 @@ internal class LauncherScaffoldState(
         val direction = currentGesture ?: return
         val wasPageOpen = isSettledOnSecondaryPage
 
-        val gesture = config[direction] ?: return
+        val gesture = pageFor(direction) ?: return
 
         val controller = getAnimationController(gesture.animation) ?: return
         val currentOffset3DValue = currentOffset3D
@@ -697,7 +714,10 @@ internal class LauncherScaffoldState(
             )
         }
 
-        if (!isSettledOnSecondaryPage) currentGesture = null
+        if (!isSettledOnSecondaryPage) {
+            currentGesture = null
+            isAppsPage = false
+        }
     }
 
     suspend fun onDoubleTap() {
@@ -855,6 +875,7 @@ internal class LauncherScaffoldState(
             openSearch()
             return
         }
+        isAppsPage = false
         currentGesture = gesture
 
         currentOffset3D = currentOffset3D.copy(z = 0f)
@@ -897,6 +918,7 @@ internal class LauncherScaffoldState(
                 config.homeComponent.onActivate(this@LauncherScaffoldState)
                 component.onDismiss(this@LauncherScaffoldState)
                 currentGesture = null
+                isAppsPage = false
                 secondaryPageSearchBarOffset = 0f
             }
         }
@@ -926,10 +948,17 @@ internal class LauncherScaffoldState(
         isOpeningSearch = false
     }
 
-    suspend fun navigateToPage(gesture: Gesture) {
+    suspend fun openApps() {
+        if (config.appsPage == null || currentGesture != null) return
+        isAppsPage = true
+        navigateToPage(Gesture.SwipeUp)
+    }
+
+    private suspend fun navigateToPage(gesture: Gesture) {
         currentGesture = gesture
-        val anim = config[gesture]?.animation ?: return
-        val component = config[gesture]!!.component
+        val page = pageFor(gesture) ?: return
+        val anim = page.animation
+        val component = page.component
 
         transitionToPage(ScaffoldPage.Secondary, component) {
             if (anim == ScaffoldAnimation.Rubberband) {
@@ -1085,7 +1114,7 @@ internal fun LauncherScaffold(
                 saver = listSaver(
                     save = {
                         listOf(
-                            it.currentGesture,
+                            it.savedGesture,
                             it.isSearchBarHidden,
                             it.isLocked,
                         )
@@ -1618,6 +1647,7 @@ private fun SecondaryPage(
             config.doubleTap?.component,
             config.longPress?.component,
             config.homeButton?.component,
+            config.appsPage?.component,
             config.searchComponent,
         )
     }
@@ -1674,7 +1704,7 @@ private fun Modifier.homePageAnimation(
     val component = state.currentComponent ?: return this.background(backgroundColor)
 
     if (state.currentAnimation == ScaffoldAnimation.Rubberband) {
-        return this then component.homePageModifier(
+        return this then component.homeBackdrop then component.homePageModifier(
             state,
             Modifier
                 .background(backgroundColor)
@@ -1695,7 +1725,7 @@ private fun Modifier.homePageAnimation(
     }
 
     if (state.currentAnimation == ScaffoldAnimation.ZoomIn) {
-        return this then Modifier
+        return this then component.homeBackdrop then Modifier
             .graphicsLayer {
                 scaleX = 1f - (state.currentProgress * 0.03f)
                 scaleY = 1f - (state.currentProgress * 0.03f)

@@ -70,6 +70,9 @@ internal abstract class ScaffoldComponent {
         state: LauncherScaffoldState,
     )
 
+    /** Painted behind the home page while it crossfades with this page, e.g. to cover the wallpaper */
+    open val homeBackdrop: Modifier get() = Modifier
+
     @SuppressLint("ModifierFactoryExtensionFunction")
     open fun homePageModifier(state: LauncherScaffoldState, defaultModifier: Modifier): Modifier =
         defaultModifier
