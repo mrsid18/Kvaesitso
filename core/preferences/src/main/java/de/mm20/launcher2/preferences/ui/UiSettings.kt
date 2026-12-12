@@ -369,6 +369,17 @@ class UiSettings internal constructor(
         }
     }
 
+    val homeScreenMinimal
+        get() = launcherDataStore.data.map {
+            it.homeScreenMinimal
+        }.distinctUntilChanged()
+
+    fun setHomeScreenMinimal(minimal: Boolean) {
+        launcherDataStore.update {
+            it.copy(homeScreenMinimal = minimal)
+        }
+    }
+
     val widgetEditButton
         get() = launcherDataStore.data.map {
             it.widgetsEditButton

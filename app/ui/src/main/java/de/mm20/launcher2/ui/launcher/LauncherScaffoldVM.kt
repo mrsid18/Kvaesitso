@@ -69,6 +69,9 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
     val widgetsOnHomeScreen = uiSettings.homeScreenWidgets
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
+    val minimalHome = uiSettings.homeScreenMinimal
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
     val autoFocusSearch = uiSettings.openKeyboardOnSearch
 
     val wallpaperBlur = uiSettings.blurWallpaper

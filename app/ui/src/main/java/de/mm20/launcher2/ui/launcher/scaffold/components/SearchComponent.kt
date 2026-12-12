@@ -24,7 +24,7 @@ import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 
-internal class SearchComponent(
+internal open class SearchComponent(
     private val reverse: Boolean = false,
     private val openKeyboard: Boolean = true,
 ) : ScaffoldComponent() {

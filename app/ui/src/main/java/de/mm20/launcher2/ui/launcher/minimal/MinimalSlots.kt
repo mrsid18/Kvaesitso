@@ -1,0 +1,39 @@
+package de.mm20.launcher2.ui.launcher.minimal
+
+/**
+ * Which apps are on home, and where. Pinned apps come first, in the user's order. The rest of the
+ * [size] slots are filled with [suggested] apps, then [defaults]. An app that stays keeps its slot,
+ * so that muscle memory works; newcomers only take slots that became free.
+ *
+ * @param previous the last result
+ * @param refresh false to keep the apps from [previous] even if better ones are suggested
+ */
+internal fun arrangeSlots(
+    previous: List<String>,
+    pinned: List<String>,
+    suggested: List<String>,
+    defaults: List<String>,
+    installed: Set<String>,
+    size: Int,
+    refresh: Boolean,
+): List<String> {
+    val top = pinned.take(size)
+    val old = previous.filter { it !in top && it in installed }
+    val wanted = ((if (refresh) emptyList() else old) + suggested + defaults)
+        .filter { it !in top && it in installed }
+        .distinct()
+        .take(size - top.size)
+    val kept = List(wanted.size) { i -> old.getOrNull(i)?.takeIf { it in wanted } }
+    val newcomers = (wanted - kept.filterNotNull().toSet()).iterator()
+    return top + kept.map { it ?: newcomers.next() }
+}
+
+/**
+ * How likely each app is right now. [weights] is Kvaesitso's own usage score, between 0 and 1,
+ * which favours frequent and recent use. [counts] adds what it doesn't know: the time of day.
+ */
+internal fun likelihood(weights: List<Double>, counts: List<Int>): List<Double> {
+    // With few launches so far, the time of day says little
+    val total = counts.sum().coerceAtLeast(10)
+    return weights.mapIndexed { i, weight -> weight + counts[i].toDouble() / total }
+}

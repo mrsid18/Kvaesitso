@@ -212,6 +212,10 @@ internal data class ScaffoldConfiguration(
      */
     val finishOnBack: Boolean = false,
     val darkSearchBar: Boolean = false,
+    /**
+     * How far a page must be pushed to open or close without a fling, as a fraction of the screen
+     */
+    val pushThreshold: Float = 0.5f,
 ) {
     val searchBarTap = ScaffoldGesture(
         component = searchComponent,
@@ -287,6 +291,7 @@ internal class LauncherScaffoldState(
     )
     private val pushAnimationController = PushScaffoldAnimationController(
         velocityThreshold = velocityThreshold,
+        pageThreshold = config.pushThreshold,
     )
 
     private fun getAnimationController(animation: ScaffoldAnimation?): ScaffoldAnimationController? {
@@ -348,11 +353,11 @@ internal class LauncherScaffoldState(
         when {
             statusBarScrim -> isLightBackground
             currentProgress < 0.5f && !config.homeComponent.drawBackground -> {
-                config.darkStatusBarIcons
+                config.homeComponent.darkSystemBarIcons ?: config.darkStatusBarIcons
             }
 
             currentProgress >= 0.5f && currentComponent?.drawBackground == false -> {
-                config.darkStatusBarIcons
+                currentComponent?.darkSystemBarIcons ?: config.darkStatusBarIcons
             }
 
             else -> {
@@ -365,11 +370,11 @@ internal class LauncherScaffoldState(
         when {
             navBarScrim -> isLightBackground
             currentProgress < 0.5f && !config.homeComponent.drawBackground -> {
-                config.darkNavBarIcons
+                config.homeComponent.darkSystemBarIcons ?: config.darkNavBarIcons
             }
 
             currentProgress >= 0.5f && currentComponent?.drawBackground == false -> {
-                config.darkNavBarIcons
+                currentComponent?.darkSystemBarIcons ?: config.darkNavBarIcons
             }
 
             else -> {
@@ -1122,7 +1127,7 @@ internal fun LauncherScaffold(
         val isFilterBarVisible =
             (state.currentProgress == 1f && state.currentComponent is SearchComponent ||
                     state.currentProgress == 0f && config.homeComponent is SearchComponent) &&
-                    filterBar && WindowInsets.isImeVisible
+                    filterBar && config.searchComponent.showSearchBar && WindowInsets.isImeVisible
 
 
         val imeCurrent = WindowInsets.ime.getBottom(LocalDensity.current).toFloat()
@@ -1407,45 +1412,48 @@ internal fun LauncherScaffold(
                     .asPaddingValues(),
             )
 
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .searchBarAnimation(
-                        state,
-                        config,
-                        systemBarInsets
-                            .union(WindowInsets.ime)
-                            .add(filterBarInsets)
-                            .asPaddingValues()
-                    )
-            ) {
-                LauncherSearchBar(
+            // A hidden bar still takes taps, so leave it out if the search page has its own field
+            if (config.searchComponent.showSearchBar) {
+                Box(
                     modifier = Modifier
-                        .widthIn(max = 916.dp)
-                        .align(
-                            if (config.searchBarPosition == SearchBarPosition.Top) Alignment.TopCenter
-                            else Alignment.BottomCenter
-                        ),
-                    searchBarOffset = { state.currentSearchBarOffset.roundToInt() },
-                    style = config.searchBarStyle,
-                    focused = state.isSearchBarFocused,
-                    actions = searchActions,
-                    level = { state.searchBarLevel },
-                    bottomSearchBar = config.searchBarPosition == SearchBarPosition.Bottom,
-                    onFocusChange = {
-                        if (it) {
-                            scope.launch { state.onSearchBarTap() }
-                        }
-                        state.isSearchBarFocused = it
-                    },
-                    onKeyboardActionGo = if (launchOnEnter) {
-                        { searchVM.launchBestMatchOrAction(activity) }
-                    } else null,
-                    highlightedAction = highlightedResult as? SearchAction,
-                    darkColors = config.darkSearchBar,
-                    isSearchOpen = state.currentComponent is SearchComponent && state.isSettledOnSecondaryPage ||
-                            config.homeComponent is SearchComponent && !state.isSettledOnSecondaryPage,
-                )
+                        .fillMaxSize()
+                        .searchBarAnimation(
+                            state,
+                            config,
+                            systemBarInsets
+                                .union(WindowInsets.ime)
+                                .add(filterBarInsets)
+                                .asPaddingValues()
+                        )
+                ) {
+                    LauncherSearchBar(
+                        modifier = Modifier
+                            .widthIn(max = 916.dp)
+                            .align(
+                                if (config.searchBarPosition == SearchBarPosition.Top) Alignment.TopCenter
+                                else Alignment.BottomCenter
+                            ),
+                        searchBarOffset = { state.currentSearchBarOffset.roundToInt() },
+                        style = config.searchBarStyle,
+                        focused = state.isSearchBarFocused,
+                        actions = searchActions,
+                        level = { state.searchBarLevel },
+                        bottomSearchBar = config.searchBarPosition == SearchBarPosition.Bottom,
+                        onFocusChange = {
+                            if (it) {
+                                scope.launch { state.onSearchBarTap() }
+                            }
+                            state.isSearchBarFocused = it
+                        },
+                        onKeyboardActionGo = if (launchOnEnter) {
+                            { searchVM.launchBestMatchOrAction(activity) }
+                        } else null,
+                        highlightedAction = highlightedResult as? SearchAction,
+                        darkColors = config.darkSearchBar,
+                        isSearchOpen = state.currentComponent is SearchComponent && state.isSettledOnSecondaryPage ||
+                                config.homeComponent is SearchComponent && !state.isSettledOnSecondaryPage,
+                    )
+                }
             }
             if (isFilterBarVisible) {
                 Box(

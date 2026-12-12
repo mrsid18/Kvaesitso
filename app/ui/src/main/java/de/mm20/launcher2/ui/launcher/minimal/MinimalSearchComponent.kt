@@ -1,0 +1,559 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
+package de.mm20.launcher2.ui.launcher.minimal
+
+import android.content.Intent
+import android.os.SystemClock
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.roundToIntRect
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.search.ResultScore
+import de.mm20.launcher2.search.SavableSearchable
+import de.mm20.launcher2.search.isUnspecified
+import de.mm20.launcher2.searchactions.actions.PrivateSpaceLockAction
+import de.mm20.launcher2.searchactions.actions.SearchAction
+import de.mm20.launcher2.searchactions.actions.WebsearchAction
+import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
+import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
+import de.mm20.launcher2.ui.launcher.search.SearchColumn
+import de.mm20.launcher2.ui.launcher.search.SearchVM
+import de.mm20.launcher2.ui.settings.SettingsActivity
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
+import java.time.LocalTime
+import java.util.concurrent.atomic.AtomicLong
+
+private val SidePadding = 28.dp
+private const val MaxMatches = 8
+
+/** Results this long after the last keystroke or result change count as belonging to the query. */
+private const val SettleMs = 150L
+
+/** Actions like web search arrive before apps do, so they have to wait longer to win. */
+private const val ActionSettleMs = 500L
+
+/**
+ * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
+ * Enter opens the best match; "All results" switches to the classic result list.
+ */
+internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
+    SearchComponent(openKeyboard = openKeyboard) {
+    override val drawBackground = false
+    override val showSearchBar = false
+
+    override val darkSystemBarIcons: Boolean?
+        get() = if (showAll) null else !DayPart.at(LocalTime.now()).tone.isDark
+
+    private val launcher = MinimalLauncher()
+
+    private var showAll by mutableStateOf(false)
+
+    // Not remembered in the composition, which would restore the old query when opened again
+    private val fieldState = TextFieldState()
+
+    /** Focus the field (true) or drop focus (false). Our field, not the hidden classic search bar. */
+    private var wantFocus = false
+    private var focusTick by mutableIntStateOf(0)
+
+    override fun onPreActivate(state: LauncherScaffoldState) {
+        if (!openKeyboard) return
+        wantFocus = true
+        focusTick++
+    }
+
+    override fun onPreDismiss(state: LauncherScaffoldState) {
+        wantFocus = false
+        focusTick++
+    }
+
+    override suspend fun onDismiss(state: LauncherScaffoldState) {
+        super.onDismiss(state)
+        showAll = false
+        fieldState.clearText()
+    }
+
+    @Composable
+    override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
+        val searchVM = viewModel<SearchVM>()
+        val tone = remember(isActive) { DayPart.at(LocalTime.now()).tone }
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        val keyboard = LocalSoftwareKeyboardController.current
+        val focusManager = LocalFocusManager.current
+        val focusRequester = remember { FocusRequester() }
+        val scroll = rememberScrollState()
+        val lazyListState = rememberLazyListState()
+        val clipboard = LocalClipboardManager.current
+        val favoritesService: FavoritesService = koinInject()
+
+        SideEffect(isActive) {
+            if (!isActive) {
+                searchVM.reset()
+                lazyListState.requestScrollToItem(0, 0)
+            }
+        }
+        // Coming back from an app means going home, not back to the old search
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+            if (isActive) scope.launch { state.reset() }
+        }
+        SideEffect(searchVM.isSearchEmpty.value) { isSticky = !searchVM.isSearchEmpty.value }
+
+        // The field's own state is the source of truth; the engine just follows it.
+        val lastChange = remember { AtomicLong(0) }
+        LaunchedEffect(fieldState) {
+            snapshotFlow { fieldState.text.toString() }.collect {
+                lastChange.set(SystemClock.uptimeMillis())
+                searchVM.search(it)
+            }
+        }
+        // Results arrive asynchronously, so remember when they last changed.
+        DisposableEffect(searchVM) {
+            val lists = listOf<Any>(
+                searchVM.appResults, searchVM.workAppResults, searchVM.appShortcutResults,
+                searchVM.contactResults, searchVM.calendarResults, searchVM.fileResults,
+                searchVM.locationResults, searchVM.websiteResults, searchVM.articleResults,
+                searchVM.calculatorResults, searchVM.unitConverterResults, searchVM.searchActionResults,
+            )
+            val handle = Snapshot.registerApplyObserver { changed, _ ->
+                if (changed.any { c -> lists.any { it === c } }) lastChange.set(SystemClock.uptimeMillis())
+            }
+            onDispose { handle.dispose() }
+        }
+
+        LaunchedEffect(focusTick) {
+            if (focusTick == 0) return@LaunchedEffect
+            if (wantFocus) {
+                var tries = 0
+                while (!runCatching { focusRequester.requestFocus() }.getOrDefault(false) && ++tries < 3) {
+                    withFrameNanos { } // not attached yet
+                }
+                keyboard?.show()
+            } else {
+                focusManager.clearFocus()
+                keyboard?.hide()
+            }
+        }
+
+        LaunchedEffect(showAll) {
+            if (showAll) {
+                focusManager.clearFocus()
+                keyboard?.hide()
+                snapshotFlow { lazyListState.canScrollBackward to lazyListState.canScrollForward }
+                    .collect { (back, forward) ->
+                        isAtTop.value = !back
+                        isAtBottom.value = !forward
+                    }
+            } else {
+                snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
+                    isAtBottom.value = value == 0 // reversed: 0 is the bottom
+                    isAtTop.value = value >= max
+                }
+            }
+        }
+        BackHandler(enabled = showAll && isActive) { showAll = false }
+
+        val query = fieldState.text.toString()
+        val favorites by produceState<List<SavableSearchable>>(emptyList(), isActive) {
+            favoritesService.getFavorites(includeTypes = listOf("app"), limit = MaxMatches)
+                .collect { value = it }
+        }
+
+        // Candidates in display priority; the query decides which one is best.
+        val candidates by remember(searchVM) {
+            derivedStateOf {
+                buildList {
+                    searchVM.appResults.forEach { add(Match(it, null, false)) }
+                    searchVM.workAppResults.forEach { add(Match(it, null, true)) }
+                    searchVM.appShortcutResults.forEach { add(Match(it, R.string.minimal_search_kind_shortcut, false)) }
+                    searchVM.contactResults.forEach { add(Match(it, R.string.minimal_search_kind_contact, false)) }
+                    searchVM.calendarResults.forEach { add(Match(it, R.string.minimal_search_kind_event, false)) }
+                    searchVM.fileResults.forEach { add(Match(it, R.string.minimal_search_kind_file, false)) }
+                    searchVM.locationResults.forEach { add(Match(it, R.string.minimal_search_kind_place, false)) }
+                    searchVM.websiteResults.forEach { add(Match(it, R.string.minimal_search_kind_website, false)) }
+                }
+            }
+        }
+        val bestIndex = if (query.isBlank()) null else {
+            bestMatchIndex(
+                query,
+                candidates.map { it.label },
+                candidates.map { m ->
+                    m.item.score.takeUnless { it.isUnspecified }
+                        ?: ResultScore.from(query.trim(), listOf(m.label))
+                }.map { it.score },
+            )
+        }
+        val best = bestIndex?.let { candidates[it] }
+        val others = if (query.isBlank()) favorites.map { Match(it, null, false) }
+        else candidates.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
+        val hasMore = query.isNotBlank() && (
+                candidates.size - (if (best != null) 1 else 0) > MaxMatches ||
+                        searchVM.articleResults.isNotEmpty() || searchVM.privateSpaceAppResults.isNotEmpty())
+
+        val actions = searchVM.searchActionResults
+        val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
+        // "e" and "pi" are constants, but more likely the start of a name
+        val result = if (query.none { it.isDigit() }) null
+        else searchVM.calculatorResults.firstOrNull()?.let {
+            ResultLine("= ${it.formattedString}", it.solution.toString())
+        } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
+            ResultLine("= ${it.formattedValue} ${it.symbol}", "${it.value} ${it.symbol}")
+        }
+        val launchOnEnter by searchVM.launchOnEnter.collectAsStateWithLifecycle()
+        val note = searchNote(
+            query, best?.label, enterAction?.label, enterAction is WebsearchAction,
+            result?.display, launchOnEnter,
+        )
+
+        val latestBest by rememberUpdatedState(best)
+        val latestAction by rememberUpdatedState(enterAction)
+        val latestResult by rememberUpdatedState(result)
+        val latestLaunchOnEnter by rememberUpdatedState(launchOnEnter)
+        val onEnter: () -> Unit = {
+            val typed = fieldState.text.toString()
+            keyboard?.hide()
+            scope.launch {
+                // A name that starts with what was typed is right, even if more results are on their way.
+                // Otherwise, wait until the results belong to what was typed.
+                while (latestBest?.label?.startsWith(typed.trim(), ignoreCase = true) != true) {
+                    val settle = if (latestBest != null) SettleMs else ActionSettleMs
+                    val wait = settle - (SystemClock.uptimeMillis() - lastChange.get())
+                    if (wait <= 0) break
+                    delay(wait.coerceAtMost(16))
+                }
+                if (fieldState.text.toString() != typed) return@launch
+                when (enterTarget(typed, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
+                    EnterTarget.Match -> launcher.launch(context, latestBest!!.item)
+                    EnterTarget.Action -> latestAction!!.start(context)
+                    EnterTarget.None -> {}
+                }
+            }
+        }
+
+        if (showAll) {
+            Column(
+                modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surface)
+                    .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
+            ) {
+                Box(
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { showAll = false }
+                        .padding(horizontal = SidePadding),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        stringResource(R.string.minimal_search_back),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = searchStyle(17.sp, FontWeight.W500),
+                    )
+                }
+                SearchColumn(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    state = lazyListState,
+                    userScrollEnabled = !state.isDragged,
+                )
+            }
+            return
+        }
+
+        val size = fieldTextSizeSp(
+            query.length,
+            if (query.isEmpty()) 4 else ghostFor(query, best?.label).length,
+        )
+        val ghost = if (query.isEmpty()) stringResource(R.string.minimal_search_type)
+        else ghostFor(query, best?.label)
+
+        Column(
+            modifier
+                .fillMaxSize()
+                .background(tone.background)
+                .windowInsetsPadding(
+                    WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
+                )
+                .padding(horizontal = SidePadding),
+        ) {
+            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(stringResource(R.string.minimal_search_close), tone, Modifier.weight(1f)) {
+                    scope.launch { state.navigateBack() }
+                }
+                TextButton(stringResource(R.string.minimal_search_settings), tone) {
+                    context.startActivity(
+                        Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }
+            }
+
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+                Column(Modifier.verticalScroll(scroll, reverseScrolling = true)) {
+                    if (others.isNotEmpty() || hasMore) {
+                        FlowRow(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        ) {
+                            // Best nearest the field, so the list reads bottom-up.
+                            others.asReversed().forEach { match ->
+                                MatchText(match, tone) { bounds -> launcher.launch(context, match.item, bounds) }
+                            }
+                            if (hasMore) {
+                                Box(
+                                    Modifier
+                                        .heightIn(min = 48.dp)
+                                        .clickable(role = Role.Button) { showAll = true },
+                                    contentAlignment = Alignment.CenterStart,
+                                ) {
+                                    Text(
+                                        stringResource(R.string.minimal_search_all_results),
+                                        color = tone.muted,
+                                        style = searchStyle(15.sp, FontWeight.W400),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            val fieldLabel = stringResource(R.string.minimal_search_field)
+            val fieldStyle = TextStyle(
+                fontFamily = MinimalFontFamily,
+                fontSize = size.sp,
+                fontWeight = FontWeight.W700,
+                color = tone.ink,
+                letterSpacing = (-0.035).em,
+            )
+            BasicTextField(
+                state = fieldState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(88.dp)
+                    .focusRequester(focusRequester)
+                    .semantics { contentDescription = fieldLabel },
+                textStyle = fieldStyle,
+                cursorBrush = SolidColor(tone.ink),
+                lineLimits = TextFieldLineLimits.SingleLine,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Go,
+                ),
+                onKeyboardAction = KeyboardActionHandler { onEnter() },
+                // The ghost is a separate text behind the field. As an output transformation, the
+                // keyboard takes it for typed text and drops letters.
+                decorator = { field ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        Text(
+                            buildAnnotatedString {
+                                withStyle(SpanStyle(color = Color.Transparent)) { append(query) }
+                                withStyle(SpanStyle(color = tone.muted, fontWeight = FontWeight.W200)) { append(ghost) }
+                            },
+                            modifier = Modifier.clearAndSetSemantics { },
+                            style = fieldStyle,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                        field()
+                    }
+                },
+            )
+
+            val noteText = when (note) {
+                SearchNote.Hint -> stringResource(R.string.minimal_search_hint)
+                SearchNote.NoMatches -> stringResource(R.string.minimal_search_no_matches)
+                SearchNote.NoMatchesWeb -> stringResource(R.string.minimal_search_no_matches_web)
+                SearchNote.Silent -> ""
+                is SearchNote.Opens -> stringResource(R.string.minimal_search_opens, note.name)
+                is SearchNote.NoMatchesAction -> stringResource(R.string.minimal_search_no_matches_action, note.label)
+                is SearchNote.Result -> note.text
+            }
+            Text(
+                text = noteText,
+                color = tone.muted,
+                style = searchStyle(18.sp, FontWeight.W400).copy(lineHeight = 26.sp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        when (note) {
+                            is SearchNote.Result -> Modifier.clickable {
+                                clipboard.setText(AnnotatedString(result!!.copyText))
+                            }
+                            is SearchNote.Opens -> Modifier.clickable(role = Role.Button, onClick = onEnter)
+                            else -> Modifier
+                        }
+                    )
+                    .padding(vertical = 4.dp),
+            )
+
+            if (actions.isNotEmpty()) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp, bottom = 16.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    actions.forEach { action ->
+                        ActionChip(action, tone) { action.start(context) }
+                    }
+                }
+            } else {
+                Box(Modifier.height(16.dp))
+            }
+        }
+    }
+}
+
+private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
+    val label: String = item.labelOverride ?: item.label
+}
+
+private class ResultLine(val display: String, val copyText: String)
+
+private fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
+    fontFamily = MinimalFontFamily,
+    fontSize = size,
+    fontWeight = weight,
+)
+
+@Composable
+private fun TextButton(text: String, tone: MinimalTone, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(text, color = tone.muted, style = searchStyle(16.sp, FontWeight.W400))
+    }
+}
+
+@Composable
+private fun ActionChip(action: SearchAction, tone: MinimalTone, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(tone.soft)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(action.label, color = tone.ink, maxLines = 1, style = searchStyle(17.sp, FontWeight.W500))
+    }
+}
+
+@Composable
+private fun MatchText(match: Match, tone: MinimalTone, onClick: (IntRect?) -> Unit) {
+    val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    val suffix = when {
+        match.work -> stringResource(R.string.minimal_work_suffix)
+        match.kind != null -> stringResource(match.kind)
+        else -> null
+    }
+    Row(
+        Modifier
+            .heightIn(min = 48.dp)
+            .onGloballyPositioned { coordinates[0] = it }
+            .clickable(role = Role.Button) {
+                onClick(coordinates[0]?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect())
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(match.label, color = tone.ink, maxLines = 1, style = searchStyle(24.sp, FontWeight.W300))
+        if (suffix != null) {
+            Text(
+                suffix,
+                color = tone.muted,
+                style = searchStyle(15.sp, FontWeight.W400),
+                modifier = Modifier.padding(start = 6.dp),
+            )
+        }
+    }
+}

@@ -19,6 +19,13 @@ internal abstract class ScaffoldComponent {
     open val drawBackground: Boolean = true
 
     /**
+     * Whether this component needs dark system bar icons, for components that paint their own
+     * background. Null to follow the wallpaper. Only used if [drawBackground] is false.
+     */
+    open val darkSystemBarIcons: Boolean?
+        get() = null
+
+    /**
      * Show the search bar on this component, if search bar style is hidden.
      * For other styles, the search bar is always shown.
      */

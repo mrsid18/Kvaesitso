@@ -11,6 +11,8 @@ import kotlin.math.absoluteValue
 
 internal class PushScaffoldAnimationController(
     private val velocityThreshold: Float,
+    /** How far from the current page the next one takes over, as a fraction of the screen. */
+    private val pageThreshold: Float = 0.5f,
 ) : ScaffoldAnimationController {
     override val animation: ScaffoldAnimation = ScaffoldAnimation.Push
 
@@ -90,7 +92,10 @@ internal class PushScaffoldAnimationController(
         } else {
             lowerPage + size.width
         }
-        val threshold = (upperPage + lowerPage) / 2f
+        // Measured from the current page, which is at 0 for home
+        val isCurrentUpper = (upperPage == 0f) == (currentPage == ScaffoldPage.Home)
+        val distance = (upperPage - lowerPage) * pageThreshold
+        val threshold = if (isCurrentUpper) upperPage - distance else lowerPage + distance
 
         val target = if (direction.orientation == Orientation.Vertical) {
             if (offset.y > threshold && velocity.y > -velocityThreshold || velocity.y > velocityThreshold) {

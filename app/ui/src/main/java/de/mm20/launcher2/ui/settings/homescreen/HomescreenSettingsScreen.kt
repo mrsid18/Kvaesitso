@@ -70,6 +70,7 @@ fun HomescreenSettingsScreen() {
     val dock by viewModel.dock.collectAsStateWithLifecycle(null)
     val dockRows by viewModel.dockRows.collectAsStateWithLifecycle(1)
     val fixedRotation by viewModel.fixedRotation.collectAsStateWithLifecycle(null)
+    val minimalHome by viewModel.minimalHome.collectAsStateWithLifecycle(null)
     val widgetsOnHomeScreen by viewModel.widgetsOnHomeScreen.collectAsStateWithLifecycle(null)
     val editButton by viewModel.widgetEditButton.collectAsStateWithLifecycle(null)
     val searchBarStyle by viewModel.searchBarStyle.collectAsStateWithLifecycle(null)
@@ -88,6 +89,14 @@ fun HomescreenSettingsScreen() {
     PreferenceScreen(title = stringResource(id = R.string.preference_screen_homescreen)) {
         item {
             PreferenceCategory {
+                SwitchPreference(
+                    title = stringResource(R.string.preference_minimal_home),
+                    summary = stringResource(R.string.preference_minimal_home_summary),
+                    value = minimalHome == true,
+                    onValueChanged = {
+                        viewModel.setMinimalHome(it)
+                    },
+                )
                 SwitchPreference(
                     title = stringResource(R.string.preference_layout_fixed_rotation),
                     summary = stringResource(R.string.preference_layout_fixed_rotation_summary),

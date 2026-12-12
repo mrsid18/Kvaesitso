@@ -1,0 +1,665 @@
+package de.mm20.launcher2.ui.launcher.minimal
+
+import android.text.format.DateFormat
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.search.AppShortcut
+import de.mm20.launcher2.search.SavableSearchable
+import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.scaffold.Gesture
+import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
+import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+import kotlin.math.roundToInt
+import kotlin.math.sign
+
+private val RowHeight = 54.dp
+private const val HoldMillis = 350L
+private const val MinuteStart = 6 * 60
+private const val MinuteEnd = 23 * 60 + 45
+private const val MinuteStep = 15
+private const val StepCount = (MinuteEnd - MinuteStart) / MinuteStep
+
+internal object MinimalHomeComponent : ScaffoldComponent() {
+
+    override val drawBackground: Boolean = false
+    override val showSearchBar: Boolean = false
+
+    override var isAtTop: State<Boolean?> = mutableStateOf(true)
+    override var isAtBottom: State<Boolean?> = mutableStateOf(true)
+
+    private var isDarkTone by mutableStateOf(false)
+    override val darkSystemBarIcons: Boolean
+        get() = !isDarkTone
+
+    /** Minute of day the user is looking ahead to, null for now. */
+    private var lookAhead by mutableStateOf<Int?>(null)
+
+    override suspend fun onDismiss(state: LauncherScaffoldState) {
+        lookAhead = null
+        super.onDismiss(state)
+    }
+
+    @Composable
+    override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
+        val vm: MinimalHomeVM = viewModel()
+        viewModel<MinimalAppsVM>() // loads the app list before the first swipe
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        val haptics = LocalHapticFeedback.current
+        val launcher = remember { MinimalLauncher() }
+
+        val brief by vm.brief.collectAsStateWithLifecycle()
+        val apps by vm.apps.collectAsStateWithLifecycle()
+
+        // Time
+        var now by remember { mutableStateOf(ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES)) }
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        LaunchedEffect(lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    val t = ZonedDateTime.now()
+                    now = t.truncatedTo(ChronoUnit.MINUTES)
+                    delay(60_000L - (t.second * 1000L + t.nano / 1_000_000) % 60_000L)
+                }
+            }
+        }
+        val ahead = lookAhead
+        val shown = if (ahead == null) now else now.truncatedTo(ChronoUnit.DAYS)
+            .withHour(ahead / 60).withMinute(ahead % 60)
+        LaunchedEffect(shown) { vm.setTime(shown) }
+
+        val tone = DayPart.at(shown.toLocalTime()).tone
+        SideEffect { isDarkTone = tone.isDark }
+        val bg by animateColorAsState(tone.background, out(300))
+        val ink by animateColorAsState(tone.ink, out(300))
+        val mutedState = animateColorAsState(tone.muted, out(300))
+        val muted by mutedState
+
+        // Content fades in once when the first data arrives, never again on returning from an app.
+        val reveal = remember { Animatable(if (minimalIntroPlayed) 1f else 0f) }
+        val appsNow by rememberUpdatedState(apps)
+        LaunchedEffect(Unit) {
+            if (reveal.value < 1f) {
+                withTimeoutOrNull(500) { snapshotFlow { appsNow != null }.first { it } }
+                minimalIntroPlayed = true
+                reveal.animateTo(1f, out(MinimalMotion.RevealMs))
+            }
+        }
+
+        // Hold state
+        var held by remember { mutableIntStateOf(-1) }
+        var over by remember { mutableIntStateOf(-1) }
+        var pressed by remember { mutableIntStateOf(-1) } // row under a finger that may still become a hold
+        var scrubbing by remember { mutableStateOf(false) }
+        var shortcuts by remember { mutableStateOf<List<AppShortcut>?>(null) }
+        var loading by remember { mutableStateOf<Job?>(null) }
+        val appList = apps.orEmpty()
+        val slots = remember(held, shortcuts, appList.size) {
+            val result = arrayOfNulls<AppShortcut>(appList.size)
+            val list = shortcuts
+            if (held >= 0 && list != null) {
+                var k = 0
+                for (r in held + 1 until result.size) if (k < list.size) result[r] = list[k++]
+                for (r in held - 1 downTo 0) if (k < list.size) result[r] = list[k++]
+            }
+            result
+        }
+        fun close() {
+            loading?.cancel(); loading = null
+            held = -1; over = -1; shortcuts = null
+        }
+        fun load(index: Int) {
+            loading?.cancel()
+            shortcuts = null
+            val app = apps?.getOrNull(index) ?: return
+            loading = scope.launch { shortcuts = vm.shortcuts(app) }
+        }
+        BackHandler(held >= 0) { close() }
+        LaunchedEffect(apps) { close() }
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) { lookAhead = null; close() }
+
+        // Slider
+        val position = ahead ?: (now.hour * 60 + now.minute)
+        fun setMinute(minute: Int) {
+            val step = ((minute - MinuteStart) / MinuteStep.toFloat()).roundToInt().coerceIn(0, StepCount)
+            val value = MinuteStart + step * MinuteStep
+            if (value != lookAhead) {
+                close()
+                if (lookAhead != null) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                lookAhead = value
+            }
+        }
+
+        val locale = Locale.getDefault()
+        val clockText = remember(shown.toLocalTime(), locale, DateFormat.is24HourFormat(context)) {
+            val is24 = DateFormat.is24HourFormat(context)
+            val pattern = DateFormat.getBestDateTimePattern(locale, if (is24) "Hm" else "hma")
+            val text = java.time.format.DateTimeFormatter.ofPattern(pattern, locale).format(shown)
+            if (is24) text else text.lowercase(locale)
+        }
+        val dateText = remember(now.toLocalDate(), locale) {
+            java.time.format.DateTimeFormatter
+                .ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale).format(now)
+        }
+        val heldApp = appList.getOrNull(held)
+        val hint = when {
+            heldApp != null && shortcuts?.isEmpty() == true -> stringResource(R.string.minimal_no_shortcuts, heldApp.label)
+            heldApp != null -> stringResource(R.string.minimal_slide_to_shortcut)
+            ahead != null -> stringResource(R.string.minimal_looking_ahead)
+            else -> dateText
+        }
+
+        Box(
+            modifier
+                .background(bg)
+                .padding(insets)
+                .padding(horizontal = 28.dp)
+                // Closes held mode on any press that no child handled.
+                .pointerInput(held >= 0) {
+                    if (held < 0) return@pointerInput
+                    awaitEachGesture {
+                        awaitFirstDown()
+                        while (true) {
+                            val change = awaitPointerEvent().changes.first()
+                            change.consume()
+                            if (change.changedToUpIgnoreConsumed() || !change.pressed) break
+                        }
+                        close()
+                    }
+                }
+        ) {
+            BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = reveal.value }) {
+                val listHeight = RowHeight * appList.size
+                val availableHeight = maxHeight
+                val roomy = maxHeight >= listHeight + 20.dp + 28.dp + 48.dp + 48.dp + 120.dp
+                Column(Modifier.fillMaxSize()) {
+                    // Sentence
+                    val sentenceBox = Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)
+                    // While scrubbing, snap: crossfades would pile up faster than they finish.
+                    Box(sentenceBox) {
+                        Crossfade(brief, animationSpec = if (scrubbing) snap() else out(MinimalMotion.SentenceMs), label = "brief") {
+                            SentenceText(it, tone.ink, mutedState)
+                        }
+                    }
+
+                    // App list
+                    val rowPx = with(LocalDensity.current) { RowHeight.toPx() }
+                    var origin by remember { mutableStateOf(Offset.Zero) }
+                    val currentApps by rememberUpdatedState(appList)
+                    val currentSlots by rememberUpdatedState(slots)
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .onGloballyPositioned { origin = it.positionInWindow() }
+                            .pointerInput(Unit) {
+                                val slop = viewConfiguration.touchSlop
+                                fun rowAt(y: Float) =
+                                    (y / rowPx).toInt().coerceIn(0, (currentApps.size - 1).coerceAtLeast(0))
+
+                                fun open(item: SavableSearchable, row: Int) {
+                                    val x = origin.x.roundToInt()
+                                    val y = (origin.y + row * rowPx).roundToInt()
+                                    launcher.launch(context, item, IntRect(IntOffset(x, y), IntSize(size.width, rowPx.roundToInt())))
+                                }
+
+                                /** Finger released on [row] in held mode. */
+                                fun release(row: Int, sticky: Boolean) {
+                                    val shortcut = currentSlots.getOrNull(row)
+                                    when {
+                                        shortcut != null -> { open(shortcut, row); close() }
+                                        row == held && sticky -> {
+                                            currentApps.getOrNull(row)?.let { open(it.app, row) }
+                                            close()
+                                        }
+                                        row == held && shortcuts?.isEmpty() != true -> over = -1
+                                        else -> close()
+                                    }
+                                }
+
+                                awaitEachGesture {
+                                    val down = awaitFirstDown()
+                                    // Keeps the scaffold's tap and long press out; its drag doesn't need an unconsumed down.
+                                    down.consume()
+                                    val start = rowAt(down.position.y)
+                                    if (currentApps.isEmpty()) return@awaitEachGesture
+                                    val sticky = held >= 0
+                                    if (!sticky) load(start)
+                                    if (!sticky) {
+                                        pressed = start
+                                        // 0 = pending, 1 = released, 2 = moved or taken over
+                                        var result = 0
+                                        var releasedAt = 0
+                                        withTimeoutOrNull(HoldMillis) {
+                                            while (result == 0) {
+                                                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
+                                                if (change == null || change.isConsumed ||
+                                                    (change.position - down.position).getDistance() > slop
+                                                ) result = 2
+                                                else if (change.changedToUpIgnoreConsumed()) {
+                                                    result = 1; releasedAt = rowAt(change.position.y)
+                                                }
+                                            }
+                                        }
+                                        pressed = -1
+                                        when (result) {
+                                            1 -> {
+                                                loading?.cancel(); shortcuts = null
+                                                if (releasedAt == start) open(currentApps[start].app, start)
+                                                return@awaitEachGesture
+                                            }
+                                            2 -> { loading?.cancel(); shortcuts = null; return@awaitEachGesture }
+                                        }
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        held = start
+                                    }
+                                    over = start
+                                    var row = start
+                                    var change: PointerInputChange = down
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                        // The system took the gesture over, e.g. for back. This isn't a lift.
+                                        if (!change.pressed && change.isConsumed) {
+                                            close()
+                                            break
+                                        }
+                                        change.consume()
+                                        row = rowAt(change.position.y)
+                                        if (row != over && !change.changedToUpIgnoreConsumed()) {
+                                            over = row
+                                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                        }
+                                        if (change.changedToUpIgnoreConsumed()) break
+                                        if (!change.pressed) break
+                                    }
+                                    if (held >= 0) {
+                                        if (change.changedToUpIgnoreConsumed()) release(row, sticky) else close()
+                                    }
+                                }
+                            }
+                    ) {
+                        val showShortcuts = stringResource(R.string.minimal_show_shortcuts)
+                        for ((i, app) in appList.withIndex()) {
+                            val slot = slots.getOrNull(i)
+                            val isHeld = held == i
+                            val holding = held >= 0
+                            val rowModifier = when {
+                                holding && !isHeld && slot == null -> Modifier.clearAndSetSemantics { }
+                                else -> Modifier.semantics(mergeDescendants = true) {
+                                    role = Role.Button
+                                    onClick {
+                                        launcher.launch(context, slot ?: app.app); close(); true
+                                    }
+                                    if (!holding) onLongClick(showShortcuts) {
+                                        load(i); held = i; true
+                                    }
+                                }
+                            }
+                            HomeRow(
+                                rowModifier, app, slot, holding, isHeld,
+                                toward = if (holding) (held - i).sign else 0,
+                                distance = if (holding) kotlin.math.abs(held - i) else 0,
+                                pressed = pressed == i,
+                                lit = over == i && slot != null,
+                                ink = ink,
+                            )
+                        }
+                    }
+
+                    if (roomy) {
+                        Row(
+                            Modifier.padding(top = 20.dp).fillMaxWidth().height(28.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
+                            BasicText(clockText, style = small)
+                            AnimatedContent(
+                                hint,
+                                transitionSpec = {
+                                    (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
+                                        .using(SizeTransform(clip = false) { _, _ -> snap() })
+                                },
+                                contentAlignment = Alignment.CenterEnd,
+                                label = "hint",
+                            ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
+                        }
+                        DaySlider(
+                            minute = position,
+                            ink = ink,
+                            description = clockText,
+                            onMinute = ::setMinute,
+                            onScrub = { scrubbing = it },
+                        )
+                    }
+                    Box(Modifier.fillMaxWidth().height(48.dp)) {
+                        val label = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
+                        BottomLabel(stringResource(R.string.minimal_search), label, Modifier.align(Alignment.CenterStart).padding(end = 24.dp)) {
+                            close()
+                            scope.launch { state.onSearchBarTap() }
+                        }
+                        FadeScale(ahead != null, Modifier.align(Alignment.Center)) {
+                            BottomLabel(stringResource(R.string.minimal_back_to_now), label, Modifier.padding(horizontal = 16.dp)) {
+                                lookAhead = null
+                            }
+                        }
+                        BottomLabel(stringResource(R.string.minimal_all_apps), label, Modifier.align(Alignment.CenterEnd).padding(start = 24.dp)) {
+                            close()
+                            scope.launch { state.navigateToPage(Gesture.SwipeUp) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private class RowMemo(var shortcut: String? = null, var from: Float = 0f)
+
+/**
+ * One app row. The name and the shortcut that takes its place in hold mode are separate layers,
+ * so each can fade on its own. Everything animated is read in graphicsLayer only.
+ */
+@Composable
+private fun HomeRow(
+    modifier: Modifier,
+    app: MinimalApp,
+    slot: AppShortcut?,
+    holding: Boolean,
+    isHeld: Boolean,
+    toward: Int,
+    distance: Int,
+    pressed: Boolean,
+    lit: Boolean,
+    ink: Color,
+) {
+    val density = LocalDensity.current
+    val memo = remember { RowMemo() }
+    slot?.let { memo.shortcut = it.label }
+    if (toward != 0) memo.from = toward * with(density) { MinimalMotion.ShortcutSlide.toPx() }
+    val nameHidden = holding && !isHeld
+    val showShortcut = slot != null
+    val delay = (distance * MinimalMotion.StaggerMs).coerceAtMost(MinimalMotion.MaxStaggerMs)
+
+    val name = remember { Animatable(if (nameHidden) 0f else 1f) }
+    val shortcut = remember { Animatable(if (showShortcut) 1f else 0f) }
+    val press = remember { Animatable(1f) }
+    val nudge by MinimalMotion.nudge(lit, with(density) { MinimalMotion.NudgeDistance.toPx() })
+
+    LaunchedEffect(nameHidden) {
+        name.animateTo(if (nameHidden) 0f else 1f, out(if (nameHidden) MinimalMotion.NamesOutMs else MinimalMotion.NamesInMs))
+    }
+    LaunchedEffect(showShortcut) {
+        if (showShortcut) shortcut.animateTo(1f, out(MinimalMotion.ShortcutsInMs, delay))
+        else shortcut.animateTo(0f, out(MinimalMotion.ShortcutsOutMs))
+    }
+    // Presses in at once and keeps building slowly, so the hold feels like it charges.
+    LaunchedEffect(pressed) {
+        if (pressed) {
+            press.animateTo(MinimalMotion.PressScale, MinimalMotion.Snappy)
+            press.animateTo(MinimalMotion.HoldScale, tween(HoldMillis.toInt(), easing = LinearEasing))
+        } else press.animateTo(1f, MinimalMotion.Snappy)
+    }
+
+    Box(modifier.fillMaxWidth().height(RowHeight), contentAlignment = Alignment.CenterStart) {
+        BasicText(
+            app.label,
+            modifier = Modifier
+                .graphicsLayer {
+                    alpha = name.value
+                    scaleX = press.value
+                    scaleY = press.value
+                    transformOrigin = TransformOrigin(0f, 0.5f)
+                }
+                .then(if (nameHidden) Modifier.clearAndSetSemantics { } else Modifier),
+            style = TextStyle(
+                fontFamily = MinimalFontFamily,
+                fontWeight = if (isHeld) FontWeight.W800 else app.weight,
+                color = ink,
+                fontSize = 36.sp,
+                letterSpacing = (-0.02).em,
+            ),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+        )
+        memo.shortcut?.let { label ->
+            BasicText(
+                label,
+                modifier = Modifier
+                    .graphicsLayer {
+                        alpha = shortcut.value
+                        translationY = (1f - shortcut.value) * memo.from
+                        translationX = nudge
+                    }
+                    .then(if (showShortcut) Modifier else Modifier.clearAndSetSemantics { }),
+                style = TextStyle(
+                    fontFamily = MinimalFontFamily,
+                    fontWeight = if (lit) FontWeight.W700 else FontWeight.W300,
+                    color = ink,
+                    fontSize = 26.sp,
+                    letterSpacing = (-0.02).em,
+                ),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** [muted] is read in the draw phase only, so the tone tween never rebuilds the text. */
+@Composable
+private fun SentenceText(brief: List<BriefPart>, linkInk: Color, muted: State<Color>) {
+    val context = LocalContext.current
+    val text = remember(brief, linkInk) {
+        buildAnnotatedString {
+            for (part in brief) {
+                val tap = part.onTap
+                if (tap == null) append(part.text) else withLink(
+                    LinkAnnotation.Clickable(
+                        tag = part.text,
+                        styles = TextLinkStyles(
+                            SpanStyle(fontWeight = FontWeight.W600, color = linkInk, textDecoration = TextDecoration.None)
+                        ),
+                    ) { tap(context) }
+                ) { append(part.text) }
+            }
+        }
+    }
+    BasicText(
+        text,
+        style = TextStyle(
+            fontFamily = MinimalFontFamily,
+            fontWeight = FontWeight.W300,
+            lineHeight = (40 / 31f).em,
+            letterSpacing = (-0.015).em,
+        ),
+        color = { muted.value },
+        overflow = TextOverflow.Clip,
+        autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
+    )
+}
+
+/** Outside the Column scope on purpose: its own AnimatedVisibility would be picked there. */
+@Composable
+private fun FadeScale(visible: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    AnimatedVisibility(
+        visible,
+        modifier,
+        enter = fadeIn(out(140)) + scaleIn(out(140), 0.95f),
+        exit = fadeOut(out(90)) + scaleOut(out(90), 0.95f),
+    ) { content() }
+}
+
+@Composable
+private fun BottomLabel(text: String, style: TextStyle, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(48.dp).clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { BasicText(text, style = style) }
+}
+
+/** Material slider with our look. Steps are applied by [onMinute], not by the slider, so the thumb is free while dragging. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DaySlider(
+    minute: Int,
+    ink: Color,
+    description: String,
+    onMinute: (Int) -> Unit,
+    onScrub: (Boolean) -> Unit,
+) {
+    val label = stringResource(R.string.minimal_time_of_day)
+    val source = remember { MutableInteractionSource() }
+    val dragging by source.collectIsDraggedAsState()
+    val pressed by source.collectIsPressedAsState()
+    val onMinuteState by rememberUpdatedState(onMinute)
+    val onScrubState by rememberUpdatedState(onScrub)
+    LaunchedEffect(dragging) { onScrubState(dragging) }
+
+    // At rest the thumb springs to the true value; while dragging it is exactly where the finger is.
+    var raw by remember { mutableFloatStateOf(minute.toFloat()) }
+    val thumb = remember { Animatable(minute.toFloat()) }
+    val wasDragging = remember { BooleanArray(1) }
+    LaunchedEffect(minute, dragging) {
+        if (dragging) wasDragging[0] = true else {
+            if (wasDragging[0]) { thumb.snapTo(raw); wasDragging[0] = false }
+            thumb.animateTo(minute.toFloat(), MinimalMotion.Snappy)
+        }
+    }
+    val grow by animateFloatAsState(if (pressed || dragging) 1.5f else 1f, MinimalMotion.Snappy, label = "thumb")
+
+    val state = remember { SliderState(minute.toFloat(), trackRange = MinuteStart.toFloat()..MinuteEnd.toFloat()) }
+    LaunchedEffect(state) { snapshotFlow { if (dragging) raw else thumb.value }.collect { state.value = it } }
+
+    Slider(
+        state = state,
+        onValueChange = { raw = it; onMinuteState(it.roundToInt()) },
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .semantics { contentDescription = label; stateDescription = description },
+        interactionSource = source,
+        thumb = {
+            Box(
+                Modifier
+                    .size(8.dp, 32.dp)
+                    .graphicsLayer { scaleX = grow } // 8 -> 12 dp around its centre
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(ink)
+            )
+        },
+        track = { Box(Modifier.fillMaxWidth().height(2.dp).background(ink)) },
+    )
+}

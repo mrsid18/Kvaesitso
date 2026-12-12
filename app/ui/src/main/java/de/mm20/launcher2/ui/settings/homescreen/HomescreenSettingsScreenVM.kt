@@ -166,6 +166,13 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHomeScreenWidgets(widgetsOnHomeScreen)
     }
 
+    val minimalHome = uiSettings.homeScreenMinimal
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    fun setMinimalHome(minimal: Boolean) {
+        uiSettings.setHomeScreenMinimal(minimal)
+    }
+
     companion object : KoinComponent {
         val Factory = viewModelFactory {
             initializer {

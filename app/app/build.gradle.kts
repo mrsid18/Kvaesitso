@@ -61,6 +61,14 @@ android {
             applicationIdSuffix = ".debug"
             isDebuggable = true
         }
+        // Installs beside the regular app, signed with the local debug key.
+        create("minimal") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".minimal"
+            versionNameSuffix = "-minimal"
+            signingConfig = signingConfigs.getByName("debug")
+        }
         create("nightly") {
             initWith(getByName("release"))
             matchingFallbacks += "release"

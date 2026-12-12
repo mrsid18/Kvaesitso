@@ -1,0 +1,82 @@
+package de.mm20.launcher2.ui.launcher.minimal
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class MinimalSearchRulesTest {
+    private val labels = listOf("Camera Pro", "Maps", "Mail", "Hail Maps")
+    private val scores = listOf(0.9f, 0.96f, 0.97f, 0.98f)
+
+    @Test
+    fun blankQueryHasNoBestMatch() {
+        assertNull(bestMatchIndex("", labels, scores))
+        assertNull(bestMatchIndex("  ", labels, scores))
+    }
+
+    @Test
+    fun noMatchesHasNoBestMatch() = assertNull(bestMatchIndex("x", emptyList(), emptyList()))
+
+    @Test
+    fun prefixBeatsHigherScore() = assertEquals(1, bestMatchIndex("ma", labels, scores))
+
+    @Test
+    fun prefixIsCaseInsensitiveAndFirstWins() = assertEquals(2, bestMatchIndex("MAI", labels, scores))
+
+    @Test
+    fun withoutPrefixBestScoreWinsTiesKeepEngineOrder() {
+        assertEquals(3, bestMatchIndex("ap", labels, scores))
+        assertEquals(0, bestMatchIndex("zz", listOf("a", "b"), listOf(0.9f, 0.9f)))
+    }
+
+    @Test
+    fun ghostIsTheRestOfTheName() {
+        assertEquals("ps", ghostFor("Ma", "Maps"))
+        assertEquals("", ghostFor("Maps", "Maps"))
+        assertEquals("", ghostFor("ma", "Hail Maps"))
+        assertEquals("", ghostFor("", "Maps"))
+        assertEquals("", ghostFor("ma", null))
+    }
+
+    @Test
+    fun ghostKeepsTheNamesOwnCase() = assertEquals("PS", ghostFor("ma", "MaPS"))
+
+    @Test
+    fun ghostSurvivesLengthChangingCaseMapping() {
+        // "İ".lowercase() is two chars; slicing must still use the original name.
+        assertEquals("stanbul", ghostFor("İ", "İstanbul"))
+        assertEquals("stanbul", ghostFor("i", "İstanbul"))
+        assertEquals("", ghostFor("x", "İstanbul"))
+    }
+
+    @Test
+    fun fieldSizeShrinksWithTypedAndGhost() {
+        assertEquals(68, fieldTextSizeSp(0, 4))
+        assertEquals(68, fieldTextSizeSp(3, 6))
+        assertEquals(40, fieldTextSizeSp(3, 7))
+        assertEquals(40, fieldTextSizeSp(9, 9))
+        assertEquals(28, fieldTextSizeSp(10, 9))
+    }
+
+    @Test
+    fun enterTargets() {
+        assertEquals(EnterTarget.Match, enterTarget("ma", true, true, false, true))
+        assertEquals(EnterTarget.Action, enterTarget("ma", false, true, false, true))
+        assertEquals(EnterTarget.None, enterTarget("ma", false, false, false, true))
+        assertEquals(EnterTarget.None, enterTarget("", true, true, false, true))
+        assertEquals(EnterTarget.None, enterTarget("ma", true, true, true, true))
+        assertEquals(EnterTarget.None, enterTarget("ma", true, true, false, false))
+    }
+
+    @Test
+    fun notes() {
+        assertEquals(SearchNote.Hint, searchNote("", null, null, false, null, true))
+        assertEquals(SearchNote.Result("= 4"), searchNote("2+2", "Maps", null, false, "= 4", true))
+        assertEquals(SearchNote.Opens("Maps"), searchNote("ma", "Maps", "t", false, null, true))
+        assertEquals(SearchNote.NoMatchesWeb, searchNote("zz", null, "Web", true, null, true))
+        assertEquals(SearchNote.NoMatchesAction("Timer"), searchNote("t5", null, "Timer", false, null, true))
+        assertEquals(SearchNote.NoMatches, searchNote("zz", null, null, false, null, true))
+        assertEquals(SearchNote.Silent, searchNote("ma", "Maps", "Web", true, null, false))
+        assertEquals(SearchNote.NoMatches, searchNote("zz", null, "Web", true, null, false))
+    }
+}
