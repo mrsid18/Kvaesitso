@@ -85,6 +85,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeCap.Companion
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -340,12 +341,18 @@ internal class LauncherScaffoldState(
 
     var isSearchBarFocused by mutableStateOf(config.homeComponent is SearchComponent)
 
+    /** The current page paints its own background and keeps its content clear of the system bars */
+    private val paintsSystemBars by derivedStateOf {
+        val component = if (isSettledOnSecondaryPage) currentComponent else config.homeComponent
+        component?.darkSystemBarIcons != null
+    }
+
     val statusBarScrim by derivedStateOf {
-        !isAtTop
+        !isAtTop && !paintsSystemBars
     }
 
     val navBarScrim by derivedStateOf {
-        !isAtBottom
+        !isAtBottom && !paintsSystemBars
     }
 
     val darkStatusBarIcons by derivedStateOf {
@@ -1734,6 +1741,10 @@ private fun Modifier.secondaryPageAnimation(
             }
     }
 
+    // Pages that paint their own background run edge to edge into the home page. Rounded corners
+    // would let the wallpaper show through between the two.
+    val rounded = component.darkSystemBarIcons == null
+
     return this then Modifier
         .absoluteOffset {
             when (state.currentGesture) {
@@ -1751,7 +1762,7 @@ private fun Modifier.secondaryPageAnimation(
             )
         }
         .composed {
-            val shape = MaterialTheme.shapes.extraLarge.let {
+            val shape = if (!rounded) RectangleShape else MaterialTheme.shapes.extraLarge.let {
                 if (state.currentProgress < 0.95f) {
                     it
                 } else {

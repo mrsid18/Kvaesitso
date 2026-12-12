@@ -26,13 +26,14 @@ import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -81,7 +83,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.Text
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.launch
@@ -95,11 +96,14 @@ private val ListEndPadding = 84.dp
 private val EdgePadding = 24.dp
 private val ActiveCell = 60.dp
 private val MinCell = 26.dp
+private val RowHeight = 54.dp
+private val EdgeZone = 64.dp // near the top and bottom, where a sliding finger pulls the list along
+private val EdgeSpeed = 1100.dp // per second, at the very edge
 private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp vertically
 
 /**
- * All apps, grouped by initial letter. One finger can pick a letter on the right, slide left over
- * the apps of that letter and lift to open the one under it.
+ * All apps in one scrolling list. The letters on the right follow the list. One finger can also pick
+ * a letter there to jump to it, slide left over the apps and lift to open the one under it.
  */
 internal object MinimalAppsComponent : ScaffoldComponent() {
     override val drawBackground = false
@@ -111,7 +115,6 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
         get() = !DayPart.at(LocalTime.now()).tone.isDark
 
     private val launcher = MinimalLauncher()
-    private var lastLetter: String? = null
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
@@ -165,12 +168,13 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
 
         var height by remember { mutableIntStateOf(0) }
         val box = remember { FloatArray(3) } // window x, y and width of this box
-        var activeLetter by remember { mutableStateOf(lastLetter) }
+        var activeLetter by remember { mutableStateOf<String?>(null) }
         var over by remember { mutableIntStateOf(-1) }
 
         val count = data.letters.size
-        val active = data.letters.indexOf(activeLetter).takeIf { it >= 0 } ?: (count / 2)
-        val entries = data.groups[active]
+        val active = data.letters.indexOf(activeLetter).coerceAtLeast(0)
+        val entries = remember(data) { data.groups.flatten() }
+        val starts = remember(data) { groupStarts(data.groups.map { it.size }) }
 
         // Lens shapes for every possible active letter, so the gliding lens only interpolates.
         val shapes = remember(count, height) {
@@ -181,32 +185,76 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                 )
             }
         }
-        val tops = shapes[active]
-        val rowPx = with(density) { rowHeight(entries.size, height.toFloat(), 54.dp.toPx(), 36.dp.toPx()) }
-        val top = listTop(entries.size, rowPx, (tops[active] + tops[active + 1]) / 2, height.toFloat())
-        val scroll = key(activeLetter) { rememberScrollState() }
-
-        val currentScroll by rememberUpdatedState(scroll)
+        val rowPx = with(density) { RowHeight.roundToPx() }
+        val list = rememberLazyListState()
+        fun scrolled() = list.firstVisibleItemIndex * rowPx + list.firstVisibleItemScrollOffset
 
         // The lens centre as a fractional letter index. Only visuals follow it, the finger mapping
         // and haptics use the integer letter.
         val lens = remember { Animatable(active.toFloat()) }
         LaunchedEffect(active) { lens.animateTo(active.toFloat(), MinimalMotion.Snappy) }
 
-        // App names of a newly picked letter fade in from a little to the right. A scrub restarts
-        // from a dim start instead of from zero, which keeps it from flickering.
-        val reveal = remember { Animatable(1f) }
-        val shownLetter = remember { arrayOf(activeLetter) }
-        LaunchedEffect(activeLetter) {
-            if (shownLetter[0] == activeLetter) return@LaunchedEffect
-            shownLetter[0] = activeLetter
-            reveal.snapTo(minOf(reveal.value, 0.35f))
-            reveal.animateTo(1f, out(MinimalMotion.LetterMs))
-        }
-        val latest = rememberUpdatedState(Triple(data, entries, floatArrayOf(top, rowPx)))
+        val latest = rememberUpdatedState(Triple(data, entries, starts))
+        val latestTops = rememberUpdatedState(shapes)
 
-        LaunchedEffect(scroll) {
-            snapshotFlow { scroll.value == 0 }.collect { isAtTop.value = it }
+        LaunchedEffect(list) {
+            snapshotFlow { !list.canScrollBackward }.collect { isAtTop.value = it }
+        }
+
+        // The letter follows the list while that is dragged or flung. Jumps from the strip don't
+        // count as a scroll in progress, so they keep the letter that was picked.
+        LaunchedEffect(list, rowPx) {
+            snapshotFlow { if (list.isScrollInProgress) scrolled() else -1 }.collect {
+                if (it < 0) return@collect
+                val (d, all, s) = latest.value
+                val row = anchorRow(it.toFloat(), height.toFloat(), rowPx.toFloat(), all.size)
+                d.letters.getOrNull(groupAt(s, row))?.let { l -> activeLetter = l }
+            }
+        }
+
+        // Every visit starts at the top
+        LaunchedEffect(isActive) {
+            if (!isActive) {
+                list.scrollToItem(0)
+                activeLetter = null
+            }
+        }
+
+        // Picks the app under a finger that slid from the strip onto the list
+        fun slideTo(y: Float) {
+            val (d, all, s) = latest.value
+            val i = rowAt(y, scrolled().toFloat(), rowPx.toFloat(), all.size)
+            if (i == over) return
+            over = i
+            if (i >= 0) {
+                activeLetter = d.letters[groupAt(s, i)]
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+            }
+        }
+
+        val fingerY = remember { FloatArray(1) }
+        var pull by remember { mutableFloatStateOf(0f) }
+        LaunchedEffect(pull != 0f) {
+            if (pull == 0f) return@LaunchedEffect
+            val speed = with(density) { EdgeSpeed.toPx() }
+            var last = withFrameNanos { it }
+            while (true) {
+                val now = withFrameNanos { it }
+                list.dispatchRawDelta(pull * speed * (now - last) / 1e9f)
+                last = now
+                if (pull != 0f) slideTo(fingerY[0])
+            }
+        }
+
+        // Puts the apps of a letter next to it, as far as the ends of the list allow
+        fun jumpTo(letter: Int) {
+            val (d, all, s) = latest.value
+            val t = latestTops.value[letter]
+            val top = listTop(d.groups[letter].size, rowPx.toFloat(), (t[letter] + t[letter + 1]) / 2, height.toFloat())
+            val max = (all.size * rowPx - height).coerceAtLeast(0)
+            val target = (s[letter] * rowPx - top.roundToInt()).coerceIn(0, max)
+            list.requestScrollToItem(target / rowPx, target % rowPx)
+            activeLetter = d.letters[letter]
         }
 
         fun open(entry: AppEntry, bounds: IntRect?) {
@@ -222,23 +270,11 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                 box[2] = it.size.width.toFloat()
             }
         ) {
-            val slidePx = with(density) { 10.dp.toPx() }
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        alpha = reveal.value
-                        translationX = (1f - reveal.value) * slidePx
-                    }
-                    .verticalScroll(scroll)
-            ) {
-                Box(Modifier.height(with(density) { top.toDp() }))
-                val rowDp = with(density) { rowPx.toDp() }
-                entries.forEachIndexed { i, entry ->
+            LazyColumn(Modifier.fillMaxSize(), state = list) {
+                itemsIndexed(entries) { i, entry ->
                     AppRow(
                         entry = entry,
-                        height = rowDp,
-                        scale = rowPx / with(density) { 54.dp.toPx() },
+                        height = with(density) { rowPx.toDp() },
                         selected = i == over,
                         tone = tone,
                         onClick = { bounds -> open(entry, bounds) },
@@ -252,18 +288,19 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
 
             // The strip owns the whole gesture once a finger lands on it, also while the finger
             // slides left over the list (pointer events keep going to the node that got the down).
-            val centerPx = (tops[active] + tops[active + 1]) / 2
             Box(
                 Modifier
                     .align(Alignment.CenterEnd)
                     .width(StripWidth)
                     .fillMaxHeight()
+                    // Only matters when a finger lands, so it stays in the middle, where a thumb
+                    // does, instead of following the letter
                     .systemGestureExclusion { c ->
                         val h = with(density) { ExclusionHeight.toPx() }
-                        val t = (centerPx - h / 2).coerceIn(0f, (c.size.height - h).coerceAtLeast(0f))
+                        val t = ((c.size.height - h) / 2).coerceAtLeast(0f)
                         Rect(0f, t, c.size.width.toFloat(), t + h)
                     }
-                    .pointerInput(Unit) {
+                    .pointerInput(rowPx) {
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             try {
@@ -272,36 +309,30 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                                     // The system took the gesture over, e.g. for back. This isn't a lift.
                                     if (!change.pressed && change.isConsumed) break
                                     change.consume()
-                                    val scroll = currentScroll
-                                    val (d, list, geo) = latest.value
+                                    val (d, all, _) = latest.value
                                     val pos = change.position
                                     val h = size.height.toFloat()
                                     if (pos.x >= 0f) {
                                         over = -1
+                                        pull = 0f
                                         val i = letterAt(pos.y, h, d.letters.size)
-                                        if (i >= 0 && d.letters[i] != activeLetter) {
-                                            activeLetter = d.letters[i]
-                                            lastLetter = activeLetter
+                                        // The first touch always jumps, the list may have moved on
+                                        if (i >= 0 && (change === down || d.letters[i] != activeLetter)) {
+                                            jumpTo(i)
                                             haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                                         }
                                     } else {
-                                        val max = scroll.maxValue.toFloat()
-                                        if (max > 0f) {
-                                            scroll.dispatchRawDelta(slideScroll(pos.y, h, max) - scroll.value)
-                                        }
-                                        val i = rowAt(pos.y, scroll.value.toFloat(), geo[0], geo[1], list.size)
-                                        if (i != over) {
-                                            over = i
-                                            if (i >= 0) haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                                        }
+                                        fingerY[0] = pos.y
+                                        pull = edgePull(pos.y, h, EdgeZone.toPx())
+                                        slideTo(pos.y)
                                     }
                                     if (!change.pressed) {
                                         val i = over
-                                        if (i in list.indices) {
+                                        if (i in all.indices) {
                                             val left = box[0] + EdgePadding.toPx()
-                                            val y = box[1] + geo[0] + i * geo[1] - scroll.value
+                                            val y = box[1] + i * rowPx - scrolled()
                                             val width = box[2] - EdgePadding.toPx() - ListEndPadding.toPx()
-                                            open(list[i], Rect(left, y, left + width, y + geo[1]).roundToIntRect())
+                                            open(all[i], Rect(left, y, left + width, y + rowPx).roundToIntRect())
                                         }
                                         break
                                     }
@@ -310,14 +341,12 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                                 }
                             } finally {
                                 over = -1
+                                pull = 0f
                             }
                         }
                     }
             ) {
-                Letters(data.letters, active, shapes, lens, height.toFloat(), tone) {
-                    activeLetter = data.letters[it]
-                    lastLetter = activeLetter
-                }
+                Letters(data.letters, active, shapes, lens, height.toFloat(), tone, ::jumpTo)
             }
         }
     }
@@ -335,7 +364,6 @@ private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
 private fun AppRow(
     entry: AppEntry,
     height: Dp,
-    scale: Float,
     selected: Boolean,
     tone: MinimalTone,
     onClick: (IntRect?) -> Unit,
@@ -344,11 +372,11 @@ private fun AppRow(
     val bounds = remember { arrayOfNulls<IntRect>(1) }
     val nudge by MinimalMotion.nudge(selected, with(LocalDensity.current) { MinimalMotion.NudgeDistance.toPx() })
     val workSuffix = stringResource(R.string.minimal_work_suffix)
-    val text = remember(entry, scale, tone, workSuffix) {
+    val text = remember(entry, tone, workSuffix) {
         buildAnnotatedString {
             append(entry.label)
             if (entry.isWork) {
-                withStyle(SpanStyle(color = tone.muted, fontSize = 15.sp * scale, fontWeight = FontWeight.W400)) {
+                withStyle(SpanStyle(color = tone.muted, fontSize = 15.sp, fontWeight = FontWeight.W400)) {
                     append(" $workSuffix")
                 }
             }
@@ -367,7 +395,7 @@ private fun AppRow(
             text = text,
             modifier = Modifier.graphicsLayer { translationX = nudge },
             color = tone.ink,
-            style = style(34.sp * scale, if (selected) FontWeight.W800 else FontWeight.W300),
+            style = style(34.sp, if (selected) FontWeight.W800 else FontWeight.W300),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -437,6 +465,7 @@ private fun Letters(
                         ),
                         maxLines = 1,
                         softWrap = false,
+                        overflow = TextOverflow.Visible, // the line is tighter than the glyphs
                     )
                 }
             }

@@ -39,7 +39,6 @@ internal object MinimalMotion {
     const val SentenceMs = 200
     const val LabelMs = 120
     const val RevealMs = 150
-    const val LetterMs = 110 // app names of a newly picked letter
 
     fun <T> out(ms: Int, delay: Int = 0) = tween<T>(ms, delay, EaseOut)
 

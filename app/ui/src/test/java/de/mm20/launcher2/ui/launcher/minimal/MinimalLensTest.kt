@@ -63,13 +63,6 @@ class MinimalLensTest {
     }
 
     @Test
-    fun rowsShrinkThenScroll() {
-        assertEquals(54f, rowHeight(3, 700f), 0f)
-        assertEquals(36f, rowHeight(100, 700f), 0f)
-        assertEquals(700f / 15, rowHeight(15, 700f), 0.001f)
-    }
-
-    @Test
     fun listIsCenteredAndClamped() {
         assertEquals(250f - 54f, listTop(2, 54f, 250f, 700f), 0.001f)
         assertEquals(0f, listTop(2, 54f, 10f, 700f), 0f)
@@ -78,11 +71,34 @@ class MinimalLensTest {
     }
 
     @Test
-    fun slideScrollAndRowAt() {
-        assertEquals(0f, slideScroll(0f, 700f, 500f), 0f)
-        assertEquals(500f, slideScroll(700f, 700f, 500f), 0.001f)
-        assertEquals(2, rowAt(120f, 0f, 0f, 54f, 5))
-        assertEquals(-1, rowAt(300f, 0f, 0f, 54f, 5))
-        assertEquals(3, rowAt(10f, 170f, 0f, 54f, 5))
+    fun rowAtFindsRow() {
+        assertEquals(2, rowAt(120f, 0f, 54f, 5))
+        assertEquals(-1, rowAt(300f, 0f, 54f, 5))
+        assertEquals(3, rowAt(10f, 170f, 54f, 5))
+    }
+
+    @Test
+    fun groupAtFindsGroup() {
+        val starts = groupStarts(listOf(2, 1, 4))
+        assertEquals(listOf(0, 2, 3, 7), starts.toList())
+        assertEquals(listOf(0, 0, 1, 2, 2, 2, 2), List(7) { groupAt(starts, it) })
+        assertEquals(0, groupAt(groupStarts(emptyList()), 0))
+    }
+
+    @Test
+    fun anchorReachesBothEnds() {
+        val max = 100 * 54f - 700f
+        assertEquals(0, anchorRow(0f, 700f, 54f, 100))
+        assertEquals(50, anchorRow(max / 2, 700f, 54f, 100))
+        assertEquals(99, anchorRow(max, 700f, 54f, 100))
+        assertEquals(0, anchorRow(0f, 700f, 54f, 3))
+    }
+
+    @Test
+    fun edgePullOnlyNearEdges() {
+        assertEquals(0f, edgePull(350f, 700f, 64f), 0f)
+        assertEquals(-1f, edgePull(0f, 700f, 64f), 0f)
+        assertEquals(1f, edgePull(700f, 700f, 64f), 0f)
+        assertEquals(-0.25f, edgePull(32f, 700f, 64f), 0.001f)
     }
 }

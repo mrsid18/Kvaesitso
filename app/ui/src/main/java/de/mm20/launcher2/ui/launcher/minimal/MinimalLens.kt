@@ -72,20 +72,39 @@ internal fun lensTextSize(cell: Float, isActive: Boolean, active: Float = 58f): 
 internal fun letterAt(y: Float, height: Float, count: Int): Int =
     if (count <= 0 || height <= 0f) -1 else floor(y / height * count).toInt().coerceIn(0, count - 1)
 
-/** Row height for [count] app rows in [available] space, shrinking from [max] to [min]. */
-internal fun rowHeight(count: Int, available: Float, max: Float = 54f, min: Float = 36f): Float =
-    if (count <= 0) max else (available / count).coerceIn(min, max)
-
-/** Top of the app list: centred on [center], clamped so it stays inside [available]. */
+/** Top of [count] rows centred on [center], clamped so they stay inside [available]. */
 internal fun listTop(count: Int, row: Float, center: Float, available: Float): Float =
     (center - count * row / 2).coerceAtMost(available - count * row).coerceAtLeast(0f)
 
-/** Scroll offset for a finger at [y] while sliding over a list that scrolls up to [maxScroll]. */
-internal fun slideScroll(y: Float, height: Float, maxScroll: Float): Float =
-    if (height <= 0f) 0f else (y / height * maxScroll).coerceIn(0f, max(0f, maxScroll))
+/** First row of every group, followed by the total number of rows. */
+internal fun groupStarts(sizes: List<Int>): IntArray = sizes.runningFold(0, Int::plus).toIntArray()
+
+/** Group that holds [row], for the [starts] of [groupStarts]. */
+internal fun groupAt(starts: IntArray, row: Int): Int {
+    val i = starts.binarySearch(row)
+    return (if (i >= 0) i else -i - 2).coerceIn(0, max(0, starts.size - 2))
+}
+
+/**
+ * Row that stands for the whole view at [scroll]. It moves from the top of the view to the bottom
+ * as the list is scrolled through, so the first and the last row both get their turn.
+ */
+internal fun anchorRow(scroll: Float, height: Float, row: Float, count: Int): Int {
+    if (count <= 0) return 0
+    val maxScroll = count * row - height
+    val line = if (maxScroll <= 0f) 0f else scroll / maxScroll * height
+    return floor((scroll + line) / row).toInt().coerceIn(0, count - 1)
+}
+
+/** How hard a finger at [y] pulls the list: 0 in the middle, up to -1 and 1 within [zone] of an edge. */
+internal fun edgePull(y: Float, height: Float, zone: Float): Float {
+    val up = ((zone - y) / zone).coerceIn(0f, 1f)
+    val down = ((y - height + zone) / zone).coerceIn(0f, 1f)
+    return down * down - up * up
+}
 
 /** Row under [y], or -1. */
-internal fun rowAt(y: Float, scroll: Float, top: Float, row: Float, count: Int): Int {
-    val i = floor((y + scroll - top) / row).toInt()
+internal fun rowAt(y: Float, scroll: Float, row: Float, count: Int): Int {
+    val i = floor((y + scroll) / row).toInt()
     return if (i in 0 until count) i else -1
 }
