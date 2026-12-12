@@ -12,7 +12,9 @@ data class SupportedActions(
     val seekTo: Boolean = false,
     val setPlaybackSpeed: Boolean = false,
     val setRating: Boolean = false,
-    val customActions: List<CustomAction> = emptyList()
+    val customActions: List<CustomAction> = emptyList(),
+    val play: Boolean = false,
+    val pause: Boolean = false,
 ) {
     constructor(playerPackege: String?, actions: Long?, customActions: List<CustomAction>?) : this(
         stop = actions?.and(PlaybackState.ACTION_STOP) == PlaybackState.ACTION_STOP,
@@ -24,5 +26,9 @@ data class SupportedActions(
         setPlaybackSpeed = actions?.and(PlaybackState.ACTION_SET_PLAYBACK_SPEED) == PlaybackState.ACTION_SET_PLAYBACK_SPEED,
         setRating = actions?.and(PlaybackState.ACTION_SET_RATING) == PlaybackState.ACTION_SET_RATING,
         customActions = customActions ?: emptyList(),
+        play = actions.hasEither(PlaybackState.ACTION_PLAY, PlaybackState.ACTION_PLAY_PAUSE),
+        pause = actions.hasEither(PlaybackState.ACTION_PAUSE, PlaybackState.ACTION_PLAY_PAUSE),
     )
 }
+
+private fun Long?.hasEither(action: Long, other: Long) = this != null && and(action or other) != 0L

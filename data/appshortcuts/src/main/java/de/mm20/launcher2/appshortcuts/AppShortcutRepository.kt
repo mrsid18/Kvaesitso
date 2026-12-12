@@ -56,6 +56,7 @@ interface AppShortcutRepository : SearchableRepository<AppShortcut> {
         pinned: Boolean = false,
         cached: Boolean = false,
         limit: Int = 5,
+        packageName: String? = null,
     ): Flow<ImmutableList<AppShortcut>>
 
     suspend fun getShortcutsConfigActivities(): List<AppShortcutConfigActivity>
@@ -192,13 +193,15 @@ internal class AppShortcutRepositoryImpl(
         dynamic: Boolean,
         pinned: Boolean,
         cached: Boolean,
-        limit: Int
+        limit: Int,
+        packageName: String?,
     ): Flow<ImmutableList<AppShortcut>> = allShortcuts.map { shortcuts ->
         shortcuts.asSequence()
             .map { it.info }
             .filter {
                 it.userHandle == user &&
                         (componentName == null || it.activity == componentName) &&
+                        (packageName == null || (it.`package` == packageName && it.isEnabled)) &&
                         ((manifest && it.isDeclaredInManifest) ||
                                 (dynamic && it.isDynamic) ||
                                 (pinned && it.isPinned) ||

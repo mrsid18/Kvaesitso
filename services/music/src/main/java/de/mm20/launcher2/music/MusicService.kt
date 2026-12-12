@@ -9,6 +9,8 @@ import android.graphics.Bitmap
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.MediaSession
+import android.media.session.PlaybackState as AndroidPlaybackState
 import android.media.session.PlaybackState.CustomAction
 import android.net.Uri
 import android.os.Handler
@@ -37,7 +39,9 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -55,6 +59,7 @@ interface MusicService {
     val duration: Flow<Long?>
 
     val supportedActions: Flow<SupportedActions>
+    val currentSession: Flow<MusicSession?>
 
     val lastPlayerPackage: String?
 
@@ -66,6 +71,8 @@ interface MusicService {
     fun seekTo(position: Long)
     fun performCustomAction(action: CustomAction)
     fun openPlayer(): PendingIntent?
+    fun openPlayer(session: MusicSession): PendingIntent?
+    fun controlSession(session: MusicSession, command: PlaybackCommand)
 
     fun openPlayerChooser(context: Context)
 
@@ -81,6 +88,7 @@ internal class MusicServiceImpl(
 ) : MusicService, KoinComponent {
 
     private val scope = CoroutineScope(Job() + Dispatchers.Default)
+    private val activeNotifications = notificationRepository.notifications
 
     private val preferences: SharedPreferences by lazy {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -102,7 +110,7 @@ internal class MusicServiceImpl(
 
     private val currentMediaController: SharedFlow<MediaController?> =
         combine(
-            notificationRepository.notifications,
+            activeNotifications,
             settings,
         ) { notifications, settings ->
             withContext(Dispatchers.Default) {
@@ -128,39 +136,33 @@ internal class MusicServiceImpl(
             }
             .shareIn(scope, SharingStarted.WhileSubscribed(), 1)
 
-    private val currentMetadata: SharedFlow<MediaMetadata?> = channelFlow {
+    private data class ControllerSnapshot(
+        val controller: MediaController,
+        val metadata: MediaMetadata?,
+        val playback: AndroidPlaybackState?,
+    )
+
+    private val controllerSnapshots: SharedFlow<ControllerSnapshot?> = channelFlow {
         currentMediaController.collectLatest { controller ->
             if (controller == null) {
                 send(null)
                 return@collectLatest
             }
-            send(controller.metadata)
+            var snapshot = ControllerSnapshot(controller, controller.metadata, controller.playbackState)
+            send(snapshot)
             val callback = object : MediaController.Callback() {
                 override fun onMetadataChanged(metadata: MediaMetadata?) {
-                    super.onMetadataChanged(metadata)
-                    trySend(metadata)
+                    snapshot = snapshot.copy(metadata = metadata)
+                    trySend(snapshot)
                 }
-            }
-            try {
-                controller.registerCallback(callback, Handler(Looper.getMainLooper()))
-                awaitCancellation()
-            } finally {
-                controller.unregisterCallback(callback)
-            }
-        }
-    }.shareIn(scope, SharingStarted.WhileSubscribed(), 1)
 
-    private val currentState: SharedFlow<android.media.session.PlaybackState?> = channelFlow {
-        currentMediaController.collectLatest { controller ->
-            if (controller == null) {
-                send(null)
-                return@collectLatest
-            }
-            send(controller.playbackState)
-            val callback = object : MediaController.Callback() {
-                override fun onPlaybackStateChanged(state: android.media.session.PlaybackState?) {
-                    super.onPlaybackStateChanged(state)
-                    trySend(state)
+                override fun onPlaybackStateChanged(state: AndroidPlaybackState?) {
+                    snapshot = snapshot.copy(playback = state)
+                    trySend(snapshot)
+                }
+
+                override fun onSessionDestroyed() {
+                    trySend(null)
                 }
             }
             try {
@@ -170,21 +172,54 @@ internal class MusicServiceImpl(
                 controller.unregisterCallback(callback)
             }
         }
-    }.shareIn(scope, SharingStarted.WhileSubscribed(), 1)
+    }.shareIn(scope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), 1)
+
+    private val currentMetadata = controllerSnapshots.map { it?.metadata }.distinctUntilChanged()
+    private val currentState = controllerSnapshots.map { it?.playback }.distinctUntilChanged()
+
+    private data class SessionArt(val metadata: MediaMetadata?, val bitmap: Bitmap?)
+
+    private fun canExposeSession(token: MediaSession.Token, notifications: List<Notification>): Boolean =
+        notifications.asSequence().filter { it.mediaSessionToken == token }.maxByOrNull { it.postTime }?.isRedacted == false
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    override val currentSession: Flow<MusicSession?> = channelFlow {
+        val visibleSnapshots = combine(controllerSnapshots, activeNotifications) { snapshot, notifications ->
+            snapshot?.takeIf { canExposeSession(it.controller.sessionToken, notifications) }
+        }.distinctUntilChanged().shareIn(this, SharingStarted.Lazily, replay = 1)
+        val artwork = visibleSnapshots.map { it?.metadata }.distinctUntilChanged { old, new -> old === new }
+            .mapLatest { metadata -> SessionArt(metadata, metadata?.let { readAlbumArt(it, localOnly = true) }) }
+        combine(visibleSnapshots, artwork, ::toSession).distinctUntilChanged().collect { send(it) }
+    }.flowOn(Dispatchers.Default)
+
+    private fun toSession(snapshot: ControllerSnapshot?, art: SessionArt): MusicSession? =
+        snapshot?.let { (controller, metadata, playback) ->
+            val state = playback.toMusicState()
+            val duration = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0L }
+            MusicSession(
+                controller.sessionToken,
+                controller.packageName,
+                metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE),
+                metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE),
+                art.bitmap.takeIf { art.metadata === metadata },
+                state,
+                SupportedActions(controller.packageName, playback?.actions, playback?.customActions),
+                duration,
+                playback?.takeIf { it.position >= 0L }?.let {
+                    PlaybackPosition(it.position, it.lastPositionUpdateTime,
+                        if (state == PlaybackState.Playing) it.playbackSpeed else 0f, duration)
+                },
+            )
+        }
+
+    private fun AndroidPlaybackState?.toMusicState(): PlaybackState = when (this?.state) {
+        AndroidPlaybackState.STATE_PLAYING -> PlaybackState.Playing
+        AndroidPlaybackState.STATE_PAUSED -> PlaybackState.Paused
+        else -> PlaybackState.Stopped
+    }
 
     override val playbackState: SharedFlow<PlaybackState> = channelFlow {
-        currentState.collectLatest { state ->
-            if (state == null) {
-                send(PlaybackState.Stopped)
-                return@collectLatest
-            }
-            when (state.state) {
-                android.media.session.PlaybackState.STATE_PLAYING -> send(PlaybackState.Playing)
-                android.media.session.PlaybackState.STATE_PAUSED -> send(PlaybackState.Paused)
-                android.media.session.PlaybackState.STATE_STOPPED -> send(PlaybackState.Stopped)
-                else -> send(PlaybackState.Stopped)
-            }
-        }
+        currentState.collect { send(it.toMusicState()) }
     }.shareIn(scope, SharingStarted.WhileSubscribed(), 1)
 
     private var lastPosition: Long? = null
@@ -339,13 +374,7 @@ internal class MusicServiceImpl(
                 }
                 return@collectLatest
             }
-            val bitmap =
-                metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)?.let { resize(it, size) }
-                    ?: metadata.getBitmap(MediaMetadata.METADATA_KEY_ART)?.let { resize(it, size) }
-                    ?: metadata.getString(MediaMetadata.METADATA_KEY_ALBUM_ART_URI)
-                        ?.let { loadBitmapFromUri(Uri.parse(it), size) }
-                    ?: metadata.getString(MediaMetadata.METADATA_KEY_ART_URI)
-                        ?.let { loadBitmapFromUri(Uri.parse(it), size) }
+            val bitmap = readAlbumArt(metadata)
 
             if (lastBitmap != null && lastBitmap!!.sameAs(bitmap))
                 return@collectLatest
@@ -356,7 +385,7 @@ internal class MusicServiceImpl(
                     }
                 } else {
                     val file = java.io.File(context.filesDir, "album_art")
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, file.outputStream())
+                    file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     preferences.edit {
                         putString(PREFS_KEY_ALBUM_ART, "notnull")
                     }
@@ -402,6 +431,18 @@ internal class MusicServiceImpl(
             send(SupportedActions(lastPlayerPackage, state.actions, state.customActions))
         }
     }.shareIn(scope, SharingStarted.WhileSubscribed(), 1)
+
+    private suspend fun readAlbumArt(metadata: MediaMetadata, localOnly: Boolean = false): Bitmap? {
+        val size = context.resources.getDimensionPixelSize(R.dimen.album_art_size)
+        suspend fun readUri(key: String): Bitmap? {
+            val uri = metadata.getString(key)?.let(Uri::parse) ?: return null
+            if (localOnly && uri.scheme != "content" && uri.scheme != "android.resource") return null
+            return loadBitmapFromUri(uri, size)
+        }
+        return metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)?.let { resize(it, size) }
+            ?: metadata.getBitmap(MediaMetadata.METADATA_KEY_ART)?.let { resize(it, size) }
+            ?: readUri(MediaMetadata.METADATA_KEY_ALBUM_ART_URI) ?: readUri(MediaMetadata.METADATA_KEY_ART_URI)
+    }
 
     private suspend fun loadBitmapFromUri(uri: Uri, size: Int): Bitmap? {
         var bitmap: Bitmap? = null
@@ -523,15 +564,56 @@ internal class MusicServiceImpl(
         }
     }
 
-    override fun openPlayer(): PendingIntent? {
+    override fun openPlayer(): PendingIntent? = playerIntent(currentMediaController.replayCache.firstOrNull(), lastPlayerPackage)
 
-        val controller = currentMediaController.replayCache.firstOrNull()
+    override fun openPlayer(session: MusicSession): PendingIntent? =
+        controllerFor(session)?.let { playerIntent(it, session.packageName) }
 
+    override fun controlSession(session: MusicSession, command: PlaybackCommand) {
+        scope.launch {
+            val controller = controllerFor(session) ?: return@launch
+            val playback = controller.playbackState ?: return@launch
+            val action = when (command) {
+                PlaybackCommand.Play -> AndroidPlaybackState.ACTION_PLAY
+                PlaybackCommand.Pause -> AndroidPlaybackState.ACTION_PAUSE
+                PlaybackCommand.Previous -> AndroidPlaybackState.ACTION_SKIP_TO_PREVIOUS
+                PlaybackCommand.Next -> AndroidPlaybackState.ACTION_SKIP_TO_NEXT
+            }
+            if (playback.actions and action != 0L) {
+                when (command) {
+                    PlaybackCommand.Play -> controller.transportControls.play()
+                    PlaybackCommand.Pause -> controller.transportControls.pause()
+                    PlaybackCommand.Previous -> controller.transportControls.skipToPrevious()
+                    PlaybackCommand.Next -> controller.transportControls.skipToNext()
+                }
+            } else if (playback.actions and AndroidPlaybackState.ACTION_PLAY_PAUSE != 0L) {
+                val toggle = when (command) {
+                    PlaybackCommand.Play -> when (playback.state) {
+                        AndroidPlaybackState.STATE_NONE, AndroidPlaybackState.STATE_STOPPED, AndroidPlaybackState.STATE_PAUSED -> true
+                        else -> false
+                    }
+                    PlaybackCommand.Pause -> playback.state == AndroidPlaybackState.STATE_PLAYING
+                    else -> false
+                }
+                if (toggle) {
+                    controller.dispatchMediaButtonEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                    controller.dispatchMediaButtonEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+                }
+            }
+        }
+    }
+
+    private fun controllerFor(session: MusicSession): MediaController? =
+        currentMediaController.replayCache.firstOrNull()?.takeIf {
+            it.sessionToken == session.token && canExposeSession(session.token, activeNotifications.value)
+        }
+
+    private fun playerIntent(controller: MediaController?, fallbackPackage: String?): PendingIntent? {
         controller?.sessionActivity?.let {
             return it
         }
 
-        val packageName = controller?.packageName ?: lastPlayerPackage
+        val packageName = controller?.packageName ?: fallbackPackage
 
         val intent = packageName?.let {
             context.packageManager.getLaunchIntentForPackage(it)?.apply {

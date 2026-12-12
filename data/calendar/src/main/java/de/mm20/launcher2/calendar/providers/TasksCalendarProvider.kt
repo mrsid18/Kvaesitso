@@ -80,6 +80,16 @@ internal class TasksCalendarProvider(
         }
     }
 
+    suspend fun findDueTasks(to: Long, excludedCalendars: List<String>): List<CalendarEvent> = withContext(Dispatchers.IO) {
+        val excluded = excludedCalendars.mapNotNull(String::toLongOrNull)
+        val selection = buildList {
+            add("dueDate > 0 AND dueDate < $to")
+            add("(completed = 0 OR completed IS NULL)")
+            if (excluded.isNotEmpty()) add("cdl_id NOT IN (${excluded.joinToString()})")
+        }
+        queryTasks(selection.joinToString(" AND "))
+    }
+
     private fun queryTasks(
         selection: String? = null,
         selectionArgs: Array<String>? = arrayOf(),

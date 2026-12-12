@@ -157,6 +157,7 @@ internal fun Modifier.metroPress(
     enabled: Boolean = true,
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
+    clickLabel: String? = null,
     onClick: () -> Unit,
 ): Modifier {
     val interaction = remember { MutableInteractionSource() }
@@ -170,10 +171,11 @@ internal fun Modifier.metroPress(
         .then(if (focused) Modifier.border(2.dp, ink, shape) else Modifier)
         .semantics { contentDescription = label }
         .then(if (onHold == null) {
-            Modifier.clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            Modifier.clickable(interaction, indication = null, enabled = enabled, onClickLabel = clickLabel,
+                role = Role.Button, onClick = onClick)
         } else {
             Modifier.combinedClickable(interaction, indication = null, enabled = enabled, role = Role.Button,
-                onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
+                onClickLabel = clickLabel, onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
         })
 }
 
@@ -187,11 +189,12 @@ internal fun Modifier.metroLaunchSource(
     enabled: Boolean = true,
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
+    clickLabel: String? = null,
     onClick: (IntRect?) -> Unit,
 ): Modifier {
     val source = remember { LaunchSource() }
     return onGloballyPositioned { source.coordinates = it }
-        .metroPress(label, shape, ink, enabled, holdLabel, onHold) {
+        .metroPress(label, shape, ink, enabled, holdLabel, onHold, clickLabel) {
             val bounds = source.coordinates?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect()
             onClick(bounds?.takeIf { it.width > 0 && it.height > 0 })
         }

@@ -21,6 +21,25 @@ class AndroidCalendarProvider(
         excludedCalendars: List<String>,
         excludeAllDayEvents: Boolean,
         allowNetwork: Boolean
+    ): List<CalendarEvent> = searchInstances(query, from, to, excludedCalendars, excludeAllDayEvents)
+
+    internal suspend fun findAgenda(from: Long, to: Long, excludedCalendars: List<String>): List<CalendarEvent> {
+        val soon = searchInstances(null, from, to, excludedCalendars, false, agenda = true)
+        val now = System.currentTimeMillis()
+        val upcoming = soon.filter { it.allDay || (it.startTime ?: 0L) >= now }
+        if (upcoming.size >= 3 && upcoming.any { !it.allDay }) return soon
+        // Sparse calendars still have a next event. Only widen to the normal search horizon if needed.
+        val later = searchInstances(null, to, from + 730L * 86_400_000, excludedCalendars, false, agenda = true)
+        return (soon + later).distinctBy { it.key to it.startTime }
+    }
+
+    private suspend fun searchInstances(
+        query: String?,
+        from: Long,
+        to: Long,
+        excludedCalendars: List<String>,
+        excludeAllDayEvents: Boolean,
+        agenda: Boolean = false,
     ): List<CalendarEvent> {
         val results = withContext(Dispatchers.IO) {
             val results = mutableListOf<AndroidCalendarEvent>()
@@ -60,24 +79,25 @@ class AndroidCalendarProvider(
             )
             val s = "${CalendarContract.Attendees.ATTENDEE_NAME} COLLATE NOCASE ASC"
             while (cursor.moveToNext()) {
-                val sel = "${CalendarContract.Attendees.EVENT_ID} = ${cursor.getLong(0)}"
-                val cur = context.contentResolver.query(
-                    CalendarContract.Attendees.CONTENT_URI,
-                    proj, sel, null, s
-                ) ?: return@withContext mutableListOf()
                 val attendees = mutableListOf<String>()
-                while (cur.moveToNext()) {
-                    attendees.add(
-                        cur.getStringOrNull(1).takeUnless { it.isNullOrBlank() }
-                            ?: cur.getStringOrNull(2)
-                            ?: continue
-                    )
+                if (!agenda) {
+                    val sel = "${CalendarContract.Attendees.EVENT_ID} = ${cursor.getLong(0)}"
+                    val cur = context.contentResolver.query(CalendarContract.Attendees.CONTENT_URI, proj, sel, null, s)
+                    if (cur == null) {
+                        cursor.close()
+                        return@withContext mutableListOf()
+                    }
+                    cur.use {
+                        while (cur.moveToNext()) {
+                            attendees.add(cur.getStringOrNull(1).takeUnless { it.isNullOrBlank() }
+                                ?: cur.getStringOrNull(2) ?: continue)
+                        }
+                    }
                 }
-                cur.close()
                 val allday = cursor.getInt(4) > 0
                 val begin = cursor.getLong(2)
 
-                val tzOffset = if (allday) {
+                val tzOffset = if (allday && !agenda) {
                     Calendar.getInstance().timeZone.getOffset(begin)
                 } else {
                     0
@@ -87,7 +107,7 @@ class AndroidCalendarProvider(
                     id = cursor.getLong(0),
                     color = cursor.getInt(5),
                     startTime = begin - tzOffset,
-                    endTime = cursor.getLong(3) - tzOffset - if (allday) 1 else 0,
+                    endTime = cursor.getLong(3) - tzOffset - if (allday && !agenda) 1 else 0,
                     allDay = allday,
                     location = cursor.getStringOrNull(6) ?: "",
                     attendees = attendees,

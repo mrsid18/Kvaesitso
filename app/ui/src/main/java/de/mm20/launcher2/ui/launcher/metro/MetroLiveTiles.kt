@@ -59,6 +59,10 @@ import java.time.ZoneId
 @Immutable
 internal data class MetroLive(
     val weather: Forecast? = null,
+    val weatherHigh: Double? = null,
+    val weatherHours: List<Forecast> = emptyList(),
+    val weatherLocationAllowed: Boolean = false,
+    val weatherNeedsLocation: Boolean = false,
     val alarm: MetroAlarm? = null,
     val battery: MetroBattery? = null,
     val freeBytes: Long? = null,
@@ -84,17 +88,25 @@ internal fun metroSpecialTile(kind: MetroTileKind, key: String? = null) = MetroT
 )
 
 @Composable
-internal fun metroLiveTiles(visible: Boolean, picker: Boolean, configs: List<MetroTileConfig>): MetroLive {
+internal fun metroLiveTiles(
+    visible: Boolean,
+    picker: Boolean,
+    configs: List<MetroTileConfig>,
+    weatherAppPinned: Boolean = false,
+): MetroLive {
     val context = LocalContext.current.applicationContext
     val owner = LocalLifecycleOwner.current
     val koin = currentKoinScope()
     val kinds = configs.mapTo(mutableSetOf()) { it.kind }
     val contacts = configs.filter { it.kind == MetroTileKind.Person }.mapNotNull { it.key }.toSet()
-    return produceState(MetroLive(), context, owner, visible, picker, kinds, contacts) {
+    return produceState(MetroLive(), context, owner, visible, picker, kinds, contacts, weatherAppPinned) {
         if (!visible) return@produceState
         owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            if (picker || MetroTileKind.Weather in kinds) launch {
-                metroWeather(context, koin).flowOn(Dispatchers.IO).collect { value = value.copy(weather = it) }
+            if (picker || weatherAppPinned || MetroTileKind.Weather in kinds) launch {
+                metroWeather(context, koin).flowOn(Dispatchers.IO).collect { (allowed, needsLocation, forecasts) ->
+                    value = value.copy(weather = forecasts.current, weatherHigh = forecasts.high,
+                        weatherHours = forecasts.hours, weatherLocationAllowed = allowed, weatherNeedsLocation = needsLocation)
+                }
             }
             if (picker || MetroTileKind.NextAlarm in kinds) launch {
                 metroAlarms(context, koin).flowOn(Dispatchers.IO).collect { value = value.copy(alarm = it) }
@@ -140,25 +152,24 @@ private fun metroAlarms(context: Context, koin: Scope): Flow<MetroAlarm?> = flow
     }.distinctUntilChanged().collect { emit(it) }
 }
 
-private fun metroWeather(context: Context, koin: Scope): Flow<Forecast?> = flow {
+private fun metroWeather(context: Context, koin: Scope): Flow<Triple<Boolean, Boolean, MetroWeatherWindow>> = flow {
     val repository = koin.get<WeatherRepository>()
     val settings = koin.get<WeatherSettings>()
     val permissions = koin.get<PermissionsManager>()
-    val ready = combine(repository.getActiveProvider(), settings) { provider, configuration ->
-        provider?.id == configuration.provider && configuration.lastUpdate > 0L &&
-            (!configuration.autoLocation || provider.managedLocation || permissions.checkPermissionOnce(PermissionGroup.Location))
-    }
-    combine(ready, repository.getForecasts(), context.metroEvents(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED)) { enabled, forecasts, _ ->
-        if (!enabled) null else {
-            val now = System.currentTimeMillis()
-            forecasts.lastOrNull { it.timestamp <= now }?.takeIf {
-                now - it.timestamp <= 3 * 60 * 60 * 1000L && it.temperature.isFinite() && it.temperature > 0
-            }
-        }
+    combine(repository.getActiveProvider(), settings, permissions.hasPermission(PermissionGroup.Location),
+        repository.getForecasts(), context.metroEvents(Intent.ACTION_TIME_TICK, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED),
+    ) { provider, configuration, _, forecasts, _ ->
+        val allowed = permissions.checkPermissionOnce(PermissionGroup.Location)
+        val active = provider != null && provider.id == configuration.provider
+        val needsLocation = active && configuration.autoLocation && !provider.managedLocation
+        val ready = active && configuration.lastUpdate > 0L && (!needsLocation || allowed)
+        Triple(allowed, needsLocation, if (ready) {
+            metroWeatherWindow(forecasts, System.currentTimeMillis(), ZoneId.systemDefault())
+        } else MetroWeatherWindow())
     }.distinctUntilChanged().collect { emit(it) }
 }
 
-private fun Context.metroEvents(vararg actions: String): Flow<Intent?> = callbackFlow {
+internal fun Context.metroEvents(vararg actions: String): Flow<Intent?> = callbackFlow {
     val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) { trySend(intent) }
     }

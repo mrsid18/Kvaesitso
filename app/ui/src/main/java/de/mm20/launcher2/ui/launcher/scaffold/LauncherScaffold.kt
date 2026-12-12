@@ -1001,7 +1001,7 @@ internal class LauncherScaffoldState(
         private set
     var isSearchBarHidden by mutableStateOf(initialIsSearchBarHidden)
         private set
-    var leaveMetroEditor: (() -> Boolean)? = null
+    var leaveMetroOverlay: (() -> Boolean)? = null
 
     /**
      * Lock the scaffold to the current page, disable all gestures and animations.
@@ -1211,7 +1211,7 @@ internal fun LauncherScaffold(
         if (activity is SharedLauncherActivity && config.finderComponent != null) {
             DisposableEffect(activity, state) {
                 activity.onMetroHomeIntent = {
-                    if (state.leaveMetroEditor?.invoke() == true) true else {
+                    if (state.leaveMetroOverlay?.invoke() == true) true else {
                         (state.currentComponent == config.finderComponent).also { finderOpen ->
                             if (finderOpen) scope.launch { state.dismissFinder() }
                         }

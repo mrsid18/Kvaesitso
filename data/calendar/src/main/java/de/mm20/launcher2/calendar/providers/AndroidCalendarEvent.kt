@@ -45,6 +45,12 @@ internal data class AndroidCalendarEvent(
         return context.tryStartActivity(getLaunchIntent(), options)
     }
 
+    fun launchInCalendar(context: Context, packageName: String): Boolean = context.tryStartActivity(
+        getLaunchIntent().setPackage(packageName)
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startTime)
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endTime),
+    )
+
     override fun getSerializer(): SearchableSerializer {
         return AndroidCalendarEventSerializer()
     }
@@ -53,4 +59,3 @@ internal data class AndroidCalendarEvent(
         const val Domain = "calendar"
     }
 }
-

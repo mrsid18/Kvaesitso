@@ -1,6 +1,8 @@
 package de.mm20.launcher2.calendar
 
 import android.content.Context
+import android.util.Log
+import de.mm20.launcher2.calendar.providers.AndroidCalendarEvent
 import de.mm20.launcher2.calendar.providers.AndroidCalendarProvider
 import de.mm20.launcher2.calendar.providers.CalendarList
 import de.mm20.launcher2.calendar.providers.CalendarProvider
@@ -13,9 +15,13 @@ import de.mm20.launcher2.plugin.PluginType
 import de.mm20.launcher2.preferences.search.CalendarSearchSettings
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.SearchableRepository
+import de.mm20.launcher2.search.calendar.CalendarListType
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -39,7 +45,21 @@ interface CalendarRepository : SearchableRepository<CalendarEvent> {
     ): Flow<ImmutableList<CalendarEvent>>
 
     fun getCalendars(providerId: String? = null): Flow<List<CalendarList>>
+
+    suspend fun findAgenda(
+        from: Long,
+        to: Long,
+        localCalendar: Boolean,
+        localTasks: Boolean,
+        pluginAuthorities: Set<String>,
+        excludeCalendars: List<String>,
+    ): List<CalendarEvent>
 }
+
+fun CalendarEvent.openAgendaEntry(context: Context, calendarPackage: String?): Boolean =
+    if (this is AndroidCalendarEvent && calendarPackage != null) {
+        launchInCalendar(context, calendarPackage) || launch(context, null)
+    } else launch(context, null)
 
 internal class CalendarRepositoryImpl(
     private val context: Context,
@@ -126,6 +146,51 @@ internal class CalendarRepositoryImpl(
         }
     }
 
+    override suspend fun findAgenda(
+        from: Long,
+        to: Long,
+        localCalendar: Boolean,
+        localTasks: Boolean,
+        pluginAuthorities: Set<String>,
+        excludeCalendars: List<String>,
+    ): List<CalendarEvent> = coroutineScope {
+        val providers = buildList {
+            if (localCalendar && permissionsManager.checkPermissionOnce(PermissionGroup.Calendar)) add(AndroidCalendarProvider(context))
+            if (localTasks && permissionsManager.checkPermissionOnce(PermissionGroup.Tasks)) add(TasksCalendarProvider(context))
+            pluginAuthorities.forEach { add(PluginCalendarProvider(context, it)) }
+        }
+        providers.map { provider ->
+            async {
+                val excluded = excludeCalendars.forProvider(provider)
+                try {
+                    when (provider) {
+                        is TasksCalendarProvider -> provider.findDueTasks(to, excluded)
+                        is AndroidCalendarProvider -> provider.findAgenda(from, to, excluded.filter { it.toLongOrNull() != null })
+                        is PluginCalendarProvider -> {
+                            val lists = provider.getCalendarLists()
+                            val hasTasks = lists.isEmpty() || lists.any { CalendarListType.Tasks in it.types }
+                            provider.search(null, if (hasTasks) 0L else from, to, excluded, false, false)
+                                .filter { it.isTask || it.endTime >= from }
+                        }
+                        else -> emptyList()
+                    }
+                } catch (e: SecurityException) {
+                    Log.w("CalendarRepository", "Lost access to ${provider.namespace}", e)
+                    emptyList()
+                } catch (e: IllegalArgumentException) {
+                    Log.w("CalendarRepository", "Unavailable calendar ${provider.namespace}", e)
+                    emptyList()
+                }
+            }
+        }.awaitAll().flatten()
+    }
+
+    private fun List<String>.forProvider(provider: CalendarProvider): List<String> = mapNotNull {
+        // Plugin calendar IDs may contain ':' themselves, only split once.
+        val (namespace, id) = it.split(":", limit = 2).takeIf { it.size == 2 } ?: return@mapNotNull null
+        if (namespace == provider.namespace) id else null
+    }
+
     private fun queryCalendarEvents(
         query: String?,
         intervalStart: Long,
@@ -144,12 +209,7 @@ internal class CalendarRepositoryImpl(
                         query,
                         from = intervalStart,
                         to = intervalEnd,
-                        excludedCalendars = excludeCalendars.mapNotNull {
-                            // Plugin calendar IDs may contain ':' themselves, only split once
-                            val (namespace, id) = it.split(":", limit = 2)
-                                .takeIf { it.size == 2 } ?: return@mapNotNull null
-                            if (namespace == provider.namespace) id else null
-                        },
+                        excludedCalendars = excludeCalendars.forProvider(provider),
                         excludeAllDayEvents = excludeAllDayEvents,
                         allowNetwork = allowNetwork,
                     )

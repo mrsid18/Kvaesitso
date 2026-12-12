@@ -23,6 +23,16 @@ internal fun metroFreeStorage(bytes: Long, locale: Locale): Pair<String, MetroSt
 }
 
 internal fun metroAlarmTime(timestamp: Long, zone: ZoneId, locale: Locale, twelveHour: Boolean, pattern: String? = null): String {
-    return DateTimeFormatter.ofPattern(pattern ?: if (twelveHour) "h:mm a" else "HH:mm", locale)
-        .withDecimalStyle(DecimalStyle.of(locale)).withZone(zone).format(Instant.ofEpochMilli(timestamp))
+    return metroTimeFormatter(zone, locale, twelveHour, pattern).format(Instant.ofEpochMilli(timestamp))
+}
+
+internal fun metroTimeFormatter(zone: ZoneId, locale: Locale, twelveHour: Boolean, pattern: String?): DateTimeFormatter {
+    val fallback = if (twelveHour) "h:mm a" else "HH:mm"
+    val format = try {
+        DateTimeFormatter.ofPattern(pattern ?: fallback, locale)
+    } catch (_: IllegalArgumentException) {
+        // Android's locale data can return ICU pattern letters not supported by java.time.
+        DateTimeFormatter.ofPattern(fallback, locale)
+    }
+    return format.withDecimalStyle(DecimalStyle.of(locale)).withZone(zone)
 }

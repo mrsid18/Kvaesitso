@@ -4,7 +4,10 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.BatteryManager
+import android.provider.AlarmClock
+import android.provider.Settings
 import android.text.format.DateFormat
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -198,7 +201,7 @@ private fun MetroReadingIcon(reading: MetroReading, ink: Color, size: Int) {
 private val MetroNumeralFont = GoogleSansFlex(mapOf("wdth" to 75f))
 
 @Composable
-private fun MetroNumber(
+internal fun MetroNumber(
     value: String,
     ink: Color,
     size: Int,
@@ -219,13 +222,17 @@ internal fun openMetroSpecial(context: Context, config: MetroTileConfig, live: M
             putExtra(SettingsActivity.EXTRA_ROUTE, SettingsActivity.ROUTE_WEATHER_INTEGRATION)
         })
         MetroTileKind.NextAlarm -> try {
-            live.alarm?.show?.sendWithBackgroundPermission(context)
+            val intent = live.alarm?.show
+            if (intent != null) intent.sendWithBackgroundPermission(context)
+            else context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
         } catch (_: PendingIntent.CanceledException) {
-            // The alarm can be deleted between the refresh and the tap.
+            context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
         }
         MetroTileKind.Person -> live.people[config.key]?.let {
             context.tryStartActivity(Intent(Intent.ACTION_VIEW, it.uri))
-        }
+        } ?: Toast.makeText(context, R.string.metro_contact_unavailable, Toast.LENGTH_SHORT).show()
+        MetroTileKind.Battery -> context.tryStartActivity(Intent(Intent.ACTION_POWER_USAGE_SUMMARY))
+        MetroTileKind.Storage -> context.tryStartActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
         else -> Unit
     }
 }

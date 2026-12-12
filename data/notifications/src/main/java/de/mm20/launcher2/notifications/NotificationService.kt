@@ -6,16 +6,10 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import de.mm20.launcher2.permissions.PermissionsManager
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import java.lang.ref.WeakReference
 
 class NotificationService : NotificationListenerService() {
-
-    private val scope = CoroutineScope(Job() + Dispatchers.Default)
 
     private val notificationRepository: NotificationRepository by inject()
 
@@ -28,41 +22,30 @@ class NotificationService : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
         Log.d("MM20", "Notification listener connected")
-        permissionsManager.reportNotificationListenerState(true)
         instance = WeakReference(this)
 
-        scope.launch {
-            val statusBarNotifications = getNotifications().sortedBy { it.postTime }
-            val ranking = Ranking()
-            val rankingMap = currentRanking
-
-            val notifications = statusBarNotifications.map {
-                rankingMap.getRanking(it.key, ranking)
-                Notification(it, ranking)
-            }
-
-            notificationRepository.setNotifications(notifications)
+        // Listener callbacks are serialized on the main thread (API 24+); keep the initial snapshot
+        // ordered with posts and removals so it cannot overwrite a newer callback.
+        val rankingMap = currentRanking
+        val notifications = getNotifications().sortedBy { it.postTime }.map {
+            Notification(it, rankingMap?.rankingFor(it.key), this)
         }
+        notificationRepository.setNotifications(notifications)
+        notificationRepository.setConnected(true)
+        permissionsManager.reportNotificationListenerState(true)
     }
 
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) {
         super.onNotificationRankingUpdate(rankingMap)
-        scope.launch {
-            val notifications = notificationRepository.getNotifications()
-
-            val ranking = Ranking()
-            val updatedNotifications = notifications.map {
-                rankingMap?.getRanking(it.key, ranking)
-                Notification(it, ranking)
-            }
-
-            notificationRepository.setNotifications(updatedNotifications)
-        }
+        if (rankingMap == null || getInstance() !== this) return
+        notificationRepository.setNotifications(notificationRepository.notifications.value.map {
+            rankingMap.rankingFor(it.key)?.let(it::withRanking) ?: it
+        })
     }
 
-    private fun getNotifications(): Array<StatusBarNotification> {
+    private fun getNotifications(): Array<out StatusBarNotification> {
         return try {
-            activeNotifications
+            activeNotifications.orEmpty()
         } catch (e: SecurityException) {
             emptyArray()
         }
@@ -70,27 +53,39 @@ class NotificationService : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         super.onNotificationRemoved(sbn)
-        notificationRepository.onNotificationRemoved(sbn.key)
+        if (getInstance() === this) notificationRepository.onNotificationRemoved(sbn.key)
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification, rankingMap: RankingMap) {
         super.onNotificationPosted(sbn, rankingMap)
 
-        val ranking = Ranking()
-        rankingMap.getRanking(sbn.key, ranking)
-        val notification = Notification(sbn, ranking)
-
-        notificationRepository.onNotificationPosted(notification)
+        if (getInstance() === this) {
+            notificationRepository.onNotificationPosted(Notification(sbn, rankingMap.rankingFor(sbn.key), this))
+        }
     }
 
     override fun onListenerDisconnected() {
         super.onListenerDisconnected()
+        disconnect()
+    }
+
+    override fun onDestroy() {
+        disconnect()
+        super.onDestroy()
+    }
+
+    private fun disconnect() {
+        if (getInstance() !== this) return
+        instance = null
+        notificationRepository.setConnected(false)
         permissionsManager.reportNotificationListenerState(false)
-        notificationRepository.setNotifications(emptyList())
         Log.d("MM20", "Notification listener disconnected")
     }
 
+    private fun RankingMap.rankingFor(key: String): Ranking? = Ranking().takeIf { getRanking(key, it) }
+
     companion object {
+        @Volatile
         private var instance: WeakReference<NotificationService>? = null
         internal fun getInstance(): NotificationService? {
             return instance?.get()
