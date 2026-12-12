@@ -131,6 +131,9 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
     override val darkSystemBarIcons: Boolean
         get() = !DayPart.at(LocalTime.now()).tone.isDark
 
+    override val homeBackdrop: Modifier
+        get() = Modifier.background(DayPart.at(LocalTime.now()).tone.background)
+
     private val launcher = MinimalLauncher()
 
     private val fieldState = TextFieldState()

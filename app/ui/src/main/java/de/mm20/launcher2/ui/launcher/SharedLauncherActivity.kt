@@ -297,6 +297,11 @@ abstract class SharedLauncherActivity(
                                                 },
                                             )
 
+                                            is GestureAction.AllApps -> ScaffoldGesture(
+                                                component = MinimalAppsComponent,
+                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
+                                            )
+
                                             is GestureAction.Widgets ->
                                                 if (widgetsOnHomeScreen == true && action.target == WidgetScreenTarget.Default) {
                                                     null

@@ -54,6 +54,7 @@ fun GestureSettingsScreen() {
 
     val hasPermission by viewModel.hasPermission.collectAsStateWithLifecycle(null)
 
+    val minimalHome by viewModel.minimalHome.collectAsStateWithLifecycle(false)
     val options = buildSet {
         add(GestureAction.NoAction::class)
         add(GestureAction.Notifications::class)
@@ -62,6 +63,7 @@ fun GestureSettingsScreen() {
         add(GestureAction.Recents::class)
         add(GestureAction.PowerMenu::class)
         add(GestureAction.Search::class)
+        if (minimalHome) add(GestureAction.AllApps::class)
         add(GestureAction.Widgets::class)
         add(GestureAction.Launch::class)
     }

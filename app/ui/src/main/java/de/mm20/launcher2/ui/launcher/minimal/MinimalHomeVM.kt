@@ -342,11 +342,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     private fun actionOf(target: BriefTarget, s: Sources): ((Context) -> Unit)? = when (target) {
         BriefTarget.None -> null
-        BriefTarget.Calendar -> { c ->
-            val uri = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
-                .also { ContentUris.appendId(it, System.currentTimeMillis()) }.build()
-            c.tryStartActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
+        BriefTarget.Calendar -> ::openCalendar
 
         BriefTarget.Weather -> s.forecasts.firstOrNull()?.let { forecast ->
             val intent = when {
@@ -359,10 +355,18 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
             intent?.let { { c: Context -> c.tryStartActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         }
 
-        BriefTarget.Alarm -> { c ->
-            c.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
+        BriefTarget.Alarm -> ::openClock
+    }
 
+    fun openClock(context: Context) {
+        context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** Opens the calendar on today. */
+    fun openCalendar(context: Context) {
+        val uri = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
+            .also { ContentUris.appendId(it, System.currentTimeMillis()) }.build()
+        context.tryStartActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun send(intent: PendingIntent, context: Context) {

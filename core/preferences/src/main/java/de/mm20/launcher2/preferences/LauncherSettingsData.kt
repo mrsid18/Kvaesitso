@@ -399,6 +399,11 @@ sealed interface GestureAction {
     @SerialName("search")
     data object Search : GestureAction
 
+    /** The app list of the minimal home screen. TODO: not tried on a device yet */
+    @Serializable
+    @SerialName("all_apps")
+    data object AllApps : GestureAction
+
     @Serializable
     @SerialName("widgets")
     data class Widgets(val target: WidgetScreenTarget = WidgetScreenTarget.Default) : GestureAction

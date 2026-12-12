@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -455,18 +456,30 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                 MediaRow(it, ink, muted, Modifier.fillMaxHeight(), titleLines = 2, openPlayer, togglePause, skipToNext)
                             } else Column {
                                 Row(
-                                    Modifier.padding(top = 20.dp).fillMaxWidth().height(28.dp),
+                                    Modifier.fillMaxWidth().height(48.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
-                                    BasicText(clockText, style = small)
+                                    // Padded inside, so that the touch targets are 48 dp high
+                                    Box(
+                                        Modifier
+                                            .fillMaxHeight()
+                                            .clickable(heldApp == null, role = Role.Button) { vm.openClock(context) }
+                                            .padding(top = 20.dp),
+                                        contentAlignment = Alignment.CenterStart,
+                                    ) { BasicText(clockText, style = small) }
                                     AnimatedContent(
                                         hint,
                                         transitionSpec = {
                                             (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
                                                 .using(SizeTransform(clip = false) { _, _ -> snap() })
                                         },
+                                        // The date shares its place with hints, which open nothing
+                                        modifier = Modifier
+                                            .fillMaxHeight()
+                                            .clickable(heldApp == null && ahead == null, role = Role.Button) { vm.openCalendar(context) }
+                                            .padding(top = 20.dp)
+                                            .wrapContentHeight(),
                                         contentAlignment = Alignment.CenterEnd,
                                         label = "hint",
                                     ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
