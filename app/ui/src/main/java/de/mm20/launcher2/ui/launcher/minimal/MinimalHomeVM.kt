@@ -77,13 +77,11 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
 /** A run of text in the home sentence. Parts with [onTap] are drawn bold and open something. */
 @Immutable
-data class BriefPart(val text: String, val onTap: ((Context) -> Unit)? = null)
+data class BriefPart(val text: String, val onTap: ((Context) -> Unit)? = null, val icon: BriefIcon? = null)
 
 /** What the media row shows. */
 @Immutable
@@ -294,20 +292,16 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     /** The sentence for the time last passed to [setTime]. Empty until the first data arrives. */
     val brief: StateFlow<List<BriefPart>> = combine(sources, time) { s, t ->
-        buildBrief(inputOf(s, t)).map { BriefPart(it.text, actionOf(it.target, s)) }
+        buildBrief(inputOf(s, t)).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private fun inputOf(s: Sources, t: ZonedDateTime): BriefInput {
         val zone = t.zone
         fun local(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
-        val locale = Locale.getDefault()
         return BriefInput(
             at = t.toLocalDateTime(),
             is24Hour = DateFormat.is24HourFormat(context),
-            dateText = DateTimeFormatter.ofPattern(
-                DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale,
-            ).format(t),
             events = s.events.filter { !it.isTask && !it.allDay && it.startTime != null }
                 .map { BriefEvent(it.label, local(it.startTime!!), local(it.endTime)) },
             calendarGranted = s.calendarGranted,
@@ -319,6 +313,8 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
                     wet = it.icon in WET_ICONS,
                     snow = it.icon == Forecast.SNOW || it.icon == Forecast.SLEET,
                     kelvin = maxOf(it.temperature, it.maxTemp ?: it.temperature),
+                    icon = if (it.icon == Forecast.UNKNOWN) null else BriefIcon(it.icon, it.night),
+                    condition = it.condition,
                 )
             },
             fahrenheit = s.fahrenheit,
@@ -334,12 +330,15 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
             c.tryStartActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
 
-        BriefTarget.Weather -> s.forecasts.firstOrNull()?.providerUrl?.takeIf { it.isNotBlank() }?.let { url ->
-            { c: Context ->
-                c.tryStartActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+        BriefTarget.Weather -> s.forecasts.firstOrNull()?.let { forecast ->
+            val intent = when {
+                forecast.providerUrl.isNotBlank() -> Intent(Intent.ACTION_VIEW, Uri.parse(forecast.providerUrl))
+                // Sends no link, but is an app itself
+                forecast.provider == "Breezy Weather" ->
+                    context.packageManager.getLaunchIntentForPackage("org.breezyweather")
+                else -> null
             }
+            intent?.let { { c: Context -> c.tryStartActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         }
 
         BriefTarget.Alarm -> { c ->

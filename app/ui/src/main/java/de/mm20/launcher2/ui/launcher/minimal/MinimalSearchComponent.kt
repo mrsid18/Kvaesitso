@@ -57,6 +57,8 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.Color
@@ -410,12 +412,15 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 fontWeight = FontWeight.W700,
                 color = tone.ink,
                 letterSpacing = (-0.035).em,
+                // The field clips to its lines, and the font's own are too short for a bold "g"
+                lineHeight = 1.4.em,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
             )
             BasicTextField(
                 state = fieldState,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(88.dp)
+                    .height(96.dp)
                     .focusRequester(focusRequester)
                     .semantics { contentDescription = fieldLabel },
                 textStyle = fieldStyle,
@@ -546,11 +551,20 @@ private fun MatchText(match: Match, tone: MinimalTone, onClick: (IntRect?) -> Un
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(match.label, color = tone.ink, maxLines = 1, style = searchStyle(24.sp, FontWeight.W300))
+        Text(
+            match.label,
+            modifier = Modifier.weight(1f, fill = false), // leaves room for the suffix
+            color = tone.ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = searchStyle(24.sp, FontWeight.W300),
+        )
         if (suffix != null) {
             Text(
                 suffix,
                 color = tone.muted,
+                maxLines = 1,
+                softWrap = false,
                 style = searchStyle(15.sp, FontWeight.W400),
                 modifier = Modifier.padding(start = 6.dp),
             )

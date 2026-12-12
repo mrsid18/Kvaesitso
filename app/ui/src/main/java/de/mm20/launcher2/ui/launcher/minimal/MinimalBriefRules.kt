@@ -11,10 +11,15 @@ sealed interface BriefTarget {
     data object Alarm : BriefTarget
 }
 
+/** A weather icon: one of the `Forecast` icon ids. */
+data class BriefIcon(val id: Int, val night: Boolean)
+
 data class BriefSegment(
     val text: String,
     val bold: Boolean = false,
     val target: BriefTarget = BriefTarget.None,
+    /** Drawn in place of [text], which is empty then. */
+    val icon: BriefIcon? = null,
 )
 
 /** A timed, non-task event. All-day events and tasks are filtered out before this. */
@@ -28,14 +33,15 @@ data class BriefHour(
     val snow: Boolean,
     /** Highest temperature of the hour, in Kelvin. */
     val kelvin: Double,
+    val icon: BriefIcon? = null,
+    /** Already translated, e.g. "Partly cloudy". */
+    val condition: String? = null,
 )
 
 data class BriefInput(
     /** The time being shown. */
     val at: LocalDateTime,
     val is24Hour: Boolean,
-    /** Already formatted for the locale, e.g. "Friday 11 December". */
-    val dateText: String,
     val events: List<BriefEvent> = emptyList(),
     val calendarGranted: Boolean = false,
     val tasks: List<BriefTask> = emptyList(),
@@ -63,20 +69,21 @@ internal fun formatTime(time: LocalTime, is24Hour: Boolean): String {
 private fun plain(text: String) = BriefSegment(text)
 private fun bold(text: String, target: BriefTarget = BriefTarget.None) = BriefSegment(text, true, target)
 
-/** The home sentence for [input]: up to three sources, most relevant first, else the date. */
+/** The home sentence for [input]: up to three sources, most relevant first. Empty if there is nothing to say. */
 fun buildBrief(input: BriefInput): List<BriefSegment> {
     val dayPart = DayPart.at(input.at.toLocalTime())
     val alarm = alarm(input, dayPart)
     // An alarm about to ring matters more than anything else
     val soon = input.alarm?.let { it <= input.at.plusHours(1) } == true
+    val weather = weather(input)
     val sentences = listOfNotNull(
         alarm.takeIf { soon },
         calendar(input, dayPart),
-        weather(input),
+        weather,
         tasks(input),
         alarm.takeUnless { soon },
+        if (weather == null) currentWeather(input) else null, // nice to know, so only if there is room
     ).take(3)
-    if (sentences.isEmpty()) return listOf(plain("${input.dateText}."))
     return sentences.flatMapIndexed { i, s -> if (i == 0) s else listOf(plain(" ")) + s }
 }
 
@@ -114,32 +121,48 @@ private fun calendar(input: BriefInput, part: DayPart): List<BriefSegment>? {
     return null
 }
 
+private fun iconOf(hour: BriefHour?): List<BriefSegment> =
+    if (hour?.icon == null) emptyList() else listOf(BriefSegment("", icon = hour.icon))
+
+private fun degrees(kelvin: Double, fahrenheit: Boolean): String =
+    "${Math.round(if (fahrenheit) kelvin * 9 / 5 - 459.67 else kelvin - 273.15)}°"
+
+/** Some providers only forecast every six hours; anything older is stale. */
+private fun hourAt(input: BriefInput): BriefHour? =
+    input.hours.filter { it.time <= input.at && it.time > input.at.minusHours(6) }.maxByOrNull { it.time }
+
+private fun currentWeather(input: BriefInput): List<BriefSegment>? {
+    val hour = hourAt(input) ?: return null
+    val condition = hour.condition?.takeIf { it.isNotBlank() }?.replaceFirstChar { it.lowercase() }
+    return iconOf(hour) + bold(degrees(hour.kelvin, input.fahrenheit), BriefTarget.Weather) +
+            plain(if (condition != null) ", $condition." else " outside.")
+}
+
+/** Rain or snow on the way, else the high of the day while it is still to come. */
 private fun weather(input: BriefInput): List<BriefSegment>? {
     val at = input.at
     fun time(t: LocalDateTime) = formatTime(t.toLocalTime(), input.is24Hour)
     val hours = input.hours.sortedBy { it.time }
-    // Some providers only forecast every six hours; anything older is stale.
-    val current = hours.lastOrNull { it.time <= at && it.time > at.minusHours(6) }
+    val current = hourAt(input)
     if (current != null && current.wet) {
         val end = hours.firstOrNull { it.time > at && !it.wet }
         if (end != null) {
             val word = if (current.snow) "Snow" else "Rain"
-            return listOf(plain("$word until "), bold(time(end.time), BriefTarget.Weather), plain("."))
+            return iconOf(current) + listOf(plain("$word until "), bold(time(end.time), BriefTarget.Weather), plain("."))
         }
     } else {
         val wet = hours.firstOrNull { it.time > at && it.time <= at.plusHours(12) && it.wet }
         if (wet != null) {
             val word = if (wet.snow) "Snow" else "Rain"
-            return listOf(plain("$word from "), bold(time(wet.time), BriefTarget.Weather), plain("."))
+            return iconOf(wet) + listOf(plain("$word from "), bold(time(wet.time), BriefTarget.Weather), plain("."))
         }
     }
     if (at.toLocalTime() < LocalTime.of(15, 0)) {
         val high = hours.filter { it.time.toLocalDate() == at.toLocalDate() }.maxOfOrNull { it.kelvin }
         if (high != null) {
-            val degrees = if (input.fahrenheit) high * 9 / 5 - 459.67 else high - 273.15
-            return listOf(
+            return iconOf(current) + listOf(
                 plain("A high of "),
-                bold("${Math.round(degrees)}°", BriefTarget.Weather),
+                bold(degrees(high, input.fahrenheit), BriefTarget.Weather),
                 plain(" today."),
             )
         }

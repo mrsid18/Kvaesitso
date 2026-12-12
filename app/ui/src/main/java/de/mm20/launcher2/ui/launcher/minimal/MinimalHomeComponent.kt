@@ -33,9 +33,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -61,8 +64,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -86,6 +91,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
@@ -96,6 +103,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import de.mm20.launcher2.ui.component.weather.WeatherIcon
+import de.mm20.launcher2.ui.component.weather.WeatherIconColors
+import de.mm20.launcher2.ui.launcher.widgets.weather.weatherIconById
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -295,7 +305,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     // While scrubbing, snap: crossfades would pile up faster than they finish.
                     Box(sentenceBox) {
                         Crossfade(brief, animationSpec = if (scrubbing) snap() else out(MinimalMotion.SentenceMs), label = "brief") {
-                            SentenceText(it, tone.ink, mutedState)
+                            SentenceText(it, tone, mutedState)
                         }
                     }
 
@@ -579,14 +589,50 @@ private fun HomeRow(
     }
 }
 
+/** Kvaesitso's weather icon in the colors of [tone], as large as its place in the text. */
+@Composable
+private fun BriefWeatherIcon(icon: BriefIcon, tone: MinimalTone) {
+    val colors = remember(tone) {
+        fun cloud(fade: Float) = lerp(tone.muted, tone.background, fade)
+        WeatherIconColors(
+            sun = tone.ink, moon = tone.ink,
+            cloud1 = cloud(0f), cloud2 = cloud(0.15f), cloud3 = cloud(0.3f), cloud4 = cloud(0.4f), cloud5 = cloud(0.55f),
+            rain = tone.ink, snow = tone.ink, hail = tone.ink, fog = tone.muted, wind = tone.muted,
+            lightningBolt = tone.ink, hot = tone.ink, cold = tone.ink,
+        )
+    }
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        WeatherIcon(
+            weatherIconById(icon.id),
+            // Always draws at 24 dp
+            Modifier.requiredSize(24.dp).scale(maxWidth / 24.dp),
+            night = icon.night,
+            colors = colors,
+        )
+    }
+}
+
 /** [muted] is read in the draw phase only, so the tone tween never rebuilds the text. */
 @Composable
-private fun SentenceText(brief: List<BriefPart>, linkInk: Color, muted: State<Color>) {
+private fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State<Color>) {
     val context = LocalContext.current
+    val linkInk = tone.ink
+    val icons = remember(brief, tone) {
+        brief.mapNotNull { it.icon }.distinct().associate { icon ->
+            icon.toString() to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
+                BriefWeatherIcon(icon, tone)
+            }
+        }
+    }
     val text = remember(brief, linkInk) {
         buildAnnotatedString {
             for (part in brief) {
                 val tap = part.onTap
+                if (part.icon != null) {
+                    appendInlineContent(part.icon.toString(), " ")
+                    append(Typography.nbsp) // keeps the icon on the line of the words it belongs to
+                    continue
+                }
                 if (tap == null) append(part.text) else withLink(
                     LinkAnnotation.Clickable(
                         tag = part.text,
@@ -608,6 +654,7 @@ private fun SentenceText(brief: List<BriefPart>, linkInk: Color, muted: State<Co
         ),
         color = { muted.value },
         overflow = TextOverflow.Clip,
+        inlineContent = icons,
         autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
     )
 }

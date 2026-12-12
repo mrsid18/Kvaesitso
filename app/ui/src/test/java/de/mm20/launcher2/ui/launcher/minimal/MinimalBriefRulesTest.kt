@@ -15,7 +15,7 @@ class MinimalBriefRulesTest {
         at: LocalDateTime,
         is24Hour: Boolean = false,
         block: (BriefInput) -> BriefInput = { it },
-    ) = block(BriefInput(at = at, is24Hour = is24Hour, dateText = "Friday 11 December"))
+    ) = block(BriefInput(at = at, is24Hour = is24Hour))
 
     private fun render(input: BriefInput) =
         buildBrief(input).joinToString("") { if (it.bold) "[${it.text}]" else it.text }
@@ -24,8 +24,8 @@ class MinimalBriefRulesTest {
         BriefEvent(title, start, end)
 
     @Test
-    fun fallsBackToTheDate() {
-        assertEquals("Friday 11 December.", render(input(t(10))))
+    fun emptyWithNothingToSay() {
+        assertEquals("", render(input(t(10))))
     }
 
     @Test
@@ -58,7 +58,7 @@ class MinimalBriefRulesTest {
             "Tomorrow starts at [10:00].",
             render(input(t(19)) { it.copy(events = listOf(tomorrow)) }),
         )
-        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(events = listOf(tomorrow)) }))
+        assertEquals("", render(input(t(13)) { it.copy(events = listOf(tomorrow)) }))
     }
 
     @Test
@@ -68,8 +68,8 @@ class MinimalBriefRulesTest {
             "Nothing else is on your [calendar] today.",
             render(input(t(13)) { it.copy(events = listOf(earlier), calendarGranted = true) }),
         )
-        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(events = listOf(earlier)) }))
-        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(calendarGranted = true) }))
+        assertEquals("", render(input(t(13)) { it.copy(events = listOf(earlier)) }))
+        assertEquals("", render(input(t(13)) { it.copy(calendarGranted = true) }))
     }
 
     @Test
@@ -82,9 +82,27 @@ class MinimalBriefRulesTest {
         val dry = listOf(hour(9, false, 294.15), hour(12, false, 295.0))
         assertEquals("A high of [22°] today.", render(input(t(10)) { it.copy(hours = dry) }))
         assertEquals("A high of [71°] today.", render(input(t(10)) { it.copy(hours = dry, fahrenheit = true) }))
-        assertEquals("Friday 11 December.", render(input(t(16)) { it.copy(hours = dry) }))
+        assertEquals("[22°] outside.", render(input(t(16)) { it.copy(hours = dry) }))
+        assertEquals("", render(input(t(19)) { it.copy(hours = dry) }))
         val snow = listOf(BriefHour(t(9), false, false, 270.0), BriefHour(t(14), true, true, 270.0))
         assertEquals("Snow from [2:00].", render(input(t(10)) { it.copy(hours = snow) }))
+    }
+
+    @Test
+    fun currentWeatherComesLastWithItsIcon() {
+        val clear = BriefIcon(0, night = false)
+        val rain = BriefIcon(12, night = false)
+        val hours = listOf(
+            BriefHour(t(15), false, false, 294.15, clear, "Clear sky"),
+            BriefHour(t(20), true, false, 290.0, rain, "Rain"),
+        )
+        val dry = input(t(16)) { it.copy(hours = hours.take(1), tasks = listOf(BriefTask("Book dentist", t(17)))) }
+        assertEquals("[Book dentist] is due today. [21°], clear sky.", render(dry))
+        assertEquals(listOf(clear), buildBrief(dry).mapNotNull { it.icon })
+        // The icon goes with what the sentence is about
+        val wet = input(t(16)) { it.copy(hours = hours) }
+        assertEquals("Rain from [8:00].", render(wet))
+        assertEquals(rain, buildBrief(wet).first().icon)
     }
 
     @Test
@@ -96,7 +114,7 @@ class MinimalBriefRulesTest {
         val ten = List(10) { BriefTask("T$it", t(12)) }
         assertEquals("[10 tasks] are due today.", render(input(t(10)) { it.copy(tasks = ten) }))
         assertEquals(
-            "Friday 11 December.",
+            "",
             render(input(t(10)) { it.copy(tasks = listOf(BriefTask("Later", t(10, 0, 1)))) }),
         )
     }
@@ -105,15 +123,15 @@ class MinimalBriefRulesTest {
     fun alarmWithinEightHoursOrADayFromTheEvening() {
         val alarm = t(7, 30, 1)
         assertEquals("Your alarm is set for [7:30].", render(input(t(22)) { it.copy(alarm = alarm) }))
-        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(alarm = alarm) }))
-        assertEquals("Friday 11 December.", render(input(t(22)) { it.copy(alarm = t(23, 0, 2)) }))
+        assertEquals("", render(input(t(13)) { it.copy(alarm = alarm) }))
+        assertEquals("", render(input(t(22)) { it.copy(alarm = t(23, 0, 2)) }))
     }
 
     @Test
     fun alarmByDayAndFirstWhenSoon() {
         assertEquals("Your alarm is set for [5:00].", render(input(t(13)) { it.copy(alarm = t(17)) }))
-        assertEquals("Friday 11 December.", render(input(t(8)) { it.copy(alarm = t(17)) }))
-        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(alarm = t(12, 59)) }))
+        assertEquals("", render(input(t(8)) { it.copy(alarm = t(17)) }))
+        assertEquals("", render(input(t(13)) { it.copy(alarm = t(12, 59)) }))
         val lunch = listOf(event("Lunch", t(13, 30)))
         assertEquals(
             "Your alarm is set for [1:00]. [Lunch] is at 1:30.",
