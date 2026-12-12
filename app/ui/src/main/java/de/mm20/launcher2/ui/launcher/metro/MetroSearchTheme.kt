@@ -9,6 +9,8 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -25,6 +27,7 @@ private val metroSearchShapes = Shapes(
     large = RoundedCornerShape(28.dp),
     extraLarge = RoundedCornerShape(28.dp),
 )
+private val LocalMetroSearchFill = compositionLocalOf<State<Color>?> { null }
 
 @Composable
 internal fun MetroSearchTheme(
@@ -33,13 +36,13 @@ internal fun MetroSearchTheme(
     featured: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val ground = metroAnimatedColor(sky.ground).value
-    val background = metroAnimatedColor(sky.tileColor(row))
-    val surface = background.value
+    val ground = metroColor(sky.ground)
+    val rgb = sky.tileColor(row)
+    val background = metroAnimatedColor(rgb)
+    val surface = metroColor(rgb)
     val ink = metroInk(background)
-    val accentState = metroAnimatedColor(sky.tileColor(4))
-    val accent = accentState.value
-    val accentInk = metroInk(accentState)
+    val accent = metroColor(sky.tileColor(4))
+    val accentInk = metroColor(tileInk(sky.tileColor(4)))
     val type = MaterialTheme.typography
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -71,6 +74,7 @@ internal fun MetroSearchTheme(
         ),
     ) {
         CompositionLocalProvider(
+            LocalMetroSearchFill provides background,
             LocalContentColor provides ink,
             LocalTransparencyScheme provides TransparencyScheme(1f, 1f, 1f),
             content = content,
@@ -87,7 +91,13 @@ internal fun MetroSearchTile(
 ) {
     val top = if (outerTop) 28.dp else 6.dp
     val bottom = if (outerBottom) 28.dp else 6.dp
-    val surface = MaterialTheme.colorScheme.surface
     Box(modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom))
-        .drawBehind { drawRect(surface) }) { content() }
+        .metroSearchFill()) { content() }
+}
+
+@Composable
+internal fun Modifier.metroSearchFill(): Modifier {
+    val fill = LocalMetroSearchFill.current
+    val surface = MaterialTheme.colorScheme.surface
+    return drawBehind { drawRect(fill?.value ?: surface) }
 }

@@ -5,15 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -24,15 +23,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -49,6 +51,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,6 +72,8 @@ import de.mm20.launcher2.icons.TintedIconLayer
 import de.mm20.launcher2.icons.TransparentLayer
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.ShapedLauncherIcon
+import de.mm20.launcher2.ui.launcher.transitions.EnterHomeTransitionParams
+import de.mm20.launcher2.ui.launcher.transitions.HandleEnterHomeTransition
 import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -80,8 +85,6 @@ internal val MetroGap = 4.dp
 internal val MetroControl = Color(0x1FFFFFFF)
 internal val MetroDisabled = Color(0x12FFFFFF)
 internal val MetroMuted = Color(0xFF8496AB)
-
-internal fun <T> metroLayoutTween() = tween<T>(260, easing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f))
 
 @Composable
 internal fun metroSky(visible: Boolean = true): MetroSky {
@@ -113,7 +116,7 @@ internal fun metroSky(visible: Boolean = true): MetroSky {
 internal fun metroColor(rgb: Int) = Color(rgb or 0xFF000000.toInt())
 
 @Composable
-internal fun metroAnimatedColor(rgb: Int) = animateColorAsState(metroColor(rgb), tween(400), label = "Metro sky")
+internal fun metroAnimatedColor(rgb: Int) = animateColorAsState(metroColor(rgb), MetroMotion.sky(), label = "Metro sky")
 
 @Composable
 internal fun metroInk(background: State<Color>): Color {
@@ -150,12 +153,24 @@ internal fun MetroText(
 }
 
 @Composable
-internal fun Modifier.metroPressScale(interaction: MutableInteractionSource): Modifier {
+internal fun Modifier.metroPressScale(interaction: MutableInteractionSource, tilt: Boolean = false): Modifier {
     val pressed by interaction.collectIsPressedAsState()
-    val scale = animateFloatAsState(if (pressed) 0.975f else 1f, tween(100), label = "Metro press")
+    val amount = animateFloatAsState(if (pressed) 1f else 0f, MetroMotion.press(), label = "Metro press")
+    val touch = if (tilt) remember { mutableStateOf(Offset.Unspecified) } else null
+    if (tilt) LaunchedEffect(interaction) {
+        interaction.interactions.collect { if (it is PressInteraction.Press) touch?.value = it.pressPosition }
+    }
+    val motion = metroAnimationScale()
     return graphicsLayer {
-        scaleX = scale.value
-        scaleY = scale.value
+        val press = if (metroMotionEnabled(motion())) amount.value else 0f
+        scaleX = 1f + (MetroMotion.PressScale - 1f) * press
+        scaleY = scaleX
+        val point = touch?.value ?: Offset.Unspecified
+        if (point != Offset.Unspecified) {
+            rotationX = -metroTilt(point.y, size.height) * MetroMotion.TiltDegrees * press
+            rotationY = metroTilt(point.x, size.width) * MetroMotion.TiltDegrees * press
+            cameraDistance = maxOf(size.width, size.height, 1f) * 4f
+        }
     }
 }
 
@@ -168,23 +183,55 @@ internal fun Modifier.metroPress(
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
     clickLabel: String? = null,
+    tilt: Boolean = false,
     onClick: () -> Unit,
 ): Modifier {
+    if (!LocalMetroPanelInteractive.current) return this
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    return metroPressScale(interaction)
+    return semantics {
+        contentDescription = label
+        if (!enabled) disabled()
+    }.then(when {
+        !enabled -> Modifier
+        onHold == null -> Modifier.clickable(interaction, indication = null, onClickLabel = clickLabel,
+            role = Role.Button, onClick = onClick)
+        else -> Modifier.combinedClickable(interaction, indication = null, role = Role.Button,
+            onClickLabel = clickLabel, onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
+        }).metroPressScale(interaction, tilt)
         .then(if (focused) Modifier.border(2.dp, ink, shape) else Modifier)
-        .semantics { contentDescription = label }
-        .then(if (onHold == null) {
-            Modifier.clickable(interaction, indication = null, enabled = enabled, onClickLabel = clickLabel,
-                role = Role.Button, onClick = onClick)
-        } else {
-            Modifier.combinedClickable(interaction, indication = null, enabled = enabled, role = Role.Button,
-                onClickLabel = clickLabel, onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
-        })
 }
 
-private class LaunchSource(var coordinates: LayoutCoordinates? = null)
+internal class MetroLaunchBounds {
+    var coordinates: LayoutCoordinates? = null
+
+    fun window(): IntRect? = coordinates?.takeIf { it.isAttached }?.let(::visibleBounds)
+
+    fun screen(): IntRect? {
+        val source = coordinates?.takeIf { it.isAttached } ?: return null
+        val bounds = visibleBounds(source) ?: return null
+        val shift = source.localToScreen(Offset.Zero) - source.localToWindow(Offset.Zero)
+        return if (shift == Offset.Unspecified) null else bounds.translate(shift.x.toInt(), shift.y.toInt())
+    }
+
+    private fun visibleBounds(source: LayoutCoordinates) = source.boundsInWindow().roundToIntRect()
+        .takeIf { it.width > 0 && it.height > 0 }
+}
+
+@Composable
+internal fun Modifier.metroReturnTarget(app: MetroApp?, visible: Boolean, source: MetroLaunchBounds): Modifier {
+    if (app != null && visible) {
+        val motion = metroAnimationScale()
+        HandleEnterHomeTransition(remember(app, source, motion) {
+            { contract ->
+                if (contract.componentName != app.app.componentName || contract.user != app.app.user ||
+                    !metroMotionEnabled(motion())) null
+                else source.screen()?.let { EnterHomeTransitionParams(it) }
+            }
+        })
+    }
+    return onGloballyPositioned { source.coordinates = it }
+}
 
 @Composable
 internal fun Modifier.metroLaunchSource(
@@ -195,13 +242,15 @@ internal fun Modifier.metroLaunchSource(
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
     clickLabel: String? = null,
+    tilt: Boolean = false,
+    bounds: MetroLaunchBounds? = null,
     onClick: (IntRect?) -> Unit,
 ): Modifier {
-    val source = remember { LaunchSource() }
-    return onGloballyPositioned { source.coordinates = it }
-        .metroPress(label, shape, ink, enabled, holdLabel, onHold, clickLabel) {
-            val bounds = source.coordinates?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect()
-            onClick(bounds?.takeIf { it.width > 0 && it.height > 0 })
+    val source = bounds ?: remember { MetroLaunchBounds() }
+    val motion = metroAnimationScale()
+    return then(if (bounds == null) Modifier.onGloballyPositioned { source.coordinates = it } else Modifier)
+        .metroPress(label, shape, ink, enabled, holdLabel, onHold, clickLabel, tilt) {
+            onClick(source.window()?.takeIf { metroMotionEnabled(motion()) })
         }
 }
 

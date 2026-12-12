@@ -78,7 +78,7 @@ internal fun MetroAppList(
             val rowShape = RoundedCornerShape(if (picker) 6.dp else 14.dp)
             var actions by remember { mutableStateOf(false) }
             val more = stringResource(R.string.metro_app_actions)
-            Box(Modifier.animateItem(fadeInSpec = null, placementSpec = metroLayoutTween(), fadeOutSpec = null)) {
+            Box(Modifier.animateItem(fadeInSpec = null, placementSpec = MetroMotion.layout(), fadeOutSpec = null)) {
                 val press = if (picker) {
                     Modifier.metroPress(app.name, rowShape, ink) { onTap(app, null) }
                         .semantics { selected = checked }

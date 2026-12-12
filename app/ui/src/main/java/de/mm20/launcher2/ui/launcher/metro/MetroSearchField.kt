@@ -46,6 +46,7 @@ internal fun MetroSearchField(
     focusRequester: FocusRequester,
     launchOnEnter: Boolean,
     compact: Boolean,
+    enabled: Boolean,
     onQueryChange: (String) -> Unit,
     onEnter: (String) -> Unit,
 ) {
@@ -72,6 +73,7 @@ internal fun MetroSearchField(
 
     BasicTextField(
         value = value,
+        enabled = enabled,
         onValueChange = {
             edit = it
             onQueryChange(it.text)

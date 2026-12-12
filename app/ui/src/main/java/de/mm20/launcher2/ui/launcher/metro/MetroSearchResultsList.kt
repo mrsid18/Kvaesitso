@@ -123,8 +123,7 @@ internal fun MetroSearchResultsList(
                     MetroSearchTheme(sky, colorRow) {
                         MetroResultTile(
                             item, expandedKey == rowKey, { expandedKey = if (it) rowKey else null },
-                            modifier = Modifier.animateItem(fadeInSpec = null, placementSpec = metroLayoutTween(), fadeOutSpec = null)
-                                .padding(bottom = if (index == 0) 8.dp else MetroGap),
+                            modifier = Modifier.padding(bottom = if (index == 0) 8.dp else MetroGap),
                             outerTop = index == items.lastIndex,
                             outerBottom = index == 0,
                         )

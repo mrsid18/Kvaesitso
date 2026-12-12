@@ -1,8 +1,6 @@
 package de.mm20.launcher2.ui.launcher.metro
 
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -34,12 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -86,7 +84,9 @@ internal class MetroFinderComponent : ScaffoldComponent() {
             isAtTop.value = if (reverse) atEnd else atStart
             isAtBottom.value = if (reverse) atStart else atEnd
         }
-        LaunchedEffect(query) { listState.requestScrollToItem(0) }
+        LaunchedEffect(query) {
+            if (listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset != 0) listState.requestScrollToItem(0)
+        }
 
         val title = when {
             data == null -> stringResource(R.string.metro_loading_apps)
@@ -95,9 +95,10 @@ internal class MetroFinderComponent : ScaffoldComponent() {
             matches.isEmpty() -> stringResource(R.string.metro_no_matches)
             else -> pluralStringResource(R.plurals.metro_app_count, matches.size, matches.size)
         }
-        val canUseFinder = state.isSettledOnSecondaryPage && !state.isLocked
+        val canUseFinder = state.currentComponent === this && state.isSettledOnSecondaryPage && !state.isLocked
         BoxWithConstraints(
-            modifier.drawBehind { drawRect(ground.value) }.padding(insets)
+            modifier.semantics { if (!canUseFinder) hideFromAccessibility() }
+                .drawBehind { drawRect(ground.value) }.padding(insets)
                 .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 12.dp),
         ) {
             val keyHeight = ((maxHeight - 130.dp) / 4).coerceIn(44.dp, 54.dp)
@@ -188,14 +189,13 @@ internal fun FinderKeys(
                         val rgb = sky.tileColor(4 + row)
                         val keyColor = metroAnimatedColor(rgb)
                         val keyInk = metroInk(keyColor)
-                        val lit = animateFloatAsState(if (enabled && letter != null) 1f else 0f, tween(200), label = "Metro key")
                         FinderKey(
                             label, description,
                             modifier = Modifier.weight(1f), height = keyHeight,
                             shape = tileCorners(TileSlot(column, row, 1, 1), rows = 4, columns = 7, radius = 24).shape(),
                             enabled = enabled,
                             color = if (letter == null) MetroControl else MetroDisabled,
-                            tileColor = if (letter != null) ({ lerp(MetroDisabled, keyColor.value, lit.value) }) else null,
+                            tileColor = if (enabled && letter != null) ({ keyColor.value }) else null,
                             ink = if (!enabled) MetroMuted else if (letter == null) Color.White else keyInk,
                             fontSize = if (letter == null) 15 else 20,
                         ) {

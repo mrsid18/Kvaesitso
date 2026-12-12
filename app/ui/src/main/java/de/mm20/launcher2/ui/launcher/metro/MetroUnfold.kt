@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -76,7 +75,7 @@ internal fun MetroUnfold(
     mode: MetroUnfoldMode,
     content: MetroTileContent,
     ink: Color,
-    background: State<Color>,
+    background: Color,
     context: Context,
     onClose: () -> Unit,
     onOpen: (IntRect?) -> Unit,
@@ -85,10 +84,10 @@ internal fun MetroUnfold(
     onPermission: (PermissionGroup) -> Unit,
 ) {
     val app = tile.app
-    val shape = RoundedCornerShape(28.dp)
     val close = stringResource(R.string.metro_fold_back)
     var failure by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().clip(shape).metroPanelHitArea()
+    val interactive = LocalMetroPanelInteractive.current
+    Column(Modifier.fillMaxSize().then(if (interactive) Modifier.metroPanelHitArea() else Modifier)
         .semantics { paneTitle = name }.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 18.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             MetroText(name, 26, ink, Modifier.weight(1f).semantics { heading() }, weight = FontWeight.SemiBold)
@@ -98,7 +97,7 @@ internal fun MetroUnfold(
             when (mode) {
                 MetroUnfoldMode.Hold -> {
                     val shortcuts = metroShortcuts(app)
-                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), enabled = interactive)) {
                         if (shortcuts?.isEmpty() == true && app != null) {
                             MetroActionRow(stringResource(R.string.metro_app_info), null, ink) {
                                 // The profile can lock or disappear while the menu is open.
@@ -133,11 +132,11 @@ internal fun MetroUnfold(
                         }
                     }
                 }
-                MetroUnfoldMode.Inbox -> MetroInboxPanel(content.details as? MetroDetails.Inbox, ink, background.value, context, onClose)
+                MetroUnfoldMode.Inbox -> MetroInboxPanel(content.details as? MetroDetails.Inbox, ink, background, context, onClose)
                 MetroUnfoldMode.Agenda -> {
                     val agenda = content.details as? MetroDetails.Agenda
                     if (agenda == null) MetroEmptyDetails(ink) else
-                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), enabled = interactive)) {
                             agenda.rows.forEach { row ->
                                 key(row.entry.key) {
                                     MetroActionRow(row.title, row.supporting, ink) {
@@ -162,13 +161,13 @@ internal fun MetroUnfold(
             Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(MetroGap)) {
             if (mode == MetroUnfoldMode.Hold) {
-                MetroActionButton(stringResource(R.string.metro_move_or_resize), ink, background.value, Modifier.weight(1f), onClick = onMove)
+                MetroActionButton(stringResource(R.string.metro_move_or_resize), ink, background, Modifier.weight(1f), onClick = onMove)
             }
             val label = stringResource(R.string.metro_open)
             val button = RoundedCornerShape(6.dp)
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).metroLaunchSource(label, button, background.value, onClick = onOpen)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).metroLaunchSource(label, button, background, onClick = onOpen)
                 .clip(button).background(ink).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                MetroText(label, 17, background.value, weight = FontWeight.SemiBold)
+                MetroText(label, 17, background, weight = FontWeight.SemiBold)
             }
         }
     }

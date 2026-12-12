@@ -34,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -41,6 +42,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.mm20.launcher2.search.Application
@@ -104,7 +107,7 @@ internal class MetroSearchComponent(
         val scope = rememberCoroutineScope()
         val launcher = listItemViewModel<SearchableItemVM>(key = "metro-launch")
         val list = rememberLazyListState()
-        val isOpen = isActive && state.isSettledOnSecondaryPage
+        val isOpen = isActive && state.currentComponent === this && state.isSettledOnSecondaryPage
         val sky = metroSky(isOpen)
         val ground = metroAnimatedColor(sky.ground)
 
@@ -130,7 +133,8 @@ internal class MetroSearchComponent(
         }
 
         Box(
-            modifier.drawBehind { drawRect(ground.value) }.padding(insets).consumeWindowInsets(insets),
+            modifier.semantics { if (!isOpen) hideFromAccessibility() }
+                .drawBehind { drawRect(ground.value) }.padding(insets).consumeWindowInsets(insets),
             contentAlignment = Alignment.TopCenter,
         ) {
             BoxWithConstraints(Modifier.widthIn(max = 916.dp).fillMaxWidth().padding(horizontal = 10.dp)) {
@@ -143,7 +147,7 @@ internal class MetroSearchComponent(
                                 SearchFilters(
                                     filters, vm::setFilters,
                                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-                                        .background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.medium)
+                                        .clip(MaterialTheme.shapes.medium).metroSearchFill()
                                         .padding(12.dp),
                                 )
                             }
@@ -163,6 +167,7 @@ internal class MetroSearchComponent(
                             focusRequester = focus,
                             launchOnEnter = launchOnEnter,
                             compact = compact,
+                            enabled = isOpen,
                             onQueryChange = { vm.search(it) },
                             onEnter = { input ->
                                 if (isOpen && !vm.showFilters.value) {

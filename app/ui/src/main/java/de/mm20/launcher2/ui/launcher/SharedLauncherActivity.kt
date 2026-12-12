@@ -207,7 +207,12 @@ abstract class SharedLauncherActivity(
                         }
 
                         val animMotionSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-                        LaunchedEffect(null) {
+                        LaunchedEffect(metroOnHomeScreen) {
+                            if (metroOnHomeScreen == true) {
+                                enterTransitionProgress.value = 100f
+                                enterTransition = null
+                                return@LaunchedEffect
+                            }
                             enterHomeTransitionManager
                                 .currentTransition
                                 .flowWithLifecycle(lifecycle, Lifecycle.State.RESUMED)
@@ -434,13 +439,13 @@ abstract class SharedLauncherActivity(
                                 config = config,
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .graphicsLayer {
+                                    .then(if (metroOnHomeScreen == true) Modifier else Modifier.graphicsLayer {
                                         scaleX =
                                             0.5f + enterTransitionProgress.value * 0.005f
                                         scaleY =
                                             0.5f + enterTransitionProgress.value * 0.005f
                                         alpha = enterTransitionProgress.value * 0.01f
-                                    }
+                                    })
                             )
 
                             SnackbarHost(
@@ -449,7 +454,7 @@ abstract class SharedLauncherActivity(
                                     .navigationBarsPadding()
                                     .imePadding()
                             )
-                            enterTransition?.let {
+                            enterTransition?.takeUnless { metroOnHomeScreen == true }?.let {
                                 if (it.startBounds == null || it.targetBounds == null) return@let
                                 val dX = it.startBounds.center.x - it.targetBounds.center.x
                                 val dY = it.startBounds.center.y - it.targetBounds.center.y

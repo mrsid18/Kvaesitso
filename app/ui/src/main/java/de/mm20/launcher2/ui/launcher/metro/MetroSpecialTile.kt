@@ -8,6 +8,7 @@ import android.provider.AlarmClock
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,8 +42,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityOptionsCompat
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.preferences.MetroTileConfig
@@ -216,23 +219,27 @@ internal fun MetroNumber(
         autoSize = TextAutoSize.StepBased(12.sp, (size / scale).coerceAtLeast(12f).sp, 1.sp))
 }
 
-internal fun openMetroSpecial(context: Context, config: MetroTileConfig, live: MetroLive) {
+internal fun openMetroSpecial(context: Context, config: MetroTileConfig, live: MetroLive, bounds: IntRect?) {
+    val decor = (context as? AppCompatActivity)?.window?.decorView
+    val options = if (decor == null || bounds == null) null else ActivityOptionsCompat.makeClipRevealAnimation(
+        decor, bounds.left, bounds.top, bounds.width, bounds.height,
+    ).toBundle()
     when (config.kind) {
         MetroTileKind.Weather -> context.tryStartActivity(Intent(context, SettingsActivity::class.java).apply {
             putExtra(SettingsActivity.EXTRA_ROUTE, SettingsActivity.ROUTE_WEATHER_INTEGRATION)
-        })
+        }, options)
         MetroTileKind.NextAlarm -> try {
             val intent = live.alarm?.show
             if (intent != null) intent.sendWithBackgroundPermission(context)
-            else context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
+            else context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS), options)
         } catch (_: PendingIntent.CanceledException) {
-            context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS))
+            context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS), options)
         }
         MetroTileKind.Person -> live.people[config.key]?.let {
-            context.tryStartActivity(Intent(Intent.ACTION_VIEW, it.uri))
+            context.tryStartActivity(Intent(Intent.ACTION_VIEW, it.uri), options)
         } ?: Toast.makeText(context, R.string.metro_contact_unavailable, Toast.LENGTH_SHORT).show()
-        MetroTileKind.Battery -> context.tryStartActivity(Intent(Intent.ACTION_POWER_USAGE_SUMMARY))
-        MetroTileKind.Storage -> context.tryStartActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+        MetroTileKind.Battery -> context.tryStartActivity(Intent(Intent.ACTION_POWER_USAGE_SUMMARY), options)
+        MetroTileKind.Storage -> context.tryStartActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS), options)
         else -> Unit
     }
 }

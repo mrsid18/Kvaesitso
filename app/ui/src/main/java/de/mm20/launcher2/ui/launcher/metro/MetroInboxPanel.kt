@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -56,13 +57,21 @@ internal fun MetroInboxPanel(inbox: MetroDetails.Inbox?, ink: Color, background:
     var draft by remember { mutableStateOf(MetroReplyDraft()) }
     var issue by remember { mutableStateOf<Int?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val interactive = LocalMetroPanelInteractive.current
     val scope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     val reply = target
     val newest = inbox?.rows?.firstOrNull()
     val action = newest?.takeUnless { it.preview.redacted }?.notification?.replyAction
 
-    Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
+    LaunchedEffect(interactive) {
+        if (!interactive && reply != null) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+    }
+    Column(Modifier.fillMaxWidth().verticalScroll(scroll, enabled = interactive)) {
         if (reply == null || draft.status == MetroReplyDraft.Status.Sent) {
             val rows = inbox?.rows.orEmpty()
             val hidden = rows.count { it.preview.redacted }
@@ -113,11 +122,11 @@ internal fun MetroInboxPanel(inbox: MetroDetails.Inbox?, ink: Color, background:
                 val label = stringResource(R.string.metro_reply_text)
                 OutlinedTextField(draft.text, { draft = draft.change(it) },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
-                    enabled = editing, minLines = 1, maxLines = 3,
+                    enabled = editing && interactive, minLines = 1, maxLines = 3,
                     label = { MetroText(label, 15, ink) }, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     colors = OutlinedTextFieldDefaults.colors(focusedTextColor = ink, unfocusedTextColor = ink,
                         disabledTextColor = ink, focusedBorderColor = ink, unfocusedBorderColor = ink.copy(alpha = 0.7f), cursorColor = ink))
-                LaunchedEffect(Unit) { focus.requestFocus() }
+                LaunchedEffect(interactive) { if (interactive) focus.requestFocus() }
             }
             replyAction.choices.forEach { choice ->
                 val chosen = draft.fromChoice && draft.text == choice
@@ -168,7 +177,8 @@ private fun MetroDismissibleRow(title: String, text: String?, ink: Color, backgr
     val state = rememberSwipeToDismissBoxState()
     val label = stringResource(R.string.metro_dismiss_notification)
     val scope = rememberCoroutineScope()
-    SwipeToDismissBox(state, modifier = Modifier.clip(RoundedCornerShape(6.dp)), backgroundContent = {
+    SwipeToDismissBox(state, gesturesEnabled = LocalMetroPanelInteractive.current,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)), backgroundContent = {
         Box(Modifier.fillMaxSize().background(ink.copy(alpha = 0.14f)).padding(horizontal = 12.dp)) {
             Icon(painterResource(R.drawable.close_24px), null, Modifier.align(Alignment.CenterStart), tint = ink)
             Icon(painterResource(R.drawable.close_24px), null, Modifier.align(Alignment.CenterEnd), tint = ink)

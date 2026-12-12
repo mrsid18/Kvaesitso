@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,11 +34,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
@@ -54,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LookaheadScope
@@ -100,6 +102,9 @@ import kotlinx.coroutines.withContext
 import org.koin.compose.currentKoinScope
 
 internal class MetroHomeComponent : ScaffoldComponent() {
+    private companion object {
+        var sheetAppeared = false
+    }
     override val drawBackground = false
     override val hasDarkSurface = true
     override val showSearchBar = false
@@ -112,7 +117,8 @@ internal class MetroHomeComponent : ScaffoldComponent() {
         val home by apps.home.collectAsStateWithLifecycle(null, minActiveState = Lifecycle.State.RESUMED)
         val owner = LocalLifecycleOwner.current
         val visible = !state.isSettledOnSecondaryPage
-        val canInteract = state.currentComponent == null && !state.isLocked
+        val canInteract = visible && !state.isLocked && !state.isDragged &&
+            (state.currentComponent == null || state.isMetroPage(state.currentComponent))
         val homeState = home
         LaunchedEffect(homeState, owner, visible) {
             if (visible && homeState != null && homeState.tiles == null) {
@@ -143,7 +149,7 @@ internal class MetroHomeComponent : ScaffoldComponent() {
         }
 
         fun openTile(id: String, mode: MetroUnfoldMode) {
-            if (!visible || state.currentComponent != null || state.isLocked || state.isDragged) return
+            if (!canInteract) return
             scope.launch(start = CoroutineStart.UNDISPATCHED) { state.lock() }
             unfolded = MetroUnfolded(id, mode)
         }
@@ -310,7 +316,8 @@ internal class MetroHomeComponent : ScaffoldComponent() {
                                     stringResource(if (homeState?.tiles == null) R.string.metro_loading_apps else R.string.metro_no_apps),
                                     18, modifier = Modifier.align(Alignment.Center),
                                 )
-                            } else {
+                            }
+                            if (rows > 0 || edit?.departing?.isNotEmpty() == true) {
                                 val density = LocalDensity.current
                                 val grid = remember(constraints.maxWidth, rowHeight, density) {
                                     with(density) { MetroGrid(constraints.maxWidth, rowHeight.toPx(), MetroGap.toPx()) }
@@ -331,7 +338,7 @@ internal class MetroHomeComponent : ScaffoldComponent() {
                                             bottom > scroll.value + viewportHeight -> bottom - viewportHeight
                                             else -> scroll.value
                                         }
-                                        if (desired != scroll.value) scroll.animateScrollTo(desired, metroLayoutTween())
+                                        if (desired != scroll.value) scroll.animateScrollTo(desired, MetroMotion.layout())
                                     }
                                 }
                                 Box(Modifier.fillMaxSize().metroDragTiles(edit, saved, targets, scroll, constraints.maxHeight.toFloat()) { ids ->
@@ -341,19 +348,19 @@ internal class MetroHomeComponent : ScaffoldComponent() {
                                     val reveal = edit?.reveal
                                     val revealId = if (reveal.isNullOrEmpty()) null else tiles.indices
                                         .filter { tiles[it].config.id in reveal }.maxByOrNull { slots[it].bottom }?.let { tiles[it].config.id }
+                                    val firstAppearance = !sheetAppeared && visible && rows > 0
+                                    if (firstAppearance) SideEffect { sheetAppeared = true }
                                     MetroSheet(
-                                        tiles, slots, grid, rows, rowHeight, sky, live, canInteract, edit, revealId,
+                                        tiles, slots, grid, rows, rowHeight, sky, live, canInteract, visible, edit, revealId, firstAppearance,
                                         providers, notifications, byApp, music, activeUnfold, runningPanel, context,
                                         Modifier.fillMaxWidth().verticalScroll(scroll, enabled = !state.isDragged && edit?.drag == null),
                                         onReveal = { edit?.reveal = emptySet() },
-                                        onEdit = { tile, name, action ->
-                                            if (edit != null) applyMetroEdit(edit, apps, tiles, tile, name, action)
-                                        },
+                                        onEdit = { tile, name, action -> edit != null && applyMetroEdit(edit, apps, tiles, tile, name, action) },
                                         onLaunch = { tile, bounds ->
                                             val app = tile.app
                                             if (unfolded != null) closeOverlay()
                                             if (app != null) launcher.launch(context, app.app, bounds)
-                                            else openMetroSpecial(context, tile.config, live)
+                                            else openMetroSpecial(context, tile.config, live, bounds)
                                         },
                                         onOpen = ::openTile,
                                         onClose = { closeOverlay() },
@@ -376,6 +383,7 @@ internal class MetroHomeComponent : ScaffoldComponent() {
                                 onPrimary = {
                                     if (undo != null) {
                                         apps.editTiles(undo.first::restore)
+                                        edit.departing -= undo.first.tile.id
                                         edit.selected = undo.first.tile.id
                                         edit.undo = null
                                         edit.reveal = setOf(undo.first.tile.id)
@@ -429,12 +437,12 @@ private fun Modifier.metroOutsideTap(onClose: () -> Unit) =
 
 private fun applyMetroEdit(
     editor: MetroEditor, apps: MetroApps, visibleTiles: List<SheetTile>, tile: SheetTile, name: String, action: MetroEditAction,
-) {
-    if (editor.drag != null) return
+): Boolean {
+    if (editor.drag != null) return false
     val id = tile.config.id
     val before = apps.tiles.value.orEmpty()
     val storedIndex = before.indexOfFirst { it.id == id }
-    val stored = before.getOrNull(storedIndex) ?: return
+    val stored = before.getOrNull(storedIndex) ?: return false
     val index = visibleTiles.indexOf(tile)
     val target = when (action) {
         MetroEditAction.Earlier -> visibleTiles.getOrNull(index - 1)?.config?.id
@@ -446,9 +454,10 @@ private fun applyMetroEdit(
         MetroEditAction.Resize -> apps.editTiles { it.resizeTile(id, stored.size.nextSize()) }
         MetroEditAction.Unpin -> apps.editTiles { it.unpinTile(id) }
     }
-    if (before == after) return
+    if (before == after) return false
     editor.undo = if (action == MetroEditAction.Unpin) UnpinnedTile(stored, storedIndex) to name else null
     editor.selected = if (action == MetroEditAction.Unpin) null else id
+    return true
 }
 
 @Composable
@@ -461,8 +470,10 @@ private fun MetroSheet(
     sky: MetroSky,
     live: MetroLive,
     enabled: Boolean,
+    visible: Boolean,
     editor: MetroEditor?,
     revealId: String?,
+    firstAppearance: Boolean,
     providers: MetroProviders,
     notifications: MetroNotificationState,
     byApp: Map<Pair<String, UserHandle?>, List<Notification>>,
@@ -472,7 +483,7 @@ private fun MetroSheet(
     context: Context,
     modifier: Modifier,
     onReveal: () -> Unit,
-    onEdit: (SheetTile, String, MetroEditAction) -> Unit,
+    onEdit: (SheetTile, String, MetroEditAction) -> Boolean,
     onLaunch: (SheetTile, IntRect?) -> Unit,
     onOpen: (String, MetroUnfoldMode) -> Unit,
     onClose: () -> Unit,
@@ -482,27 +493,70 @@ private fun MetroSheet(
     scroll: () -> Int,
 ) {
     val drag = editor?.drag
+    val ids = remember(tiles) { tiles.map { it.config.id } }
+    val ghosts = editor?.departing.orEmpty().filterKeys { it !in ids }.values.toList()
+    val drawTiles = tiles + ghosts.map { it.tile }
+    val drawSlots = slots + ghosts.map { it.slot }
     val openIndex = if (unfolded == null) -1 else tiles.indexOfFirst { it.config.id == unfolded.id }
-    val sheetRows = if (openIndex < 0) rows else metroSheetRows(rows)
+    val (reservePanelSpace) = rememberMetroReveal(unfolded?.id, MetroMotion.unfoldTimeline)
+    val sheetRows = maxOf(if (reservePanelSpace == null) rows else metroSheetRows(rows), ghosts.maxOfOrNull { it.slot.bottom } ?: 0)
     val openSlot = slots.getOrNull(openIndex)?.let { metroUnfoldedSlot(it, sheetRows) }
     val modal = openSlot != null || runningPanel
     LookaheadScope {
         Layout(
             modifier = modifier,
             content = {
-                tiles.forEachIndexed { index, tile ->
+                drawTiles.forEachIndexed { index, tile ->
                     key(tile.config.id) {
-                        val slot = slots[index]
+                        val slot = drawSlots[index]
+                        val retiring = index >= tiles.size
+                        val id = tile.config.id
                         val mode = unfolded?.mode?.takeIf { index == openIndex }
+                        val (panel, unfolding) = rememberMetroReveal(mode, MetroMotion.unfoldTimeline)
                         val covered = mode == null && openSlot?.fullyCovers(slot) == true
-                        val lifted = drag?.takeIf { it.id == tile.config.id }
-                        val selected = editor?.selected == tile.config.id
-                        val liftScale = animateFloatAsState(if (lifted != null) 1.04f else if (editor != null && !selected) 0.95f else 1f,
-                            tween(150), label = "Metro edit scale")
-                        val fade = animateFloatAsState(if (covered) 0f else 1f, tween(200), label = "Metro covered tile")
-                        val unfolding = animateFloatAsState(if (mode != null) 1f else 0f, metroLayoutTween(), label = "Metro unfold")
-                        val raised by remember(unfolding) { derivedStateOf { unfolding.value > 0f } }
+                        val lifted = drag?.takeIf { it.id == id }
+                        val drop = editor?.drop?.takeIf { it.id == id }
+                        val selected = editor?.selected == id
+                        val liftScale = animateFloatAsState(when {
+                            lifted != null -> MetroMotion.LiftScale
+                            editor != null && !selected && !retiring -> MetroMotion.EditScale
+                            else -> 1f
+                        }, MetroMotion.finger(.001f), label = "Metro edit scale")
+                        val fade = animateFloatAsState(if (covered) 0f else 1f, MetroMotion.layout(), label = "Metro covered tile")
                         val bounds = grid.bounds(slot)
+                        LaunchedEffect(drop, bounds) {
+                            if (drop != null) {
+                                drop.offset.animateTo(Offset(bounds.left, bounds.top), MetroMotion.finger(Offset(1f, 1f)), drop.velocity)
+                                if (editor.drop === drop) editor.drop = null
+                            }
+                        }
+                        val revealOrder = editor?.reveal.orEmpty()
+                        val motion = metroAnimationScale()
+                        val entrySpec = remember {
+                            if (firstAppearance && metroMotionEnabled(motion())) MetroMotion.entry(slot.row, rows) else null
+                        }
+                        var entryTarget by remember { mutableStateOf(if (entrySpec == null) 1f else 0f) }
+                        val entry = animateFloatAsState(entryTarget, entrySpec ?: MetroMotion.layout(), label = "Metro first sheet")
+                        val addSpec = remember {
+                            revealOrder.indexOf(id).takeIf { it >= 0 }?.let { MetroMotion.add(it, revealOrder.size) }
+                        }
+                        var arriving by remember { mutableStateOf(addSpec != null && metroMotionEnabled(motion())) }
+                        var presenceTarget by remember { mutableStateOf(if (arriving) 0f else 1f) }
+                        val presence = animateFloatAsState(presenceTarget,
+                            if (arriving && addSpec != null) addSpec else MetroMotion.reversible,
+                            label = "Metro tile presence",
+                        ) { if (it == 1f) arriving = false }
+                        LaunchedEffect(retiring) {
+                            if (retiring && editor != null) {
+                                snapshotFlow { presence.value }.first { it == 0f }
+                                editor.departing -= id
+                            }
+                        }
+                        SideEffect {
+                            entryTarget = 1f
+                            presenceTarget = if (retiring) 0f else 1f
+                            if (retiring) arriving = false
+                        }
                         val requester = remember { BringIntoViewRequester() }
                         var placed by remember { mutableStateOf(false) }
                         val reveal = revealId == tile.config.id
@@ -512,40 +566,50 @@ private fun MetroSheet(
                                 onReveal()
                             }
                         }
-                        val positioned = if (lifted == null) {
-                            Modifier.animateBounds(this@LookaheadScope, boundsTransform = { _, _ -> metroLayoutTween() })
+                        val positioned = if (lifted == null && drop == null && !retiring) {
+                            Modifier.animateBounds(this@LookaheadScope, boundsTransform = { _, _ -> MetroMotion.layout() })
                         } else Modifier
                         val app = tile.app?.app
                         val content = metroTileContent(tile, live, providers, notifications,
                             if (app == null) emptyList() else byApp[app.componentName.packageName to app.user].orEmpty(), music)
                         MetroTile(
-                            tile, tileCorners(slot, rows), sky.tileColor(slot.row), if (tile.app == null) live else null,
-                            content, mode, enabled && !modal,
+                            tile, tileCorners(slot, ghosts.getOrNull(index - tiles.size)?.rows ?: rows), sky.tileColor(slot.row),
+                            if (tile.app == null) live else null, content, mode, panel, unfolding, bounds,
+                            panel?.let { grid.bounds(metroUnfoldedSlot(slot, metroSheetRows(rows))) }, enabled && !modal && !retiring,
+                            returnTarget = visible && !retiring,
                             modifier = Modifier.zIndex(when {
                                 mode != null -> 5f
-                                raised -> 4f
-                                lifted != null -> 2f
+                                panel != null -> 4f
+                                lifted != null || retiring || drop != null -> 2f
                                 selected -> 1f
                                 else -> 0f
                             })
                                 .then(positioned).bringIntoViewRequester(requester).onPlaced { placed = true }.graphicsLayer {
-                                    scaleX = liftScale.value
-                                    scaleY = liftScale.value
-                                    alpha = fade.value
+                                    val shown = presence.value.coerceIn(0f, 1f)
+                                    scaleX = liftScale.value * shown
+                                    scaleY = scaleX
+                                    alpha = fade.value.coerceIn(0f, 1f) * shown * entry.value
                                     if (lifted != null) {
                                         translationX = lifted.pointer.x - lifted.grab.x - bounds.left
                                         translationY = lifted.pointer.y - lifted.grab.y + scroll() - bounds.top
+                                    } else if (drop != null && metroMotionEnabled(motion())) {
+                                        translationX = drop.offset.value.x - bounds.left
+                                        translationY = drop.offset.value.y - bounds.top
                                     }
-                                }.semantics { if (modal && mode == null) hideFromAccessibility() },
+                                }.semantics { if (modal && mode == null || retiring) hideFromAccessibility() },
                             context = context,
-                            editing = editor != null,
+                            editing = editor != null && !retiring,
                             showButtons = selected && drag == null,
                             shortfall = if (slot.height == 1) (88.dp - rowHeight).coerceAtLeast(0.dp) else 0.dp,
                             topRow = slot.row == 0,
                             canMoveEarlier = index != 0,
                             canMoveLater = index != tiles.lastIndex,
                             onSelect = { if (drag == null) editor?.selected = tile.config.id },
-                            onEdit = { name, action -> onEdit(tile, name, action) },
+                            onEdit = { name, action ->
+                                if (onEdit(tile, name, action) && action == MetroEditAction.Unpin && editor != null) {
+                                    editor.departing += id to MetroDepartingTile(tile, slot, rows)
+                                }
+                            },
                             onLaunch = { onLaunch(tile, it) },
                             onUnfold = { onOpen(tile.config.id, it) },
                             onClose = onClose,
@@ -560,8 +624,8 @@ private fun MetroSheet(
         ) { measurables, constraints ->
             val height = grid.bounds(TileSlot(0, 0, 4, sheetRows)).bottom.toInt()
             val places = measurables.mapIndexed { index, measurable ->
-                if (index == slots.size) return@mapIndexed Triple(measurable.measure(Constraints.fixed(constraints.maxWidth, height)), 0, 0)
-                val bounds = grid.bounds(if (index == openIndex && openSlot != null) openSlot else slots[index])
+                if (index == drawSlots.size) return@mapIndexed Triple(measurable.measure(Constraints.fixed(constraints.maxWidth, height)), 0, 0)
+                val bounds = grid.bounds(drawSlots[index])
                 val width = (bounds.right - bounds.left).toInt().coerceAtLeast(0)
                 val height = (bounds.bottom - bounds.top).toInt()
                 Triple(measurable.measure(Constraints.fixed(width, height)), bounds.left.toInt(), bounds.top.toInt())
@@ -581,7 +645,12 @@ private fun MetroTile(
     live: MetroLive?,
     content: MetroTileContent,
     mode: MetroUnfoldMode?,
+    panel: MetroUnfoldMode?,
+    unfolding: State<Float>,
+    bounds: MetroTileRect,
+    panelBounds: MetroTileRect?,
     enabled: Boolean,
+    returnTarget: Boolean,
     modifier: Modifier,
     context: Context,
     editing: Boolean,
@@ -618,22 +687,16 @@ private fun MetroTile(
         MetroTileSize.Wide -> R.string.metro_wide_tile
     }, spoken)
 
-    Box(modifier) {
-        if (mode != null) {
-            val shape = AbsoluteRoundedCornerShape(28.dp)
-            Box(Modifier.matchParentSize().clip(shape).drawBehind { drawRect(background.value) }) {
-                MetroUnfold(tile, name, mode, content, ink, background, context, onClose, onLaunch, onMove, onShortcut, onPermission)
-            }
-            return@Box
-        }
-
+    val source = remember { MetroLaunchBounds() }
+    val motion = metroAnimationScale()
+    Box(modifier, propagateMinConstraints = true) {
         val shape = AbsoluteRoundedCornerShape(corners.topLeft.dp, corners.topRight.dp, corners.bottomRight.dp, corners.bottomLeft.dp)
         val input = if (editing) {
             val earlier = stringResource(R.string.metro_move_earlier)
             val later = stringResource(R.string.metro_move_later)
             val resize = stringResource(R.string.metro_resize)
             val unpin = stringResource(R.string.metro_unpin)
-            Modifier.metroPress(label, shape, ink, onClick = onSelect).semantics {
+            Modifier.metroPress(label, shape, ink, tilt = true, onClick = onSelect).semantics {
                 selected = showButtons
                 customActions = buildList {
                     if (canMoveEarlier) add(CustomAccessibilityAction(earlier) { onEdit(name, MetroEditAction.Earlier); true })
@@ -647,6 +710,7 @@ private fun MetroTile(
             val details = content.details?.takeUnless { small }
             Modifier.metroLaunchSource(label, shape, ink, enabled, holdLabel = hold,
                 onHold = { onUnfold(MetroUnfoldMode.Hold) },
+                tilt = true, bounds = source,
                 clickLabel = if (details == null) null else stringResource(R.string.metro_unfold_tile)) { bounds ->
                 if (details != null) onUnfold(details.mode()) else onLaunch(bounds)
             }.semantics {
@@ -654,24 +718,33 @@ private fun MetroTile(
             }
         }
 
-        Box(Modifier.matchParentSize().then(input).clip(shape).drawBehind { drawRect(background.value) },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (content.face != null && !small) {
-                MetroFaceContent(content, app, ink, metroColor(rgb), reading?.icon, showButtons)
-            } else if (app != null) {
-                val iconPosition = if (showButtons && small) Modifier.align(Alignment.CenterStart).padding(start = 8.dp)
-                    else if (small) Modifier else Modifier.align(Alignment.Center).padding(bottom = 18.dp)
-                MetroAppIcon(app, if (small) 34.dp else 40.dp, ink, metroColor(rgb), iconPosition)
-                if (!small) {
-                    MetroText(name, 16, ink, Modifier.align(AbsoluteAlignment.BottomLeft)
-                        .absolutePadding(left = 14.dp, right = if (showButtons) 48.dp else 12.dp, bottom = 12.dp), lines = 2)
+        MetroTileMorph(bounds, panelBounds, corners, unfolding, background, mode != null, face = {
+            Box(Modifier.fillMaxSize().metroReturnTarget(app, returnTarget, source).then(input).clip(shape)
+                .drawBehind { drawRect(background.value) }
+                .then(if (mode != null) Modifier.clearAndSetSemantics { hideFromAccessibility() } else Modifier),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (content.face != null && !small) {
+                    MetroFaceContent(content, app, ink, metroColor(rgb), reading?.icon, showButtons)
+                } else if (app != null) {
+                    val iconPosition = if (showButtons && small) Modifier.align(Alignment.CenterStart).padding(start = 8.dp)
+                        else if (small) Modifier else Modifier.align(Alignment.Center).padding(bottom = 18.dp)
+                    MetroAppIcon(app, if (small) 34.dp else 40.dp, ink, metroColor(rgb), iconPosition)
+                    if (!small) {
+                        MetroText(name, 16, ink, Modifier.align(AbsoluteAlignment.BottomLeft)
+                            .absolutePadding(left = 14.dp, right = if (showButtons) 48.dp else 12.dp, bottom = 12.dp), lines = 2)
+                    }
+                } else if (reading != null) {
+                    MetroReadingContent(if (small) reading.copy(value = null, supporting = null, compactValue = null) else reading,
+                        ink, small, editingCorners = showButtons)
                 }
-            } else if (reading != null) {
-                MetroReadingContent(if (small) reading.copy(value = null, supporting = null, compactValue = null) else reading,
-                    ink, small, editingCorners = showButtons)
             }
-        }
+        }, panel = {
+            if (panel != null) CompositionLocalProvider(LocalMetroPanelInteractive provides (mode != null)) {
+                MetroUnfold(tile, name, panel, content, ink, metroColor(rgb), context, onClose,
+                    { onLaunch(source.window()?.takeIf { metroMotionEnabled(motion()) }) }, onMove, onShortcut, onPermission)
+            }
+        })
         if (showButtons) {
             Box(Modifier.matchParentSize().then(if (shortfall == 0.dp) Modifier.clip(shape) else Modifier)) {
                 MetroTileEditButtons(shortfall, topRow,

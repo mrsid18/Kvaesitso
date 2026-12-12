@@ -124,7 +124,8 @@ import de.mm20.launcher2.ui.launcher.SharedLauncherActivity
 import de.mm20.launcher2.ui.launcher.helper.WallpaperBlur
 import de.mm20.launcher2.ui.launcher.metro.MetroHomeComponent
 import de.mm20.launcher2.ui.launcher.metro.MetroSearchComponent
-import de.mm20.launcher2.ui.launcher.metro.metroLayoutTween
+import de.mm20.launcher2.ui.launcher.metro.MetroMotion
+import de.mm20.launcher2.ui.launcher.metro.metroMotionEnabled
 import de.mm20.launcher2.ui.launcher.scaffold.animation.Offset3D
 import de.mm20.launcher2.ui.launcher.scaffold.animation.PushScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.animation.RubberbandScaffoldAnimationController
@@ -148,6 +149,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.coroutineContext
 import kotlin.math.absoluteValue
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -316,8 +318,15 @@ internal class LauncherScaffoldState(
 
     private fun getAnimationController(gesture: Gesture?): ScaffoldAnimationController? {
         val animation = gesture?.let { config[it]?.animation }
+        if (animation == ScaffoldAnimation.Rubberband && isMetroPage(config[gesture]?.component)) return pushAnimationController
         return getAnimationController(animation)
     }
+
+    fun isMetroPage(component: ScaffoldComponent?) = component is MetroSearchComponent ||
+        component != null && component === config.finderComponent
+
+    private fun motionSize(gesture: Gesture): Size = if (config[gesture]?.animation == ScaffoldAnimation.Rubberband &&
+        isMetroPage(config[gesture]?.component)) Size(rubberbandThreshold * 2, rubberbandThreshold * 2) else size
 
     private val initialOffset3D: Offset3D = initialGesture?.let { gesture ->
         getAnimationController(config[gesture]?.animation)?.initialOffset(gesture, size)
@@ -473,7 +482,7 @@ internal class LauncherScaffoldState(
             direction = dir,
             offset = currentOffset3D,
             currentPage = currentPage,
-            size = size,
+            size = motionSize(dir),
         )
     }
 
@@ -493,10 +502,82 @@ internal class LauncherScaffoldState(
      */
     private var unstickTimer = Animatable(0f)
 
-    val unstickProgress by derivedStateOf { unstickTimer.value }
+    val unstickProgress by derivedStateOf {
+        val progress = unstickTimer.value
+        val scale = coroutineScope.coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
+        // The hold still takes the same time; its indicator needn't move at scale zero.
+        if (isMetroPage(currentComponent) && !metroMotionEnabled(scale) && progress < 1f) 0f else progress
+    }
 
     private val offsetAnimatable =
         Animatable(Offset3D.Zero, Offset3D.VectorConverter)
+
+    private var metroMove = 0
+    private var metroActive: ScaffoldComponent? = null
+    var metroOutgoing by mutableStateOf<ScaffoldComponent?>(null)
+        private set
+    private var metroHandoffCloseStart by mutableStateOf<Float?>(null)
+    val metroOutgoingAlpha: Float get() = metroHandoffCloseStart?.let {
+        (currentProgress / it.coerceAtLeast(.001f)).coerceIn(0f, 1f)
+    } ?: 1f
+    private var metroBackStart = 1f
+
+    private suspend fun moveMetroPage(gesture: Gesture, page: ScaffoldPage, velocity: Offset3D? = null, snap: Boolean = false) {
+        val component = config[gesture]?.component ?: return
+        val controller = getAnimationController(gesture) ?: return
+        val move = ++metroMove
+        val previous = metroActive
+        val opening = page == ScaffoldPage.Secondary
+        val progress = currentProgress
+        val reversingHandoff = metroOutgoing === component
+        val handoffVelocity = if (reversingHandoff && offsetAnimatable.isRunning) Offset3D(z = -offsetAnimatable.velocity.z) else null
+        metroHandoffCloseStart = if (metroOutgoing != null && !opening) progress else null
+        if (currentGesture != gesture) {
+            currentOffset3D = if (reversingHandoff) Offset3D(z = 1f - progress) else Offset3D.Zero
+            currentGesture = gesture
+        }
+        if (opening && previous !== component) {
+            if (metroOutgoing !== component) metroOutgoing?.onDismiss(this)
+            metroOutgoing = previous
+            previous?.onPreDismiss(this)
+            if (previous == null) config.homeComponent.onPreDismiss(this)
+            component.onPreActivate(this)
+            metroActive = component
+            isSettledOnSecondaryPage = true
+            component.onActivate(this)
+        } else {
+            isSettledOnSecondaryPage = opening
+            if (!opening) previous?.onPreDismiss(this)
+        }
+
+        val target = controller.calculateTargetOffset(gesture, page, motionSize(gesture))
+        val durationScale = coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
+        if (!metroMotionEnabled(durationScale) || snap || target == currentOffset3D && !offsetAnimatable.isRunning) {
+            offsetAnimatable.snapTo(target)
+            currentOffset3D = target
+        } else {
+            val continuing = offsetAnimatable.isRunning && offsetAnimatable.value == currentOffset3D
+            val startVelocity = velocity ?: handoffVelocity ?: if (continuing) offsetAnimatable.velocity else Offset3D.Zero
+            if (!continuing) offsetAnimatable.snapTo(currentOffset3D)
+            offsetAnimatable.animateTo(target, initialVelocity = startVelocity,
+                animationSpec = if (velocity != null || continuing || handoffVelocity != null) MetroMotion.finger() else MetroMotion.layout(),
+            ) { if (move == metroMove) currentOffset3D = value }
+        }
+        if (move != metroMove) return
+
+        metroOutgoing?.onDismiss(this)
+        metroOutgoing = null
+        if (opening) {
+            config.homeComponent.onDismiss(this)
+            homePageSearchBarOffset = 0f
+        } else {
+            metroActive?.onDismiss(this)
+            metroActive = null
+            config.homeComponent.onActivate(this)
+            currentGesture = null
+            secondaryPageSearchBarOffset = 0f
+        }
+    }
 
     private suspend fun animateOffset3DTo(
         target: Offset3D,
@@ -522,27 +603,34 @@ internal class LauncherScaffoldState(
     suspend fun onDragStarted() {
         if (isLocked || currentZOffset > 0f) return
         isDragged = true
+        if (isMetroPage(currentComponent)) metroMove++
         offsetAnimatable.stop()
     }
 
 
     fun onDrag(offset: Offset) {
-        if (isLocked || currentZOffset > 0f) return
-        if (currentGesture == null || (!isSettledOnSecondaryPage && currentOffset.x.absoluteValue <= touchSlop && currentOffset.y.absoluteValue <= touchSlop)) {
+        if (isLocked || currentZOffset > 0f || offset == Offset.Zero && config.homeComponent is MetroHomeComponent) return
+        if (currentGesture == null || (!isSettledOnSecondaryPage && metroActive == null &&
+                    currentOffset.x.absoluteValue <= touchSlop && currentOffset.y.absoluteValue <= touchSlop)) {
             currentGesture = getSwipeDirection(config, offset)
         }
 
         val direction = currentGesture ?: return
 
         val gesture = config[direction] ?: return
-        val controller = getAnimationController(gesture.animation) ?: return
+        val controller = getAnimationController(direction) ?: return
+        val motionSize = motionSize(direction)
+        if (isMetroPage(gesture.component) && !isDragged) {
+            metroMove++
+            isDragged = true
+        }
 
         val previousTargetPage = controller.calculateTargetPage(
             direction,
             currentOffset3D,
             Velocity.Zero,
             currentPage,
-            size
+            motionSize
         )
 
         val targetOffset = controller.calculateOffset(
@@ -550,7 +638,7 @@ internal class LauncherScaffoldState(
             currentOffset = currentOffset3D,
             delta = Offset3D.from2D(offset),
             currentPage = currentPage,
-            size = size,
+            size = motionSize,
             isAtTop = isAtTop,
             isAtBottom = isAtBottom,
         )
@@ -561,7 +649,7 @@ internal class LauncherScaffoldState(
             targetOffset,
             Velocity.Zero,
             currentPage,
-            size
+            motionSize
         )
 
         if (targetPage != previousTargetPage) {
@@ -653,9 +741,19 @@ internal class LauncherScaffoldState(
 
         val gesture = config[direction] ?: return
 
-        val controller = getAnimationController(gesture.animation) ?: return
+        val controller = getAnimationController(direction) ?: return
         val currentOffset3DValue = currentOffset3D
 
+        if (isMetroPage(gesture.component)) {
+            val sticky = currentAnimation == ScaffoldAnimation.Rubberband && gesture.component.isSticky && isSettledOnSecondaryPage
+            val target = if (disallowPageChange || sticky && unstickTimer.value != 1f) currentPage else controller.calculateTargetPage(
+                direction, currentOffset3DValue, velocity, currentPage, motionSize(direction),
+            )
+            unstickTimer.snapTo(0f)
+            if (target != currentPage) onHapticFeedback(controller.getHapticFeedbackType())
+            moveMetroPage(direction, target, Offset3D(velocity.x, velocity.y, 0f))
+            return
+        }
         val canChangePages = if (currentAnimation == ScaffoldAnimation.Rubberband) {
             currentComponent?.isSticky != true || unstickTimer.value == 1f
         } else {
@@ -697,7 +795,6 @@ internal class LauncherScaffoldState(
                 animateOffset3DTo(
                     target = settleTarget,
                     initialVelocity = Offset3D(velocity.x, velocity.y, 0f),
-                    animationSpec = if (gesture.component == config.finderComponent) metroLayoutTween() else spring(),
                 )
             }
         } else {
@@ -773,10 +870,11 @@ internal class LauncherScaffoldState(
                     else -> 0f
                 }
 
-                currentOffset3D = if (anim == ScaffoldAnimation.Push) {
+                currentOffset3D = if (anim == ScaffoldAnimation.Push || isMetroPage(currentComponent)) {
+                    val gestureSize = motionSize(gesture)
                     Offset3D(
-                        x * size.width * progress,
-                        y * size.height * progress
+                        x * gestureSize.width * progress,
+                        y * gestureSize.height * progress
                     )
                 } else {
                     Offset3D(
@@ -790,8 +888,21 @@ internal class LauncherScaffoldState(
     }
 
     private val backInterpolation = PathInterpolator(0f, 0f, 0f, 1f)
+
+    suspend fun onPredictiveBackStarted() {
+        if (isMetroPage(currentComponent)) {
+            metroBackStart = currentProgress
+            metroMove++
+            offsetAnimatable.stop()
+        }
+    }
+
     fun onPredictiveBack(progress: Float) {
         if (!isSettledOnSecondaryPage) return
+        if (isMetroPage(currentComponent)) {
+            setProgress(metroBackStart * (1f - progress))
+            return
+        }
         val controller = getAnimationController(currentAnimation) ?: return
 
         val progress = backInterpolation.getInterpolation(progress)
@@ -804,6 +915,10 @@ internal class LauncherScaffoldState(
     suspend fun onPredictiveBackCancel() {
         val gesture = currentGesture ?: return
         val anim = currentAnimation ?: return
+        if (isMetroPage(currentComponent)) {
+            moveMetroPage(gesture, ScaffoldPage.Secondary, Offset3D.Zero)
+            return
+        }
 
         if (gesture.orientation == null) {
             animateOffset3DTo(
@@ -839,19 +954,22 @@ internal class LauncherScaffoldState(
         val component = currentComponent ?: return
 
         unlock()
+        if (isMetroPage(component)) {
+            moveMetroPage(gesture, ScaffoldPage.Home)
+            return
+        }
         isSettledOnSecondaryPage = false
 
         transitionToPage(ScaffoldPage.Home, component) {
             if (gesture.orientation == null) {
                 animateOffset3DTo(
                     Offset3D.Zero,
-                    animationSpec = if (gesture == Gesture.TapFinder || component is MetroSearchComponent) metroLayoutTween() else tween(100),
+                    animationSpec = tween(100),
                 )
             } else {
                 animateOffset3DTo(
                     Offset3D.Zero,
                     animationSpec = when {
-                        component == config.finderComponent -> metroLayoutTween()
                         fast -> tween(150)
                         else -> spring()
                     },
@@ -869,13 +987,17 @@ internal class LauncherScaffoldState(
             openSearch()
             return
         }
+        if (isMetroPage(component)) {
+            moveMetroPage(gesture, ScaffoldPage.Secondary)
+            return
+        }
         currentGesture = gesture
 
         currentOffset3D = currentOffset3D.copy(z = 0f)
         transitionToPage(ScaffoldPage.Secondary, component) {
             animateOffset3DTo(
                 Offset3D(z = 1f),
-                animationSpec = if (gesture == Gesture.TapFinder || component is MetroSearchComponent) metroLayoutTween() else tween(350),
+                animationSpec = tween(350),
             )
             isSettledOnSecondaryPage = true
         }
@@ -941,9 +1063,13 @@ internal class LauncherScaffoldState(
     }
 
     suspend fun navigateToPage(gesture: Gesture) {
-        currentGesture = gesture
         val anim = config[gesture]?.animation ?: return
         val component = config[gesture]!!.component
+        if (isMetroPage(component)) {
+            moveMetroPage(gesture, ScaffoldPage.Secondary)
+            return
+        }
+        currentGesture = gesture
 
         transitionToPage(ScaffoldPage.Secondary, component) {
             if (anim == ScaffoldAnimation.Rubberband) {
@@ -973,21 +1099,23 @@ internal class LauncherScaffoldState(
     }
 
     suspend fun openFinder() {
-        if (currentGesture == null && config.finderComponent != null) performTapGesture(Gesture.TapFinder)
+        val gesture = currentGesture
+        if (gesture == null && config.finderComponent != null) performTapGesture(Gesture.TapFinder)
+        else if (gesture != null && currentComponent === config.finderComponent && !isSettledOnSecondaryPage) {
+            moveMetroPage(gesture, ScaffoldPage.Secondary)
+        }
     }
 
     suspend fun searchFromFinder(letters: String) {
         val search = config.searchComponent as? MetroSearchComponent ?: return
         if (currentComponent != config.finderComponent || !isSettledOnSecondaryPage || isLocked) return
-        reset()
         search.seedFromFinder(letters)
         performTapGesture(Gesture.TapSearchBar)
     }
 
     suspend fun finderFromSearch() {
         if (currentComponent !is MetroSearchComponent || !isSettledOnSecondaryPage || isLocked) return
-        reset()
-        openFinder()
+        performTapGesture(Gesture.TapFinder)
     }
 
     suspend fun dismissFinder() {
@@ -999,6 +1127,12 @@ internal class LauncherScaffoldState(
 
     suspend fun reset() {
         isSearchBarFocused = false
+        val gesture = currentGesture
+        if (gesture != null && isMetroPage(currentComponent)) {
+            unlock()
+            moveMetroPage(gesture, ScaffoldPage.Home, snap = true)
+            return
+        }
         currentOffset3D = Offset3D.Zero
         unlock()
         isSettledOnSecondaryPage = false
@@ -1177,8 +1311,8 @@ internal fun LauncherScaffold(
         )
 
         val isFilterBarVisible =
-            (state.currentProgress == 1f && state.currentComponent is SearchComponent ||
-                    state.currentProgress == 0f && config.homeComponent is SearchComponent) &&
+            (state.currentComponent is SearchComponent && state.currentProgress == 1f ||
+                    config.homeComponent is SearchComponent && state.currentProgress == 0f) &&
                     filterBar && WindowInsets.isImeVisible
 
 
@@ -1230,7 +1364,7 @@ internal fun LauncherScaffold(
                 activity.onMetroHomeIntent = {
                     if (state.leaveMetroOverlay?.invoke() == true) true else {
                         (state.currentComponent == config.finderComponent || state.currentComponent is MetroSearchComponent).also { metroPage ->
-                            if (metroPage) scope.launch { state.reset() }
+                            if (metroPage) scope.launch { state.navigateBack() }
                         }
                     }
                 }
@@ -1270,6 +1404,7 @@ internal fun LauncherScaffold(
             PredictiveBackHandler {
                 try {
                     state.lock()
+                    state.onPredictiveBackStarted()
                     it.collect {
                         state.onPredictiveBack(it.progress)
                     }
@@ -1544,7 +1679,8 @@ internal fun LauncherScaffold(
                 modifier = Modifier
                     .systemBarsPadding()
                     .padding(vertical = 28.dp)
-                    .align(if (state.currentOffset.y > 0f) Alignment.TopCenter else Alignment.BottomCenter),
+                    .align(if (if (state.isMetroPage(state.currentComponent)) state.currentGesture == Gesture.SwipeUp
+                        else state.currentOffset.y > 0f) Alignment.TopCenter else Alignment.BottomCenter),
                 enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
                 exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
             ) {
@@ -1684,6 +1820,13 @@ private fun SecondaryPage(
     }
 
     val component = state.currentComponent
+    val outgoing = state.metroOutgoing
+
+    if (outgoing != null && outgoing !== component) {
+        CompositionLocalProvider(LocalScaffoldPage provides ScaffoldPage.Secondary) {
+            composables[outgoing]?.invoke(modifier.graphicsLayer { alpha = state.metroOutgoingAlpha }, insets, state)
+        }
+    }
 
     if (component != null) {
 
@@ -1709,7 +1852,7 @@ private fun SecondaryPage(
             .offset { IntOffset(x = state.size.width.toInt(), y = 0) }
     ) {
         for ((k, v) in composables) {
-            if (k == component || k == config.finderComponent || k is MetroSearchComponent) continue
+            if (k == component || k == outgoing || k == config.finderComponent || k is MetroSearchComponent) continue
             v.invoke(modifier, insets, state)
         }
     }
@@ -1722,8 +1865,13 @@ private fun Modifier.homePageAnimation(
     val dir = state.currentGesture ?: return this.background(backgroundColor)
     val component = state.currentComponent ?: return this.background(backgroundColor)
 
-    // Keep the sheet opaque under the finder fade rather than exposing the wallpaper.
-    if (dir == Gesture.TapFinder || dir == Gesture.TapSearchBar && component is MetroSearchComponent) return this
+    if (state.isMetroPage(component)) {
+        // Only a push moves Start. Keep it opaque behind the short search and tap reveals.
+        return if (state.currentAnimation != ScaffoldAnimation.Push) this else graphicsLayer {
+            translationX = state.currentOffset.x.coerceIn(-state.size.width, state.size.width)
+            translationY = state.currentOffset.y.coerceIn(-state.size.height, state.size.height)
+        }
+    }
 
     if (state.currentAnimation == ScaffoldAnimation.Rubberband) {
         return this then component.homePageModifier(
@@ -1774,6 +1922,26 @@ private fun Modifier.secondaryPageAnimation(
 ): Modifier {
     val dir = state.currentGesture ?: return this
     val component = state.currentComponent ?: return this
+    if (state.isMetroPage(component)) return graphicsLayer {
+        val p = state.currentProgress
+        if (state.currentAnimation == ScaffoldAnimation.Push) {
+            val remainder = 1f - p
+            translationX = when (dir) {
+                Gesture.SwipeLeft -> remainder * state.size.width
+                Gesture.SwipeRight -> -remainder * state.size.width
+                else -> 0f
+            }
+            translationY = when (dir) {
+                Gesture.SwipeUp -> remainder * state.size.height
+                Gesture.SwipeDown -> -remainder * state.size.height
+                else -> 0f
+            }
+        } else {
+            alpha = p
+            translationY = if (state.metroOutgoing != null) 0f else (1f - p) *
+                (if (dir == Gesture.SwipeDown) -MetroMotion.PageTravel else MetroMotion.PageTravel).dp.toPx()
+        }
+    }
 
     val background =
         if (component.drawBackground) backgroundColor.copy(alpha = backgroundColor.alpha * state.currentProgress) else Color.Transparent
