@@ -83,6 +83,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -93,16 +94,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.preferences.search.ContactSearchSettings
+import de.mm20.launcher2.search.CalendarEvent
+import de.mm20.launcher2.search.Contact
+import de.mm20.launcher2.search.File
 import de.mm20.launcher2.search.ResultScore
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.search.isUnspecified
 import de.mm20.launcher2.searchactions.actions.PrivateSpaceLockAction
-import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
+import de.mm20.launcher2.ui.launcher.search.SearchCategory
 import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.settings.SettingsActivity
@@ -178,6 +183,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val lazyListState = rememberLazyListState()
         val clipboard = LocalClipboardManager.current
         val favoritesService: FavoritesService = koinInject()
+        val contactSettings: ContactSearchSettings = koinInject()
+        val callOnTap by remember(contactSettings) { contactSettings.callOnTap }
+            .collectAsStateWithLifecycle(false)
 
         SideEffect(isActive) {
             if (!isActive) {
@@ -196,7 +204,8 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         LaunchedEffect(fieldState) {
             snapshotFlow { fieldState.text.toString() }.collect {
                 lastChange.set(SystemClock.uptimeMillis())
-                searchVM.search(it)
+                val (prefix, query) = splitPrefix(it)
+                searchVM.searchOnly(query, prefix?.category)
             }
         }
         // Results arrive asynchronously, so remember when they last changed.
@@ -245,7 +254,8 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         }
         BackHandler(enabled = showAll && isActive) { showAll = false }
 
-        val query = fieldState.text.toString()
+        val typedText = fieldState.text.toString()
+        val (prefix, query) = splitPrefix(typedText)
         val favorites by produceState<List<SavableSearchable>>(emptyList(), isActive) {
             favoritesService.getFavorites(includeTypes = listOf("app"), limit = MaxMatches)
                 .collect { value = it }
@@ -254,6 +264,8 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         // Candidates in display priority; the query decides which one is best.
         val candidates by remember(searchVM) {
             derivedStateOf {
+                // Filtered here too: until the engine catches up, its results are for the last query
+                val only = splitPrefix(fieldState.text.toString()).first
                 buildList {
                     searchVM.appResults.forEach { add(Match(it, null, false)) }
                     searchVM.workAppResults.forEach { add(Match(it, null, true)) }
@@ -263,7 +275,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                     searchVM.fileResults.forEach { add(Match(it, R.string.minimal_search_kind_file, false)) }
                     searchVM.locationResults.forEach { add(Match(it, R.string.minimal_search_kind_place, false)) }
                     searchVM.websiteResults.forEach { add(Match(it, R.string.minimal_search_kind_website, false)) }
-                }
+                }.filter { only == null || only.accepts(it.item) }
             }
         }
         val scores = candidates.map { m ->
@@ -297,25 +309,38 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             result?.display, launchOnEnter,
         )
 
+        // With several numbers, the dialer shows which one it is
+        val callFirst = { contact: Contact ->
+            launcher.call(
+                context, contact, contact.phoneNumbers.first().number,
+                direct = callOnTap && contact.phoneNumbers.size == 1,
+            )
+        }
+        val open = { item: SavableSearchable, bounds: IntRect? ->
+            if (prefix == SearchPrefix.Phone && item is Contact) callFirst(item)
+            else launcher.launch(context, item, bounds)
+        }
+        val latestOpen by rememberUpdatedState(open)
         val latestBest by rememberUpdatedState(best)
         val latestAction by rememberUpdatedState(enterAction)
         val latestResult by rememberUpdatedState(result)
         val latestLaunchOnEnter by rememberUpdatedState(launchOnEnter)
         val onEnter: () -> Unit = {
             val typed = fieldState.text.toString()
+            val term = splitPrefix(typed).second
             keyboard?.hide()
             scope.launch {
                 // A name that starts with what was typed is right, even if more results are on their way.
                 // Otherwise, wait until the results belong to what was typed.
-                while (latestBest?.label?.startsWith(typed.trim(), ignoreCase = true) != true) {
+                while (latestBest?.label?.startsWith(term.trim(), ignoreCase = true) != true) {
                     val settle = if (latestBest != null) SettleMs else ActionSettleMs
                     val wait = settle - (SystemClock.uptimeMillis() - lastChange.get())
                     if (wait <= 0) break
                     delay(wait.coerceAtMost(16))
                 }
                 if (fieldState.text.toString() != typed) return@launch
-                when (enterTarget(typed, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
-                    EnterTarget.Match -> launcher.launch(context, latestBest!!.item)
+                when (enterTarget(term, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
+                    EnterTarget.Match -> latestOpen(latestBest!!.item, null)
                     EnterTarget.Action -> latestAction!!.start(context)
                     EnterTarget.None -> {}
                 }
@@ -352,7 +377,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         }
 
         val size = fieldTextSizeSp(
-            query.length,
+            typedText.length,
             if (query.isEmpty()) 4 else ghostFor(query, best?.label).length,
         )
         val ghost = if (query.isEmpty()) stringResource(R.string.minimal_search_type)
@@ -387,7 +412,26 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         ) {
                             // Best nearest the field, so the list reads bottom-up.
                             others.asReversed().forEach { match ->
-                                MatchText(match, tone) { bounds -> launcher.launch(context, match.item, bounds) }
+                                val contact = match.item as? Contact
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    MatchText(match, tone, Modifier.weight(1f, fill = false)) { bounds ->
+                                        open(match.item, bounds)
+                                    }
+                                    if (contact != null && contact.phoneNumbers.isNotEmpty()) {
+                                        val description = stringResource(R.string.minimal_search_call, match.label)
+                                        TextButton(
+                                            stringResource(R.string.search_action_call),
+                                            tone,
+                                            Modifier
+                                                .padding(start = 4.dp)
+                                                .semantics { contentDescription = description },
+                                            color = tone.ink,
+                                            contentPadding = 12.dp,
+                                        ) {
+                                            callFirst(contact)
+                                        }
+                                    }
+                                }
                             }
                             if (hasMore) {
                                 Box(
@@ -441,7 +485,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                     Box(contentAlignment = Alignment.CenterStart) {
                         Text(
                             buildAnnotatedString {
-                                withStyle(SpanStyle(color = Color.Transparent)) { append(query) }
+                                withStyle(SpanStyle(color = Color.Transparent)) { append(typedText) }
                                 withStyle(SpanStyle(color = tone.muted, fontWeight = FontWeight.W200)) { append(ghost) }
                             },
                             modifier = Modifier.clearAndSetSemantics { },
@@ -459,7 +503,10 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 SearchNote.NoMatches -> stringResource(R.string.minimal_search_no_matches)
                 SearchNote.NoMatchesWeb -> stringResource(R.string.minimal_search_no_matches_web)
                 SearchNote.Silent -> ""
-                is SearchNote.Opens -> stringResource(R.string.minimal_search_opens, note.name)
+                is SearchNote.Opens -> stringResource(
+                    if (prefix == SearchPrefix.Phone) R.string.minimal_search_calls else R.string.minimal_search_opens,
+                    note.name,
+                )
                 is SearchNote.NoMatchesAction -> stringResource(R.string.minimal_search_no_matches_action, note.label)
                 is SearchNote.Result -> note.text
             }
@@ -481,7 +528,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                     .padding(vertical = 4.dp),
             )
 
-            if (actions.isNotEmpty()) {
+            val bestContact = best?.item as? Contact
+            val numbers = bestContact?.phoneNumbers.orEmpty()
+            if (actions.isNotEmpty() || numbers.isNotEmpty()) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -489,8 +538,15 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    numbers.forEach { phone ->
+                        val label = if (numbers.size == 1) stringResource(R.string.search_action_call)
+                        else stringResource(R.string.minimal_search_call, phone.number)
+                        ActionChip(label, tone) {
+                            launcher.call(context, bestContact!!, phone.number, callOnTap)
+                        }
+                    }
                     actions.forEach { action ->
-                        ActionChip(action, tone) { action.start(context) }
+                        ActionChip(action.label, tone) { action.start(context) }
                     }
                 }
             } else {
@@ -498,6 +554,20 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             }
         }
     }
+}
+
+private val SearchPrefix.category
+    get() = when (this) {
+        SearchPrefix.Contact, SearchPrefix.Phone -> SearchCategory.Contacts
+        SearchPrefix.File -> SearchCategory.Files
+        SearchPrefix.Event -> SearchCategory.Calendar
+    }
+
+private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
+    SearchPrefix.Contact -> item is Contact
+    SearchPrefix.Phone -> item is Contact && item.phoneNumbers.isNotEmpty()
+    SearchPrefix.File -> item is File
+    SearchPrefix.Event -> item is CalendarEvent
 }
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
@@ -513,17 +583,27 @@ private fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
 )
 
 @Composable
-private fun TextButton(text: String, tone: MinimalTone, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun TextButton(
+    text: String,
+    tone: MinimalTone,
+    modifier: Modifier = Modifier,
+    color: Color = tone.muted,
+    contentPadding: Dp = 0.dp,
+    onClick: () -> Unit,
+) {
     Box(
-        modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick),
+        modifier
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = contentPadding),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(text, color = tone.muted, style = searchStyle(16.sp, FontWeight.W400))
+        Text(text, color = color, style = searchStyle(16.sp, FontWeight.W400))
     }
 }
 
 @Composable
-private fun ActionChip(action: SearchAction, tone: MinimalTone, onClick: () -> Unit) {
+private fun ActionChip(label: String, tone: MinimalTone, onClick: () -> Unit) {
     Box(
         Modifier
             .height(48.dp)
@@ -533,12 +613,17 @@ private fun ActionChip(action: SearchAction, tone: MinimalTone, onClick: () -> U
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(action.label, color = tone.ink, maxLines = 1, style = searchStyle(17.sp, FontWeight.W500))
+        Text(label, color = tone.ink, maxLines = 1, style = searchStyle(17.sp, FontWeight.W500))
     }
 }
 
 @Composable
-private fun MatchText(match: Match, tone: MinimalTone, onClick: (IntRect?) -> Unit) {
+private fun MatchText(
+    match: Match,
+    tone: MinimalTone,
+    modifier: Modifier = Modifier,
+    onClick: (IntRect?) -> Unit,
+) {
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val suffix = when {
         match.work -> stringResource(R.string.minimal_work_suffix)
@@ -546,7 +631,7 @@ private fun MatchText(match: Match, tone: MinimalTone, onClick: (IntRect?) -> Un
         else -> null
     }
     Row(
-        Modifier
+        modifier
             .heightIn(min = 48.dp)
             .onGloballyPositioned { coordinates[0] = it }
             .clickable(role = Role.Button) {

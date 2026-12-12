@@ -2,6 +2,23 @@ package de.mm20.launcher2.ui.launcher.minimal
 
 import de.mm20.launcher2.search.ResultScore
 
+/** A letter and a space in front of the query search only one kind of thing. */
+internal enum class SearchPrefix(val letter: Char) {
+    Contact('c'),
+    /** Contacts with a phone number; opening one calls it. */
+    Phone('p'),
+    File('f'),
+    Event('e'),
+}
+
+/** Splits "c goli" into the prefix and "goli". Without a prefix, or nothing after it, [typed] is the query. */
+internal fun splitPrefix(typed: String): Pair<SearchPrefix?, String> {
+    val prefix = SearchPrefix.entries.firstOrNull { typed.startsWith(it.letter, ignoreCase = true) }
+    val query = typed.drop(1).trimStart()
+    if (prefix == null || typed.getOrNull(1) != ' ' || query.isEmpty()) return null to typed
+    return prefix to query
+}
+
 /**
  * Index of the match Enter opens: the first whose name starts with [query] (case-insensitive),
  * else the one with the best [scores]. The scores are Kvaesitso's own (`ResultScore`), which

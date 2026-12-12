@@ -1,10 +1,14 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.unit.IntRect
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.edit
+import de.mm20.launcher2.ktx.tryStartActivity
+import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.services.favorites.FavoritesService
 import org.koin.core.component.KoinComponent
@@ -25,9 +29,21 @@ class MinimalLauncher : KoinComponent {
             ActivityOptionsCompat.makeBasic()
         }
         if (!searchable.launch(context, options.toBundle())) return false
+        reportLaunch(context, searchable)
+        return true
+    }
+
+    /** Calls [number] right away if [direct] and permitted, else opens the dialer with it. */
+    fun call(context: Context, contact: Contact, number: String, direct: Boolean) {
+        val uri = Uri.fromParts("tel", number, null)
+        val started = direct && context.tryStartActivity(Intent(Intent.ACTION_CALL, uri)) ||
+                context.tryStartActivity(Intent(Intent.ACTION_DIAL, uri))
+        if (started) reportLaunch(context, contact)
+    }
+
+    private fun reportLaunch(context: Context, searchable: SavableSearchable) {
         favoritesService.reportLaunch(searchable)
         MinimalUsage.record(context, searchable.key, DayPart.at(LocalTime.now()))
-        return true
     }
 }
 

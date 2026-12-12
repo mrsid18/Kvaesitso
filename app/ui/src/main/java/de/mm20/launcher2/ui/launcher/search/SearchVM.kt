@@ -164,7 +164,31 @@ class SearchVM : ViewModel(), KoinComponent {
     fun reset() {
         closeFilters()
         filters.value = defaultFilters.value
+        onlyCategory = null
         search("")
+    }
+
+    private var onlyCategory: SearchCategory? = null
+
+    /** Searches only [category], or with the default filters again once it is null. */
+    fun searchOnly(query: String, category: SearchCategory?) {
+        if (category == onlyCategory) return search(query)
+        onlyCategory = category
+        val default = defaultFilters.value
+        filters.value = if (category == null) default else SearchFilters(
+            allowNetwork = default.allowNetwork,
+            hiddenItems = default.hiddenItems,
+            apps = category == SearchCategory.Apps,
+            websites = category == SearchCategory.Website,
+            articles = category == SearchCategory.Articles,
+            places = category == SearchCategory.Location,
+            files = category == SearchCategory.Files,
+            shortcuts = category == SearchCategory.Shortcuts,
+            contacts = category == SearchCategory.Contacts,
+            events = category == SearchCategory.Calendar,
+            tools = category == SearchCategory.Calculator || category == SearchCategory.UnitConverter,
+        )
+        search(query, forceRestart = true)
     }
 
     private var searchJob: Job? = null
