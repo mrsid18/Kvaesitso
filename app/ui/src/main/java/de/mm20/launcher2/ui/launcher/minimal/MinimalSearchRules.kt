@@ -1,5 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.search.ResultScore
+
 /**
  * Index of the match Enter opens: the first whose name starts with [query] (case-insensitive),
  * else the one with the best [scores]. The scores are Kvaesitso's own (`ResultScore`), which
@@ -75,4 +77,20 @@ internal fun searchNote(
         EnterTarget.Action -> if (actionIsWeb) SearchNote.NoMatchesWeb else SearchNote.NoMatchesAction(actionLabel!!)
         EnterTarget.None -> if (bestLabel != null) SearchNote.Silent else SearchNote.NoMatches
     }
+}
+
+/**
+ * Indices of the [labels] that match [query], best first: names that start with it, then by
+ * Kvaesitso's own score, then in the order given. All strings must be normalized.
+ */
+internal fun filterLabels(query: String, labels: List<String>): List<Int> {
+    if (query.isEmpty()) return labels.indices.toList()
+    return labels.indices
+        .map { it to ResultScore.from(query, listOf(labels[it])).score }
+        .filter { (_, score) -> score >= 0.8f } // the threshold of Kvaesitso's app search
+        .sortedWith(
+            compareByDescending<Pair<Int, Float>> { (i, _) -> labels[i].startsWith(query) }
+                .thenByDescending { (_, score) -> score }
+        )
+        .map { (i, _) -> i }
 }

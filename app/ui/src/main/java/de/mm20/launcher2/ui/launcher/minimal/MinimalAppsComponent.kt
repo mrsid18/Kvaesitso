@@ -2,6 +2,7 @@
 
 package de.mm20.launcher2.ui.launcher.minimal
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -20,7 +21,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.union
@@ -29,6 +32,11 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -44,7 +52,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -55,10 +65,14 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.role
@@ -67,6 +81,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,6 +97,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -116,12 +133,47 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
 
     private val launcher = MinimalLauncher()
 
+    private val fieldState = TextFieldState()
+    private var blurTick by mutableIntStateOf(0)
+
+    /** Takes the keyboard away while the page still slides out */
+    override fun onPreDismiss(state: LauncherScaffoldState) {
+        blurTick++
+    }
+
+    override suspend fun onDismiss(state: LauncherScaffoldState) {
+        super.onDismiss(state)
+        fieldState.clearText()
+    }
+
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val vm = viewModel<MinimalAppsVM>()
         val data by vm.groups.collectAsStateWithLifecycle()
         val tone = remember(isActive) { DayPart.at(LocalTime.now()).tone }
         val scope = rememberCoroutineScope()
+
+        val focusManager = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
+        var focused by remember { mutableStateOf(false) }
+        val query = fieldState.text.toString()
+        val searching = focused || query.isNotEmpty()
+        val results = remember(query, data) { if (query.isBlank()) null else vm.search(query) }
+        val launchOnEnter by vm.launchOnEnter.collectAsStateWithLifecycle()
+        val context = LocalContext.current
+
+        fun endSearch() {
+            fieldState.clearText()
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+        BackHandler(isActive && searching) { endSearch() }
+        LaunchedEffect(blurTick) {
+            if (blurTick > 0) {
+                focusManager.clearFocus()
+                keyboard?.hide()
+            }
+        }
 
         // Coming back from an app means going home, not back to this list
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
@@ -132,36 +184,125 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
             modifier
                 .fillMaxSize()
                 .background(tone.background)
-                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
+                .windowInsetsPadding(
+                    WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
+                )
         ) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                data?.takeIf { it.count > 0 }?.let { Content(it, tone, vm) }
+                if (results != null) Results(results, query, launchOnEnter, tone, vm)
+                else data?.takeIf { it.count > 0 }?.let { Content(it, tone, vm, showLetters = !searching) }
             }
             Row(
                 Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = data?.let { pluralStringResource(R.plurals.minimal_app_count, it.count, it.count) } ?: "",
-                    modifier = Modifier.weight(1f),
-                    color = tone.muted,
-                    style = style(16.sp, FontWeight.W400),
+                val hint = data?.let { pluralStringResource(R.plurals.minimal_apps_search, it.count, it.count) } ?: ""
+                BasicTextField(
+                    state = fieldState,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .onFocusChanged { focused = it.isFocused }
+                        .semantics { contentDescription = hint },
+                    textStyle = style(18.sp, FontWeight.W500).copy(color = tone.ink),
+                    cursorBrush = SolidColor(tone.ink),
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Go,
+                    ),
+                    onKeyboardAction = {
+                        // Searches again, the list on screen may be one key behind
+                        val best = fieldState.text.toString().takeIf { it.isNotBlank() }?.let { vm.search(it).firstOrNull() }
+                        keyboard?.hide()
+                        if (best != null && launchOnEnter) launcher.launch(context, best.app)
+                    },
+                    decorator = { field ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                painterResource(R.drawable.search_24px),
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 10.dp).size(22.dp),
+                                tint = tone.muted,
+                            )
+                            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                                if (query.isEmpty()) Text(
+                                    hint,
+                                    modifier = Modifier.clearAndSetSemantics { },
+                                    color = tone.muted,
+                                    style = style(16.sp, FontWeight.W400),
+                                    maxLines = 1,
+                                )
+                                field()
+                            }
+                        }
+                    },
                 )
                 Box(
                     Modifier
                         .fillMaxHeight()
-                        .clickable(role = Role.Button) { scope.launch { state.navigateBack() } }
+                        .clickable(role = Role.Button) {
+                            if (searching) endSearch() else scope.launch { state.navigateBack() }
+                        }
                         .padding(horizontal = EdgePadding),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.minimal_home), color = tone.ink, style = style(18.sp, FontWeight.W500))
+                    Text(
+                        stringResource(if (searching) android.R.string.cancel else R.string.minimal_home),
+                        color = tone.ink,
+                        style = style(18.sp, FontWeight.W500),
+                    )
                 }
             }
         }
     }
 
+    /** Matches for [query], best first. The one Enter opens is set bold. */
     @Composable
-    private fun Content(data: AppGroups, tone: MinimalTone, vm: MinimalAppsVM) {
+    private fun Results(
+        results: List<AppEntry>,
+        query: String,
+        launchOnEnter: Boolean,
+        tone: MinimalTone,
+        vm: MinimalAppsVM,
+    ) {
+        val context = LocalContext.current
+        val haptic = LocalHapticFeedback.current
+        val list = rememberLazyListState()
+        LaunchedEffect(query) { list.scrollToItem(0) }
+        LaunchedEffect(list) {
+            snapshotFlow { !list.canScrollBackward }.collect { isAtTop.value = it }
+        }
+        if (results.isEmpty()) {
+            Text(
+                stringResource(R.string.minimal_search_no_matches),
+                modifier = Modifier.padding(horizontal = EdgePadding, vertical = 16.dp),
+                color = tone.muted,
+                style = style(18.sp, FontWeight.W400),
+            )
+            return
+        }
+        LazyColumn(Modifier.fillMaxSize(), state = list) {
+            itemsIndexed(results) { i, entry ->
+                AppRow(
+                    entry = entry,
+                    badge = remember(entry) { vm.badge(entry.app) }.collectAsStateWithLifecycle(null).value,
+                    height = RowHeight,
+                    selected = i == 0 && launchOnEnter,
+                    tone = tone,
+                    onClick = { bounds -> launcher.launch(context, entry.app, bounds) },
+                    onLongClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        entry.app.openAppDetails(context)
+                    },
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun Content(data: AppGroups, tone: MinimalTone, vm: MinimalAppsVM, showLetters: Boolean) {
         val density = LocalDensity.current
         val context = LocalContext.current
         val haptic = LocalHapticFeedback.current
@@ -289,7 +430,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
 
             // The strip owns the whole gesture once a finger lands on it, also while the finger
             // slides left over the list (pointer events keep going to the node that got the down).
-            Box(
+            if (showLetters) Box(
                 Modifier
                     .align(Alignment.CenterEnd)
                     .width(StripWidth)

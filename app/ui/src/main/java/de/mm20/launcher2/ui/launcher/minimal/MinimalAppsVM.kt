@@ -7,7 +7,9 @@ import de.mm20.launcher2.applications.AppRepository
 import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.profiles.Profile
 import de.mm20.launcher2.profiles.ProfileManager
+import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.search.Application
+import de.mm20.launcher2.search.StringNormalizer
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import kotlinx.collections.immutable.ImmutableList
@@ -26,7 +28,7 @@ import java.text.Collator
 import java.text.Normalizer
 
 @Immutable
-data class AppEntry(val app: Application, val label: String, val isWork: Boolean)
+data class AppEntry(val app: Application, val label: String, val isWork: Boolean, val normalizedLabel: String)
 
 /** All apps, grouped by initial letter. [letters] and [groups] have the same size and order. */
 @Immutable
@@ -41,6 +43,12 @@ class MinimalAppsVM : ViewModel(), KoinComponent {
     private val searchableRepository: SavableSearchableRepository by inject()
     private val profileManager: ProfileManager by inject()
     private val badgeService: BadgeService by inject()
+    private val stringNormalizer: StringNormalizer by inject()
+    private val searchUiSettings: SearchUiSettings by inject()
+
+    /** Kvaesitso's setting for whether Enter opens the best match. */
+    val launchOnEnter: StateFlow<Boolean> = searchUiSettings.launchOnEnter
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /** Null until the first load. Hidden apps and locked private space apps are left out. */
     val groups: StateFlow<AppGroups?> = combine(
@@ -56,13 +64,23 @@ class MinimalAppsVM : ViewModel(), KoinComponent {
             val work = profiles.find { it.type == Profile.Type.Work }?.userHandle
             group(
                 apps.filter { !it.isPrivate && it.key !in hidden }
-                    .map { AppEntry(it, it.labelOverride ?: it.label, work != null && it.user == work) }
+                    .map {
+                        val label = it.labelOverride ?: it.label
+                        AppEntry(it, label, work != null && it.user == work, stringNormalizer.normalize(label))
+                    }
             )
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** Number of the notification badge of [app], null for none. Follows Kvaesitso's badge setting. */
     fun badge(app: Application): Flow<Int?> = badgeService.getBadge(app).map { it?.number }
+
+    /** The apps whose name matches [query], best first. */
+    fun search(query: String): List<AppEntry> {
+        val entries = groups.value?.groups?.flatten().orEmpty()
+        return filterLabels(stringNormalizer.normalize(query.trim()), entries.map { it.normalizedLabel })
+            .map { entries[it] }
+    }
 
     private fun group(entries: List<AppEntry>): AppGroups {
         val collator = Collator.getInstance()

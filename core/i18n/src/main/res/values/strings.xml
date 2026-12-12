@@ -701,9 +701,9 @@
     <string name="minimal_home">Home</string>
     <string name="minimal_work_suffix">Work</string>
     <string name="minimal_apps_under">Apps under %1$s</string>
-    <plurals name="minimal_app_count">
-        <item quantity="one">%1$d app</item>
-        <item quantity="other">%1$d apps</item>
+    <plurals name="minimal_apps_search">
+        <item quantity="one">Search %1$d app</item>
+        <item quantity="other">Search %1$d apps</item>
     </plurals>
     <string name="minimal_search">Search</string>
     <string name="minimal_all_apps">All apps</string>

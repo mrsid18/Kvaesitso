@@ -79,4 +79,15 @@ class MinimalSearchRulesTest {
         assertEquals(SearchNote.Silent, searchNote("ma", "Maps", "Web", true, null, false))
         assertEquals(SearchNote.NoMatches, searchNote("zz", null, "Web", true, null, false))
     }
+
+    @Test
+    fun filterPutsPrefixesFirst() {
+        val labels = listOf("google maps", "maps", "my files", "youtube music")
+        fun names(query: String) = filterLabels(query, labels).map { labels[it] }
+        assertEquals(listOf("maps", "google maps"), names("maps"))
+        assertEquals(listOf("youtube music"), names("ytm"))
+        assertEquals(listOf("my files"), names("my f"))
+        assertEquals(emptyList<String>(), names("xq"))
+        assertEquals(labels, names(""))
+    }
 }
