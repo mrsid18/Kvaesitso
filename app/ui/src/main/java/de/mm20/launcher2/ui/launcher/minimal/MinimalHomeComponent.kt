@@ -309,13 +309,13 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         }
                     }
 
-                    // It takes its room from the sentence, so the apps below never move
-                    MediaRow(
-                        nowPlaying.takeIf { ahead == null }, ink, muted,
-                        onOpen = { close(); vm.openPlayer(context) },
-                        onTogglePause = { close(); vm.togglePause() },
-                        onNext = { close(); vm.skipToNext() },
-                    )
+                    val music = nowPlaying.takeIf { ahead == null }
+                    val openPlayer = { close(); vm.openPlayer(context) }
+                    val togglePause = { close(); vm.togglePause() }
+                    val skipToNext = { close(); vm.skipToNext() }
+                    // Without the slider there is no place for it below. It takes its room from the
+                    // sentence, so the apps never move.
+                    if (!roomy) FadingMediaRow(music, ink, muted, openPlayer, togglePause, skipToNext)
 
                     // App list
                     val rowPx = with(LocalDensity.current) { RowHeight.toPx() }
@@ -442,30 +442,45 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     }
 
                     if (roomy) {
-                        Row(
-                            Modifier.padding(top = 20.dp).fillMaxWidth().height(28.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
-                            BasicText(clockText, style = small)
-                            AnimatedContent(
-                                hint,
-                                transitionSpec = {
-                                    (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
-                                        .using(SizeTransform(clip = false) { _, _ -> snap() })
-                                },
-                                contentAlignment = Alignment.CenterEnd,
-                                label = "hint",
-                            ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
+                        // Same height either way, so nothing else moves. Holding an app needs the hint.
+                        val media = music.takeIf { held < 0 }
+                        var lastMedia by remember { mutableStateOf(media) } // kept for the fade out
+                        if (media != null) lastMedia = media
+                        Crossfade(
+                            media != null,
+                            Modifier.fillMaxWidth().height(96.dp),
+                            animationSpec = out(MinimalMotion.LabelMs),
+                            label = "media",
+                        ) { showMedia ->
+                            if (showMedia) lastMedia?.let {
+                                MediaRow(it, ink, muted, Modifier.fillMaxHeight(), titleLines = 2, openPlayer, togglePause, skipToNext)
+                            } else Column {
+                                Row(
+                                    Modifier.padding(top = 20.dp).fillMaxWidth().height(28.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
+                                    BasicText(clockText, style = small)
+                                    AnimatedContent(
+                                        hint,
+                                        transitionSpec = {
+                                            (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
+                                                .using(SizeTransform(clip = false) { _, _ -> snap() })
+                                        },
+                                        contentAlignment = Alignment.CenterEnd,
+                                        label = "hint",
+                                    ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
+                                }
+                                DaySlider(
+                                    minute = position,
+                                    ink = ink,
+                                    description = clockText,
+                                    onMinute = ::setMinute,
+                                    onScrub = { scrubbing = it },
+                                )
+                            }
                         }
-                        DaySlider(
-                            minute = position,
-                            ink = ink,
-                            description = clockText,
-                            onMinute = ::setMinute,
-                            onScrub = { scrubbing = it },
-                        )
                     }
                     Box(Modifier.fillMaxWidth().height(48.dp)) {
                         val label = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
@@ -659,9 +674,9 @@ private fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State
     )
 }
 
-/** What is playing, with its controls. Takes no room when [music] is null. */
+/** [MediaRow] that takes no room when [music] is null. */
 @Composable
-private fun MediaRow(
+private fun FadingMediaRow(
     music: NowPlaying?,
     ink: Color,
     muted: Color,
@@ -677,42 +692,56 @@ private fun MediaRow(
         enter = fadeIn(out(MinimalMotion.LabelMs)),
         exit = fadeOut(out(MinimalMotion.LabelMs)),
     ) {
-        val shown = last ?: return@AnimatedVisibility
-        val style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
-        Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clickable(role = Role.Button, onClick = onOpen),
-                verticalArrangement = Arrangement.Center,
-            ) {
-                BasicText(shown.title, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                shown.artist?.let {
-                    BasicText(
-                        it,
-                        style = style.copy(fontSize = 15.sp, fontWeight = FontWeight.W400, color = muted),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+        last?.let { MediaRow(it, ink, muted, Modifier.height(56.dp), titleLines = 1, onOpen, onTogglePause, onNext) }
+    }
+}
+
+/** What is playing, with its controls. */
+@Composable
+private fun MediaRow(
+    music: NowPlaying,
+    ink: Color,
+    muted: Color,
+    modifier: Modifier,
+    titleLines: Int,
+    onOpen: () -> Unit,
+    onTogglePause: () -> Unit,
+    onNext: () -> Unit,
+) {
+    val style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .clickable(role = Role.Button, onClick = onOpen),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            BasicText(music.title, style = style, maxLines = titleLines, overflow = TextOverflow.Ellipsis)
+            music.artist?.let {
+                BasicText(
+                    it,
+                    style = style.copy(fontSize = 15.sp, fontWeight = FontWeight.W400, color = muted),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
-            // Moved out by the padding inside the button, so the last icon lines up with the edge
-            Row(Modifier.offset(x = 12.dp)) {
-                IconButton(onClick = onTogglePause) {
-                    Icon(
-                        painterResource(if (shown.playing) R.drawable.pause_24px else R.drawable.play_arrow_24px),
-                        stringResource(if (shown.playing) R.string.music_widget_pause else R.string.music_widget_play),
-                        tint = ink,
-                    )
-                }
-                if (shown.canSkip) IconButton(onClick = onNext) {
-                    Icon(
-                        painterResource(R.drawable.skip_next_24px),
-                        stringResource(R.string.music_widget_next_track),
-                        tint = ink,
-                    )
-                }
+        }
+        // Moved out by the padding inside the button, so the last icon lines up with the edge
+        Row(Modifier.offset(x = 12.dp)) {
+            IconButton(onClick = onTogglePause) {
+                Icon(
+                    painterResource(if (music.playing) R.drawable.pause_24px else R.drawable.play_arrow_24px),
+                    stringResource(if (music.playing) R.string.music_widget_pause else R.string.music_widget_play),
+                    tint = ink,
+                )
+            }
+            if (music.canSkip) IconButton(onClick = onNext) {
+                Icon(
+                    painterResource(R.drawable.skip_next_24px),
+                    stringResource(R.string.music_widget_next_track),
+                    tint = ink,
+                )
             }
         }
     }

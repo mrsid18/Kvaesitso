@@ -12,6 +12,7 @@ import android.icu.util.LocaleData
 import android.icu.util.ULocale
 import android.net.Uri
 import android.os.Process
+import android.os.SystemClock
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.MediaStore
@@ -208,7 +209,10 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     // ---- Media ----
 
-    /** Null when nothing is playing or paused, or without notification access. */
+    /** Title and elapsed time of the latest pause. Outlives the flow, which restarts on returning home. */
+    private var pausedAt: Pair<String, Long>? = null
+
+    /** Null when nothing is playing or was just paused, or without notification access. */
     val nowPlaying: StateFlow<NowPlaying?> = combine(
         musicService.playbackState,
         musicService.title,
@@ -225,7 +229,21 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     }.safe<NowPlaying?>(null).distinctUntilChanged().transformLatest {
         // Players report "stopped" for a moment while they load the next track
         if (it == null) delay(1500.milliseconds)
-        emit(it)
+        if (it == null || it.playing) {
+            if (it != null) pausedAt = null
+            emit(it)
+            return@transformLatest
+        }
+        // Paused: stays a while to be resumed, then gives its place back
+        val now = SystemClock.elapsedRealtime()
+        val since = pausedAt?.takeIf { (title) -> title == it.title }?.second ?: now
+        pausedAt = it.title to since
+        val left = PAUSED_MEDIA_MS - (now - since)
+        if (left > 0) {
+            emit(it)
+            delay(left.milliseconds)
+        }
+        emit(null)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     fun togglePause() = musicService.togglePause()
@@ -379,6 +397,9 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     private companion object {
         const val SLOTS = 6
+
+        /** How long paused media stays on home. */
+        const val PAUSED_MEDIA_MS = 60_000L
 
         /** Reached after a few launches, so that opening an app once doesn't put it on home. */
         const val MIN_SUGGESTION_WEIGHT = 0.1
