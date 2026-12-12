@@ -161,6 +161,10 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         fieldState.clearText()
     }
 
+    /** Both pages are see-through while one fades into the other; keep the wallpaper out of it. */
+    override fun homePageModifier(state: LauncherScaffoldState, defaultModifier: Modifier): Modifier =
+        Modifier.background(DayPart.at(LocalTime.now()).tone.background).then(defaultModifier)
+
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val searchVM = viewModel<SearchVM>()

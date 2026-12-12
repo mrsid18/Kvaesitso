@@ -14,6 +14,8 @@ import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -939,9 +941,16 @@ internal class LauncherScaffoldState(
                     else -> Offset.Zero
                 }
 
-                animateOffset3DTo(currentOffset3D.copy(x = targetOffset.x, y = targetOffset.y))
+                // The page only shows up in the second half, so don't wait for a spring to settle first
+                animateOffset3DTo(
+                    currentOffset3D.copy(x = targetOffset.x, y = targetOffset.y),
+                    animationSpec = tween(80, easing = FastOutLinearInEasing),
+                )
                 isSettledOnSecondaryPage = true
-                animateOffset3DTo(currentOffset3D.copy(x = 0f, y = 0f))
+                animateOffset3DTo(
+                    currentOffset3D.copy(x = 0f, y = 0f),
+                    animationSpec = tween(180, easing = LinearOutSlowInEasing),
+                )
             } else {
                 val targetOffset = when (gesture) {
                     Gesture.SwipeLeft -> Offset(-size.width, 0f)
@@ -1205,7 +1214,11 @@ internal fun LauncherScaffold(
 
         if (config.wallpaperBlurRadius > 0.dp) {
             val maxRadius = config.wallpaperBlurRadius.toPixels()
-            WallpaperBlur { (maxRadius * state.currentProgress).toInt() }
+            WallpaperBlur {
+                // Never seen behind a page that paints its own background, and costly on every frame
+                if (state.currentComponent?.darkSystemBarIcons != null) 0
+                else (maxRadius * state.currentProgress).toInt()
+            }
         }
 
         if (!config.finishOnBack || state.currentProgress > 0) {
