@@ -707,6 +707,11 @@
     </plurals>
     <string name="minimal_search">Search</string>
     <string name="minimal_all_apps">All apps</string>
+    <string name="minimal_badge_new">New notifications</string>
+    <plurals name="minimal_badge_count">
+        <item quantity="one">%1$d notification</item>
+        <item quantity="other">%1$d notifications</item>
+    </plurals>
     <string name="minimal_back_to_now">Back to now</string>
     <string name="minimal_looking_ahead">Looking ahead</string>
     <string name="minimal_slide_to_shortcut">Slide to a shortcut, let go to open</string>

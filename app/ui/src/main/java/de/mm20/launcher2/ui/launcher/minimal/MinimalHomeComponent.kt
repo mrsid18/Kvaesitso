@@ -27,9 +27,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,6 +41,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
@@ -70,6 +74,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -160,6 +165,8 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
 
         val brief by vm.brief.collectAsStateWithLifecycle()
         val apps by vm.apps.collectAsStateWithLifecycle()
+        val badges by vm.badges.collectAsStateWithLifecycle()
+        val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
 
         // Time
         var now by remember { mutableStateOf(ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES)) }
@@ -292,6 +299,14 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         }
                     }
 
+                    // It takes its room from the sentence, so the apps below never move
+                    MediaRow(
+                        nowPlaying.takeIf { ahead == null }, ink, muted,
+                        onOpen = { close(); vm.openPlayer(context) },
+                        onTogglePause = { close(); vm.togglePause() },
+                        onNext = { close(); vm.skipToNext() },
+                    )
+
                     // App list
                     val rowPx = with(LocalDensity.current) { RowHeight.toPx() }
                     var origin by remember { mutableStateOf(Offset.Zero) }
@@ -406,7 +421,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                 }
                             }
                             HomeRow(
-                                rowModifier, app, slot, holding, isHeld,
+                                rowModifier, app, badges[app.app.key], slot, holding, isHeld,
                                 toward = if (holding) (held - i).sign else 0,
                                 distance = if (holding) kotlin.math.abs(held - i) else 0,
                                 pressed = pressed == i,
@@ -474,6 +489,7 @@ private class RowMemo(var shortcut: String? = null, var from: Float = 0f)
 private fun HomeRow(
     modifier: Modifier,
     app: MinimalApp,
+    badge: Int?,
     slot: AppShortcut?,
     holding: Boolean,
     isHeld: Boolean,
@@ -512,9 +528,8 @@ private fun HomeRow(
     }
 
     Box(modifier.fillMaxWidth().height(RowHeight), contentAlignment = Alignment.CenterStart) {
-        BasicText(
-            app.label,
-            modifier = Modifier
+        Row(
+            Modifier
                 .graphicsLayer {
                     alpha = name.value
                     scaleX = press.value
@@ -522,17 +537,23 @@ private fun HomeRow(
                     transformOrigin = TransformOrigin(0f, 0.5f)
                 }
                 .then(if (nameHidden) Modifier.clearAndSetSemantics { } else Modifier),
-            style = TextStyle(
-                fontFamily = MinimalFontFamily,
-                fontWeight = if (isHeld) FontWeight.W800 else app.weight,
-                color = ink,
-                fontSize = 36.sp,
-                letterSpacing = (-0.02).em,
-            ),
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Ellipsis,
-        )
+        ) {
+            BasicText(
+                app.label,
+                modifier = Modifier.weight(1f, fill = false),
+                style = TextStyle(
+                    fontFamily = MinimalFontFamily,
+                    fontWeight = if (isHeld) FontWeight.W800 else app.weight,
+                    color = ink,
+                    fontSize = 36.sp,
+                    letterSpacing = (-0.02).em,
+                ),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+            badge?.let { MinimalBadge(it, ink) }
+        }
         memo.shortcut?.let { label ->
             BasicText(
                 label,
@@ -589,6 +610,65 @@ private fun SentenceText(brief: List<BriefPart>, linkInk: Color, muted: State<Co
         overflow = TextOverflow.Clip,
         autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
     )
+}
+
+/** What is playing, with its controls. Takes no room when [music] is null. */
+@Composable
+private fun MediaRow(
+    music: NowPlaying?,
+    ink: Color,
+    muted: Color,
+    onOpen: () -> Unit,
+    onTogglePause: () -> Unit,
+    onNext: () -> Unit,
+) {
+    // Kept for the fade out
+    var last by remember { mutableStateOf(music) }
+    if (music != null) last = music
+    AnimatedVisibility(
+        music != null,
+        enter = fadeIn(out(MinimalMotion.LabelMs)),
+        exit = fadeOut(out(MinimalMotion.LabelMs)),
+    ) {
+        val shown = last ?: return@AnimatedVisibility
+        val style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
+        Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clickable(role = Role.Button, onClick = onOpen),
+                verticalArrangement = Arrangement.Center,
+            ) {
+                BasicText(shown.title, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                shown.artist?.let {
+                    BasicText(
+                        it,
+                        style = style.copy(fontSize = 15.sp, fontWeight = FontWeight.W400, color = muted),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            // Moved out by the padding inside the button, so the last icon lines up with the edge
+            Row(Modifier.offset(x = 12.dp)) {
+                IconButton(onClick = onTogglePause) {
+                    Icon(
+                        painterResource(if (shown.playing) R.drawable.pause_24px else R.drawable.play_arrow_24px),
+                        stringResource(if (shown.playing) R.string.music_widget_pause else R.string.music_widget_play),
+                        tint = ink,
+                    )
+                }
+                if (shown.canSkip) IconButton(onClick = onNext) {
+                    Icon(
+                        painterResource(R.drawable.skip_next_24px),
+                        stringResource(R.string.music_widget_next_track),
+                        tint = ink,
+                    )
+                }
+            }
+        }
+    }
 }
 
 /** Outside the Column scope on purpose: its own AnimatedVisibility would be picked there. */

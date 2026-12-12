@@ -13,10 +13,9 @@ class MinimalBriefRulesTest {
 
     private fun input(
         at: LocalDateTime,
-        now: LocalDateTime = at,
         is24Hour: Boolean = false,
         block: (BriefInput) -> BriefInput = { it },
-    ) = block(BriefInput(at = at, now = now, is24Hour = is24Hour, dateText = "Friday 11 December"))
+    ) = block(BriefInput(at = at, is24Hour = is24Hour, dateText = "Friday 11 December"))
 
     private fun render(input: BriefInput) =
         buildBrief(input).joinToString("") { if (it.bold) "[${it.text}]" else it.text }
@@ -74,34 +73,6 @@ class MinimalBriefRulesTest {
     }
 
     @Test
-    fun peopleNeverShowContentAndCountSenders() {
-        val one = listOf(BriefMessage("a", "Sam"))
-        assertEquals("[Sam] sent a message.", render(input(t(10)) { it.copy(messages = one) }))
-        val two = one + BriefMessage("b", "Alex") + BriefMessage("c", "Sam")
-        assertEquals("[Sam] and [Alex] sent messages.", render(input(t(10)) { it.copy(messages = two) }))
-        val many = two + BriefMessage("d", "Kim")
-        val segments = buildBrief(input(t(10)) { it.copy(messages = many) })
-        assertEquals("Three people sent messages.", segments.joinToString("") { it.text })
-        assertTrue(segments.first { it.bold }.target == BriefTarget.None)
-        assertEquals(BriefTarget.Notification("a"), buildBrief(input(t(10)) { it.copy(messages = one) }).first().target)
-    }
-
-    @Test
-    fun peopleAndMusicStaySilentWhenLookingAhead() {
-        val now = t(10)
-        val at = t(10, 30)
-        val i = input(at, now) {
-            it.copy(
-                messages = listOf(BriefMessage("a", "Sam")),
-                music = BriefMusic("Night Drive", playing = false),
-            )
-        }
-        assertEquals("Friday 11 December.", render(i))
-        val within = input(t(10, 9), now) { it.copy(messages = listOf(BriefMessage("a", "Sam"))) }
-        assertEquals("[Sam] sent a message.", render(within))
-    }
-
-    @Test
     fun weatherRainFromUntilAndHigh() {
         fun hour(h: Int, wet: Boolean, kelvin: Double = 294.0) = BriefHour(t(h), wet, false, kelvin)
         val coming = listOf(hour(9, false), hour(12, false), hour(16, true))
@@ -131,7 +102,7 @@ class MinimalBriefRulesTest {
     }
 
     @Test
-    fun alarmOnlyAtNightWithinADay() {
+    fun alarmWithinEightHoursOrADayFromTheEvening() {
         val alarm = t(7, 30, 1)
         assertEquals("Your alarm is set for [7:30].", render(input(t(22)) { it.copy(alarm = alarm) }))
         assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(alarm = alarm) }))
@@ -139,13 +110,19 @@ class MinimalBriefRulesTest {
     }
 
     @Test
-    fun musicPausedOrPlaying() {
+    fun alarmByDayAndFirstWhenSoon() {
+        assertEquals("Your alarm is set for [5:00].", render(input(t(13)) { it.copy(alarm = t(17)) }))
+        assertEquals("Friday 11 December.", render(input(t(8)) { it.copy(alarm = t(17)) }))
+        assertEquals("Friday 11 December.", render(input(t(13)) { it.copy(alarm = t(12, 59)) }))
+        val lunch = listOf(event("Lunch", t(13, 30)))
         assertEquals(
-            "[Night Drive] is paused.",
-            render(input(t(10)) { it.copy(music = BriefMusic("Night Drive", false)) }),
+            "Your alarm is set for [1:00]. [Lunch] is at 1:30.",
+            render(input(t(12, 10)) { it.copy(events = lunch, alarm = t(13)) }),
         )
-        val playing = buildBrief(input(t(10)) { it.copy(music = BriefMusic("Night Drive", true)) })
-        assertEquals(BriefTarget.MusicOpen, playing.first().target)
+        assertEquals(
+            "[Lunch] is at 1:30. Your alarm is set for [1:00].",
+            render(input(t(11, 30)) { it.copy(events = lunch, alarm = t(13)) }),
+        )
     }
 
     @Test
@@ -153,12 +130,12 @@ class MinimalBriefRulesTest {
         val i = input(t(8)) {
             it.copy(
                 events = listOf(event("Standup", t(9, 30))),
-                messages = listOf(BriefMessage("a", "Sam")),
+                alarm = t(15),
                 hours = listOf(BriefHour(t(8), false, false, 294.15)),
                 tasks = listOf(BriefTask("Book dentist", t(17))),
             )
         }
-        assertEquals("[Standup] is first, at 9:30. [Sam] sent a message. A high of [21°] today.", render(i))
+        assertEquals("[Standup] is first, at 9:30. A high of [21°] today. [Book dentist] is due today.", render(i))
     }
 
     @Test

@@ -1,6 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
 
@@ -10,9 +9,6 @@ sealed interface BriefTarget {
     data object Calendar : BriefTarget
     data object Weather : BriefTarget
     data object Alarm : BriefTarget
-    data object MusicResume : BriefTarget
-    data object MusicOpen : BriefTarget
-    data class Notification(val key: String) : BriefTarget
 }
 
 data class BriefSegment(
@@ -26,9 +22,6 @@ data class BriefEvent(val title: String, val start: LocalDateTime, val end: Loca
 
 data class BriefTask(val title: String, val due: LocalDateTime)
 
-/** One conversation with an unread message. Never carries message content. */
-data class BriefMessage(val key: String, val sender: String)
-
 data class BriefHour(
     val time: LocalDateTime,
     val wet: Boolean,
@@ -37,23 +30,18 @@ data class BriefHour(
     val kelvin: Double,
 )
 
-data class BriefMusic(val title: String, val playing: Boolean)
-
 data class BriefInput(
     /** The time being shown. */
     val at: LocalDateTime,
-    val now: LocalDateTime,
     val is24Hour: Boolean,
     /** Already formatted for the locale, e.g. "Friday 11 December". */
     val dateText: String,
     val events: List<BriefEvent> = emptyList(),
     val calendarGranted: Boolean = false,
     val tasks: List<BriefTask> = emptyList(),
-    val messages: List<BriefMessage> = emptyList(),
     val hours: List<BriefHour> = emptyList(),
     val fahrenheit: Boolean = false,
     val alarm: LocalDateTime? = null,
-    val music: BriefMusic? = null,
 )
 
 private const val MAX_TITLE = 32
@@ -78,14 +66,15 @@ private fun bold(text: String, target: BriefTarget = BriefTarget.None) = BriefSe
 /** The home sentence for [input]: up to three sources, most relevant first, else the date. */
 fun buildBrief(input: BriefInput): List<BriefSegment> {
     val dayPart = DayPart.at(input.at.toLocalTime())
-    val lookingAhead = Duration.between(input.now, input.at) > Duration.ofMinutes(10)
+    val alarm = alarm(input, dayPart)
+    // An alarm about to ring matters more than anything else
+    val soon = input.alarm?.let { it <= input.at.plusHours(1) } == true
     val sentences = listOfNotNull(
+        alarm.takeIf { soon },
         calendar(input, dayPart),
-        if (lookingAhead) null else people(input),
         weather(input),
         tasks(input),
-        alarm(input, dayPart),
-        if (lookingAhead) null else music(input),
+        alarm.takeUnless { soon },
     ).take(3)
     if (sentences.isEmpty()) return listOf(plain("${input.dateText}."))
     return sentences.flatMapIndexed { i, s -> if (i == 0) s else listOf(plain(" ")) + s }
@@ -123,17 +112,6 @@ private fun calendar(input: BriefInput, part: DayPart): List<BriefSegment>? {
         return listOf(plain("Nothing else is on your "), bold("calendar", BriefTarget.Calendar), plain(" today."))
     }
     return null
-}
-
-private fun people(input: BriefInput): List<BriefSegment>? {
-    val senders = input.messages.distinctBy { it.sender }
-    fun name(m: BriefMessage) = bold(trimTitle(m.sender), BriefTarget.Notification(m.key))
-    return when (senders.size) {
-        0 -> null
-        1 -> listOf(name(senders[0]), plain(" sent a message."))
-        2 -> listOf(name(senders[0]), plain(" and "), name(senders[1]), plain(" sent messages."))
-        else -> listOf(bold("${number(senders.size)} people".sentence()), plain(" sent messages."))
-    }
 }
 
 private fun weather(input: BriefInput): List<BriefSegment>? {
@@ -180,22 +158,12 @@ private fun tasks(input: BriefInput): List<BriefSegment>? {
 
 private fun alarm(input: BriefInput, part: DayPart): List<BriefSegment>? {
     val alarm = input.alarm ?: return null
-    if (part != DayPart.Evening && part != DayPart.Night) return null
-    if (alarm <= input.at || alarm > input.at.plusHours(24)) return null
+    // Within 8 hours, like Kvaesitso's clock widget. From the evening on also the one for tomorrow.
+    val hours = if (part == DayPart.Evening || part == DayPart.Night) 24L else 8L
+    if (alarm <= input.at || alarm > input.at.plusHours(hours)) return null
     return listOf(
         plain("Your alarm is set for "),
         bold(formatTime(alarm.toLocalTime(), input.is24Hour), BriefTarget.Alarm),
         plain("."),
-    )
-}
-
-private fun music(input: BriefInput): List<BriefSegment>? {
-    val music = input.music ?: return null
-    return listOf(
-        bold(
-            trimTitle(music.title),
-            if (music.playing) BriefTarget.MusicOpen else BriefTarget.MusicResume,
-        ),
-        plain(if (music.playing) " is playing." else " is paused."),
     )
 }

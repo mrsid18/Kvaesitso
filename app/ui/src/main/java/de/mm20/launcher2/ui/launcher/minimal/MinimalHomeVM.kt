@@ -19,7 +19,6 @@ import android.provider.Telephony
 import android.text.format.DateFormat
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.font.FontWeight
-import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
@@ -27,14 +26,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.applications.AppRepository
 import de.mm20.launcher2.appshortcuts.AppShortcutRepository
+import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.calendar.CalendarRepository
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.music.MusicService
 import de.mm20.launcher2.music.PlaybackState
-import de.mm20.launcher2.notifications.Notification
-import de.mm20.launcher2.notifications.NotificationRepository
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.MeasurementSystem
@@ -63,12 +61,15 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -84,6 +85,10 @@ import kotlin.time.Duration.Companion.milliseconds
 @Immutable
 data class BriefPart(val text: String, val onTap: ((Context) -> Unit)? = null)
 
+/** What the media row shows. */
+@Immutable
+data class NowPlaying(val title: String, val artist: String?, val playing: Boolean, val canSkip: Boolean)
+
 /** An app on home. [weight] says how likely it is right now; its position never changes. */
 @Immutable
 data class MinimalApp(val app: Application, val label: String, val weight: FontWeight)
@@ -95,7 +100,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     private val favoritesService: FavoritesService by inject()
     private val appShortcutRepository: AppShortcutRepository by inject()
     private val calendarRepository: CalendarRepository by inject()
-    private val notificationRepository: NotificationRepository by inject()
+    private val badgeService: BadgeService by inject()
     private val weatherRepository: WeatherRepository by inject()
     private val musicService: MusicService by inject()
     private val permissionsManager: PermissionsManager by inject()
@@ -192,6 +197,45 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
+    /**
+     * Notification badges by app key, following Kvaesitso's badge setting. Apart from [apps], so that
+     * a new notification doesn't interrupt a hold.
+     */
+    val badges: StateFlow<Map<String, Int>> = orderedApps.flatMapLatest { list ->
+        if (list.isEmpty()) flowOf(emptyMap())
+        else combine(list.map { app -> badgeService.getBadge(app).map { app.key to it?.number } }) { all ->
+            buildMap { for ((key, number) in all) if (number != null) put(key, number) }
+        }
+    }.safe(emptyMap()).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    // ---- Media ----
+
+    /** Null when nothing is playing or paused, or without notification access. */
+    val nowPlaying: StateFlow<NowPlaying?> = combine(
+        musicService.playbackState,
+        musicService.title,
+        musicService.artist,
+        musicService.supportedActions,
+    ) { state, title, artist, actions ->
+        if (title.isNullOrBlank() || state == PlaybackState.Stopped) null
+        else NowPlaying(
+            title = title,
+            artist = artist?.takeIf { it.isNotBlank() && it != title },
+            playing = state == PlaybackState.Playing,
+            canSkip = actions.skipToNext,
+        )
+    }.safe<NowPlaying?>(null).distinctUntilChanged().transformLatest {
+        // Players report "stopped" for a moment while they load the next track
+        if (it == null) delay(1500.milliseconds)
+        emit(it)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    fun togglePause() = musicService.togglePause()
+    fun skipToNext() = musicService.next()
+    fun openPlayer(context: Context) {
+        musicService.openPlayer()?.let { send(it, context) }
+    }
+
     // ---- Brief ----
 
     private fun <T> Flow<T>.safe(default: T): Flow<T> = catch { emit(default) }.onStart { emit(default) }
@@ -228,9 +272,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     private class Sources(
         val events: List<CalendarEvent>,
         val calendarGranted: Boolean,
-        val notifications: List<Notification>,
         val forecasts: List<Forecast>,
-        val music: Pair<PlaybackState, String?>?,
         val alarm: Long?,
         val fahrenheit: Boolean,
     )
@@ -240,17 +282,13 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         listOf<Flow<Any?>>(
             events,
             permissionsManager.hasPermission(PermissionGroup.Calendar).safe(false),
-            notificationRepository.notifications.safe<List<Notification>>(emptyList()),
             weatherRepository.getForecasts().safe<List<Forecast>>(emptyList()),
-            combine(musicService.playbackState, musicService.title) { s, t -> s to t }
-                .safe<Pair<PlaybackState, String?>?>(null),
             nextAlarm,
             fahrenheit,
         )
     ) { v ->
         Sources(
-            v[0] as List<CalendarEvent>, v[1] as Boolean, v[2] as List<Notification>,
-            v[3] as List<Forecast>, v[4] as Pair<PlaybackState, String?>?, v[5] as Long?, v[6] as Boolean,
+            v[0] as List<CalendarEvent>, v[1] as Boolean, v[2] as List<Forecast>, v[3] as Long?, v[4] as Boolean,
         )
     }.debounce(150.milliseconds) // let fast sources settle, so the first sentence isn't half-filled
 
@@ -264,22 +302,8 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         val zone = t.zone
         fun local(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
         val locale = Locale.getDefault()
-        val messages = s.notifications
-            .filter { n ->
-                !n.isGroupSummary &&
-                        n.flags and (android.app.Notification.FLAG_FOREGROUND_SERVICE or
-                        android.app.Notification.FLAG_ONGOING_EVENT) == 0 &&
-                        (n.extras.containsKey(NotificationCompat.EXTRA_MESSAGING_STYLE_USER) ||
-                                n.extras.containsKey(NotificationCompat.EXTRA_MESSAGES))
-            }
-            .sortedByDescending { it.postTime }
-            .mapNotNull { n ->
-                val sender = n.extras.getCharSequence(NotificationCompat.EXTRA_TITLE)?.toString()
-                if (sender.isNullOrBlank()) null else BriefMessage(n.key, sender)
-            }
         return BriefInput(
             at = t.toLocalDateTime(),
-            now = ZonedDateTime.now(zone).toLocalDateTime(),
             is24Hour = DateFormat.is24HourFormat(context),
             dateText = DateTimeFormatter.ofPattern(
                 DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale,
@@ -289,7 +313,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
             calendarGranted = s.calendarGranted,
             tasks = s.events.filter { it.isTask && it.isCompleted != true }
                 .map { BriefTask(it.label, local(it.endTime)) },
-            messages = messages,
             hours = s.forecasts.map {
                 BriefHour(
                     time = local(it.timestamp),
@@ -300,10 +323,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
             },
             fahrenheit = s.fahrenheit,
             alarm = s.alarm?.let(::local),
-            music = s.music?.let { (state, title) ->
-                if (title.isNullOrBlank() || state == PlaybackState.Stopped) null
-                else BriefMusic(title, state == PlaybackState.Playing)
-            },
         )
     }
 
@@ -327,10 +346,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
             c.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
 
-        BriefTarget.MusicResume -> { _ -> musicService.play() }
-        BriefTarget.MusicOpen -> { c -> musicService.openPlayer()?.let { send(it, c) } }
-        is BriefTarget.Notification -> s.notifications.firstOrNull { it.key == target.key }
-            ?.contentIntent?.let { intent -> { c: Context -> send(intent, c) } }
     }
 
     private fun send(intent: PendingIntent, context: Context) {

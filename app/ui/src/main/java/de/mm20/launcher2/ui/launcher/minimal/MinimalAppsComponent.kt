@@ -135,7 +135,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                 .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
         ) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                data?.takeIf { it.count > 0 }?.let { Content(it, tone) }
+                data?.takeIf { it.count > 0 }?.let { Content(it, tone, vm) }
             }
             Row(
                 Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
@@ -161,7 +161,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
     }
 
     @Composable
-    private fun Content(data: AppGroups, tone: MinimalTone) {
+    private fun Content(data: AppGroups, tone: MinimalTone, vm: MinimalAppsVM) {
         val density = LocalDensity.current
         val context = LocalContext.current
         val haptic = LocalHapticFeedback.current
@@ -274,6 +274,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
                 itemsIndexed(entries) { i, entry ->
                     AppRow(
                         entry = entry,
+                        badge = remember(entry) { vm.badge(entry.app) }.collectAsStateWithLifecycle(null).value,
                         height = with(density) { rowPx.toDp() },
                         selected = i == over,
                         tone = tone,
@@ -363,6 +364,7 @@ private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
 @Composable
 private fun AppRow(
     entry: AppEntry,
+    badge: Int?,
     height: Dp,
     selected: Boolean,
     tone: MinimalTone,
@@ -391,14 +393,17 @@ private fun AppRow(
             .padding(start = EdgePadding, end = ListEndPadding),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(
-            text = text,
-            modifier = Modifier.graphicsLayer { translationX = nudge },
-            color = tone.ink,
-            style = style(34.sp, if (selected) FontWeight.W800 else FontWeight.W300),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(Modifier.graphicsLayer { translationX = nudge }) {
+            Text(
+                text = text,
+                modifier = Modifier.weight(1f, fill = false),
+                color = tone.ink,
+                style = style(34.sp, if (selected) FontWeight.W800 else FontWeight.W300),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            badge?.let { MinimalBadge(it, tone.ink) }
+        }
     }
 }
 

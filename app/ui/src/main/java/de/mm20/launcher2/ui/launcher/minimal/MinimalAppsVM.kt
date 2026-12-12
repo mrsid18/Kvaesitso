@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.applications.AppRepository
+import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.profiles.Profile
 import de.mm20.launcher2.profiles.ProfileManager
 import de.mm20.launcher2.search.Application
@@ -12,6 +13,7 @@ import de.mm20.launcher2.searchable.VisibilityLevel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -38,6 +40,7 @@ class MinimalAppsVM : ViewModel(), KoinComponent {
     private val appRepository: AppRepository by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val profileManager: ProfileManager by inject()
+    private val badgeService: BadgeService by inject()
 
     /** Null until the first load. Hidden apps and locked private space apps are left out. */
     val groups: StateFlow<AppGroups?> = combine(
@@ -57,6 +60,9 @@ class MinimalAppsVM : ViewModel(), KoinComponent {
             )
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** Number of the notification badge of [app], null for none. Follows Kvaesitso's badge setting. */
+    fun badge(app: Application): Flow<Int?> = badgeService.getBadge(app).map { it?.number }
 
     private fun group(entries: List<AppEntry>): AppGroups {
         val collator = Collator.getInstance()
