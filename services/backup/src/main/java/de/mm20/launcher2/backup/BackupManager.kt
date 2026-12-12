@@ -62,8 +62,12 @@ class BackupManager(
         }
     }
 
+    /**
+     * @param appRankingOnly only merge how often apps are used, instead of replacing everything
+     */
     suspend fun restore(
         uri: Uri,
+        appRankingOnly: Boolean = false,
     ) {
         val job = scope.launch {
             withContext(Dispatchers.IO) {
@@ -79,7 +83,8 @@ class BackupManager(
                 for (component in components) {
                     // Don't let a single broken component abort the restore (or crash the app)
                     try {
-                        component.restore(restoreDir)
+                        if (appRankingOnly) component.restoreAppRanking(restoreDir)
+                        else component.restore(restoreDir)
                     } catch (e: Exception) {
                         if (e is CancellationException) throw e
                         Log.e("BackupManager", "Failed to restore ${component::class.java.name}", e)

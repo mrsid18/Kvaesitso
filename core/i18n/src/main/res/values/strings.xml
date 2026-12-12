@@ -781,6 +781,8 @@
     <!-- %1$s: date and time of backup creation, %s$s: name of the device this backup has been created on, %s$s app name and version of creating app-->
     <string name="restore_meta">Created %1$s on %2$s with %3$s.</string>
     <string name="restore_complete">The backup has been restored.</string>
+    <string name="restore_ranking_only">App ranking only</string>
+    <string name="restore_ranking_complete">The app ranking has been imported. Everything else is unchanged.</string>
     <string name="icon_picker_default_icon">Default</string>
     <string name="icon_picker_suggestions">Suggestions</string>
     <string name="icon_picker_search_icon">Search in icon packs</string>

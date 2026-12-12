@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -485,33 +486,40 @@ internal class SavableSearchableRepositoryImpl(
     override suspend fun restore(fromDir: File) = withContext(Dispatchers.IO) {
         val dao = database.backupDao()
         dao.wipeFavorites()
+        for (favorites in readBackup(fromDir)) dao.importFavorites(favorites)
+    }
 
-        val files =
-            fromDir.listFiles { _, name -> name.startsWith("favorites.") } ?: return@withContext
+    override suspend fun restoreAppRanking(fromDir: File) = withContext(Dispatchers.IO) {
+        for (favorites in readBackup(fromDir)) {
+            database.withWriteTransaction {
+                // A backup file has at most 100 entries, well below the limit for query parameters
+                val current = database.searchableDao().getByKeys(favorites.map { it.key }).first()
+                database.backupDao().importFavorites(mergeAppRanking(current, favorites))
+            }
+        }
+    }
 
-        for (file in files) {
-            val favorites = mutableListOf<SavedSearchableEntity>()
+    /** The entries of each favorites file in the backup. */
+    private fun readBackup(fromDir: File): List<List<SavedSearchableEntity>> {
+        val files = fromDir.listFiles { _, name -> name.startsWith("favorites.") }.orEmpty()
+        return files.mapNotNull { file ->
             try {
                 val jsonArray = JSONArray(file.readText())
-
-                for (i in 0 until jsonArray.length()) {
+                (0 until jsonArray.length()).mapNotNull { i ->
                     val json = jsonArray.getJSONObject(i)
-                    val entity = SavedSearchableEntity(
+                    SavedSearchableEntity(
                         key = json.getString("key"),
-                        type = json.optString("type").takeIf { it.isNotEmpty() } ?: continue,
+                        type = json.optString("type").takeIf { it.isNotEmpty() } ?: return@mapNotNull null,
                         serializedSearchable = json.getString("searchable"),
                         launchCount = json.getInt("launchCount"),
                         visibility = json.optInt("visibility", 0),
                         pinPosition = json.getInt("pinPosition"),
                         weight = json.optDouble("weight").takeIf { !it.isNaN() } ?: 0.0
                     )
-                    favorites.add(entity)
                 }
-
-                dao.importFavorites(favorites)
-
             } catch (e: JSONException) {
                 CrashReporter.logException(e)
+                null
             }
         }
     }

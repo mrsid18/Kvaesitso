@@ -36,12 +36,16 @@ class RestoreBackupSheetVM : ViewModel(), KoinComponent {
         }
     }
 
-    fun restore() {
+    /** Whether only the app ranking was restored */
+    val appRankingOnly = mutableStateOf(false)
+
+    fun restore(appRankingOnly: Boolean = false) {
         val uri = restoreUri ?: return
 
         viewModelScope.launch {
             state.value = RestoreBackupState.Restoring
-            backupManager.restore(uri)
+            this@RestoreBackupSheetVM.appRankingOnly.value = appRankingOnly
+            backupManager.restore(uri, appRankingOnly)
             state.value = RestoreBackupState.Restored
         }
     }

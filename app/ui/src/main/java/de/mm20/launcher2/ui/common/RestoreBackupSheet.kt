@@ -20,6 +20,7 @@ import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -163,7 +164,8 @@ fun RestoreBackupSheet(
                                 .navigationBarsPadding(),
                             icon = R.drawable.check_circle_48px,
                             text = stringResource(
-                                id = R.string.restore_complete
+                                id = if (viewModel.appRankingOnly.value) R.string.restore_ranking_complete
+                                else R.string.restore_complete
                             )
                         )
                     }
@@ -174,6 +176,12 @@ fun RestoreBackupSheet(
                 FlexibleBottomAppBar(
                     horizontalArrangement = Arrangement.End,
                 ) {
+                    TextButton(
+                        onClick = { viewModel.restore(appRankingOnly = true) },
+                        modifier = Modifier.navigationBarsPadding().padding(end = 8.dp),
+                    ) {
+                        Text(stringResource(R.string.restore_ranking_only))
+                    }
                     Button(
                         onClick = { viewModel.restore() },
                         modifier = Modifier.navigationBarsPadding(),
