@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -73,6 +71,8 @@ internal class MetroFinderComponent : ScaffoldComponent() {
         val launcher = listItemViewModel<SearchableItemVM>(key = "metro-launch")
         val model = viewModel<MetroApps>()
         val finder by model.finder.collectAsStateWithLifecycle(null, minActiveState = Lifecycle.State.RESUMED)
+        val tiles by model.tiles.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.RESUMED)
+        val pinned = remember(tiles) { tiles.orEmpty().pinnedAppKeys() }
         val data = finder
         var query by remember { mutableStateOf("") }
         val results = remember(data, query) { findMetroApps(data?.names.orEmpty(), query, data?.weights.orEmpty()) }
@@ -102,38 +102,16 @@ internal class MetroFinderComponent : ScaffoldComponent() {
         ) {
             val keyHeight = ((maxHeight - 130.dp) / 4).coerceIn(44.dp, 54.dp)
             Column(Modifier.fillMaxWidth()) {
-                LazyColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    state = listState,
-                    reverseLayout = reverse,
-                    userScrollEnabled = !state.isDragged,
-                    verticalArrangement = Arrangement.spacedBy(MetroGap, Alignment.Bottom),
-                    contentPadding = PaddingValues(bottom = 12.dp),
-                ) {
-                    itemsIndexed(matches, key = { _, app -> app.key }) { index, name ->
-                        val app = data?.apps?.get(name.key) ?: return@itemsIndexed
-                        val rowSize = if (solo) 88.dp else if (reverse) 60.dp else 48.dp
-                        val labelSize = if (solo) 44 else if (reverse) 30 else 22
-                        val skyRow = if (matches.size > 8) index * 8 / matches.size else index + 3
-                        val color = sky.tileColor(skyRow)
-                        val background = metroAnimatedColor(color)
-                        val ink = metroInk(background)
-                        val rowShape = RoundedCornerShape(14.dp)
-                        Row(
-                            Modifier.fillMaxWidth().height(rowSize)
-                                .animateItem(fadeInSpec = null, placementSpec = metroLayoutTween(), fadeOutSpec = null)
-                                .metroLaunchSource(app.name, rowShape, Color.White, enabled = canUseFinder) { bounds ->
-                                    if (launcher.launch(context, app.app, bounds)) scope.launch { state.dismissFinder() }
-                                },
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        ) {
-                            Box(Modifier.size(rowSize).clip(rowShape).drawBehind { drawRect(background.value) },
-                                contentAlignment = Alignment.Center,
-                            ) { MetroAppIcon(app, 26.dp, ink, metroColor(color)) }
-                            MetroText(app.name, labelSize, modifier = Modifier.padding(end = 12.dp))
+                MetroAppList(Modifier.weight(1f).fillMaxWidth(), listState, data?.apps.orEmpty(), matches, sky,
+                    reverse = reverse, solo = solo, enabled = canUseFinder, scrollEnabled = !state.isDragged,
+                    pinned = pinned, onPin = if (tiles == null) null else { app ->
+                        val tile = metroAppTile(app.key)
+                        model.editTiles { current ->
+                            if (app.key in pinned) current.filterNot { it.sameTile(tile) } else current.addTiles(listOf(tile))
                         }
-                    }
+                    },
+                ) { app, bounds ->
+                    if (launcher.launch(context, app.app, bounds)) scope.launch { state.dismissFinder() }
                 }
 
                 Row(
@@ -172,7 +150,7 @@ internal class MetroFinderComponent : ScaffoldComponent() {
 }
 
 @Composable
-private fun FinderKeys(
+internal fun FinderKeys(
     sky: MetroSky,
     next: Set<Char>,
     query: String,
@@ -224,7 +202,7 @@ private fun FinderKeys(
 }
 
 @Composable
-private fun FinderKey(
+internal fun FinderKey(
     label: String,
     description: String,
     modifier: Modifier,
@@ -239,7 +217,7 @@ private fun FinderKey(
 ) {
     Box(
         modifier.height(height)
-            .metroPress(description, shape, ink, enabled, onClick)
+            .metroPress(description, shape, ink, enabled, onClick = onClick)
             .clip(shape)
             .then(if (tileColor == null) Modifier.background(color) else Modifier.drawBehind { drawRect(tileColor()) }),
         contentAlignment = Alignment.Center,

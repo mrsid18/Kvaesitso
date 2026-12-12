@@ -380,9 +380,8 @@ class UiSettings internal constructor(
     val metroTiles
         get() = launcherDataStore.data.map { it.metroTiles }.distinctUntilChanged()
 
-    fun setMetroTiles(transform: (List<MetroTileConfig>) -> List<MetroTileConfig>) {
-        launcherDataStore.update { it.copy(metroTiles = transform(it.metroTiles.orEmpty())) }
-    }
+    suspend fun setMetroTiles(transform: (List<MetroTileConfig>) -> List<MetroTileConfig>): List<MetroTileConfig> =
+        launcherDataStore.updateAndAwait { it.copy(metroTiles = transform(it.metroTiles.orEmpty())) }.metroTiles.orEmpty()
 
     fun initializeMetroTiles(tiles: List<MetroTileConfig>) {
         launcherDataStore.update {

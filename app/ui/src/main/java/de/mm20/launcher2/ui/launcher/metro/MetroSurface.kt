@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -154,6 +155,8 @@ internal fun Modifier.metroPress(
     shape: Shape,
     ink: Color = Color.White,
     enabled: Boolean = true,
+    holdLabel: String? = null,
+    onHold: (() -> Unit)? = null,
     onClick: () -> Unit,
 ): Modifier {
     val interaction = remember { MutableInteractionSource() }
@@ -166,7 +169,12 @@ internal fun Modifier.metroPress(
     }
         .then(if (focused) Modifier.border(2.dp, ink, shape) else Modifier)
         .semantics { contentDescription = label }
-        .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+        .then(if (onHold == null) {
+            Modifier.clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+        } else {
+            Modifier.combinedClickable(interaction, indication = null, enabled = enabled, role = Role.Button,
+                onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
+        })
 }
 
 private class LaunchSource(var coordinates: LayoutCoordinates? = null)
@@ -177,11 +185,13 @@ internal fun Modifier.metroLaunchSource(
     shape: Shape,
     ink: Color,
     enabled: Boolean = true,
+    holdLabel: String? = null,
+    onHold: (() -> Unit)? = null,
     onClick: (IntRect?) -> Unit,
 ): Modifier {
     val source = remember { LaunchSource() }
     return onGloballyPositioned { source.coordinates = it }
-        .metroPress(label, shape, ink, enabled) {
+        .metroPress(label, shape, ink, enabled, holdLabel, onHold) {
             val bounds = source.coordinates?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect()
             onClick(bounds?.takeIf { it.width > 0 && it.height > 0 })
         }

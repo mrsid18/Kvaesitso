@@ -31,4 +31,7 @@ internal class LauncherDataStore(
     fun update(block: (LauncherSettingsData) -> LauncherSettingsData) {
         updateData(block)
     }
+
+    suspend fun updateAndAwait(block: (LauncherSettingsData) -> LauncherSettingsData): LauncherSettingsData =
+        context.dataStore.updateData(block)
 }

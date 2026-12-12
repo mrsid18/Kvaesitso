@@ -122,6 +122,7 @@ import de.mm20.launcher2.ui.component.SearchBarLevel
 import de.mm20.launcher2.ui.ktx.toPixels
 import de.mm20.launcher2.ui.launcher.SharedLauncherActivity
 import de.mm20.launcher2.ui.launcher.helper.WallpaperBlur
+import de.mm20.launcher2.ui.launcher.metro.MetroHomeComponent
 import de.mm20.launcher2.ui.launcher.metro.metroLayoutTween
 import de.mm20.launcher2.ui.launcher.scaffold.animation.Offset3D
 import de.mm20.launcher2.ui.launcher.scaffold.animation.PushScaffoldAnimationController
@@ -1000,6 +1001,7 @@ internal class LauncherScaffoldState(
         private set
     var isSearchBarHidden by mutableStateOf(initialIsSearchBarHidden)
         private set
+    var leaveMetroEditor: (() -> Boolean)? = null
 
     /**
      * Lock the scaffold to the current page, disable all gestures and animations.
@@ -1100,10 +1102,11 @@ internal fun LauncherScaffold(
                 saver = listSaver(
                     save = {
                         val finderOpen = config.finderComponent != null && it.currentComponent == config.finderComponent
+                        val metroStart = it.currentComponent == null && config.homeComponent is MetroHomeComponent
                         listOf(
                             if (finderOpen) null else it.currentGesture,
                             !finderOpen && it.isSearchBarHidden,
-                            !finderOpen && it.isLocked,
+                            !finderOpen && !metroStart && it.isLocked,
                         )
                     },
                     restore = {
@@ -1208,8 +1211,10 @@ internal fun LauncherScaffold(
         if (activity is SharedLauncherActivity && config.finderComponent != null) {
             DisposableEffect(activity, state) {
                 activity.onMetroHomeIntent = {
-                    (state.currentComponent == config.finderComponent).also { finderOpen ->
-                        if (finderOpen) scope.launch { state.dismissFinder() }
+                    if (state.leaveMetroEditor?.invoke() == true) true else {
+                        (state.currentComponent == config.finderComponent).also { finderOpen ->
+                            if (finderOpen) scope.launch { state.dismissFinder() }
+                        }
                     }
                 }
                 onDispose { activity.onMetroHomeIntent = null }

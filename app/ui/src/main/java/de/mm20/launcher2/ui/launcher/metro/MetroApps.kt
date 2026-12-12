@@ -10,6 +10,8 @@ import android.provider.CalendarContract
 import android.provider.MediaStore
 import android.provider.Telephony
 import android.telecom.TelecomManager
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.runtime.Immutable
 import androidx.core.content.getSystemService
 import androidx.lifecycle.AndroidViewModel
@@ -23,8 +25,13 @@ import de.mm20.launcher2.search.StringNormalizer
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
@@ -34,9 +41,11 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.io.IOException
 
 @Immutable
 internal data class MetroApp(val app: Application, val work: Boolean = false, val privateSpace: Boolean = false) {
@@ -69,10 +78,49 @@ internal class MetroApps(application: AndroidApplication) : AndroidViewModel(app
         viewModelScope, SharingStarted.WhileSubscribed(5_000), null,
     )
 
+    private val layout = MutableStateFlow<List<MetroTileConfig>?>(null)
+    private val edits = Channel<(List<MetroTileConfig>) -> List<MetroTileConfig>>(Channel.UNLIMITED)
+    private var pendingEdits = 0
+    private var lastSaved: List<MetroTileConfig>? = null
+
+    init {
+        viewModelScope.launch {
+            uiSettings.metroTiles.collect {
+                lastSaved = it
+                if (pendingEdits == 0) layout.value = it
+            }
+        }
+        // Keep completed edits in gesture order even when a second edit precedes the first write's return.
+        viewModelScope.launch {
+            for (edit in edits) {
+                try {
+                    lastSaved = uiSettings.setMetroTiles(edit)
+                } catch (e: IOException) {
+                    Log.e("Metro", "Could not save tiles", e)
+                    Toast.makeText(application, R.string.metro_save_failed, Toast.LENGTH_SHORT).show()
+                }
+                if (--pendingEdits == 0) layout.value = lastSaved
+            }
+        }
+    }
+
+    fun editTiles(transform: (List<MetroTileConfig>) -> List<MetroTileConfig>): List<MetroTileConfig> {
+        val before = layout.value ?: return emptyList()
+        val after = transform(before)
+        if (after != before) {
+            pendingEdits++
+            layout.value = after
+            edits.trySend(transform)
+        }
+        return after
+    }
+
     data class Home(val apps: Map<String, MetroApp>, val tiles: List<MetroTileConfig>?)
-    val home = combine(visibleApps, uiSettings.metroTiles) { apps, tiles -> apps?.let { Home(it, tiles) } }
+    val tiles = layout.asStateFlow()
+    val home = combine(visibleApps, layout) { apps, tiles -> apps?.let { Home(it, tiles) } }
 
     data class Finder(val apps: Map<String, MetroApp>, val names: List<FinderName>, val weights: Map<String, Double>)
+    @OptIn(ExperimentalCoroutinesApi::class)
     val finder = visibleApps.flatMapLatest { apps ->
         if (apps == null) return@flatMapLatest flowOf(null)
         val names = apps.values.map { app ->
@@ -83,7 +131,7 @@ internal class MetroApps(application: AndroidApplication) : AndroidViewModel(app
             buildMap { chunks.forEach { putAll(it) } }
         }
         weights.map { Finder(apps, names, it) }
-    }.flowOn(Dispatchers.Default)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     suspend fun setUp(apps: Map<String, MetroApp>) = withContext(Dispatchers.IO) {
         val context = getApplication<AndroidApplication>()

@@ -12,7 +12,7 @@ data class MetroTileConfig(
 )
 
 @Serializable
-enum class MetroTileKind { App, Weather, Unknown }
+enum class MetroTileKind { App, Weather, NextAlarm, Battery, Storage, Person, Unknown }
 
 @Serializable
 enum class MetroTileSize { Small, Medium, Wide }

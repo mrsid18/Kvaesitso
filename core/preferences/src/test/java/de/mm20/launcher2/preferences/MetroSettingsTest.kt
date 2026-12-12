@@ -14,6 +14,10 @@ class MetroSettingsTest {
                 MetroTileConfig("clock", "app://clock:Main", MetroTileKind.App, MetroTileSize.Small),
                 MetroTileConfig("weather", kind = MetroTileKind.Weather, size = MetroTileSize.Medium),
                 MetroTileConfig("calendar", "app://calendar:Main", MetroTileKind.App, MetroTileSize.Wide),
+                MetroTileConfig("alarm", kind = MetroTileKind.NextAlarm, size = MetroTileSize.Medium),
+                MetroTileConfig("battery", kind = MetroTileKind.Battery),
+                MetroTileConfig("storage", kind = MetroTileKind.Storage, size = MetroTileSize.Wide),
+                MetroTileConfig("person", "content://com.android.contacts/contacts/lookup/123", MetroTileKind.Person),
             ),
         )
         for (value in listOf(settings, settings.copy(metroTiles = emptyList()))) {
