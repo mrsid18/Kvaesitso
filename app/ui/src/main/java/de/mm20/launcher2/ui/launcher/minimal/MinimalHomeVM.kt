@@ -250,6 +250,11 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         emit(null)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
+    /** How far the current track is, 0 to 1. Null if it doesn't say. */
+    val progress: StateFlow<Float?> = combine(musicService.position, musicService.duration) { position, duration ->
+        if (position == null || duration == null) null else (position.toFloat() / duration).coerceIn(0f, 1f)
+    }.safe<Float?>(null).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
     fun togglePause() = musicService.togglePause()
     fun skipToNext() = musicService.next()
     fun openPlayer(context: Context) {
@@ -318,18 +323,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         val strings = ResourceBriefStrings(localizedContext())
         buildBrief(inputOf(s, t), strings).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
     }.flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /** Start minutes of day of today's timed events, the same ones the sentence is made of. For the slider's marks. */
-    val eventMinutes: StateFlow<List<Int>> = combine(events, time) { list, t ->
-        val zone = t.zone
-        list.filter(::isTimed)
-            .map { Instant.ofEpochMilli(it.startTime!!).atZone(zone).toLocalDateTime() }
-            .filter { it.toLocalDate() == t.toLocalDate() }
-            .map { it.hour * 60 + it.minute }
-            .distinct()
-            .sorted()
-    }.distinctUntilChanged().flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private fun isTimed(e: CalendarEvent) = !e.isTask && !e.allDay && e.startTime != null

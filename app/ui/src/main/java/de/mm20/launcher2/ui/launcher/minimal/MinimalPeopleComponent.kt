@@ -1,12 +1,11 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -21,11 +20,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -39,8 +35,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -59,12 +53,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -88,18 +78,14 @@ private val PersonRowHeight = 54.dp
 private val MinRowHeight = 40.dp // rows shrink down to this on short screens
 private val EdgePadding = 28.dp // as on home
 private val TabHeight = 48.dp
-private val HintGap = 12.dp
-private val HintHeight = 32.dp
-private val ToggleBand = 60.dp // 56 dp row and 4 dp above it
-private val FooterHeight = 48.dp
+private val AllowHeight = 48.dp
 private val ReadableSentence = 96.dp
 private val TabSlide = 48.dp
 private val TabSwipeDistance = 56.dp // a slow swipe has to get this far
 private val TabSwipeSpeed = 300.dp // per second, a quick one doesn't
 private const val SaidMillis = 1500L
-private const val NoHold = 60_000L // how long a press on a row that can't be held waits for its lift
 
-/** What a held name offers. */
+/** What a tapped or held name offers. */
 private enum class PersonAction(@StringRes val label: Int) {
     Message(R.string.minimal_person_message),
     Call(R.string.minimal_person_call),
@@ -121,22 +107,14 @@ private class PeopleHold {
     }
 }
 
-private class Quick(
-    @StringRes val label: Int,
-    val icon: Int,
-    val on: Boolean,
-    val role: Role,
-    @StringRes val state: Int?,
-    val onClick: () -> Unit,
-)
-
 /**
- * Swipe right from home: who is waiting for you, and who called. Same hold gesture as the app list.
- * The sentence, the rows and the quick toggles all fit one screen, so nothing scrolls.
+ * Swipe right from home: who is waiting for you, and who called. Tapping or holding a name shows what can be
+ * done, a tap alone never calls. The rows are where home has its apps, and nothing scrolls.
  */
 internal object MinimalPeopleComponent : ScaffoldComponent() {
     override val drawBackground = false
     override val showSearchBar = false
+    override val reservesSearchBar = false // the same room as home, so that names and apps line up
     override val isAtTop: androidx.compose.runtime.MutableState<Boolean?> = mutableStateOf(true)
     override val isAtBottom: androidx.compose.runtime.MutableState<Boolean?> = mutableStateOf(true)
 
@@ -167,7 +145,6 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
         val peopleBrief by vm.peopleBrief.collectAsStateWithLifecycle()
         val callsBrief by vm.callsBrief.collectAsStateWithLifecycle()
         val missing by vm.missingPermission.collectAsStateWithLifecycle()
-        val toggles = rememberMinimalToggles(isActive)
 
         val onPeople = tab == 0
         val loaded = if (onPeople) people else calls
@@ -223,12 +200,32 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
         )
 
         BackHandler(isActive && hold.active) { hold.close() }
-        // Whatever the choices were for is gone when these change
-        LaunchedEffect(people, calls, isActive, tab) { hold.close() }
+        // Whatever the choices were for is gone when these change. Notes change every minute, which is no reason
+        val keys = loaded?.map { it.key }
+        LaunchedEffect(keys, isActive, tab) { hold.close() }
         // Coming back from an app means going home, not back to this page
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
             hold.close()
             if (isActive) scope.launch { state.reset() }
+        }
+
+        val rows by rememberUpdatedState(loaded.orEmpty())
+        /** Shows the choices for someone named in the sentence. */
+        fun choose(person: MinimalPerson) {
+            val row = rows.indexOfFirst { it.key == person.key }
+            if (row < 0) vm.answer(context, person)
+            else {
+                hold.held = row
+                hold.over = -1
+            }
+        }
+        val shownBrief = if (onPeople) peopleBrief else callsBrief
+        val sentence = remember(shownBrief, unknown) {
+            val brief = shownBrief?.takeUnless { unknown && it.people.isEmpty() }
+            brief?.parts.orEmpty().map { part ->
+                val person = part.tap?.let { brief?.people?.getOrNull(it) }
+                BriefPart(part.text, person?.let { { _: Context -> choose(it) } })
+            }
         }
 
         // Rows below the held one first, then above, as on home. There are always six places,
@@ -264,25 +261,31 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                 }
         ) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
-                val pageWidth = maxWidth
-                val chrome = TabHeight + HintGap + HintHeight + FooterHeight
-                // The toggles go first on short screens, then the rows shrink
-                val showToggles = maxHeight >= chrome + ToggleBand + PersonRowHeight * PEOPLE_ROWS + ReadableSentence
-                val fixed = chrome + if (showToggles) ToggleBand else 0.dp
+                // As on home, so that names and apps are in the same places. Without the strip,
+                // what it would say takes the place of the icons.
+                val showStrip = maxHeight >= PersonRowHeight * PEOPLE_ROWS + StripHeight + IconBarHeight + ReadableSentence
+                val fixed = TabHeight + IconBarHeight + if (showStrip) StripHeight else 0.dp
                 val rowHeight = ((maxHeight - fixed - ReadableSentence) / PEOPLE_ROWS).coerceIn(MinRowHeight, PersonRowHeight)
                 val rowPx = with(LocalDensity.current) { rowHeight.toPx() }
-                val nameSize = (if (onPeople) 36.sp else 32.sp) * (rowHeight / PersonRowHeight)
+                val nameSize = 36.sp * (rowHeight / PersonRowHeight)
+
+                val group = missing
+                val allow = when (group) {
+                    PermissionGroup.CallLog -> R.string.minimal_allow_call_log
+                    PermissionGroup.Contacts -> R.string.minimal_allow_contacts
+                    PermissionGroup.Notifications -> R.string.minimal_allow_notifications
+                    else -> null
+                }?.let { stringResource(it) }
+                val askAccess = { (context as? AppCompatActivity)?.let { a -> group?.let { vm.requestPermission(a, it) } }; Unit }
 
                 Column(Modifier.fillMaxSize()) {
                     // Sentence
                     Box(Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)) {
-                        Crossfade(
-                            (if (onPeople) peopleBrief else callsBrief)
-                                .takeUnless { brief -> unknown && brief.none { it.onTap != null } }.orEmpty(),
-                            animationSpec = out(MinimalMotion.SentenceMs),
-                            label = "brief",
-                        ) { SentenceText(it, tone, mutedState) }
+                        Crossfade(sentence, animationSpec = out(MinimalMotion.SentenceMs), label = "brief") {
+                            SentenceText(it, tone, mutedState)
+                        }
                     }
+                    if (!showStrip && allow != null) PageLine(allow, tone, Modifier.height(AllowHeight), askAccess)
 
                     // Tabs
                     Row(Modifier.fillMaxWidth().then(tabSwipe), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -308,11 +311,9 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                     }
 
                     // Rows. The room is kept while loading and when empty, so that nothing below moves.
-                    val currentRows by rememberUpdatedState(loaded.orEmpty())
                     val currentSlots by rememberUpdatedState(slots)
                     val currentRowPx by rememberUpdatedState(rowPx)
-                    val holdable by rememberUpdatedState(onPeople)
-                    val longClickLabel = stringResource(R.string.minimal_people_hint)
+                    val showChoices = stringResource(R.string.minimal_show_choices)
                     Column(
                         Modifier
                             .fillMaxWidth()
@@ -329,12 +330,12 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                                 /** Finger released on [row] in hold mode. */
                                 fun release(row: Int, sticky: Boolean) {
                                     val held = hold.held
-                                    val person = currentRows.getOrNull(held)
+                                    val person = rows.getOrNull(held)
                                     val action = currentSlots[row]
                                     when {
                                         person == null -> hold.close()
                                         action != null -> { perform(action, person); hold.close() }
-                                        row == held && sticky -> { perform(PersonAction.Call, person); hold.close() }
+                                        row == held && sticky -> hold.close()
                                         row == held -> hold.over = -1 // lifting on the name keeps the choices
                                         else -> hold.close()
                                     }
@@ -345,19 +346,17 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                                     val start = rowAt(down.position.y)
                                     val sticky = hold.active
                                     // Not ours: nothing here to press, so the scaffold gets the touch whole
-                                    if (currentRows.isEmpty() || (!sticky && currentRows.getOrNull(start) == null)) {
+                                    if (rows.isEmpty() || (!sticky && rows.getOrNull(start) == null)) {
                                         return@awaitEachGesture
                                     }
                                     // Keeps the scaffold's tap and long press out; its drag doesn't need an unconsumed down.
                                     down.consume()
                                     if (!sticky) {
-                                        val person = currentRows[start]
-                                        val canHold = holdable
-                                        if (canHold) hold.pressed = start
+                                        hold.pressed = start
                                         // 0 = pending, 1 = released, 2 = moved or taken over
                                         var result = 0
                                         var releasedAt = 0
-                                        withTimeoutOrNull(if (canHold) HoldMillis else NoHold) {
+                                        withTimeoutOrNull(HoldMillis) {
                                             while (result == 0) {
                                                 val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
                                                 if (change == null || change.isConsumed ||
@@ -371,12 +370,14 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                                         hold.pressed = -1
                                         when (result) {
                                             1 -> {
-                                                if (releasedAt == start) perform(PersonAction.Call, person)
+                                                if (releasedAt == start) {
+                                                    hold.held = start
+                                                    hold.over = -1
+                                                }
                                                 return@awaitEachGesture
                                             }
                                             2 -> return@awaitEachGesture
                                         }
-                                        if (!canHold) return@awaitEachGesture
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                         hold.held = start
                                     }
@@ -430,20 +431,20 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                                     holding && !isHeld && action == null -> Modifier.clearAndSetSemantics { }
                                     else -> Modifier.semantics(mergeDescendants = true) {
                                         role = Role.Button
-                                        onClick {
-                                            if (holding && action != null && heldPerson != null) perform(action, heldPerson)
-                                            else if (person != null) perform(PersonAction.Call, person)
-                                            hold.close()
+                                        onClick(if (holding) null else showChoices) {
+                                            if (!holding) {
+                                                hold.held = i; hold.over = -1
+                                            } else {
+                                                if (action != null && heldPerson != null) perform(action, heldPerson)
+                                                hold.close()
+                                            }
                                             true
-                                        }
-                                        if (!holding && onPeople && person != null) onLongClick(longClickLabel) {
-                                            hold.held = i; hold.over = i; true
                                         }
                                     }
                                 }
                                 HomeRow(
                                     rowModifier,
-                                    person?.name.orEmpty(),
+                                    person?.first.orEmpty(),
                                     person?.weight ?: FontWeight.W300,
                                     badge = null,
                                     slot = action?.let { stringResource(it.label) },
@@ -456,133 +457,75 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
                                     ink = tone.ink,
                                     fontSize = nameSize,
                                     height = rowHeight,
-                                    trailing = if (person != null && !isHeld) personNote(person, tone.muted) else null,
+                                    rest = if (isHeld) "" else person?.rest.orEmpty(),
+                                    restColor = tone.muted,
+                                    trailing = if (person != null && !isHeld) personNote(person, tone) else null,
                                 )
                             }
                         }
                     }
 
-                    // Hint, or the one way to get data that is missing. Both only take this line, so a
-                    // missing permission never hides what is available.
-                    val group = missing
-                    val allow = group?.let {
-                        when (it) {
-                            PermissionGroup.CallLog -> R.string.minimal_allow_call_log
-                            PermissionGroup.Contacts -> R.string.minimal_allow_contacts
-                            PermissionGroup.Notifications -> R.string.minimal_allow_notifications
-                            else -> null
-                        }
-                    }?.let { stringResource(it) }
-                    val hint = said ?: when {
-                        hold.active -> stringResource(R.string.minimal_people_hold_hint)
-                        allow != null -> allow
-                        else -> ""
-                    }
-                    Crossfade(
-                        hint,
+                    // The strip: the hint, or the one way to get data that is missing
+                    val hint = said ?: if (hold.active) stringResource(R.string.minimal_people_hold_hint) else null
+                    if (showStrip) Crossfade(
+                        hint ?: allow.orEmpty(),
                         Modifier
-                            .padding(top = HintGap)
                             .fillMaxWidth()
-                            .height(HintHeight)
+                            .height(StripHeight)
+                            .padding(top = 8.dp)
                             .semantics { liveRegion = LiveRegionMode.Polite },
                         animationSpec = out(MinimalMotion.LabelMs),
-                        label = "hint",
+                        label = "strip",
+                    ) { text -> PageLine(text, tone, Modifier.fillMaxSize(), askAccess.takeIf { text == allow }) }
+
+                    Crossfade(
+                        if (showStrip) null else hint,
+                        Modifier.fillMaxWidth().height(IconBarHeight),
+                        animationSpec = out(MinimalMotion.LabelMs),
+                        label = "bar",
                     ) { text ->
-                        val asking = group != null && text == allow
-                        Box(
-                            Modifier
-                                .fillMaxSize()
-                                .then(
-                                    if (asking) Modifier.clickable(role = Role.Button) {
-                                        (context as? AppCompatActivity)?.let { vm.requestPermission(it, group!!) }
-                                    } else Modifier
-                                ),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            BasicText(
-                                text,
-                                style = TextStyle(
-                                    fontFamily = MinimalFontFamily,
-                                    fontSize = 17.sp,
-                                    fontWeight = if (asking) FontWeight.W500 else FontWeight.W400,
-                                    color = if (asking) tone.ink else tone.muted,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-
-                    // Quick toggles. The row is wider than the page by half the button padding each side,
-                    // so the glyphs line up with the text above.
-                    if (showToggles) {
-                        val quick = buildList {
-                            if (toggles.hasTorch) add(
-                                Quick(
-                                    R.string.minimal_flashlight, R.drawable.minimal_ic_flashlight, toggles.torchOn, Role.Switch,
-                                    if (toggles.torchOn) R.string.minimal_flashlight_on else R.string.minimal_flashlight_off,
-                                ) {
-                                    toggles.toggleTorch()?.let {
-                                        say(context.getString(if (it) R.string.minimal_flashlight_on else R.string.minimal_flashlight_off))
-                                    }
-                                }
-                            )
-                            add(
-                                Quick(
-                                    R.string.minimal_sound,
-                                    if (toggles.soundOn) R.drawable.minimal_ic_sound else R.drawable.minimal_ic_vibrate,
-                                    toggles.soundOn, Role.Switch,
-                                    if (toggles.soundOn) R.string.minimal_sound_on else R.string.minimal_sound_vibrate,
-                                ) {
-                                    toggles.toggleSound()?.let {
-                                        say(context.getString(if (it) R.string.minimal_sound_on else R.string.minimal_sound_vibrate))
-                                    }
-                                }
-                            )
-                            add(Quick(R.string.minimal_wifi, R.drawable.minimal_ic_wifi, toggles.wifiOn, Role.Button, null) {
-                                toggles.openWifi(context)
-                            })
-                            add(Quick(R.string.minimal_bluetooth, R.drawable.minimal_ic_bluetooth, toggles.bluetoothOn, Role.Button, null) {
-                                toggles.openBluetooth(context)
-                            })
-                        }
-                        Row(
-                            Modifier
-                                .padding(top = 4.dp)
-                                .height(56.dp)
-                                .requiredWidth(pageWidth + 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            for (q in quick) QuickButton(q, tone)
-                        }
-                    }
-
-                    // Footer
-                    val label = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W500, color = tone.ink)
-                    Row(Modifier.fillMaxWidth()) {
-                        BottomLabel(
-                            stringResource(if (onPeople) R.string.minimal_all_contacts else R.string.minimal_keypad),
-                            label,
-                            Modifier.weight(1f),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            hold.close()
-                            if (onPeople) vm.openContacts(context) else vm.openKeypad(context)
-                        }
-                        BottomLabel(
-                            stringResource(R.string.minimal_home),
-                            label,
-                            Modifier.widthIn(min = 72.dp),
-                            contentAlignment = Alignment.CenterEnd,
-                        ) {
-                            hold.close()
-                            scope.launch { state.navigateBack() }
-                        }
+                        if (text != null) PageLine(text, tone, Modifier.fillMaxSize(), null)
+                        else MinimalIconBar(
+                            listOf(
+                                BarItem(stringResource(R.string.minimal_search_contacts), MinimalIcons.Search) {
+                                    hold.close()
+                                    MinimalSearchComponent.startWith = SearchPrefix.Contact
+                                    scope.launch { state.onSearchBarTap() }
+                                },
+                                BarItem(stringResource(R.string.minimal_keypad), MinimalIcons.Keypad, weight = 3f) {
+                                    hold.close()
+                                    vm.openKeypad(context)
+                                },
+                            ),
+                            tone,
+                        )
                     }
                 }
             }
         }
+    }
+}
+
+/** A line of small text on the page, a button if there is an [onClick]. */
+@Composable
+private fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onClick: (() -> Unit)?) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicText(
+            text,
+            style = TextStyle(
+                fontFamily = MinimalFontFamily,
+                fontSize = 17.sp,
+                fontWeight = if (onClick != null) FontWeight.W500 else FontWeight.W400,
+                color = if (onClick != null) tone.ink else tone.muted,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -635,15 +578,16 @@ private fun Modifier.tabSwipe(
     }
 }
 
-/** The note and icon at the right end of a row, in the muted color. */
-private fun personNote(person: MinimalPerson, muted: Color): @Composable RowScope.() -> Unit = {
+/** The note and icon at the right end of a row, bolder when they wait for the user. */
+private fun personNote(person: MinimalPerson, tone: MinimalTone): @Composable RowScope.() -> Unit = {
+    val color = if (person.due) tone.ink else tone.muted
     Row(
         Modifier.align(Alignment.CenterVertically).padding(start = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText(
             person.note,
-            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W400, color = muted),
+            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = if (person.due) FontWeight.W600 else FontWeight.W400, color = color),
             maxLines = 1,
             softWrap = false,
         )
@@ -658,31 +602,7 @@ private fun personNote(person: MinimalPerson, muted: Color): @Composable RowScop
             painterResource(icon),
             contentDescription = null,
             modifier = Modifier.padding(start = 8.dp).size(18.dp),
-            tint = muted,
+            tint = color,
         )
-    }
-}
-
-/** A round 48 dp toggle, filled with ink while on. The glyph then takes the page's own color. */
-@Composable
-private fun QuickButton(quick: Quick, tone: MinimalTone) {
-    val fill by animateColorAsState(if (quick.on) tone.ink else tone.ink.copy(alpha = 0f), out(150), label = "fill")
-    val glyph by animateColorAsState(if (quick.on) tone.background else tone.ink, out(150), label = "glyph")
-    val label = stringResource(quick.label)
-    val state = quick.state?.let { stringResource(it) }
-    Box(
-        Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(fill)
-            .clickable(role = quick.role, onClick = quick.onClick)
-            .semantics {
-                contentDescription = label
-                if (state != null) stateDescription = state
-                else toggleableState = if (quick.on) ToggleableState.On else ToggleableState.Off
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(painterResource(quick.icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = glyph)
     }
 }

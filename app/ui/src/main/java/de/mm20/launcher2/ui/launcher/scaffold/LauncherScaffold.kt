@@ -1463,7 +1463,8 @@ internal fun LauncherScaffold(
                     .fillMaxSize(),
                 insets = systemBarInsets
                     .let { if (state.currentComponent?.hasIme == true) it.union(WindowInsets.ime) else it }
-                    .add(searchBarInsets).add(filterBarInsets)
+                    .let { if (state.currentComponent?.reservesSearchBar == false) it else it.add(searchBarInsets) }
+                    .add(filterBarInsets)
                     .asPaddingValues(),
             )
 

@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.CallLog
-import android.provider.ContactsContract
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.PhoneLookup
 import android.telephony.PhoneNumberUtils
@@ -31,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +41,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -54,6 +55,7 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Data for the People page: who to call or answer, from the call log and from messaging notifications.
@@ -207,26 +209,28 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     private class Snapshot(
         val people: List<MinimalPerson>,
         val calls: List<MinimalPerson>,
-        val peopleBrief: List<BriefPart>,
-        val callsBrief: List<BriefPart>,
+        val peopleBrief: PeopleBrief,
+        val callsBrief: PeopleBrief,
     )
 
-    private fun parts(brief: PeopleBrief) = brief.parts.map { part ->
-        val person = part.tap?.let { brief.people.getOrNull(it) }
-        BriefPart(part.text, person?.let { { c: Context -> call(c, it) } })
+    /** For "6 min ago". Only runs while the page is watched. */
+    private val minutes = flow {
+        while (true) {
+            emit(Unit)
+            delay(1.minutes)
+        }
     }
 
-    private val snapshot = combine(callLog, chats) { log, chats ->
+    private val snapshot = combine(callLog, chats, minutes) { calls, chats, _ ->
         val now = ZonedDateTime.now()
         // Resolved per read, so that a language change applies without a restart
         val strings = ResourcePeopleStrings(localizedContext(), DateFormat.is24HourFormat(context))
-        val people = peopleList(log, chats, now, strings)
-        val missed = missedToday(log, now)
+        val missed = missedCalls(calls, now)
         Snapshot(
-            people = people,
-            calls = callsList(log, now, strings),
-            peopleBrief = parts(peopleBrief(people, missed, now, strings)),
-            callsBrief = parts(callsBrief(missed, now, strings)),
+            people = peopleList(calls, chats, now, strings),
+            calls = callsList(calls, now, strings),
+            peopleBrief = peopleBrief(chats, missed, now, strings),
+            callsBrief = callsBrief(missed, now, strings),
         )
     }.flowOn(Dispatchers.Default).shareIn(viewModelScope, SharingStarted.WhileSubscribed(5000), replay = 1)
 
@@ -238,11 +242,13 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     val calls: StateFlow<List<MinimalPerson>?> = snapshot.map { it.calls }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    val peopleBrief: StateFlow<List<BriefPart>> = snapshot.map { it.peopleBrief }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    internal val peopleBrief: StateFlow<PeopleBrief?> = snapshot.map { it.peopleBrief }
+        .distinctUntilChanged { old, new -> old.sameAs(new) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    val callsBrief: StateFlow<List<BriefPart>> = snapshot.map { it.callsBrief }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    internal val callsBrief: StateFlow<PeopleBrief?> = snapshot.map { it.callsBrief }
+        .distinctUntilChanged { old, new -> old.sameAs(new) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     // ---- Permissions ----
 
@@ -314,14 +320,15 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
         context.open(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)))
     }
 
+    /** For someone in the sentence without a row to choose from: their conversation, else the dialer. Never calls. */
+    fun answer(context: Context, person: MinimalPerson) {
+        if (person.icon == PersonIcon.Message && openChat(context, person)) return
+        person.number?.let { launcher.call(context, it, direct = false) }
+    }
+
     fun openCallHistory(context: Context) {
         context.open(Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE)) ||
                 context.open(Intent(Intent.ACTION_DIAL))
-    }
-
-    fun openContacts(context: Context) {
-        context.open(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI)) ||
-                context.open(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CONTACTS))
     }
 
     fun openKeypad(context: Context) {
@@ -348,15 +355,23 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
 
         override fun weekday(date: LocalDate): String = pattern("EEE").format(date)
         override fun date(date: LocalDate): String = pattern("MMMd").format(date)
+        override fun minutesAgo(minutes: Int): String = res.getString(R.string.minimal_minutes_ago, minutes)
+        override val justNow: String = res.getString(R.string.minimal_just_now)
+        override val yesterday: String = res.getString(R.string.minimal_yesterday)
+        override fun calledAt(time: LocalTime): String = res.getString(R.string.minimal_called_at, time(time))
+        override fun calledOn(date: LocalDate): String = pattern("EEEE").format(date)
+        override val calledYesterday: String = res.getString(R.string.minimal_called_yesterday)
         override fun unread(count: Int): String = res.getQuantityString(R.plurals.minimal_person_new, count, count)
+        override fun missed(label: String): String = res.getString(R.string.minimal_person_missed, label)
+        override fun calls(count: Int): String = res.getQuantityString(R.plurals.minimal_person_calls, count, count)
         override fun number(number: String): String =
             PhoneNumberUtils.formatNumber(number, locale.country.ifEmpty { "US" }) ?: number
+        override val notSaved: String = res.getString(R.string.minimal_person_not_saved)
 
         // Not formatted, so that the placeholders stay for sentence()
         override val waiting: String = res.getString(R.string.minimal_person_waiting)
-        override val missed: String = res.getString(R.string.minimal_person_missed)
-        override val missedOne: String = res.getString(R.string.minimal_calls_missed_one)
-        override val missedTwo: String = res.getString(R.string.minimal_calls_missed_two)
+        override val calledOne: String = res.getString(R.string.minimal_called_one)
+        override val calledTwo: String = res.getString(R.string.minimal_called_two)
         override val quietPeople: String = res.getString(R.string.minimal_people_quiet)
         override val quietCalls: String = res.getString(R.string.minimal_calls_quiet)
     }

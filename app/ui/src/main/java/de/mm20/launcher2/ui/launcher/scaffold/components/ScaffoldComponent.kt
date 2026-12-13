@@ -31,6 +31,9 @@ internal abstract class ScaffoldComponent {
      */
     open val showSearchBar: Boolean = true
 
+    /** Whether [Component]'s insets leave room for the search bar even if there is none. */
+    open val reservesSearchBar: Boolean = true
+
     /**
      * Whether haptic feedback should be used when the component is activated / dismissed.
      */

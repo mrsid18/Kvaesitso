@@ -11,15 +11,21 @@ import java.time.temporal.ChronoUnit
 /** The small icon next to a person's note. */
 enum class PersonIcon { Message, Missed, Incoming, Outgoing }
 
-/** A row on the People page. [number] is null when only a notification knows the person. */
+/**
+ * A row on the People page. [first] is drawn large and [rest] small after it. [number] is null when only a
+ * notification knows the person. [due] means they wait for the user: unread messages or a call not returned.
+ */
 @Immutable
 data class MinimalPerson(
     val key: String,
     val name: String,
+    val first: String,
+    val rest: String,
     val number: String?,
     val note: String,
     val icon: PersonIcon?,
-    val weight: FontWeight,
+    val due: Boolean,
+    val weight: FontWeight = FontWeight.W300,
 )
 
 internal enum class CallKind { Incoming, Outgoing, Missed }
@@ -38,17 +44,32 @@ internal interface PeopleStrings {
     fun time(time: LocalTime): String
     fun weekday(date: LocalDate): String
     fun date(date: LocalDate): String
+    fun minutesAgo(minutes: Int): String
+    val justNow: String
+    val yesterday: String
+
+    /** The same within a sentence: "at 10:02", "yesterday", "Thursday". */
+    fun calledAt(time: LocalTime): String
+    fun calledOn(date: LocalDate): String
+    val calledYesterday: String
+
     fun unread(count: Int): String
+    fun missed(label: String): String
+    fun calls(count: Int): String
     fun number(number: String): String
+    val notSaved: String
     val waiting: String
-    val missed: String
-    val missedOne: String
-    val missedTwo: String
+    val calledOne: String
+    val calledTwo: String
     val quietPeople: String
     val quietCalls: String
 }
 
 internal const val PEOPLE_ROWS = 6
+
+/** For how long a missed call asks to be returned. Shorter than a week, so that a weekday says which day it was. */
+private const val MISSED_DAYS = 7
+
 private val PEOPLE_WEIGHTS = listOf(
     FontWeight.W800, FontWeight.W600, FontWeight.W400, FontWeight.W300, FontWeight.W200, FontWeight.W200,
 )
@@ -99,31 +120,59 @@ internal fun conversationOf(
     return Conversation(key, sender, waiting.size, waiting.maxOf { it.at }, number(sender))
 }
 
-/** The latest call of each number, newest first. Calls from hidden numbers can't be called back and are left out. */
+/** Who a call was with: the contact, whichever of their numbers it was, else the number. Empty for hidden ones. */
+internal fun callerKey(call: CallEntry): String {
+    val number = numberKey(call.number)
+    return when {
+        number.isEmpty() -> ""
+        isPersonName(call.name) -> nameKey(call.name!!)
+        else -> "number:$number"
+    }
+}
+
+internal fun nameKey(name: String) = "name:" + normalizeName(name)
+
+/** The latest call of each caller, newest first. Calls from hidden numbers can't be returned and are left out. */
 internal fun recentCallers(calls: List<CallEntry>, limit: Int = PEOPLE_ROWS): List<CallEntry> =
     calls.sortedByDescending { it.at }
-        .filter { numberKey(it.number).isNotEmpty() }
-        .distinctBy { numberKey(it.number) }
+        .filter { callerKey(it).isNotEmpty() }
+        .distinctBy { callerKey(it) }
         .take(limit)
 
-/**
- * Callers whose latest call is a missed one from today: a later call with that number, in either direction,
- * means it was dealt with.
- */
-internal fun missedToday(calls: List<CallEntry>, now: ZonedDateTime): List<CallEntry> =
-    recentCallers(calls, Int.MAX_VALUE).filter { it.kind == CallKind.Missed && daysAgo(it.at, now) == 0L }
+/** Missed calls of the last week that nobody followed up on: a later call, in either direction, settles one. */
+internal fun missedCalls(calls: List<CallEntry>, now: ZonedDateTime): List<CallEntry> =
+    recentCallers(calls, Int.MAX_VALUE).filter { isWaiting(it, now) }
+
+private fun isWaiting(latest: CallEntry, now: ZonedDateTime) =
+    latest.kind == CallKind.Missed && daysAgo(latest.at, now) < MISSED_DAYS
+
+private fun dateOf(at: Long, now: ZonedDateTime) = Instant.ofEpochMilli(at).atZone(now.zone)
 
 private fun daysAgo(at: Long, now: ZonedDateTime): Long =
-    ChronoUnit.DAYS.between(Instant.ofEpochMilli(at).atZone(now.zone).toLocalDate(), now.toLocalDate())
+    ChronoUnit.DAYS.between(dateOf(at, now).toLocalDate(), now.toLocalDate())
 
-/** The time today, the weekday within the last week, else the date. */
+/** "6 min ago", then the time today, yesterday, the weekday within the last week, else the date. */
 internal fun whenLabel(at: Long, now: ZonedDateTime, strings: PeopleStrings): String {
-    val local = Instant.ofEpochMilli(at).atZone(now.zone)
+    val local = dateOf(at, now)
     val days = daysAgo(at, now)
+    val minutes = ChronoUnit.MINUTES.between(local, now)
     return when {
+        minutes < 1 -> strings.justNow
+        minutes < 60 -> strings.minutesAgo(minutes.toInt())
         days <= 0 -> strings.time(local.toLocalTime())
+        days == 1L -> strings.yesterday
         days < 7 -> strings.weekday(local.toLocalDate())
         else -> strings.date(local.toLocalDate())
+    }
+}
+
+/** When a missed call was, for a sentence. Never relative to the minute, so that the sentence keeps still. */
+private fun calledLabel(at: Long, now: ZonedDateTime, strings: PeopleStrings): String {
+    val local = dateOf(at, now)
+    return when (daysAgo(at, now)) {
+        0L -> strings.calledAt(local.toLocalTime())
+        1L -> strings.calledYesterday
+        else -> strings.calledOn(local.toLocalDate())
     }
 }
 
@@ -133,19 +182,37 @@ private fun iconOf(kind: CallKind) = when (kind) {
     CallKind.Outgoing -> PersonIcon.Outgoing
 }
 
-/** A call as a row: a contact's name, else the formatted number. */
-internal fun callPerson(call: CallEntry, now: ZonedDateTime, strings: PeopleStrings) = MinimalPerson(
-    key = "call:" + numberKey(call.number),
-    name = call.name?.takeIf { isPersonName(it) } ?: strings.number(call.number),
-    number = call.number,
-    note = whenLabel(call.at, now, strings),
-    icon = iconOf(call.kind),
-    weight = if (call.kind == CallKind.Missed) FontWeight.W700 else FontWeight.W300,
-)
+/** The first word of a name, and what follows it. */
+internal fun splitName(name: String): Pair<String, String> {
+    val words = name.trim().split(Regex("\\s+"), limit = 2)
+    return words[0] to words.getOrElse(1) { "" }
+}
 
-/** The last callers, missed ones bold. */
+/** A caller as a row: a contact's name, else the formatted number. [times] is how often they called that day. */
+internal fun callPerson(call: CallEntry, times: Int, now: ZonedDateTime, strings: PeopleStrings): MinimalPerson {
+    val saved = call.name?.takeIf { isPersonName(it) }?.trim()
+    val (first, rest) = saved?.let { splitName(it) } ?: (strings.number(call.number) to strings.notSaved)
+    return MinimalPerson(
+        key = callerKey(call),
+        name = saved ?: first,
+        first = first,
+        rest = listOfNotNull(rest.ifEmpty { null }, if (times > 1) strings.calls(times) else null).joinToString(", "),
+        number = call.number,
+        note = whenLabel(call.at, now, strings),
+        icon = iconOf(call.kind),
+        due = call.kind == CallKind.Missed,
+        weight = if (call.kind == CallKind.Missed) FontWeight.W700 else FontWeight.W300,
+    )
+}
+
+/** The last callers. Missed ones are due until there is a later call, however old they are. */
 internal fun callsList(calls: List<CallEntry>, now: ZonedDateTime, strings: PeopleStrings): List<MinimalPerson> =
-    recentCallers(calls).map { callPerson(it, now, strings) }
+    recentCallers(calls).map { latest ->
+        val key = callerKey(latest)
+        val day = dateOf(latest.at, now).toLocalDate()
+        val times = calls.count { callerKey(it) == key && dateOf(it.at, now).toLocalDate() == day }
+        callPerson(latest, times, now, strings)
+    }
 
 private class Merged(var name: String, var number: String?, var unread: Int, var at: Long, var lastCall: CallEntry?)
 
@@ -177,19 +244,29 @@ internal fun peopleList(
         )
         .take(PEOPLE_ROWS)
         .mapIndexed { rank, (key, p) ->
+            val (first, rest) = splitName(p.name)
+            val missed = p.lastCall?.takeIf { isWaiting(it, now) }
             MinimalPerson(
                 key = "name:$key",
                 name = p.name,
+                first = first,
+                rest = rest,
                 number = p.number,
-                note = if (p.unread > 0) strings.unread(p.unread) else whenLabel(p.at, now, strings),
+                note = when {
+                    p.unread > 0 -> strings.unread(p.unread)
+                    missed == null -> whenLabel(p.at, now, strings)
+                    daysAgo(missed.at, now) == 1L -> strings.missed(strings.calledYesterday)
+                    else -> strings.missed(whenLabel(missed.at, now, strings))
+                },
                 icon = if (p.unread > 0) PersonIcon.Message else p.lastCall?.let { iconOf(it.kind) },
+                due = p.unread > 0 || missed != null,
                 weight = PEOPLE_WEIGHTS[rank],
             )
         }
 }
 
 /** A piece of a sentence. [tap] says which of the brief's people a name opens. */
-internal class SentencePart(val text: String, val tap: Int? = null)
+internal data class SentencePart(val text: String, val tap: Int? = null)
 
 internal class SentenceArg(val text: String, val tap: Int? = null)
 
@@ -205,41 +282,50 @@ internal fun sentence(template: String, args: List<SentenceArg>): List<SentenceP
     }
 }
 
-/** A sentence and the people its names open. */
-internal class PeopleBrief(val parts: List<SentencePart>, val people: List<MinimalPerson>)
+/** A sentence and the people its names stand for. */
+internal class PeopleBrief(val parts: List<SentencePart>, val people: List<MinimalPerson>) {
+    /** Whether it reads the same and is about the same people. Notes of people change every minute. */
+    fun sameAs(other: PeopleBrief) = parts == other.parts && people.map { it.key } == other.people.map { it.key }
+}
 
 private fun MutableList<MinimalPerson>.name(person: MinimalPerson): SentenceArg {
     add(person)
     return SentenceArg(person.name, lastIndex)
 }
 
-/** Who is waiting for a reply, and who called today without an answer. */
+private fun MutableList<MinimalPerson>.caller(call: CallEntry, now: ZonedDateTime, strings: PeopleStrings) =
+    listOf(name(callPerson(call, 1, now, strings)), SentenceArg(calledLabel(call.at, now, strings)))
+
+/** Who is waiting for a reply, and whose call was missed and not returned. Also names those without a place. */
 internal fun peopleBrief(
-    people: List<MinimalPerson>,
+    chats: List<Conversation>,
     missed: List<CallEntry>,
     now: ZonedDateTime,
     strings: PeopleStrings,
 ): PeopleBrief {
-    val waiting = people.firstOrNull { it.icon == PersonIcon.Message }
+    val chat = chats.maxByOrNull { it.at }
     val call = missed.firstOrNull()
-    if (waiting == null && call == null) return PeopleBrief(listOf(SentencePart(strings.quietPeople)), emptyList())
+    if (chat == null && call == null) return PeopleBrief(listOf(SentencePart(strings.quietPeople)), emptyList())
     val taps = mutableListOf<MinimalPerson>()
     val parts = mutableListOf<SentencePart>()
-    if (waiting != null) parts += sentence(strings.waiting, listOf(taps.name(waiting)))
+    if (chat != null) {
+        val (first, rest) = splitName(chat.sender)
+        val sender = MinimalPerson(
+            nameKey(chat.sender), chat.sender, first, rest, chat.number, strings.unread(chat.unread), PersonIcon.Message, due = true,
+        )
+        parts += sentence(strings.waiting, listOf(taps.name(sender)))
+    }
     if (call != null) {
         if (parts.isNotEmpty()) parts += SentencePart(" ")
-        val caller = taps.name(callPerson(call, now, strings))
-        parts += sentence(strings.missed, listOf(caller, SentenceArg(whenLabel(call.at, now, strings))))
+        parts += sentence(strings.calledOne, taps.caller(call, now, strings))
     }
     return PeopleBrief(parts, taps)
 }
 
-/** The missed calls of today, newest two. */
+/** The newest two of the calls that were missed and not returned. */
 internal fun callsBrief(missed: List<CallEntry>, now: ZonedDateTime, strings: PeopleStrings): PeopleBrief {
     if (missed.isEmpty()) return PeopleBrief(listOf(SentencePart(strings.quietCalls)), emptyList())
     val taps = mutableListOf<MinimalPerson>()
-    val args = missed.take(2).flatMap {
-        listOf(taps.name(callPerson(it, now, strings)), SentenceArg(whenLabel(it.at, now, strings)))
-    }
-    return PeopleBrief(sentence(if (args.size > 2) strings.missedTwo else strings.missedOne, args), taps)
+    val args = missed.take(2).flatMap { taps.caller(it, now, strings) }
+    return PeopleBrief(sentence(if (missed.size > 1) strings.calledTwo else strings.calledOne, args), taps)
 }

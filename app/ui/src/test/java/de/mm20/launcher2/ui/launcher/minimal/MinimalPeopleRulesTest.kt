@@ -1,6 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import androidx.compose.ui.text.font.FontWeight
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -17,12 +16,20 @@ class MinimalPeopleRulesTest {
         override fun time(time: LocalTime) = "t" + time.hour + ":" + time.minute
         override fun weekday(date: LocalDate) = "d" + date.dayOfWeek.value
         override fun date(date: LocalDate) = "$" + date
+        override fun minutesAgo(minutes: Int) = "$minutes min ago"
+        override val justNow = "just now"
+        override val yesterday = "Yesterday"
+        override fun calledAt(time: LocalTime) = "at " + time(time)
+        override fun calledOn(date: LocalDate) = "on " + weekday(date)
+        override val calledYesterday = "yesterday"
         override fun unread(count: Int) = "$count new"
+        override fun missed(label: String) = "Missed $label"
+        override fun calls(count: Int) = "$count calls"
         override fun number(number: String) = "#$number"
+        override val notSaved = "not saved"
         override val waiting = "%1\$s waits."
-        override val missed = "Missed %1\$s at %2\$s."
-        override val missedOne = "You missed %1\$s at %2\$s."
-        override val missedTwo = "You missed %1\$s at %2\$s and %3\$s at %4\$s."
+        override val calledOne = "%1\$s called %2\$s."
+        override val calledTwo = "%1\$s called %2\$s. %3\$s called %4\$s."
         override val quietPeople = "quiet people"
         override val quietCalls = "quiet calls"
     }
@@ -65,33 +72,55 @@ class MinimalPeopleRulesTest {
     }
 
     @Test
-    fun missedCallsAreBoldOthersLight() {
-        val list = callsList(
-            listOf(call("1111111", "Priya", at(0, 14, 10), CallKind.Missed), call("2222222", null, at(1, 9))),
-            now, Strings,
-        )
-        assertEquals(listOf("Priya", "#2222222"), list.map { it.name })
-        assertEquals(listOf(FontWeight.W700, FontWeight.W300), list.map { it.weight })
-        assertEquals(listOf(PersonIcon.Missed, PersonIcon.Incoming), list.map { it.icon })
-        assertEquals(listOf("t14:10", "d6"), list.map { it.note })
+    fun twoNumbersOfOneContactAreOneCaller() {
+        val callers = recentCallers(listOf(call("1111111", "Priya", at(0, 9)), call("2222222", "priya ", at(0, 8))))
+        assertEquals(listOf("1111111"), callers.map { it.number })
     }
 
     @Test
-    fun missedCountsOnlyTodayAndWithoutALaterCall() {
+    fun missedCallsAreDueUntilCalledBack() {
+        val list = callsList(
+            listOf(
+                call("1111111", "Priya Roy", at(0, 13, 10), CallKind.Missed),
+                call("2222222", null, at(1, 9)),
+                call("3333333", "Old", at(30, 9), CallKind.Missed),
+            ),
+            now, Strings,
+        )
+        assertEquals(listOf("Priya", "#2222222", "Old"), list.map { it.first })
+        assertEquals(listOf("Roy", "not saved", ""), list.map { it.rest })
+        assertEquals(listOf(true, false, true), list.map { it.due })
+        assertEquals(listOf(PersonIcon.Missed, PersonIcon.Incoming, PersonIcon.Missed), list.map { it.icon })
+        assertEquals(listOf("t13:10", "Yesterday"), list.take(2).map { it.note })
+    }
+
+    @Test
+    fun repeatedCallsOfADayAreCounted() {
+        val calls = listOf(
+            call("1111111", "Alex Work", at(0, 12)), call("1111111", "Alex Work", at(0, 11)), call("1111111", "Alex Work", at(1, 11)),
+            call("2222222", "Kim", at(0, 10)), call("2222222", "Kim", at(0, 9)),
+        )
+        assertEquals(listOf("Work, 2 calls", "2 calls"), callsList(calls, now, Strings).map { it.rest })
+    }
+
+    @Test
+    fun missedCallsCountForAWeekAndWithoutALaterCall() {
         val calls = listOf(
             call("1111111", "A", at(0, 9), CallKind.Missed),
             call("2222222", "B", at(0, 10), CallKind.Missed),
             call("2222222", "B", at(0, 11), CallKind.Outgoing), // called back
-            call("3333333", "C", at(1, 22), CallKind.Missed), // yesterday
-            call("4444444", "D", at(0, 13), CallKind.Missed),
-            call("4444444", "D", at(0, 12), CallKind.Incoming), // earlier
+            call("3333333", "C", at(6, 9), CallKind.Missed),
+            call("4444444", "D", at(7, 13), CallKind.Missed), // too old
         )
-        assertEquals(listOf("D", "A"), missedToday(calls, now).map { it.name })
+        assertEquals(listOf("A", "C"), missedCalls(calls, now).map { it.name })
     }
 
     @Test
     fun dateLabelsFollowAge() {
+        assertEquals("just now", whenLabel(now.toInstant().toEpochMilli(), now, Strings))
+        assertEquals("6 min ago", whenLabel(at(0, 14, 54), now, Strings))
         assertEquals("t8:5", whenLabel(at(0, 8, 5), now, Strings))
+        assertEquals("Yesterday", whenLabel(at(1, 8), now, Strings))
         assertEquals("d" + now.minusDays(6).dayOfWeek.value, whenLabel(at(6, 8), now, Strings))
         assertEquals("$" + now.minusDays(7).toLocalDate(), whenLabel(at(7, 8), now, Strings))
     }
@@ -99,15 +128,16 @@ class MinimalPeopleRulesTest {
     @Test
     fun peopleMergeCallsAndMessagesByName() {
         val people = peopleList(
-            calls = listOf(call("1111111", "Sam Lee", at(2, 9), CallKind.Outgoing), call("2222222", "Priya", at(0, 8))),
-            chats = listOf(Conversation("k", " sam  LEE", 3, at(0, 7), null)),
-            now = now, strings = Strings,
-        )
-        assertEquals(listOf("Sam Lee", "Priya"), people.map { it.name })
-        assertEquals("3 new", people[0].note)
-        assertEquals(PersonIcon.Message, people[0].icon)
-        assertEquals("1111111", people[0].number)
-        assertEquals(PersonIcon.Incoming, people[1].icon)
+            listOf(call("1111111", "Sam Lee", at(2, 9), CallKind.Outgoing), call("2222222", "Priya", at(1, 8), CallKind.Missed)),
+            listOf(Conversation("k", " sam  LEE", 3, at(0, 7), null)),
+            now, Strings,
+        ).associateBy { it.name }
+        assertEquals(setOf("Sam Lee", "Priya"), people.keys)
+        val sam = people.getValue("Sam Lee")
+        assertEquals(listOf("3 new", "1111111", "Sam", "Lee"), listOf(sam.note, sam.number, sam.first, sam.rest))
+        assertEquals(PersonIcon.Message, sam.icon)
+        assertEquals("Missed yesterday", people.getValue("Priya").note)
+        assertEquals(listOf(true, true), people.values.map { it.due })
     }
 
     @Test
@@ -158,12 +188,9 @@ class MinimalPeopleRulesTest {
 
     @Test
     fun peopleSentenceNamesWhoWaitsAndWhoCalled() {
-        val people = peopleList(
-            listOf(call("2222222", "Priya", at(0, 14, 10), CallKind.Missed)),
-            listOf(Conversation("k", "Sam", 1, at(0, 14), null)), now, Strings,
-        )
-        val brief = peopleBrief(people, missedToday(listOf(call("2222222", "Priya", at(0, 14, 10), CallKind.Missed)), now), now, Strings)
-        assertEquals("Sam waits. Missed Priya at t14:10.", brief.parts.joinToString("") { it.text })
+        val missed = missedCalls(listOf(call("2222222", "Priya", at(3, 14), CallKind.Missed)), now)
+        val brief = peopleBrief(listOf(Conversation("k", "Sam", 1, at(0, 14), null)), missed, now, Strings)
+        assertEquals("Sam waits. Priya called on d4.", brief.parts.joinToString("") { it.text })
         assertEquals(listOf("Sam", "Priya"), brief.parts.mapNotNull { it.tap }.map { brief.people[it].name })
     }
 
@@ -179,14 +206,15 @@ class MinimalPeopleRulesTest {
     fun callsSentenceNamesTwoAndKeepsTranslatedOrder() {
         val missed = listOf(
             call("1111111", "Priya", at(0, 14, 10), CallKind.Missed),
-            call("2222222", "Dentist", at(0, 10, 2), CallKind.Missed),
-            call("3333333", "Third", at(0, 9), CallKind.Missed),
+            call("2222222", "Dentist", at(1, 10, 2), CallKind.Missed),
+            call("3333333", "Third", at(2, 9), CallKind.Missed),
         )
         val brief = callsBrief(missed, now, Strings)
-        assertEquals("You missed Priya at t14:10 and Dentist at t10:2.", brief.parts.joinToString("") { it.text })
+        assertEquals("Priya called at t14:10. Dentist called yesterday.", brief.parts.joinToString("") { it.text })
         assertEquals(2, brief.people.size)
-        val one = callsBrief(missed.take(1), now, Strings)
-        assertEquals("You missed Priya at t14:10.", one.parts.joinToString("") { it.text })
+        assertEquals("Priya called at t14:10.", callsBrief(missed.take(1), now, Strings).parts.joinToString("") { it.text })
+        // Stays the same sentence as time goes by
+        assertEquals(true, brief.sameAs(callsBrief(missed, now.plusMinutes(1), Strings)))
         // A translation may put the time first
         val swapped = sentence("At %2\$s you missed %1\$s.", listOf(SentenceArg("Priya", 0), SentenceArg("2:10")))
         assertEquals(listOf("At ", "2:10", " you missed ", "Priya", "."), swapped.map { it.text })

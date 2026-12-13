@@ -656,12 +656,16 @@
         <item quantity="one">%1$d notification</item>
         <item quantity="other">%1$d notifications</item>
     </plurals>
-    <string name="minimal_back_to_now">Back to now</string>
-    <string name="minimal_looking_ahead">Looking ahead</string>
+    <string name="minimal_paused">Paused</string>
+    <string name="minimal_flashlight">Flashlight</string>
+    <string name="minimal_flashlight_on">Flashlight is on</string>
+    <string name="minimal_flashlight_off">Flashlight is off</string>
+    <string name="minimal_quiet">Do not disturb</string>
+    <string name="minimal_quiet_on">Do not disturb is on</string>
+    <string name="minimal_quiet_off">Do not disturb is off</string>
     <string name="minimal_slide_to_shortcut">Slide to a shortcut, let go to open</string>
     <string name="minimal_no_shortcuts">No shortcuts for %1$s</string>
     <string name="minimal_show_shortcuts">Show shortcuts</string>
-    <string name="minimal_time_of_day">Time of day</string>
     <string name="minimal_brief_calendar_word">calendar</string>
     <string name="minimal_brief_runs_until">%1$s runs until %2$s.</string>
     <string name="minimal_brief_first_at">%1$s is first, at %2$s.</string>
@@ -737,22 +741,34 @@
     <string name="minimal_search_kind_website">Website</string>
     <string name="minimal_people">People</string>
     <string name="minimal_calls">Calls</string>
-    <string name="minimal_all_contacts">All contacts</string>
+    <string name="minimal_search_contacts">Search contacts</string>
     <string name="minimal_keypad">Keypad</string>
-    <string name="minimal_people_hint">Hold a name for more</string>
-    <string name="minimal_people_hold_hint">Slide to a choice, let go</string>
+    <string name="minimal_show_choices">Show choices</string>
+    <string name="minimal_people_hold_hint">Tap a choice, or slide to it</string>
     <string name="minimal_person_message">Message</string>
     <string name="minimal_person_call">Call</string>
     <string name="minimal_person_video_call">Video call</string>
     <string name="minimal_person_call_history">Call history</string>
     <!-- %1$s: name -->
     <string name="minimal_person_waiting">%1$s is waiting for a reply.</string>
-    <!-- %1$s: name, %2$s: time -->
-    <string name="minimal_person_missed">You missed a call from %1$s at %2$s.</string>
-    <string name="minimal_calls_missed_one">You missed %1$s at %2$s.</string>
-    <string name="minimal_calls_missed_two">You missed %1$s at %2$s and %3$s at %4$s.</string>
+    <!-- %1$s: name, %2$s: "at 10:02", "yesterday" or a weekday -->
+    <string name="minimal_called_one">%1$s called %2$s, and you haven’t called back.</string>
+    <string name="minimal_called_two">%1$s called %2$s. %3$s called %4$s. Neither has heard back.</string>
+    <!-- In the sentences above. %1$s: time -->
+    <string name="minimal_called_at">at %1$s</string>
+    <string name="minimal_called_yesterday">yesterday</string>
+    <string name="minimal_just_now">Just now</string>
+    <string name="minimal_minutes_ago">%1$d min ago</string>
+    <string name="minimal_yesterday">Yesterday</string>
+    <!-- %1$s: "10:02", "yesterday", "Thu" or "6 min ago" -->
+    <string name="minimal_person_missed">Missed %1$s</string>
+    <string name="minimal_person_not_saved">not saved</string>
+    <plurals name="minimal_person_calls">
+        <item quantity="one">%1$d call</item>
+        <item quantity="other">%1$d calls</item>
+    </plurals>
     <string name="minimal_people_quiet">Nobody is waiting for you.</string>
-    <string name="minimal_calls_quiet">No missed calls today.</string>
+    <string name="minimal_calls_quiet">No missed calls to return.</string>
     <string name="minimal_people_empty">Nobody here yet</string>
     <string name="minimal_calls_empty">No calls yet</string>
     <plurals name="minimal_person_new">
@@ -762,14 +778,6 @@
     <string name="minimal_allow_call_log">Allow access to calls</string>
     <string name="minimal_allow_contacts">Allow access to contacts</string>
     <string name="minimal_allow_notifications">Allow access to notifications</string>
-    <string name="minimal_flashlight">Flashlight</string>
-    <string name="minimal_flashlight_on">Flashlight is on</string>
-    <string name="minimal_flashlight_off">Flashlight is off</string>
-    <string name="minimal_sound">Sound</string>
-    <string name="minimal_sound_on">Sound is on</string>
-    <string name="minimal_sound_vibrate">Phone will vibrate</string>
-    <string name="minimal_wifi">Wi-Fi</string>
-    <string name="minimal_bluetooth">Bluetooth</string>
     <string name="preference_screen_homescreen">Home screen</string>
     <string name="preference_screen_homescreen_summary">Clock, search bar, wallpaper, system bars</string>
     <string name="preference_screen_icons">Grid and icons</string>

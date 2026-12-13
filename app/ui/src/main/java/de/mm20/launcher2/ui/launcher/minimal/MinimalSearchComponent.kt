@@ -169,8 +169,16 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
     private var wantFocus = false
     private var focusTick by mutableIntStateOf(0)
 
+    companion object {
+        /** Set right before opening search to look for one kind of thing only. */
+        var startWith: SearchPrefix? = null
+    }
+
     override fun onPreActivate(state: LauncherScaffoldState) {
-        if (!openKeyboard) return
+        val prefix = startWith
+        startWith = null
+        if (prefix != null) fieldState.setTextAndPlaceCursorAtEnd("${prefix.letter} ")
+        else if (!openKeyboard) return
         wantFocus = true
         focusTick++
     }
