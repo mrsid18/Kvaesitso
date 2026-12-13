@@ -9,12 +9,17 @@ class MinimalSearchRulesTest {
     private val scores = listOf(0.9f, 0.96f, 0.97f, 0.98f)
 
     @Test
-    fun prefixNeedsASpaceAndAQuery() {
+    fun prefixNeedsASpace() {
         assertEquals(SearchPrefix.Contact to "goli", splitPrefix("c goli"))
         assertEquals(SearchPrefix.Phone to "goli k", splitPrefix("P  goli k"))
         assertEquals(SearchPrefix.File to "report", splitPrefix("f report"))
         assertEquals(SearchPrefix.Event to "dentist", splitPrefix("e dentist"))
-        for (typed in listOf("", "c", "c ", "cgoli", "x goli", " c goli", "file manager"))
+        assertEquals(SearchPrefix.Message to "goli", splitPrefix("m goli"))
+        assertEquals(SearchPrefix.WhatsApp to "goli", splitPrefix("w goli"))
+        assertEquals(SearchPrefix.Web to "c programming", splitPrefix("g c programming"))
+        assertEquals(SearchPrefix.Maps to "airport", splitPrefix("n airport"))
+        assertEquals(SearchPrefix.Contact to "", splitPrefix("c "))
+        for (typed in listOf("", "c", "cgoli", "x goli", " c goli", "file manager"))
             assertEquals(null to typed, splitPrefix(typed))
     }
 

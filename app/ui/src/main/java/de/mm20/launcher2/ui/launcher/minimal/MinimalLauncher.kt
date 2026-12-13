@@ -3,10 +3,13 @@ package de.mm20.launcher2.ui.launcher.minimal
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.telephony.PhoneNumberUtils
+import android.telephony.TelephonyManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.unit.IntRect
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.edit
+import androidx.core.content.getSystemService
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.SavableSearchable
@@ -14,6 +17,7 @@ import de.mm20.launcher2.services.favorites.FavoritesService
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.LocalTime
+import java.util.Locale
 
 /** Launches things from the Minimal screens and remembers at which time of day they were used. */
 class MinimalLauncher : KoinComponent {
@@ -39,6 +43,24 @@ class MinimalLauncher : KoinComponent {
         val started = direct && context.tryStartActivity(Intent(Intent.ACTION_CALL, uri)) ||
                 context.tryStartActivity(Intent(Intent.ACTION_DIAL, uri))
         if (started) reportLaunch(context, contact)
+    }
+
+    fun message(context: Context, contact: Contact, number: String) {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null))
+        if (context.tryStartActivity(intent)) reportLaunch(context, contact)
+    }
+
+    /** WhatsApp needs the country code. Numbers saved without one are taken to be from the SIM's country. */
+    fun whatsApp(context: Context, contact: Contact, number: String) {
+        val country = context.getSystemService<TelephonyManager>()?.simCountryIso?.ifEmpty { null }
+            ?: Locale.getDefault().country
+        val international = PhoneNumberUtils.formatNumberToE164(number, country.uppercase(Locale.ROOT)) ?: number
+        val uri = Uri.parse("whatsapp://send?phone=" + international.filter { it.isDigit() })
+        if (context.tryStartActivity(Intent(Intent.ACTION_VIEW, uri))) reportLaunch(context, contact)
+    }
+
+    fun openMaps(context: Context, query: String) {
+        context.tryStartActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(query))))
     }
 
     private fun reportLaunch(context: Context, searchable: SavableSearchable) {

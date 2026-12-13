@@ -2,21 +2,31 @@ package de.mm20.launcher2.ui.launcher.minimal
 
 import de.mm20.launcher2.search.ResultScore
 
-/** A letter and a space in front of the query search only one kind of thing. */
+/** A letter and a space in front of the query search only one kind of thing, or do one thing with it. */
 internal enum class SearchPrefix(val letter: Char) {
     Contact('c'),
     /** Contacts with a phone number; opening one calls it. */
     Phone('p'),
+    /** Contacts with a phone number; opening one writes them a text message. */
+    Message('m'),
+    /** Contacts with a phone number; opening one opens their WhatsApp chat. */
+    WhatsApp('w'),
     File('f'),
     Event('e'),
+    /** Searches the web for the query, whatever else matches. */
+    Web('g'),
+    /** Looks the query up in the maps app, whatever else matches. */
+    Maps('n');
+
+    /** Enter uses the query itself, so there are no matches to choose from. */
+    val isDirect get() = this == Web || this == Maps
 }
 
-/** Splits "c goli" into the prefix and "goli". Without a prefix, or nothing after it, [typed] is the query. */
+/** Splits "c goli" into the prefix and "goli". Without a prefix, all of [typed] is the query. */
 internal fun splitPrefix(typed: String): Pair<SearchPrefix?, String> {
     val prefix = SearchPrefix.entries.firstOrNull { typed.startsWith(it.letter, ignoreCase = true) }
-    val query = typed.drop(1).trimStart()
-    if (prefix == null || typed.getOrNull(1) != ' ' || query.isEmpty()) return null to typed
-    return prefix to query
+    if (prefix == null || typed.getOrNull(1) != ' ') return null to typed
+    return prefix to typed.drop(1).trimStart()
 }
 
 /**

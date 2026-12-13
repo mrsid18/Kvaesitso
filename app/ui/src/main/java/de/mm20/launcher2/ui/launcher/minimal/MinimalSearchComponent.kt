@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -205,7 +206,8 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             snapshotFlow { fieldState.text.toString() }.collect {
                 lastChange.set(SystemClock.uptimeMillis())
                 val (prefix, query) = splitPrefix(it)
-                searchVM.searchOnly(query, prefix?.category)
+                // An empty query makes the engine drop its filters
+                searchVM.searchOnly(query, if (query.isEmpty()) null else prefix?.category)
             }
         }
         // Results arrive asynchronously, so remember when they last changed.
@@ -287,9 +289,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val bestIndex = if (query.isBlank()) null
         else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] })
         val best = bestIndex?.let { matches[it] }
-        val others = if (query.isBlank()) favorites.map { Match(it, null, false) }
+        val others = if (query.isBlank()) favorites.takeIf { prefix == null }.orEmpty().map { Match(it, null, false) }
         else matches.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
-        val hasMore = query.isNotBlank() && (
+        val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
                 matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > MaxMatches ||
                         searchVM.articleResults.isNotEmpty() || searchVM.privateSpaceAppResults.isNotEmpty())
@@ -297,7 +299,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val actions = searchVM.searchActionResults
         val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
         // "e" and "pi" are constants, but more likely the start of a name
-        val result = if (query.none { it.isDigit() }) null
+        val result = if (prefix != null || query.none { it.isDigit() }) null
         else searchVM.calculatorResults.firstOrNull()?.let {
             ResultLine("= ${it.formattedString}", it.solution.toString())
         } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
@@ -317,8 +319,13 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             )
         }
         val open = { item: SavableSearchable, bounds: IntRect? ->
-            if (prefix == SearchPrefix.Phone && item is Contact) callFirst(item)
-            else launcher.launch(context, item, bounds)
+            when {
+                item !is Contact -> launcher.launch(context, item, bounds)
+                prefix == SearchPrefix.Phone -> callFirst(item)
+                prefix == SearchPrefix.Message -> launcher.message(context, item, item.phoneNumbers.first().number)
+                prefix == SearchPrefix.WhatsApp -> launcher.whatsApp(context, item, item.phoneNumbers.first().number)
+                else -> launcher.launch(context, item, bounds)
+            }
         }
         val latestOpen by rememberUpdatedState(open)
         val latestBest by rememberUpdatedState(best)
@@ -327,9 +334,14 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val latestLaunchOnEnter by rememberUpdatedState(launchOnEnter)
         val onEnter: () -> Unit = {
             val typed = fieldState.text.toString()
-            val term = splitPrefix(typed).second
+            val (typedPrefix, term) = splitPrefix(typed)
             keyboard?.hide()
-            scope.launch {
+            if (typedPrefix?.isDirect == true) {
+                if (term.isNotBlank()) {
+                    if (typedPrefix == SearchPrefix.Maps) launcher.openMaps(context, term.trim())
+                    else WebsearchAction("", term.trim()).start(context)
+                }
+            } else scope.launch {
                 // A name that starts with what was typed is right, even if more results are on their way.
                 // Otherwise, wait until the results belong to what was typed.
                 while (latestBest?.label?.startsWith(term.trim(), ignoreCase = true) != true) {
@@ -378,9 +390,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
 
         val size = fieldTextSizeSp(
             typedText.length,
-            if (query.isEmpty()) 4 else ghostFor(query, best?.label).length,
+            if (typedText.isEmpty()) 4 else ghostFor(query, best?.label).length,
         )
-        val ghost = if (query.isEmpty()) stringResource(R.string.minimal_search_type)
+        val ghost = if (typedText.isEmpty()) stringResource(R.string.minimal_search_type)
         else ghostFor(query, best?.label)
 
         Column(
@@ -417,7 +429,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                                     MatchText(match, tone, Modifier.weight(1f, fill = false)) { bounds ->
                                         open(match.item, bounds)
                                     }
-                                    if (contact != null && contact.phoneNumbers.isNotEmpty()) {
+                                    if (contact != null && contact.phoneNumbers.isNotEmpty() &&
+                                        prefix != SearchPrefix.Message && prefix != SearchPrefix.WhatsApp
+                                    ) {
                                         val description = stringResource(R.string.minimal_search_call, match.label)
                                         TextButton(
                                             stringResource(R.string.search_action_call),
@@ -450,6 +464,12 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         }
                     }
                 }
+            }
+
+            if (typedText.isEmpty()) PrefixList(tone) {
+                fieldState.setTextAndPlaceCursorAtEnd("${it.letter} ")
+                focusRequester.requestFocus()
+                keyboard?.show()
             }
 
             val fieldLabel = stringResource(R.string.minimal_search_field)
@@ -498,13 +518,21 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 },
             )
 
-            val noteText = when (note) {
-                SearchNote.Hint -> stringResource(R.string.minimal_search_hint)
+            val direct = prefix?.isDirect == true && query.isNotBlank()
+            val noteText = if (direct) stringResource(
+                if (prefix == SearchPrefix.Maps) R.string.minimal_search_maps else R.string.minimal_search_web
+            ) else when (note) {
+                SearchNote.Hint -> stringResource(prefix?.label ?: R.string.minimal_search_hint)
                 SearchNote.NoMatches -> stringResource(R.string.minimal_search_no_matches)
                 SearchNote.NoMatchesWeb -> stringResource(R.string.minimal_search_no_matches_web)
                 SearchNote.Silent -> ""
                 is SearchNote.Opens -> stringResource(
-                    if (prefix == SearchPrefix.Phone) R.string.minimal_search_calls else R.string.minimal_search_opens,
+                    when (prefix) {
+                        SearchPrefix.Phone -> R.string.minimal_search_calls
+                        SearchPrefix.Message -> R.string.minimal_search_messages
+                        SearchPrefix.WhatsApp -> R.string.minimal_search_opens_whatsapp
+                        else -> R.string.minimal_search_opens
+                    },
                     note.name,
                 )
                 is SearchNote.NoMatchesAction -> stringResource(R.string.minimal_search_no_matches_action, note.label)
@@ -517,7 +545,8 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        when (note) {
+                        if (direct) Modifier.clickable(role = Role.Button, onClick = onEnter)
+                        else when (note) {
                             is SearchNote.Result -> Modifier.clickable {
                                 clipboard.setText(AnnotatedString(result!!.copyText))
                             }
@@ -538,11 +567,19 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    numbers.forEach { phone ->
-                        val label = if (numbers.size == 1) stringResource(R.string.search_action_call)
-                        else stringResource(R.string.minimal_search_call, phone.number)
+                    val (short, long) = when (prefix) {
+                        SearchPrefix.Message -> R.string.search_action_message to R.string.minimal_search_message
+                        SearchPrefix.WhatsApp -> R.string.minimal_search_prefix_whatsapp to R.string.minimal_search_whatsapp
+                        else -> R.string.search_action_call to R.string.minimal_search_call
+                    }
+                    numbers.forEach { (number) ->
+                        val label = if (numbers.size == 1) stringResource(short) else stringResource(long, number)
                         ActionChip(label, tone) {
-                            launcher.call(context, bestContact!!, phone.number, callOnTap)
+                            when (prefix) {
+                                SearchPrefix.Message -> launcher.message(context, bestContact!!, number)
+                                SearchPrefix.WhatsApp -> launcher.whatsApp(context, bestContact!!, number)
+                                else -> launcher.call(context, bestContact!!, number, callOnTap)
+                            }
                         }
                     }
                     actions.forEach { action ->
@@ -558,16 +595,55 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
 
 private val SearchPrefix.category
     get() = when (this) {
-        SearchPrefix.Contact, SearchPrefix.Phone -> SearchCategory.Contacts
+        SearchPrefix.Contact, SearchPrefix.Phone, SearchPrefix.Message, SearchPrefix.WhatsApp -> SearchCategory.Contacts
         SearchPrefix.File -> SearchCategory.Files
         SearchPrefix.Event -> SearchCategory.Calendar
+        // These show no matches; the calculator is the cheapest thing to search
+        SearchPrefix.Web, SearchPrefix.Maps -> SearchCategory.Calculator
+    }
+
+private val SearchPrefix.label
+    get() = when (this) {
+        SearchPrefix.Contact -> R.string.minimal_search_prefix_contact
+        SearchPrefix.Phone -> R.string.minimal_search_prefix_phone
+        SearchPrefix.Message -> R.string.minimal_search_prefix_message
+        SearchPrefix.WhatsApp -> R.string.minimal_search_prefix_whatsapp
+        SearchPrefix.File -> R.string.minimal_search_prefix_file
+        SearchPrefix.Event -> R.string.minimal_search_prefix_event
+        SearchPrefix.Web -> R.string.minimal_search_prefix_web
+        SearchPrefix.Maps -> R.string.minimal_search_prefix_maps
     }
 
 private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
     SearchPrefix.Contact -> item is Contact
-    SearchPrefix.Phone -> item is Contact && item.phoneNumbers.isNotEmpty()
+    SearchPrefix.Phone, SearchPrefix.Message, SearchPrefix.WhatsApp ->
+        item is Contact && item.phoneNumbers.isNotEmpty()
     SearchPrefix.File -> item is File
     SearchPrefix.Event -> item is CalendarEvent
+    SearchPrefix.Web, SearchPrefix.Maps -> false
+}
+
+/** The letters that can go in front of a search. Tapping one types it. */
+@Composable
+private fun PrefixList(tone: MinimalTone, onClick: (SearchPrefix) -> Unit) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        SearchPrefix.entries.forEach { prefix ->
+            val label = stringResource(prefix.label)
+            Box(
+                Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onClick(prefix) },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(color = tone.ink, fontWeight = FontWeight.W700)) { append(prefix.letter) }
+                        append(" $label")
+                    },
+                    color = tone.muted,
+                    style = searchStyle(16.sp, FontWeight.W400),
+                )
+            }
+        }
+    }
 }
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {

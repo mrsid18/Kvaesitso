@@ -726,6 +726,12 @@
     <string name="minimal_search_opens">Enter opens %1$s.</string>
     <!-- %1$s: name of a contact -->
     <string name="minimal_search_calls">Enter calls %1$s.</string>
+    <!-- %1$s: name of a contact -->
+    <string name="minimal_search_messages">Enter messages %1$s.</string>
+    <!-- %1$s: name of a contact -->
+    <string name="minimal_search_opens_whatsapp">Enter opens %1$s in WhatsApp.</string>
+    <string name="minimal_search_web">Enter searches the web.</string>
+    <string name="minimal_search_maps">Enter opens it in maps.</string>
     <string name="minimal_search_no_matches">No matches.</string>
     <string name="minimal_search_no_matches_web">No matches. Enter searches the web.</string>
     <string name="minimal_search_no_matches_action">No matches. Enter: %1$s</string>
@@ -733,6 +739,19 @@
     <string name="minimal_search_back">Back</string>
     <!-- %1$s: a phone number, or the name of a contact -->
     <string name="minimal_search_call">Call %1$s</string>
+    <!-- %1$s: a phone number -->
+    <string name="minimal_search_message">Message %1$s</string>
+    <!-- %1$s: a phone number -->
+    <string name="minimal_search_whatsapp" translatable="false">WhatsApp %1$s</string>
+    <!-- What the letters in front of a search do: "c goli" searches contacts -->
+    <string name="minimal_search_prefix_contact">Contacts</string>
+    <string name="minimal_search_prefix_phone">Call</string>
+    <string name="minimal_search_prefix_message">Message</string>
+    <string name="minimal_search_prefix_whatsapp" translatable="false">WhatsApp</string>
+    <string name="minimal_search_prefix_file">Files</string>
+    <string name="minimal_search_prefix_event">Events</string>
+    <string name="minimal_search_prefix_web">Web</string>
+    <string name="minimal_search_prefix_maps">Maps</string>
     <string name="minimal_search_kind_shortcut">Shortcut</string>
     <string name="minimal_search_kind_contact">Contact</string>
     <string name="minimal_search_kind_event">Event</string>
