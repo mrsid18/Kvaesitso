@@ -34,8 +34,7 @@ class MinimalThemesTest {
 
     @Test
     fun `system bar icons follow the theme, not the time of day`() {
-        assertTrue(DayPart.entries.all { MinimalTheme.BlackWhite.tone(it).isDark })
-        assertTrue(DayPart.entries.none { MinimalTheme.SignalYellow.tone(it).isDark })
+        assertTrue(DayPart.entries.all { MinimalTheme.Black.tone(it).isDark })
         assertEquals(listOf(false, false, false, false, true), DayPart.entries.map { MinimalTheme.Sun.tone(it).isDark })
     }
 
@@ -46,7 +45,7 @@ class MinimalThemesTest {
         assertEquals(morning, lerpPaint(morning, midday, 0f))
         assertEquals(midday, lerpPaint(morning, midday, 1f))
         assertEquals(0.75f, lerpPaint(morning, midday, 0.5f).x, 0.001f)
-        val black = MinimalTheme.BlackWhite.tone(DayPart.Midday).paint
+        val black = MinimalTheme.Black.tone(DayPart.Midday).paint
         assertEquals(black, lerpPaint(morning, black, 0.1f))
     }
 }

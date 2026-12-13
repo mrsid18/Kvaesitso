@@ -223,7 +223,7 @@ data class LauncherSettingsData internal constructor(
     )
 }
 
-/** Colors of the minimal home screen. The first eight follow the time of day. */
+/** Colors of the minimal home screen. All but Black follow the time of day. */
 @Serializable
 enum class MinimalTheme {
     Daylight,
@@ -234,15 +234,8 @@ enum class MinimalTheme {
     Bloom,
     BloomDark,
     Dunes,
-    BlackWhite,
-    BlackAmber,
-    BlackMint,
-    PrintBlue,
-    PrintGreen,
-    PrintRed,
-    SignalYellow,
-    SignalOrange,
-    SignalSky,
+    @SerialName("BlackWhite")
+    Black,
 }
 
 @Serializable

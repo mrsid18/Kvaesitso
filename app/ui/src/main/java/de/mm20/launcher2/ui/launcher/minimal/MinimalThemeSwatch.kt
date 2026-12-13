@@ -47,13 +47,5 @@ internal val MinimalTheme.label: Int
         MinimalTheme.Bloom -> R.string.minimal_theme_bloom
         MinimalTheme.BloomDark -> R.string.minimal_theme_bloom_dark
         MinimalTheme.Dunes -> R.string.minimal_theme_dunes
-        MinimalTheme.BlackWhite -> R.string.minimal_theme_black_white
-        MinimalTheme.BlackAmber -> R.string.minimal_theme_black_amber
-        MinimalTheme.BlackMint -> R.string.minimal_theme_black_mint
-        MinimalTheme.PrintBlue -> R.string.minimal_theme_print_blue
-        MinimalTheme.PrintGreen -> R.string.minimal_theme_print_green
-        MinimalTheme.PrintRed -> R.string.minimal_theme_print_red
-        MinimalTheme.SignalYellow -> R.string.minimal_theme_signal_yellow
-        MinimalTheme.SignalOrange -> R.string.minimal_theme_signal_orange
-        MinimalTheme.SignalSky -> R.string.minimal_theme_signal_sky
+        MinimalTheme.Black -> R.string.minimal_theme_black
     }

@@ -135,15 +135,7 @@ private val Tones: Map<MinimalTheme, List<MinimalTone>> = mapOf(
         dunes(0xFF260B0E, 0xFF4B2B29, 0xFFFBDFC6, 0xFFF5C6A8, 0xFFECAD92, 0xFFE29A86, 0xFFD88D7D),
         dunes(0xFFEAF0F8, 0xFF959DAB, 0xFF22314E, 0xFF1B2842, 0xFF152036, 0xFF10192B, 0xFF0B1220),
     ),
-    MinimalTheme.BlackWhite to allDay(flat(0xFFFFFFFF, 0xFF8C8C8C, 0xFF000000)),
-    MinimalTheme.BlackAmber to allDay(flat(0xFFFFC46B, 0xFF94723E, 0xFF000000)),
-    MinimalTheme.BlackMint to allDay(flat(0xFFA5EBCB, 0xFF5B8170, 0xFF000000)),
-    MinimalTheme.PrintBlue to allDay(flat(0xFF1B2FA8, 0xFF4A50B1, 0xFFF9CDD3)),
-    MinimalTheme.PrintGreen to allDay(flat(0xFF0B4A38, 0xFF36614A, 0xFFFBCB9B)),
-    MinimalTheme.PrintRed to allDay(flat(0xFFA3121F, 0xFFA93940, 0xFFC6E8D5)),
-    MinimalTheme.SignalYellow to allDay(flat(0xFF000000, 0xFF6B5A04, 0xFFFFD60A)),
-    MinimalTheme.SignalOrange to allDay(flat(0xFF000000, 0xFF542809, 0xFFFF7A1A)),
-    MinimalTheme.SignalSky to allDay(flat(0xFF000000, 0xFF2B4E63, 0xFF6FC7FF)),
+    MinimalTheme.Black to allDay(flat(0xFFFFFFFF, 0xFF8C8C8C, 0xFF000000)),
 )
 
 /** Variable font, FontWeight 100..900 in steps of 100. */
