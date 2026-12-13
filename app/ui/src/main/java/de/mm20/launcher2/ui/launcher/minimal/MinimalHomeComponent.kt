@@ -207,9 +207,9 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             .withHour(ahead / 60).withMinute(ahead % 60)
         LaunchedEffect(shown) { vm.setTime(shown) }
 
-        val tone = DayPart.at(shown.toLocalTime()).tone
+        val tone = MinimalThemes.current.tone(DayPart.at(shown.toLocalTime()))
         SideEffect { isDarkTone = tone.isDark }
-        val bg by animateColorAsState(tone.background, out(300))
+        val paint = animatePaintAsState(tone.paint, 300)
         val ink by animateColorAsState(tone.ink, out(300))
         val mutedState = animateColorAsState(tone.muted, out(300))
         val muted by mutedState
@@ -290,7 +290,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
 
         Box(
             modifier
-                .background(bg)
+                .minimalBackground { paint.value }
                 .padding(insets)
                 .padding(horizontal = 28.dp)
                 // Closes held mode on any press that no child handled.

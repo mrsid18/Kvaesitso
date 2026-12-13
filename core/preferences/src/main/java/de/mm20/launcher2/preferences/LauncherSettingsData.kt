@@ -64,6 +64,7 @@ data class LauncherSettingsData internal constructor(
     val homeScreenDockRows: Int = 1,
     val homeScreenWidgets: Boolean = false,
     val homeScreenMinimal: Boolean = true,
+    val homeScreenMinimalTheme: MinimalTheme = MinimalTheme.Daylight,
 
     val favoritesEnabled: Boolean = true,
     val favoritesFrequentlyUsed: Boolean = true,
@@ -220,6 +221,28 @@ data class LauncherSettingsData internal constructor(
     ) : this(
         gridColumnCount = context.resources.getInteger(R.integer.config_columnCount),
     )
+}
+
+/** Colors of the minimal home screen. The first eight follow the time of day. */
+@Serializable
+enum class MinimalTheme {
+    Daylight,
+    Horizon,
+    Sun,
+    SunDark,
+    Bands,
+    Bloom,
+    BloomDark,
+    Dunes,
+    BlackWhite,
+    BlackAmber,
+    BlackMint,
+    PrintBlue,
+    PrintGreen,
+    PrintRed,
+    SignalYellow,
+    SignalOrange,
+    SignalSky,
 }
 
 @Serializable

@@ -7,7 +7,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.key
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -21,7 +20,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -120,7 +118,6 @@ import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.launch
-import java.time.LocalTime
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -146,10 +143,10 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
     override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !DayPart.at(LocalTime.now()).tone.isDark
+        get() = !MinimalThemes.now().isDark
 
     override val homeBackdrop: Modifier
-        get() = Modifier.background(DayPart.at(LocalTime.now()).tone.background)
+        get() = Modifier.minimalBackground(MinimalThemes.now())
 
     private val launcher = MinimalLauncher()
 
@@ -171,7 +168,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
         val vm = viewModel<MinimalAppsVM>()
         val homeVm = viewModel<MinimalHomeVM>() // for the shortcuts of a held app
         val data by vm.groups.collectAsStateWithLifecycle()
-        val tone = remember(isActive) { DayPart.at(LocalTime.now()).tone }
+        val tone = remember(isActive, MinimalThemes.current) { MinimalThemes.now() }
         val scope = rememberCoroutineScope()
 
         val focusManager = LocalFocusManager.current
@@ -217,14 +214,24 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
         Column(
             modifier
                 .fillMaxSize()
-                .background(tone.background)
+                .minimalBackground(tone)
                 .windowInsetsPadding(
                     WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
                 )
         ) {
             Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { hold.setArea(it) }) {
+                // The names fade out under the menu, at once back in when it closes
+                val names = remember(hold.entry) { Animatable(1f) }
+                LaunchedEffect(hold.entry) {
+                    if (hold.active) names.animateTo(0f, MinimalMotion.out(MinimalMotion.NamesOutMs))
+                }
                 // Hidden from screen readers while the menu covers it
-                Box(Modifier.fillMaxSize().then(if (hold.active) Modifier.clearAndSetSemantics { } else Modifier)) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .graphicsLayer { alpha = names.value }
+                        .then(if (hold.active) Modifier.clearAndSetSemantics { } else Modifier)
+                ) {
                     if (results != null) Results(results, query, launchOnEnter, tone, vm, hold)
                     else data?.takeIf { it.count > 0 }
                         ?.let { Content(it, tone, vm, hold, showLetters = !searching && !hold.active) }
@@ -630,6 +637,8 @@ private fun AppRow(
                 scaleX = press
                 scaleY = press
                 transformOrigin = TransformOrigin(0f, 0.5f)
+                // The menu draws the held app itself, bold and in the same place
+                alpha = if (hold.entry === entry) 0f else 1f
             }
         ) {
             Text(
@@ -789,14 +798,10 @@ private fun HoldOverlay(hold: AppHold, tone: MinimalTone) {
     val haptic = LocalHapticFeedback.current
     val layout = hold.layout()
     val rowHeight = with(density) { hold.rowPx.toDp() }
-    // The other names fade out under it; the held one is covered at once and set bold in place
-    val dim = remember(entry) { Animatable(0f) }
-    LaunchedEffect(entry) { dim.animateTo(1f, MinimalMotion.out(MinimalMotion.NamesOutMs)) }
     val text = rowText(entry, tone)
     Box(
         Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(tone.background, alpha = dim.value) }
             // Takes every touch while the menu is open, also the ones that land outside of it
             .pointerInput(hold) {
                 awaitEachGesture {
@@ -811,7 +816,6 @@ private fun HoldOverlay(hold: AppHold, tone: MinimalTone) {
                 .offset { IntOffset(0, layout.nameTop.roundToInt()) }
                 .fillMaxWidth()
                 .height(rowHeight)
-                .background(tone.background)
                 .semantics(mergeDescendants = true) {
                     role = Role.Button
                     onClick { hold.openApp(); true }

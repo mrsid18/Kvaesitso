@@ -4,6 +4,7 @@ import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.LauncherDataStore
+import de.mm20.launcher2.preferences.MinimalTheme
 import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.SearchBarColors
 import de.mm20.launcher2.preferences.SearchBarStyle
@@ -377,6 +378,17 @@ class UiSettings internal constructor(
     fun setHomeScreenMinimal(minimal: Boolean) {
         launcherDataStore.update {
             it.copy(homeScreenMinimal = minimal)
+        }
+    }
+
+    val homeScreenMinimalTheme
+        get() = launcherDataStore.data.map {
+            it.homeScreenMinimalTheme
+        }.distinctUntilChanged()
+
+    fun setHomeScreenMinimalTheme(theme: MinimalTheme) {
+        launcherDataStore.update {
+            it.copy(homeScreenMinimalTheme = theme)
         }
     }
 

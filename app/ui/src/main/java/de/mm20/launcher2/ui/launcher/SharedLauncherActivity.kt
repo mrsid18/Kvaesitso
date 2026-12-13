@@ -155,6 +155,7 @@ abstract class SharedLauncherActivity(
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
                         val widgetsOnHomeScreen by viewModel.widgetsOnHomeScreen.collectAsState()
                         val minimalHome by viewModel.minimalHome.collectAsState()
+                        val minimalTheme by viewModel.minimalTheme.collectAsState()
                         val wallpaperBlur by viewModel.wallpaperBlur.collectAsState()
                         val wallpaperBlurRadius by viewModel.wallpaperBlurRadius.collectAsState()
 
@@ -162,7 +163,7 @@ abstract class SharedLauncherActivity(
 
                         val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
 
-                        if (gestures == null || widgetsOnHomeScreen == null || minimalHome == null) return@ProvideCompositionLocals
+                        if (gestures == null || widgetsOnHomeScreen == null || minimalHome == null || minimalTheme == null) return@ProvideCompositionLocals
 
                         LaunchedEffect(fixedRotation) {
                             requestedOrientation = if (fixedRotation) {

@@ -2,20 +2,25 @@ package de.mm20.launcher2.ui.settings.appearance
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.ColorScheme
+import de.mm20.launcher2.preferences.MinimalTheme
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
+import de.mm20.launcher2.ui.launcher.minimal.MinimalThemeSwatch
+import de.mm20.launcher2.ui.launcher.minimal.label
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.colorscheme.ColorSchemesSettingsRoute
@@ -60,6 +65,20 @@ fun AppearanceSettingsScreen() {
                         if (newValue == null) return@ListPreference
                         viewModel.setColorScheme(newValue)
                     }
+                )
+                val minimalHome by viewModel.minimalHome.collectAsState()
+                val minimalTheme by viewModel.minimalTheme.collectAsState()
+                if (minimalHome == true) ListPreference(
+                    title = stringResource(R.string.preference_minimal_theme),
+                    items = MinimalTheme.entries.map { stringResource(it.label) to it },
+                    value = minimalTheme,
+                    onValueChanged = {
+                        if (it != null) viewModel.setMinimalTheme(it)
+                    },
+                    itemLabel = { (label, theme) ->
+                        Text(label, Modifier.weight(1f))
+                        if (theme != null) MinimalThemeSwatch(theme)
+                    },
                 )
             }
         }

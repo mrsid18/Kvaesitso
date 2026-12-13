@@ -45,7 +45,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -130,7 +129,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
-import java.time.LocalTime
 import java.util.concurrent.atomic.AtomicLong
 
 private val SidePadding = 28.dp
@@ -158,7 +156,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
     override val showSearchBar = false
 
     override val darkSystemBarIcons: Boolean?
-        get() = if (showAll) null else !DayPart.at(LocalTime.now()).tone.isDark
+        get() = !MinimalThemes.now().isDark
 
     private val launcher = MinimalLauncher()
 
@@ -190,12 +188,12 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
 
     /** Both pages are see-through while one fades into the other; keep the wallpaper out of it. */
     override val homeBackdrop: Modifier
-        get() = Modifier.background(DayPart.at(LocalTime.now()).tone.background)
+        get() = Modifier.minimalBackground(MinimalThemes.now())
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val searchVM = viewModel<SearchVM>()
-        val tone = remember(isActive) { DayPart.at(LocalTime.now()).tone }
+        val tone = remember(isActive, MinimalThemes.current) { MinimalThemes.now() }
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val keyboard = LocalSoftwareKeyboardController.current
@@ -404,7 +402,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             Column(
                 modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surface)
+                    .minimalBackground(tone)
                     .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
             ) {
                 Box(
@@ -416,7 +414,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 ) {
                     Text(
                         stringResource(R.string.minimal_search_back),
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = tone.ink,
                         style = searchStyle(17.sp, FontWeight.W500),
                     )
                 }
@@ -439,7 +437,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         Column(
             modifier
                 .fillMaxSize()
-                .background(tone.background)
+                .minimalBackground(tone)
                 .windowInsetsPadding(
                     WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
                 )
