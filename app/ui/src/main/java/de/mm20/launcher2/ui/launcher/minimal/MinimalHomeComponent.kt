@@ -37,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.TransformOrigin
@@ -552,9 +554,16 @@ internal fun HomeRow(
                     autoSize = if (rest == null) null
                     else TextAutoSize.StepBased(minFontSize = fontSize * 0.6f, maxFontSize = fontSize, stepSize = 1.sp),
                 )
+                var cut by remember { mutableStateOf(false) }
                 if (!rest.isNullOrEmpty()) BasicText(
                     rest,
-                    modifier = Modifier.weight(1f, fill = false).alignByBaseline().padding(start = 8.dp),
+                    onTextLayout = { cut = it.isLineEllipsized(0) },
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .alignByBaseline()
+                        // A letter or two and an ellipsis say nothing
+                        .drawWithContent { if (!cut || size.width >= 48.dp.toPx()) drawContent() }
+                        .padding(start = 8.dp),
                     style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 20.sp, color = restColor),
                     maxLines = 1,
                     softWrap = false,
@@ -657,19 +666,24 @@ internal fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: Stat
             }
         }
     }
-    BasicText(
-        text,
-        style = TextStyle(
-            fontFamily = MinimalFontFamily,
-            fontWeight = FontWeight.W300,
-            lineHeight = (40 / 31f).em,
-            letterSpacing = (-0.015).em,
-        ),
-        color = { muted.value },
-        overflow = TextOverflow.Clip,
-        inlineContent = icons,
-        autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
-    )
+    BoxWithConstraints {
+        // Auto size shrinks the text when there is less room, but doesn't grow it back when there is more
+        key(constraints) {
+            BasicText(
+                text,
+                style = TextStyle(
+                    fontFamily = MinimalFontFamily,
+                    fontWeight = FontWeight.W300,
+                    lineHeight = (40 / 31f).em,
+                    letterSpacing = (-0.015).em,
+                ),
+                color = { muted.value },
+                overflow = TextOverflow.Clip,
+                inlineContent = icons,
+                autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
+            )
+        }
+    }
 }
 
 /** [MediaRow] that takes no room when [music] is null. */
