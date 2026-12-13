@@ -32,7 +32,6 @@ import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.calendar.CalendarRepository
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
-import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.music.MusicService
 import de.mm20.launcher2.music.PlaybackState
 import de.mm20.launcher2.permissions.PermissionGroup
@@ -418,21 +417,21 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
                     context.packageManager.getLaunchIntentForPackage("org.breezyweather")
                 else -> null
             }
-            intent?.let { { c: Context -> c.tryStartActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+            intent?.let { { c: Context -> c.open(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         }
 
         BriefTarget.Alarm -> ::openClock
     }
 
     fun openClock(context: Context) {
-        context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.open(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     /** Opens the calendar on today. */
     fun openCalendar(context: Context) {
         val uri = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
             .also { ContentUris.appendId(it, System.currentTimeMillis()) }.build()
-        context.tryStartActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.open(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun send(intent: PendingIntent, context: Context) {

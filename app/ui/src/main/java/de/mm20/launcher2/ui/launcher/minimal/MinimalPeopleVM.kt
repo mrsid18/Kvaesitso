@@ -22,7 +22,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
-import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.notifications.Notification
 import de.mm20.launcher2.notifications.NotificationRepository
 import de.mm20.launcher2.permissions.PermissionGroup
@@ -312,21 +311,21 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     fun message(context: Context, person: MinimalPerson) {
         if (openChat(context, person)) return
         val number = person.number ?: return
-        context.tryStartActivity(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)))
+        context.open(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)))
     }
 
     fun openCallHistory(context: Context) {
-        context.tryStartActivity(Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE)) ||
-                context.tryStartActivity(Intent(Intent.ACTION_DIAL))
+        context.open(Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE)) ||
+                context.open(Intent(Intent.ACTION_DIAL))
     }
 
     fun openContacts(context: Context) {
-        context.tryStartActivity(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI)) ||
-                context.tryStartActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CONTACTS))
+        context.open(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI)) ||
+                context.open(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CONTACTS))
     }
 
     fun openKeypad(context: Context) {
-        context.tryStartActivity(Intent(Intent.ACTION_DIAL))
+        context.open(Intent(Intent.ACTION_DIAL))
     }
 
     // ---- Words ----

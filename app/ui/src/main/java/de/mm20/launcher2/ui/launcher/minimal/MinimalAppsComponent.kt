@@ -143,10 +143,9 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
     override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !MinimalThemes.now().isDark
+        get() = !MinimalThemes.tone.isDark
 
-    override val homeBackdrop: Modifier
-        get() = Modifier.minimalBackground(MinimalThemes.now())
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
 
     private val launcher = MinimalLauncher()
 
@@ -168,7 +167,7 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
         val vm = viewModel<MinimalAppsVM>()
         val homeVm = viewModel<MinimalHomeVM>() // for the shortcuts of a held app
         val data by vm.groups.collectAsStateWithLifecycle()
-        val tone = remember(isActive, MinimalThemes.current) { MinimalThemes.now() }
+        val tone = MinimalThemes.tone
         val scope = rememberCoroutineScope()
 
         val focusManager = LocalFocusManager.current
@@ -214,7 +213,6 @@ internal object MinimalAppsComponent : ScaffoldComponent() {
         Column(
             modifier
                 .fillMaxSize()
-                .minimalBackground(tone)
                 .windowInsetsPadding(
                     WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
                 )

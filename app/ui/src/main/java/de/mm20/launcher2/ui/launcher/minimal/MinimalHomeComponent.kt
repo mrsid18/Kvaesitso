@@ -136,7 +136,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -165,9 +164,9 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
     override var isAtTop: State<Boolean?> = mutableStateOf(true)
     override var isAtBottom: State<Boolean?> = mutableStateOf(true)
 
-    private var isDarkTone by mutableStateOf(false)
     override val darkSystemBarIcons: Boolean
-        get() = !isDarkTone
+        get() = !MinimalThemes.tone.isDark
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
 
     /** Minute of day the user is looking ahead to, null for now. */
     private var lookAhead by mutableStateOf<Int?>(null)
@@ -209,9 +208,9 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             .withHour(ahead / 60).withMinute(ahead % 60)
         LaunchedEffect(shown) { vm.setTime(shown) }
 
-        val tone = MinimalThemes.current.tone(DayPart.at(shown.toLocalTime()))
-        SideEffect { isDarkTone = tone.isDark }
-        val paint = animatePaintAsState(tone.paint, 300)
+        val part = DayPart.at(shown.toLocalTime())
+        val tone = MinimalThemes.current.tone(part)
+        SideEffect { MinimalThemes.part = part }
         val ink by animateColorAsState(tone.ink, out(300))
         val mutedState = animateColorAsState(tone.muted, out(300))
         val muted by mutedState
@@ -292,7 +291,6 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
 
         Box(
             modifier
-                .minimalBackground { paint.value }
                 .padding(insets)
                 .padding(horizontal = 28.dp)
                 // Closes held mode on any press that no child handled.

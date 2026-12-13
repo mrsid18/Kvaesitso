@@ -1395,6 +1395,11 @@ internal fun LauncherScaffold(
             val systemGestureBottomInset =
                 WindowInsets.systemGestures.getBottom(LocalDensity.current)
 
+            val homeBackdrop = config.homeComponent.backdrop
+            // Only between two pages that have one. Otherwise it belongs to the home page and moves with it.
+            val sharesBackdrop = state.currentComponent.let { it == null || it.backdrop != null }
+            if (homeBackdrop != null && sharesBackdrop) Box(Modifier.fillMaxSize() then homeBackdrop)
+
             CompositionLocalProvider(
                 LocalScaffoldPage provides ScaffoldPage.Home,
             ) {
@@ -1437,7 +1442,8 @@ internal fun LauncherScaffold(
                             } else {
                                 Color.Transparent
                             }
-                        ),
+                        )
+                        .then(homeBackdrop?.takeUnless { sharesBackdrop } ?: Modifier),
                     insets = systemBarInsets
                         .let { if (config.homeComponent.hasIme) it.union(WindowInsets.ime) else it }
                         .let {
@@ -1674,6 +1680,7 @@ private fun SecondaryPage(
                 state,
                 config.backgroundColor.copy(alpha = MaterialTheme.transparency.background),
             )
+            .then(component.backdrop?.takeIf { config.homeComponent.backdrop == null } ?: Modifier)
         val composable = composables[component]
 
         CompositionLocalProvider(
@@ -1704,7 +1711,7 @@ private fun Modifier.homePageAnimation(
     val component = state.currentComponent ?: return this.background(backgroundColor)
 
     if (state.currentAnimation == ScaffoldAnimation.Rubberband) {
-        return this then component.homeBackdrop then component.homePageModifier(
+        return this then component.homePageModifier(
             state,
             Modifier
                 .background(backgroundColor)
@@ -1725,7 +1732,7 @@ private fun Modifier.homePageAnimation(
     }
 
     if (state.currentAnimation == ScaffoldAnimation.ZoomIn) {
-        return this then component.homeBackdrop then Modifier
+        return this then Modifier
             .graphicsLayer {
                 scaleX = 1f - (state.currentProgress * 0.03f)
                 scaleY = 1f - (state.currentProgress * 0.03f)

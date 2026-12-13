@@ -141,10 +141,9 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
     override val isAtBottom: androidx.compose.runtime.MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !MinimalThemes.now().isDark
+        get() = !MinimalThemes.tone.isDark
 
-    override val homeBackdrop: Modifier
-        get() = Modifier.minimalBackground(MinimalThemes.now())
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
 
     /** 0 People, 1 Calls */
     private var tab by mutableIntStateOf(0)
@@ -160,7 +159,7 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
-        val tone = remember(isActive, MinimalThemes.current) { MinimalThemes.now() }
+        val tone = MinimalThemes.tone
         val mutedState = rememberUpdatedState(tone.muted)
 
         val people by vm.people.collectAsStateWithLifecycle()
@@ -248,7 +247,6 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
         Box(
             modifier
                 .fillMaxSize()
-                .minimalBackground(tone)
                 .padding(insets)
                 .padding(horizontal = EdgePadding)
                 // Closes the choices on any press that no child handled.

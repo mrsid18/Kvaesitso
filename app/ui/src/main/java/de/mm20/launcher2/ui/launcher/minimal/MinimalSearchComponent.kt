@@ -156,7 +156,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
     override val showSearchBar = false
 
     override val darkSystemBarIcons: Boolean?
-        get() = !MinimalThemes.now().isDark
+        get() = !MinimalThemes.tone.isDark
 
     private val launcher = MinimalLauncher()
 
@@ -186,14 +186,12 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         fieldState.clearText()
     }
 
-    /** Both pages are see-through while one fades into the other; keep the wallpaper out of it. */
-    override val homeBackdrop: Modifier
-        get() = Modifier.minimalBackground(MinimalThemes.now())
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val searchVM = viewModel<SearchVM>()
-        val tone = remember(isActive, MinimalThemes.current) { MinimalThemes.now() }
+        val tone = MinimalThemes.tone
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val keyboard = LocalSoftwareKeyboardController.current
@@ -402,7 +400,6 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             Column(
                 modifier
                     .fillMaxSize()
-                    .minimalBackground(tone)
                     .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
             ) {
                 Box(
@@ -437,7 +434,6 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         Column(
             modifier
                 .fillMaxSize()
-                .minimalBackground(tone)
                 .windowInsetsPadding(
                     WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
                 )

@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalTheme
@@ -37,11 +39,20 @@ data class MinimalTone(
     val isDark: Boolean get() = ink.luminance() > background.luminance()
 }
 
-/** The chosen theme. The pages also need it outside of composition, for system bars and backdrops. */
+/** The theme as all pages show it. Also read outside of composition, for the system bars. */
 internal object MinimalThemes {
     var current by mutableStateOf(MinimalTheme.Daylight)
 
-    fun now(): MinimalTone = current.tone(DayPart.at(LocalTime.now()))
+    /** Follows the home page, also while its slider looks ahead. The pages share one background. */
+    var part by mutableStateOf(DayPart.at(LocalTime.now()))
+
+    val tone: MinimalTone get() = current.tone(part)
+
+    /** The shared background. Blends when the tone changes. */
+    val backdrop: Modifier = Modifier.composed {
+        val paint = animatePaintAsState(tone.paint, 300)
+        minimalBackground { paint.value }
+    }
 }
 
 internal fun MinimalTheme.tone(part: DayPart): MinimalTone = Tones.getValue(this)[part.ordinal]
