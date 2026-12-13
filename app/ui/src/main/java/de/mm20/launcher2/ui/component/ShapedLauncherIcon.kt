@@ -327,7 +327,6 @@ fun getShape(iconShape: IconShape): Shape {
         IconShape.Pentagon -> PentagonShape
         IconShape.Teardrop -> TeardropShape
         IconShape.Pebble -> PebbleShape
-        IconShape.EasterEgg -> EasterEggShape
     }
 }
 
@@ -492,66 +491,6 @@ private val PebbleShape: Shape
         close()
     }
 
-private val EasterEggShape: Shape
-    get() = GenericShape { size, _ ->
-        moveTo(
-            0.49999999f * size.width,
-            1f * size.height
-        )
-        lineTo(
-            0.42749999f * size.width,
-            0.9339999999999999f * size.height
-        )
-        cubicTo(
-            0.16999998f * size.width,
-            0.7005004f * size.height,
-            0f,
-            0.5460004f * size.height,
-            0f,
-            0.3575003f * size.height
-        )
-        cubicTo(
-            0f,
-            0.2030004f * size.height,
-            0.12100002f * size.width,
-            0.0825004f * size.height,
-            0.275f * size.width,
-            0.0825004f * size.height
-        )
-        cubicTo(
-            0.362f * size.width,
-            0.0825004f * size.height,
-            0.4455f * size.width,
-            0.123f * size.height,
-            0.5f * size.width,
-            0.1865003f * size.height
-        )
-        cubicTo(
-            0.55449999f * size.width,
-            0.123f * size.height,
-            0.638f * size.width,
-            0.0825f * size.height,
-            0.725f * size.width,
-            0.0825f * size.height
-        )
-        cubicTo(
-            0.87900006f * size.width,
-            0.0825004f * size.height,
-            1f * size.width,
-            0.2030004f * size.height,
-            1f * size.width,
-            0.3575003f * size.height
-        )
-        cubicTo(
-            1f * size.width,
-            0.5460004f * size.height,
-            0.82999999f * size.width,
-            0.7005004f * size.height,
-            0.57250001f * size.width,
-            0.9340004f * size.height
-        )
-        close()
-    }
 
 private val PlatformShape: Shape
     get() {

@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="location_open">Açık</string>
-    <string name="location_closed">Kapalı</string>
-    <!-- Time when a place next closes (on the same day). $1%s: time (hh:mm) -->
-    <string name="location_closes">kapanış %1$s</string>
-    <!-- Time when a place next closes (on a different day). $1%s: day of week, %2$s: time (hh:mm) -->
-    <string name="location_closes_other_day">kapanış %1$s, %2$s</string>
-    <!-- Time when a place next opens (on the same day). $1%s: time (hh:mm) -->
-    <string name="location_opens">açılış %1$s</string>
-    <!-- Time when a place next opens (on a different day). $1%s: day of week, %2$s: time (hh:mm) -->
-    <string name="location_opens_other_day">açılış %1$s, %2$s</string>
     <!-- Name of the app -->
     <!-- Share something. Can be anything, an app, a website, a file, … -->
     <string name="menu_share">Paylaş</string>
@@ -29,8 +19,6 @@
     <string name="menu_customize">Özelleştir</string>
     <!-- Open a file in the corresponding app -->
     <string name="menu_open_file">Aç</string>
-    <string name="menu_map">Haritada görüntüle</string>
-    <string name="menu_website">Web sitesini aç</string>
     <!-- Shown in a snackbar after an item has been hidden. %1$s: label of the item -->
     <string name="action_undo">Geri Al</string>
     <string name="action_import">İçe Aktar</string>
@@ -88,13 +76,6 @@
     <!-- Wind direction, used in weather widget -->
     <string name="wind_north_north_west">Kuzey kuzeybatı</string>
     <!-- No rain or snow, used in weather widget -->
-    <!-- The URL of the Wikipedia instance that is used per default. Can be overridden by user.
-     This should point to the Wikipedia in the given language. If no such Wikipedia exists,
-      a fallback that is suited best for most users of this language should be used
-      (English in most cases) -->
-    <string name="wikipedia_url">https://tr.wikipedia.org</string>
-    <!-- Shown in Wikipedia results to indicate where they come from -->
-    <string name="wikipedia_source">Vikipedi\'den</string>
     <!-- File meta data, title of audio tracks -->
     <string name="file_meta_title">Başlık: %1$s</string>
     <!-- File meta data, artist of audio tracks -->
@@ -262,29 +243,7 @@
     <string name="edit_favorites_dialog_tags">Etiketler</string>
     <string name="edit_favorites_dialog_tag_section_empty">Sabitlenmiş etiketler burada görünecek</string>
     <string name="edit_favorites_dialog_new_tag">Etiket oluştur</string>
-    <!-- Nextcloud login flow, URL-->
-    <string name="nextcloud_server_url">Nextcloud sunucu URL\'si</string>
     <!-- Nextcloud/Owncloud login flow, empty URL-->
-    <!-- Nextcloud login flow, error invalid URL-->
-    <string name="nextcloud_server_invalid_url">Bu URL geçerli bir Nextcloud kurulumuna işaret etmiyor</string>
-    <!-- Owncloud login flow, UR-->
-    <string name="owncloud_server_url">Owncloud sunucu URL\'si</string>
-    <!-- Owncloud login flow, error invalid URL-->
-    <string name="owncloud_server_invalid_url">Bu URL geçerli bir Owncloud kurulumuna işaret etmiyor</string>
-    <!-- Owncloud login flow, password-->
-    <string name="owncloud_password">Parola</string>
-    <!-- Owncloud login flow, user name-->
-    <string name="owncloud_username">Kullanıcı adı</string>
-    <!-- Owncloud login flow -->
-    <string name="owncloud_login_2fa_hint">İki faktörlü kimlik doğrulama etkinse, burada bir uygulama parolası kullanmalısınız.</string>
-    <!-- Owncloud login flow, login failed -->
-    <string name="owncloud_login_failed">Giriş başarısız: kullanıcı adı veya parola yanlış.</string>
-    <!-- Owncloud login flow, error: username empty -->
-    <!-- Owncloud login flow, error: password empty -->
-    <!-- Nextcloud/Owncloud login flow, continue button -->
-    <string name="login_flow_continue">Devam</string>
-    <!-- Nextcloud/Owncloud login flow, login button -->
-    <string name="login_flow_login">Giriş yap</string>
     <string name="disclaimer">Sorumluluk Reddi</string>
     <!-- Info and disclaimer for currency conversions. %1$s: formatted date of last currency data update  -->
     <string name="disclaimer_currency_converter">Döviz kurları Avrupa Merkez Bankası tarafından günde bir kez yayınlandığı gibidir. Tüm bilgiler herhangi bir garanti olmaksızın \"olduğu gibi\" sağlanır. Bu bilgiler için hiçbir sorumluluk kabul edilmez.
@@ -406,8 +365,6 @@
     <string name="missing_permission_calendar_widget">Yaklaşan etkinlikleri burada görüntülemek için takvim izni gereklidir</string>
     <!-- Missing calendar permission, used in calendar search results -->
     <string name="missing_permission_calendar_search">Takviminizde arama yapmak için takvim izni gereklidir</string>
-    <!-- Missing location permission, used in location search results -->
-    <string name="missing_permission_location_search">Yakındaki yerleri aramak için konum izni gereklidir</string>
     <!-- Missing files permission, used in files search results -->
     <string name="missing_permission_files_search">Bu cihazdaki dosyaları aramak için depolama izni verin</string>
     <!-- Missing files permission, used in contact search results -->
@@ -522,9 +479,6 @@
     <string name="preference_hide_status_bar">Durum çubuğunu gizle</string>
     <string name="preference_hide_nav_bar">Gezinme çubuğunu gizle</string>
     <string name="preference_screen_integrations_summary">Bağlı hesapları ve hizmetleri yönet</string>
-    <string name="preference_signin_user">%1$s olarak oturum açıldı</string>
-    <string name="preference_signout">Oturumu kapat</string>
-    <string name="preference_summary_not_logged_in">Oturum açmadınız</string>
     <string name="preference_icon_shape_pentagon">Beşgen</string>
     <string name="preference_category_wallpaper">Duvar Kağıdı</string>
     <string name="preference_dim_wallpaper">Duvar kağıdını karart</string>
@@ -539,18 +493,10 @@
     <string name="preference_notification_badges_summary">Okunmamış bildirimi olan uygulamalar için bir rozet göster</string>
     <string name="preference_suspended_badges_summary">Askıya alınmış uygulamalar için bir rozet göster</string>
     <string name="preference_suspended_badges">Askıya alınmış uygulamalar</string>
-    <string name="preference_cloud_badges">Bulut rozetleri</string>
-    <string name="preference_cloud_badges_summary">Bir bulutta depolanan dosyalar için bir rozet göster</string>
     <string name="preference_shortcut_badges">Kısayol rozetleri</string>
     <string name="preference_shortcut_badges_summary">Bir kısayolun hangi uygulamaya ait olduğunu gösteren bir rozet göster</string>
     <string name="preference_plugin_badges">Eklenti rozetleri</string>
     <string name="preference_plugin_badges_summary">Bir arama sonucunun hangi eklenti tarafından oluşturulduğunu belirt</string>
-    <string name="preference_nextcloud_signin">Nextcloud\'a giriş yap</string>
-    <string name="preference_nextcloud_signin_summary">Nextcloud sunucunuzda arama yapmak için giriş yapın</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Owncloud\'a giriş yap</string>
-    <string name="preference_owncloud_signin_summary">Owncloud sunucunuzda arama yapmak için giriş yapın</string>
     <string name="preference_about_telegram">Telegram grubu</string>
     <string name="preference_about_fdroid">F-Droid deposu</string>
     <string name="preference_enforce_icon_shape">Şekli zorla</string>
@@ -628,18 +574,10 @@
     <string name="preference_search_currencyconverter">Para birimi dönüştürücü</string>
     <string name="preference_search_currencyconverter_summary">Para birimlerini dönüştürmek için döviz kurlarını periyodik olarak indirin</string>
     <string name="preference_search_supportedunits">Desteklenen birimler</string>
-    <string name="preference_search_wikipedia">Vikipedi</string>
-    <string name="preference_search_wikipedia_summary">Özgür ansiklopedide ara</string>
     <string name="preference_search_websites">Web siteleri</string>
-    <string name="preference_search_locations">Yerler</string>
-    <string name="preference_search_locations_radius">Arama yarıçapı</string>
     <string name="preference_search_websites_summary">Arama sorgusu bir URL ise web sitesinin bir önizlemesini göster</string>
-    <string name="preference_search_locations_summary">Yerel bölgedeki dükkanları ve diğer yerleri ara</string>
     <string name="preference_search_localfiles">Yerel dosyalar</string>
     <string name="preference_search_localfiles_summary">Bu cihazda depolanan belgeleri, fotoğrafları ve diğer dosyaları ara</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
-    <string name="preference_search_cloud_summary">%1$s\'in dosyalarında ara</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Takvimler</string>
     <string name="preference_calendar_hide_completed">Tamamlanan görevleri gizle</string>
     <string name="preference_screen_buildinfo">Yapı bilgisi</string>
@@ -657,7 +595,6 @@
     <string name="preference_hidden_items_reveal_button_summary">Hariç tutulan arama sonuçlarını göstermek için bir düğme göster</string>
     <string name="preference_screen_tags">Etiketler</string>
     <string name="preference_screen_tags_summary">Etiketleri ve etiketlenmiş öğeleri yönet</string>
-    <string name="preference_wikipedia_customurl">Vikipedi URL\'si</string>
     <string name="preference_edit_favorites_summary">Sabitlenmiş öğelerin sırasını değiştir</string>
     <string name="preference_category_favorites_frequently_used">Sık kullanılanlar</string>
     <string name="preference_favorites_frequently_used_summary">Sık kullanılan öğeleri favorilerde göster</string>
@@ -685,13 +622,7 @@
     <string name="preference_launch_breezyweather_app">Breezy Weather\'ı aç</string>
     <string name="preference_contacts_call_on_tap">Aramak için dokun</string>
     <string name="preference_contacts_call_on_tap_summary">Bir telefon numarasına dokunduğunuzda onay vermeden bir arama başlatın</string>
-    <!-- Used in an info banner if a specific feature requires a Nextcloud account -->
-    <string name="no_account_nextcloud">Henüz bir Nextcloud hesabı bağlamadınız</string>
-    <!-- Used in an info banner if a specific feature requires an Owncloud account -->
-    <string name="no_account_owncloud">Henüz bir Owncloud hesabı bağlamadınız</string>
     <!-- Used in an info banner if a specific feature requires a Google account -->
-    <!-- Used in info banners that indicate that an account is required to enable a certain feature -->
-    <string name="connect_account">Hesabı bağla</string>
     <string name="battery_part_charging">Şarj oluyor</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">%1$s dakika içinde dolacak</item>
@@ -837,18 +768,6 @@
     <string name="length_unit">Uzunluk birimi</string>
     <string name="imperial">İmparatorluk</string>
     <string name="metric">Metrik</string>
-    <string name="preference_search_location_custom_overpass_url">Overpass URL\'si</string>
-    <string name="preference_search_locations_hide_uncategorized">Kategorize edilmemiş yerleri gizle</string>
-    <string name="preference_search_locations_hide_uncategorized_summary">Yalnızca kafeler veya restoranlar gibi iyi tanımlanmış kategorilere sahip sonuçları göster</string>
-    <string name="preference_search_locations_show_map">Harita</string>
-    <string name="preference_search_locations_show_map_summary">Yerler için bir harita önizlemesi göster</string>
-    <string name="preference_search_locations_theme_map">Harita teması</string>
-    <string name="preference_search_locations_theme_map_summary">Başlatıcının renk şemasını haritaya uygula</string>
-    <string name="preference_search_location_custom_tile_server_url">Döşeme sunucusu URL\'si</string>
-    <string name="menu_dial">Ara</string>
-    <string name="menu_navigation">Yol tarifi</string>
-    <string name="menu_bugreport">Hata Bildir</string>
-    <string name="location_open_24_7">7/24 Açık</string>
     <string name="plugin_state_error">Bu eklenti düzgün çalışmıyor</string>
     <string name="plugin_state_setup_required">Öncelikle bu eklentiyi kurmanız gerekiyor</string>
     <string name="plugin_action_setup">Kur</string>
@@ -872,7 +791,6 @@
     <string name="search_filter_tools">Araçlar</string>
     <string name="search_filter_online">Çevrimiçi sonuçlar</string>
     <string name="search_filter_apps">Uygulamalar</string>
-    <string name="plugin_type_locationsearch">Yer arama</string>
     <string name="plugin_type_calendar">Takvim</string>
     <string name="preference_default_filter">Varsayılan filtre</string>
     <string name="preference_default_filter_summary">Aramalar için varsayılan filtreyi özelleştir</string>
@@ -881,98 +799,6 @@
     <string name="preference_customize_filter_bar">Filtre çubuğunu özelleştir</string>
     <string name="preference_customize_filter_bar_summary">Filtre çubuğuna hangi öğelerin dahil edileceğini özelleştir</string>
     <string name="filter_settings_network_warning">Mevcut filtre varsayılan olarak çevrimiçi sonuçları etkinleştirir. Arama sorgularınız istemeden harici web hizmetlerine gönderilebilir. Gizlilik nedenleriyle bu önerilmez.</string>
-    <string name="preference_search_osm_locations">OpenStreetMap</string>
-    <string name="preference_search_osm_locations_summary">Yerel bölgedeki dükkanlar ve diğer yerler için OpenStreetMap\'te arama yapın</string>
-    <string name="poi_category_restaurant">Restoran</string>
-    <string name="poi_category_fast_food">Fast food</string>
-    <string name="poi_category_bar">Bar</string>
-    <string name="poi_category_cafe">Kafe</string>
-    <string name="poi_category_hotel">Otel</string>
-    <string name="poi_category_supermarket">Süpermarket</string>
-    <string name="poi_category_school">Okul</string>
-    <string name="poi_category_parking">Otopark</string>
-    <string name="poi_category_fuel">Benzin istasyonu</string>
-    <string name="poi_category_toilets">Tuvalet</string>
-    <string name="poi_category_pharmacy">Eczane</string>
-    <string name="poi_category_hospital">Hastane</string>
-    <string name="poi_category_post_office">Postane</string>
-    <string name="poi_category_pub">Pub</string>
-    <string name="poi_category_doctors">Doktorlar</string>
-    <string name="poi_category_police">Polis</string>
-    <string name="poi_category_dentist">Dişçi</string>
-    <string name="poi_category_library">Kütüphane</string>
-    <string name="poi_category_ice_cream">Dondurmacı</string>
-    <string name="poi_category_theater">Tiyatro</string>
-    <string name="poi_category_cinema">Sinema</string>
-    <string name="poi_category_nightclub">Gece kulübü</string>
-    <string name="poi_category_clinic">Klinik</string>
-    <string name="poi_category_university">Üniversite</string>
-    <string name="poi_category_clothes">Giyim mağazası</string>
-    <string name="poi_category_convenience">Bakkal</string>
-    <string name="poi_category_hairdresser">Kuaför</string>
-    <string name="poi_category_books">Kitapçı</string>
-    <string name="poi_category_bakery">Fırın</string>
-    <string name="poi_category_car_rental">Araç kiralama</string>
-    <string name="poi_category_car_sharing">Araç paylaşımı</string>
-    <string name="poi_category_mobile_phone">Cep telefonu mağazası</string>
-    <string name="poi_category_furniture">Mobilya mağazası</string>
-    <string name="poi_category_alcohol">İçki dükkanı</string>
-    <string name="poi_category_florist">Çiçekçi</string>
-    <string name="poi_category_mall">Alışveriş merkezi</string>
-    <string name="poi_category_optician">Gözlükçü</string>
-    <string name="poi_category_jewelry">Kuyumcu</string>
-    <string name="poi_category_laundry">Çamaşırhane</string>
-    <string name="poi_category_bank">Banka</string>
-    <string name="poi_category_soccer">Futbol sahası</string>
-    <string name="poi_category_basketball">Basketbol sahası</string>
-    <string name="poi_category_tennis">Tenis kortu</string>
-    <string name="poi_category_atm">ATM</string>
-    <string name="poi_category_kiosk">Büfe</string>
-    <string name="poi_category_museum">Müze</string>
-    <string name="poi_category_fitness_center">Spor salonu</string>
-    <string name="poi_category_church">Kilise</string>
-    <string name="poi_category_mosque">Cami</string>
-    <string name="poi_category_buddhist_temple">Budist tapınağı</string>
-    <string name="poi_category_hindu_temple">Hindu tapınağı</string>
-    <string name="poi_category_synagogue">Sinagog</string>
-    <string name="poi_category_pizza_restaurant">Pizzacı</string>
-    <string name="poi_category_burger_restaurant">Burgerci</string>
-    <string name="poi_category_place_of_worship">İbadethane</string>
-    <string name="poi_category_chinese_restaurant">Çin restoranı</string>
-    <string name="poi_category_japanese_restaurant">Japon restoranı</string>
-    <string name="poi_category_kebab_restaurant">Kebapçı</string>
-    <string name="poi_category_asian_restaurant">Asya restoranı</string>
-    <string name="poi_category_ramen_restaurant">Ramen restoranı</string>
-    <string name="poi_category_soup_restaurant">Çorbacı</string>
-    <string name="poi_category_brunch_restaurant">Brunch restoranı</string>
-    <string name="poi_category_car_wash">Oto yıkama</string>
-    <string name="poi_category_charging_station">Şarj istasyonu</string>
-    <string name="poi_category_motorcycle_rental">Motosiklet kiralama</string>
-    <string name="poi_category_gallery">Galeri</string>
-    <string name="poi_category_amusement_park">Eğlence parkı</string>
-    <string name="poi_category_concert_hall">Konser salonu</string>
-    <string name="poi_category_stadium">Stadyum</string>
-    <string name="poi_category_casino">Kumarhane</string>
-    <string name="poi_category_discount_store">İndirim mağazası</string>
-    <string name="poi_category_pet">Evcil hayvan mağazası</string>
-    <string name="poi_category_shopping">Alışveriş</string>
-    <string name="poi_category_swimming">Yüzme havuzu</string>
-    <string name="poi_category_martial_arts">Dövüş sanatları</string>
-    <string name="poi_category_golf">Golf sahası</string>
-    <string name="poi_category_gymnastics">Jimnastik</string>
-    <string name="poi_category_ice_hockey">Buz hokeyi pisti</string>
-    <string name="poi_category_baseball">Beyzbol sahası</string>
-    <string name="poi_category_american_football">Amerikan futbolu sahası</string>
-    <string name="poi_category_handball">Hentbol sahası</string>
-    <string name="poi_category_volleyball">Voleybol sahası</string>
-    <string name="poi_category_skiing">Kayak</string>
-    <string name="poi_category_cricket">Kriket sahası</string>
-    <string name="poi_category_park">Park</string>
-    <string name="poi_category_monument">Anıt</string>
-    <string name="poi_category_government_building">Hükümet binası</string>
-    <string name="poi_category_fire_station">İtfaiye</string>
-    <string name="poi_category_courthouse">Adliye</string>
-    <string name="poi_category_townhall">Belediye binası</string>
     <string name="customize_item_label">Etiket</string>
     <string name="customize_item_tags">Etiketler</string>
     <string name="customize_item_visibility">Gösterim yeri</string>
@@ -1023,12 +849,10 @@
     <string name="weather_forecast_humidity">Nem</string>
     <string name="weather_forecast_wind">Rüzgar</string>
     <string name="weather_forecast_precipitation">Yağış</string>
-    <string name="departure_time_now">şimdi</string>
     <plurals name="departure_time_in">
         <item quantity="one">bir dakika içinde</item>
         <item quantity="other">%1$d dakika içinde</item>
     </plurals>
-    <string name="departure_time_departed">kalktı</string>
     <string name="bad_configuration_title">Tebrikler, kendinizi dışarıda kilitlediniz!</string>
     <string name="bad_configuration_summary">Hem aramayı hem de ayarları erişilemez kılan bir ayar kombinasyonu buldunuz — bu da sizi başlatıcının dışında bırakıyor</string>
     <string name="theme_export_title">Temayı dışa aktar</string>
@@ -1049,14 +873,9 @@
     <string name="preference_category_enabled_plugins">Etkin</string>
     <string name="preference_category_installed_plugins">Yüklendi</string>
     <string name="preference_clock_widget_monospaced">Eşaralıklı rakamlar</string>
-    <string name="preference_clockwidget_smartspacer">Smartspacer tarafından sağlanır</string>
     <string name="preference_clockwidget_dock_rows">Dok satırları</string>
     <string name="preference_search_apps">Uygulamalar</string>
     <string name="preference_search_apps_summary">Arama kutusu boşken tüm uygulamaları göster</string>
-    <string name="preference_smartspacer_integration">Smartspacer</string>
-    <string name="preference_smartspacer_integration_description">Smartspacer ücretsiz ve açık kaynaklı bir \"Bir Bakışta\" widget\'ıdır, saat widget\'ının dinamik alanına eklenebilir</string>
-    <string name="preference_smartspacer_enable">Smartspacer entegrasyonunu etkinleştir</string>
-    <string name="preference_launch_smartspacer_app">Smartspacer\'ı aç</string>
     <string name="preference_feed_integration">Akış</string>
     <string name="preference_category_feed_provider">Akış sağlayıcısı</string>
     <string name="preference_feed_enable_summary">Akışı açmak için ana ekranda sağa kaydırın</string>
@@ -1064,9 +883,6 @@
     <string name="tag_icon_customicon">Simge</string>
     <string name="tag_icon_emoji">Emoji</string>
     <string name="gesture_action_feed">Akış</string>
-    <string name="poi_category_stationery">Kırtasiye</string>
-    <string name="poi_category_climbing_gym">Tırmanma spor salonu</string>
-    <string name="poi_category_hackerspace">Hackerspace</string>
     <string name="preference_screen_locale">Dil ve bölge</string>
     <string name="preference_screen_locale_summary">Dil, birimler, zaman formatı</string>
     <string name="preference_language">Dil</string>

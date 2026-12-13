@@ -219,7 +219,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             val lists = listOf<Any>(
                 searchVM.appResults, searchVM.workAppResults, searchVM.appShortcutResults,
                 searchVM.contactResults, searchVM.calendarResults, searchVM.fileResults,
-                searchVM.locationResults, searchVM.websiteResults, searchVM.articleResults,
+                searchVM.websiteResults,
                 searchVM.calculatorResults, searchVM.unitConverterResults, searchVM.searchActionResults,
             )
             val handle = Snapshot.registerApplyObserver { changed, _ ->
@@ -293,7 +293,6 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                     searchVM.contactResults.forEach { add(Match(it, R.string.minimal_search_kind_contact, false)) }
                     searchVM.calendarResults.forEach { add(Match(it, R.string.minimal_search_kind_event, false)) }
                     searchVM.fileResults.forEach { add(Match(it, R.string.minimal_search_kind_file, false)) }
-                    searchVM.locationResults.forEach { add(Match(it, R.string.minimal_search_kind_place, false)) }
                     searchVM.websiteResults.forEach { add(Match(it, R.string.minimal_search_kind_website, false)) }
                 }.filter { only == null || only.accepts(it.item) }
             }
@@ -314,7 +313,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
                 matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > MaxMatches ||
-                        searchVM.articleResults.isNotEmpty() || searchVM.privateSpaceAppResults.isNotEmpty())
+                        searchVM.privateSpaceAppResults.isNotEmpty())
 
         val actions = searchVM.searchActionResults
         val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }

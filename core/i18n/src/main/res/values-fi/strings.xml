@@ -6,7 +6,6 @@
     <string name="edit_favorites_dialog_tags">Avainsanat</string>
     <string name="edit_favorites_dialog_tag_section_empty">Kiinnitetyt avainsanat näkyvät tässä</string>
     <string name="edit_favorites_dialog_new_tag">Luo avainsana…</string>
-    <string name="nextcloud_server_url">Nextcloud-palvelimen URL</string>
     <string name="menu_share">Jaa</string>
     <string name="menu_share_store_link">%1$s linkki</string>
     <string name="menu_share_apk_file">Pakettitiedosto</string>
@@ -32,8 +31,6 @@
     <string name="wind_east_south_east">Itäkaakko</string>
     <string name="wind_south_east">Kaakko</string>
     <string name="wind_south_south_west">Etelälounas</string>
-    <string name="wikipedia_url">https://fi.wikipedia.org</string>
-    <string name="wikipedia_source">Wikipediasta</string>
     <string name="file_meta_size">Koko: %1$s</string>
     <string name="file_meta_app_name">Sovelluksen nimi: %1$s</string>
     <string name="file_type_directory">Hakemisto</string>
@@ -56,11 +53,6 @@
     <string name="notes_widget_dismissed">Muistiinpano hylätty.</string>
     <string name="shortcut_summary">sovelluksesta %1$s</string>
     <string name="close">Sulje</string>
-    <string name="nextcloud_server_invalid_url">Tämä URL ei osoita kelvolliseen Nextcloud-asennukseen</string>
-    <string name="owncloud_server_url">Owncloud-palvelimen URL</string>
-    <string name="owncloud_server_invalid_url">Tämä URL ei osoita kelvolliseen Owncloud-asennukseen</string>
-    <string name="owncloud_password">Salasana</string>
-    <string name="owncloud_username">Käyttäjänimi</string>
     <string name="action_import">Tuo</string>
     <string name="menu_calendar_open_externally">Avaa kalenterisovelluksessa</string>
     <string name="search_bar_placeholder">Hae</string>
@@ -127,10 +119,6 @@
     <string name="edit_favorites_dialog_unpinned">Ei kiinnitetty - usein käytetty</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Kiinnitetty - automaattisesti järjestetty</string>
     <string name="edit_favorites_dialog_pinned_sorted">Kiinnitetty - käsin järjestetty</string>
-    <string name="owncloud_login_2fa_hint">Jos kaksivaiheinen tunnistautuminen on käytössä, käytä tässä sovellussalasanaa.</string>
-    <string name="owncloud_login_failed">Kirjautuminen epäonnistui: virheellinen käyttäjänimi tai salasana.</string>
-    <string name="login_flow_continue">Jatka</string>
-    <string name="login_flow_login">Kirjaudu sisään</string>
     <string name="disclaimer">Vastuuvapauslauseke</string>
     <string name="preference_font">Fontti</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -161,7 +149,6 @@
         <item quantity="one">%1$d tapahtuma on poistettu.</item>
         <item quantity="other">%1$d tapahtumaa on poistettu.</item>
     </plurals>
-    <string name="no_account_nextcloud">Et ole liittänyt Nextcloud-tiliä vielä</string>
     <string name="preference_enforce_icon_shape_summary">Käytä muotoa kaikkiin kuvakkeisiin, myös niihin, jotka eivät tue sitä</string>
     <string name="preference_clockwidget_layout_horizontal">Tiivis</string>
     <string name="preference_search_search_actions_summary">Säädä pikatoimintoja ja hakuoikoteitä</string>
@@ -206,7 +193,6 @@
     <string name="preference_search_favorites">Suosikit</string>
     <string name="preference_search_calculator_summary">Laske matemaattisia termejä</string>
     <string name="preference_search_bar_color">Väri</string>
-    <string name="preference_wikipedia_customurl">Wikipedian osoite</string>
     <string name="preference_edit_favorites_summary">Vaihda kiinnitettyjen kohteiden järjestystä</string>
     <string name="restore_incompatible_file">Tämä varmuuskopio on luotu sovelluksen %1$s toisella versiolla eikä sitä voida palauttaa tällä versiolla.</string>
     <string name="icon_picker_default_icon">Oletus</string>
@@ -218,13 +204,10 @@
     <string name="preference_search_unitconverter">Yksikkömuunnin</string>
     <string name="preference_search_unitconverter_summary">Käyttö: 1.5 kg tai 4 cm &gt;&gt; in</string>
     <string name="preference_search_currencyconverter">Valuuttamuunnin</string>
-    <string name="preference_search_wikipedia">Wikipedia</string>
     <string name="preference_search_websites">Verkkosivut</string>
     <string name="preference_search_websites_summary">Näytä esikatselu verkkosivusta jos hakutermi on verkko-osoite</string>
     <string name="preference_search_localfiles">Paikalliset tiedostot</string>
     <string name="preference_search_localfiles_summary">Hae asiakirjoja, kuvia ja muita tiedostoja tältä laitteelta</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_screen_buildinfo">Koontiversion tiedot</string>
     <string name="preference_calendar_calendars">Kalenterit</string>
     <string name="preference_search_bar_style">Tyyli</string>
@@ -239,7 +222,6 @@
     <string name="preference_screen_tags">Avainsanat</string>
     <string name="preference_weather_integration">Sää</string>
     <string name="preference_media_integration">Mediasäätimet</string>
-    <string name="no_account_owncloud">Et ole liittänyt Owncloud-tiliä vielä</string>
     <string name="battery_part_charging">Ladataan</string>
     <string name="icon_picker_search_icon">Hae kuvakepaketeista</string>
     <string name="icon_picker_filter_all_packs">Kaikki kuvakepaketit</string>
@@ -356,8 +338,6 @@
     <string name="preference_hide_nav_bar">Piilota ohjauspalkki</string>
     <string name="preference_screen_integrations_summary">Hallitse liitettyjä tilejä ja palveluja</string>
     <string name="preference_icon_shape_hexagon">Kuusikulmio</string>
-    <string name="preference_signin_user">Kirjauduttu sisään käyttäjänä %1$s</string>
-    <string name="preference_summary_not_logged_in">Et ole kirjautuneena</string>
     <string name="preference_blur_wallpaper_unsupported">Ei tueta tällä laitteella</string>
     <string name="preference_blur_wallpaper_radius">Sumennuksen säde</string>
     <string name="preference_wallpaper_summary">Valitse taustakuva</string>
@@ -366,15 +346,7 @@
     <string name="preference_notification_badges_summary">Näytä pistemerkki sovelluksille, joilla on lukemattomia ilmoituksia</string>
     <string name="preference_suspended_badges_summary">Näytä pistemerkki pysäytetyille sovelluksille</string>
     <string name="preference_suspended_badges">Pysäytetyt sovellukset</string>
-    <string name="preference_cloud_badges">Pilvimerkit</string>
-    <string name="preference_cloud_badges_summary">Näytä merkki pilvessä oleville tiedostoille</string>
     <string name="preference_shortcut_badges_summary">Näytä oikotien merkkinä sovellus, johon oikotie viittaa</string>
-    <string name="preference_nextcloud_signin">Kirjaudu Nextcloud-tilille</string>
-    <string name="preference_nextcloud_signin_summary">Kirjaudu hakeaksesi Nextcloud-palvelimeltasi</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
-    <string name="preference_owncloud_signin">Kirjaudu Owncloud-tilille</string>
-    <string name="preference_owncloud_signin_summary">Kirjaudu hakeaksesi Owncloud-palvelimeltasi</string>
     <string name="preference_about_telegram">Telegram-ryhmä</string>
     <string name="preference_about_fdroid">F-Droid-pakettivarasto</string>
     <string name="preference_enforce_icon_shape">Pakota muoto</string>
@@ -398,7 +370,6 @@
     <string name="preference_crash_reporter_summary">Virhe- ja kaatumisraportit</string>
     <string name="preference_logs">Lokit</string>
     <string name="preference_search_calculator">Laskin</string>
-    <string name="preference_search_cloud_summary">Hae %1$s:n tiedostoja</string>
     <string name="preference_screen_buildinfo_summary">Lisätietoja sovelluksen tästä koontiversiosta</string>
     <string name="preference_search_bar_auto_focus">Avaa näppäimistö</string>
     <string name="preference_screen_tags_summary">Hallitse avainsanoja ja merkittyjä kohteita</string>
@@ -408,7 +379,6 @@
     <string name="preference_screen_homescreen_summary">Kello, hakupalkki, taustakuva, järjestelmän palkit</string>
     <string name="preference_screen_icons">Ruudukko ja kuvakkeet</string>
     <string name="preference_screen_icons_summary">Ruudukko, kuvakkeiden koko, kuvakepaketit, pistemerkit</string>
-    <string name="connect_account">Liitä tili</string>
     <plurals name="battery_part_remaining_charge_time">
         <item quantity="one">Täynnä %1$s minuutissa</item>
         <item quantity="other">Täynnä %1$s minuutissa</item>
@@ -443,7 +413,6 @@
     <string name="preference_search_currencyconverter_summary">Lataa säännöllisesti valuuttojen vaihtokurssit</string>
     <string name="preference_layout_fixed_rotation">Lukittu näytön kierto</string>
     <string name="preference_shortcut_badges">Oikoteiden merkit</string>
-    <string name="preference_search_wikipedia_summary">Hae vapaasta tietosanakirjasta</string>
     <string name="frequently_used_rows">Rivien määrä</string>
     <string name="search_action_message">Viesti</string>
     <string name="search_action_app">Sovellus</string>
@@ -550,12 +519,4 @@
     <string name="missing_permission_accessibility_gesture_settings">Tämä toiminto vaatii käynnistyssovelluksen esteettömyyspalvelun käynnistämisen.</string>
     <string name="preference_search_result_ordering_weight_factor">Sijoittelun joustavuus</string>
     <string name="app_widget_loading_failed">Sovelluksen pienoisohjelmaa ei voitu ladata.</string>
-    <string name="location_closes">Suljetaan %1$s</string>
-    <string name="location_closes_other_day">Suljetaan %1$s, %2$s</string>
-    <string name="location_opens">Avataan %1$s</string>
-    <string name="location_opens_other_day">Avataan %1$s, %2$s</string>
-    <string name="menu_website">Avaa verkkosivu</string>
-    <string name="location_closed">Suljettu</string>
-    <string name="location_open">Avoinna</string>
-    <string name="menu_map">Näytä kartalla</string>
 </resources>

@@ -2,22 +2,15 @@ package de.mm20.launcher2.ui.settings.filesearch
 
 import android.app.PendingIntent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
-import de.mm20.launcher2.accounts.AccountType
 import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
@@ -36,12 +29,6 @@ data object FileSearchSettingsRoute: NavKey
 fun FileSearchSettingsScreen() {
     val viewModel: FileSearchSettingsScreenVM = viewModel()
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(null) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            viewModel.onResume()
-        }
-    }
 
     val plugins by viewModel.availablePlugins.collectAsStateWithLifecycle(
         emptyList(),
@@ -49,16 +36,7 @@ fun FileSearchSettingsScreen() {
     )
     val enabledPlugins by viewModel.enabledPlugins.collectAsStateWithLifecycle(null)
 
-    val loading by viewModel.loading
     PreferenceScreen(title = stringResource(R.string.preference_search_files)) {
-        if (loading == true) {
-            item {
-                LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-            return@PreferenceScreen
-        }
         item {
             PreferenceCategory {
                 val localFiles by viewModel.localFiles.collectAsState()
@@ -82,55 +60,6 @@ fun FileSearchSettingsScreen() {
                         enabled = hasFilePermission == true
                     )
                 }
-
-                val nextcloud by viewModel.nextcloud.collectAsState()
-                val nextcloudAccount by viewModel.nextcloudAccount
-                GuardedPreference(
-                    locked = nextcloudAccount == null,
-                    onUnlock = {
-                        viewModel.login(context as AppCompatActivity, AccountType.Nextcloud)
-                    },
-                    icon = R.drawable.account_box_24px,
-                    description = stringResource(R.string.no_account_nextcloud),
-                    unlockLabel = stringResource(R.string.connect_account),
-                ) {
-                    SwitchPreference(
-                        title = stringResource(R.string.preference_search_nextcloud),
-                        summary = nextcloudAccount?.let {
-                            stringResource(R.string.preference_search_cloud_summary, it.userName)
-                        } ?: stringResource(R.string.preference_summary_not_logged_in),
-                        value = nextcloud == true && nextcloudAccount != null,
-                        onValueChanged = {
-                            viewModel.setNextcloud(it)
-                        },
-                        enabled = nextcloudAccount != null
-                    )
-                }
-
-                val owncloud by viewModel.owncloud.collectAsState()
-                val owncloudAccount by viewModel.owncloudAccount
-                GuardedPreference(
-                    locked = owncloudAccount == null,
-                    onUnlock = {
-                        viewModel.login(context as AppCompatActivity, AccountType.Owncloud)
-                    },
-                    icon = R.drawable.account_box_24px,
-                    description = stringResource(R.string.no_account_owncloud),
-                    unlockLabel = stringResource(R.string.connect_account),
-                ) {
-                    SwitchPreference(
-                        title = stringResource(R.string.preference_search_owncloud),
-                        summary = owncloudAccount?.let {
-                            stringResource(R.string.preference_search_cloud_summary, it.userName)
-                        } ?: stringResource(R.string.preference_summary_not_logged_in),
-                        value = owncloud == true && owncloudAccount != null,
-                        onValueChanged = {
-                            viewModel.setOwncloud(it)
-                        },
-                        enabled = owncloudAccount != null
-                    )
-                }
-
                 for (plugin in plugins) {
                     val state = plugin.state
                     GuardedPreference(

@@ -24,9 +24,6 @@ interface File : SavableSearchable {
     override val preferDetailsOverLaunch: Boolean
         get() = false
 
-    val providerIconRes: Int?
-        get() = null
-
     override fun getPlaceholderIcon(context: Context): StaticLauncherIcon {
         val (resId, bgColor) = when {
             isDirectory -> R.drawable.folder_24px to R.color.lightblue

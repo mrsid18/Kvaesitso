@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="location_open">Otvorené</string>
-    <string name="location_closed">Zatvorené</string>
-    <string name="location_closes">zatvára o %1$s</string>
-    <string name="location_closes_other_day">zatvára %1$s, %2$s</string>
-    <string name="location_opens">otvára o %1$s</string>
-    <string name="location_opens_other_day">otvára o %1$s, %2$s</string>
     <string name="menu_share">Zdielať</string>
     <string name="menu_share_store_link">Odkaz na %1$s</string>
     <string name="menu_share_apk_file">Balíček</string>
@@ -19,8 +13,6 @@
     <string name="menu_launch">Spustiť</string>
     <string name="menu_customize">Prispôsobiť</string>
     <string name="menu_open_file">Otvoriť</string>
-    <string name="menu_map">Zobraziť na mape</string>
-    <string name="menu_website">Otvoriť stránku</string>
     <string name="action_undo">Vrátiť späť</string>
     <string name="action_import">Importovať</string>
     <string name="action_done">Hotovo</string>
@@ -28,7 +20,6 @@
     <string name="action_clear">Vymazať</string>
     <string name="action_install">Inštalovať</string>
     <string name="action_quit">Ukončiť</string>
-    <string name="action_fix">Opraviť</string>
     <string name="menu_delete">Odstrániť</string>
     <string name="menu_remove">Odstrániť</string>
     <string name="menu_contacts_open_externally">Otvoriť v kontaktoch</string>
@@ -55,8 +46,6 @@
     <string name="wind_north_west">Severozápad</string>
     <string name="wind_north_north_west">Sever-severozápad</string>
     <string name="uv_index">UV %1$d</string>
-    <string name="wikipedia_url">https://sk.wikipedia.org</string>
-    <string name="wikipedia_source">Z Wikipédie</string>
     <string name="file_meta_title">Názov: %1$s</string>
     <string name="file_meta_artist">Interpret: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>

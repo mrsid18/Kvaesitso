@@ -14,7 +14,6 @@
     <string name="wind_east_north_east">পূর্ব উত্তর-পূর্ব</string>
     <string name="wind_south_south_west">দক্ষিণ দক্ষিণ-পশ্চিম</string>
     <string name="widget_name_notes">নোট</string>
-    <string name="owncloud_login_2fa_hint">যদি আপনার দ্বি-স্তর অথেনটিকেশন চালু থাকে, তাহলে অবশ্যই আপনাকে একটি অ্যাপ পাসওয়ার্ড ব্যবহার করতে হবে।</string>
     <string name="disclaimer_currency_converter">ইউরোপীয় সেন্ট্রাল ব্যাংক দ্বারা প্রতিদিন একবার প্রকাশিত বিনিময় হার। সমস্ত তথ্য কোন ধরনের গ্যারান্টি ছাড়াই \"যেমন আছে\" তেমন প্রদান করা হয়। এই তথ্যের জন্য কোন দায়বদ্ধতা ধরে নেয়া যাবে না।
 \n
 \nশেষ আপডেট: %1$s</string>
@@ -47,7 +46,6 @@
     <string name="wind_west">পশ্চিম</string>
     <string name="wind_west_north_west">পশ্চিম উত্তর-পশ্চিম</string>
     <string name="wind_north_west">উত্তর পশ্চিম</string>
-    <string name="wikipedia_source">উইকিপিডিয়া থেকে</string>
     <string name="file_meta_title">নাম: %1$s</string>
     <string name="file_meta_artist">শিল্পী: %1$s</string>
     <string name="file_meta_album">অ্যালবাম: %1$s</string>
@@ -117,13 +115,6 @@
     <string name="edit_favorites_dialog_empty_section">আইটেম এখানে টেনে আনুন</string>
     <string name="edit_favorites_dialog_tags">ট্যাগগুলো</string>
     <string name="edit_favorites_dialog_new_tag">ট্যাগ তৈরি করুন…</string>
-    <string name="nextcloud_server_url">নেক্সটক্লাইড সার্ভারের লিংক</string>
-    <string name="nextcloud_server_invalid_url">এই লিংকটি একটি নেক্সটক্লাউড সার্ভারকে নির্দেশ করে না</string>
-    <string name="owncloud_server_url">Owncloud সার্ভার লিংক</string>
-    <string name="owncloud_password">পাসওয়ার্ড</string>
-    <string name="owncloud_username">ইউজার নাম</string>
-    <string name="login_flow_continue">চালিয়ে যান</string>
-    <string name="login_flow_login">লগইন</string>
     <string name="disclaimer">ডিসক্লেইমার</string>
     <string name="show_all">সব দেখুন</string>
     <string name="date_today">আজ</string>
@@ -167,7 +158,6 @@
     <string name="weather_condition_rainshowers">বৃষ্টি</string>
     <string name="weather_condition_lightsleetandthunder">হালকা তুষার বৃষ্টি এবং বজ্রপাত</string>
     <string name="action_undo">আগের অবস্থায় ফিরুন</string>
-    <string name="wikipedia_url">https://bn.wikipedia.org</string>
     <string name="file_type_android">অ্যান্ড্রয়েড এপিকে ফাইল</string>
     <string name="file_type_none">ফাইল</string>
     <string name="file_type_drawing">আঁকাবুকি ফাইল</string>
@@ -178,8 +168,6 @@
     <string name="file_meta_app_min_sdk">ন্যূনতম SDK ভার্সন: %1$s</string>
     <string name="widget_add_widget">উইজেট যোগ করুন</string>
     <string name="edit_favorites_dialog_tag_section_empty">পিন করা ট্যাগ এখানে দেখা যাবে</string>
-    <string name="owncloud_server_invalid_url">এই লিংকটি একটি Owncloud সার্ভারকে নির্দেশ করে না</string>
-    <string name="owncloud_login_failed">লগইন ব্যর্থ: ইউজার নাম অথবা পাসওয়ার্ড সঠিক নয়।</string>
     <string name="weather_condition_heavysleetshowers">প্রচণ্ড শিলা বৃষ্টি</string>
     <string name="weather_condition_heavysnowandthunder">প্রচণ্ড তুষার এবং বজ্রপাত</string>
     <string name="menu_calendar_open_externally">ক্যালেন্ডার অ্যাপে খুলুন</string>
@@ -188,10 +176,6 @@
     <string name="task_due_time">শেষ সময় %1$s</string>
     <string name="task_due_date">শেষ তারিখ %1$s</string>
     <string name="task_due_today">আজকে শেষ সময়</string>
-    <string name="location_closes">%1$s তে বন্ধ হবে</string>
-    <string name="location_closes_other_day">বন্ধ হবে %1$s, %2$s</string>
-    <string name="location_opens_other_day">খোলে %1$s, %2$s</string>
-    <string name="location_opens">%1$s তে খুলবে</string>
     <string name="missing_permission_file_search_settings_android10">লোকাল ফাইল অনুসন্ধান করতে সব ফাইল পরিচালনা করার অনুমতির প্রয়োজন</string>
     <string name="widget_config_calendar_missing_calendars_hint">আপনার ক্যালেন্ডার খুঁজে পাচ্ছেন না?</string>
     <string name="action_done">হয়েছে</string>
@@ -215,14 +199,9 @@
     <string name="missing_permission_notification_badges">বিজ্ঞপ্তি ব্যাজ প্রদর্শন করতে নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="missing_permission_calendar_widget">এখানে আসন্ন অ্যাপয়েন্টমেন্ট এবং ইভেন্টগুলি প্রদর্শন করতে ক্যালেন্ডার অনুমতি প্রদান করুন।</string>
     <string name="missing_permission_calendar_search">আপনার ক্যালেন্ডার অনুসন্ধান করতে ক্যালেন্ডার অনুমতি প্রদান করুন।</string>
-    <string name="missing_permission_location_search">নিকটবর্তী অবস্থান অনুসন্ধান করতে অবস্থান অনুমতি প্রদান করুন।</string>
     <string name="weather_condition_heavyrainandthunder">ভারী বৃষ্টি ও বজ্রপাত</string>
     <string name="weather_widget_set_location">স্থান নির্বাচন</string>
     <string name="weather_no_data">আবহাওয়ার তথ্য পাওয়া যায়নি।</string>
-    <string name="location_open">খোলা আছে</string>
-    <string name="menu_website">ওয়েবসাইট খুলুন</string>
-    <string name="location_closed">বন্ধ আছে</string>
-    <string name="menu_map">ম্যাপে দেখুন</string>
     <string name="preference_debug_dump_heap_summary">মেমোরি ব্যবহারের বিশ্লেষণ করতে একটি স্ন্যাপশট ক্যাপচার করুন। এই প্রক্রিয়া সম্পন্ন হওয়া পর্যন্ত অ্যাপটি থেমে থাকবে।</string>
     <string name="preference_force_themed_icons">থিমযুক্ত আইকন প্রয়োগ করুন</string>
     <string name="preference_debug_reinstall_iconpacks">আইকন প্যাক পুনরায় ইনস্টল করুন</string>

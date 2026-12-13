@@ -78,8 +78,6 @@ import de.mm20.launcher2.ui.settings.debug.DebugSettingsRoute
 import de.mm20.launcher2.ui.settings.debug.DebugSettingsScreen
 import de.mm20.launcher2.ui.settings.debug.StringNormalizerTestRoute
 import de.mm20.launcher2.ui.settings.debug.StringNormalizerTestScreen
-import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsRoute
-import de.mm20.launcher2.ui.settings.easteregg.EasterEggSettingsScreen
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsRoute
@@ -108,20 +106,12 @@ import de.mm20.launcher2.ui.settings.locale.LocaleSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.LocaleSettingsScreen
 import de.mm20.launcher2.ui.settings.locale.MeasurementSystemSettingsRoute
 import de.mm20.launcher2.ui.settings.locale.MeasurementSystemSettingsScreen
-import de.mm20.launcher2.ui.settings.locations.LocationsSettingsRoute
-import de.mm20.launcher2.ui.settings.locations.LocationsSettingsScreen
 import de.mm20.launcher2.ui.settings.log.LogRoute
 import de.mm20.launcher2.ui.settings.log.LogScreen
 import de.mm20.launcher2.ui.settings.main.MainRoute
 import de.mm20.launcher2.ui.settings.main.MainSettingsScreen
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsScreen
-import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsRoute
-import de.mm20.launcher2.ui.settings.nextcloud.NextcloudSettingsScreen
-import de.mm20.launcher2.ui.settings.osm.OsmSettingsRoute
-import de.mm20.launcher2.ui.settings.osm.OsmSettingsScreen
-import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsRoute
-import de.mm20.launcher2.ui.settings.owncloud.OwncloudSettingsScreen
 import de.mm20.launcher2.ui.settings.plugins.PluginSettingsRoute
 import de.mm20.launcher2.ui.settings.plugins.PluginSettingsScreen
 import de.mm20.launcher2.ui.settings.plugins.PluginsSettingsRoute
@@ -134,8 +124,6 @@ import de.mm20.launcher2.ui.settings.shapes.ShapeSchemeSettingsRoute
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemeSettingsScreen
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemesSettingsRoute
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemesSettingsScreen
-import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsRoute
-import de.mm20.launcher2.ui.settings.smartspacer.SmartspacerSettingsScreen
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsRoute
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsScreen
 import de.mm20.launcher2.ui.settings.tasks.TasksIntegrationSettingsRoute
@@ -154,8 +142,6 @@ import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterSettingsRoute
 import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterSettingsScreen
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsScreen
-import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsRoute
-import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsScreen
 import de.mm20.launcher2.ui.theme.LauncherTheme
 import de.mm20.launcher2.ui.theme.wallpaperColorsAsState
 
@@ -226,15 +212,6 @@ class SettingsActivity : BaseActivity() {
             entry<UnitConverterHelpSettingsRoute> {
                 UnitConverterHelpSettingsScreen()
             }
-            entry<WikipediaSettingsRoute> {
-                WikipediaSettingsScreen()
-            }
-            entry<LocationsSettingsRoute> {
-                LocationsSettingsScreen()
-            }
-            entry<OsmSettingsRoute> {
-                OsmSettingsScreen()
-            }
             entry<FileSearchSettingsRoute> {
                 FileSearchSettingsScreen()
             }
@@ -274,12 +251,6 @@ class SettingsActivity : BaseActivity() {
             entry<IntegrationsSettingsRoute> {
                 IntegrationsSettingsScreen()
             }
-            entry<NextcloudSettingsRoute> {
-                NextcloudSettingsScreen()
-            }
-            entry<OwncloudSettingsRoute> {
-                OwncloudSettingsScreen()
-            }
             entry<TasksIntegrationSettingsRoute> {
                 TasksIntegrationSettingsScreen()
             }
@@ -297,9 +268,6 @@ class SettingsActivity : BaseActivity() {
             }
             entry<BuildInfoSettingsRoute> {
                 BuildInfoSettingsScreen()
-            }
-            entry<EasterEggSettingsRoute> {
-                EasterEggSettingsScreen()
             }
             entry<DebugSettingsRoute> {
                 DebugSettingsScreen()
@@ -336,9 +304,6 @@ class SettingsActivity : BaseActivity() {
             }
             entry<AppSearchSettingsRoute> {
                 AppSearchSettingsScreen()
-            }
-            entry<SmartspacerSettingsRoute> {
-                SmartspacerSettingsScreen()
             }
             entry<FeedIntegrationSettingsRoute> {
                 FeedIntegrationSettingsScreen()

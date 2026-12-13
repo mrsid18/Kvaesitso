@@ -403,16 +403,17 @@ internal class SavableSearchableRepositoryImpl(
     }
 
     private suspend fun fromDatabaseEntity(entity: SavedSearchableEntity): SavedSearchable {
-        val deserializer: SearchableDeserializer? = try {
-            get(named(entity.type))
-        } catch (e: NoDefinitionFoundException) {
-            CrashReporter.logException(e)
-            null
-        } catch (e: InstanceCreationException) {
-            CrashReporter.logException(e)
-            null
+        val searchable = deserializeSavedSearchable(entity) { type ->
+            try {
+                get<SearchableDeserializer>(named(type))
+            } catch (e: NoDefinitionFoundException) {
+                CrashReporter.logException(e)
+                null
+            } catch (e: InstanceCreationException) {
+                CrashReporter.logException(e)
+                null
+            }
         }
-        val searchable = deserializer?.deserialize(entity.serializedSearchable)
         if (searchable == null) removeInvalidItem(entity.key)
         if (searchable!= null && searchable.key != entity.key) {
             repairKeyMismatch(entity.key, searchable.key)
@@ -507,9 +508,11 @@ internal class SavableSearchableRepositoryImpl(
                 val jsonArray = JSONArray(file.readText())
                 (0 until jsonArray.length()).mapNotNull { i ->
                     val json = jsonArray.getJSONObject(i)
+                    val type = json.optString("type")
+                    if (type.isEmpty() || type.isRemovedSearchableType()) return@mapNotNull null
                     SavedSearchableEntity(
                         key = json.getString("key"),
-                        type = json.optString("type").takeIf { it.isNotEmpty() } ?: return@mapNotNull null,
+                        type = type,
                         serializedSearchable = json.getString("searchable"),
                         launchCount = json.getInt("launchCount"),
                         visibility = json.optInt("visibility", 0),
@@ -554,4 +557,17 @@ internal class SavableSearchableRepositoryImpl(
         private const val WEIGHT_FACTOR_MEDIUM = 0.03
         private const val WEIGHT_FACTOR_HIGH = 0.1
     }
+}
+
+internal suspend fun deserializeSavedSearchable(
+    entity: SavedSearchableEntity,
+    findDeserializer: (String) -> SearchableDeserializer?,
+): SavableSearchable? {
+    if (entity.type.isRemovedSearchableType()) return null
+    return findDeserializer(entity.type)?.deserialize(entity.serializedSearchable)
+}
+
+private fun String.isRemovedSearchableType(): Boolean = when (this) {
+    "nextcloud", "owncloud", "osm", "plugin.location", "wikipedia" -> true
+    else -> false
 }

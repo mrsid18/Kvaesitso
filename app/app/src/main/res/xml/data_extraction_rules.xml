@@ -10,6 +10,7 @@
         <include
             domain="sharedpref"
             path="." />
+        <!-- Keep legacy encrypted cloud credentials out of Android backup. -->
         <exclude
             domain="sharedpref"
             path="nextcloud.xml" />
@@ -27,6 +28,7 @@
         <include
             domain="sharedpref"
             path="." />
+        <!-- Keep legacy encrypted cloud credentials out of Android backup. -->
         <exclude
             domain="sharedpref"
             path="nextcloud.xml" />

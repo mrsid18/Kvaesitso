@@ -36,7 +36,6 @@ data class LauncherSettingsData internal constructor(
     val mediaDenyList: Set<String> = emptySet(),
 
     val clockWidgetCompact: Boolean = false,
-    val clockWidgetSmartspacer: Boolean = false,
 
     @Deprecated("")
     @SerialName("clockWidgetStyle")
@@ -95,15 +94,11 @@ data class LauncherSettingsData internal constructor(
     val unitConverterEnabled: Boolean = true,
     val unitConverterCurrencies: Boolean = true,
 
-    val wikipediaSearchEnabled: Boolean = true,
-    val wikipediaSearchImages: Boolean = true,
-    val wikipediaCustomUrl: String? = null,
 
     val websiteSearchEnabled: Boolean = true,
 
     val badgesNotifications: Boolean = true,
     val badgesSuspendedApps: Boolean = true,
-    val badgesCloudFiles: Boolean = true,
     val badgesShortcuts: Boolean = true,
     val badgesPlugins: Boolean = true,
 
@@ -135,7 +130,6 @@ data class LauncherSettingsData internal constructor(
     @Deprecated("Use iconsThemed instead")
     val iconsPackThemed: Boolean = false,
 
-    val easterEgg: Boolean = false,
 
     val systemBarsHideStatus: Boolean = false,
     val systemBarsHideNav: Boolean = false,
@@ -175,13 +169,6 @@ data class LauncherSettingsData internal constructor(
     @Deprecated("Use locationSearchProviders instead")
     val locationSearchEnabled: Boolean = false,
     val locationSearchProviders: Set<String> = setOf("openstreetmaps"),
-    val locationSearchRadius: Int = 1500,
-    val locationSearchHideUncategorized: Boolean = true,
-    val locationSearchOverpassUrl: String? = null,
-    val locationSearchTileServer: String? = null,
-    val locationSearchShowMap: Boolean = true,
-    val locationSearchShowPositionOnMap: Boolean = false,
-    val locationSearchThemeMap: Boolean = true,
 
     val searchFilter: SearchFilters = SearchFilters(),
     val searchFilterBar: Boolean = true,
@@ -192,9 +179,7 @@ data class LauncherSettingsData internal constructor(
         KeyboardFilterBarItem.Events,
         KeyboardFilterBarItem.Contacts,
         KeyboardFilterBarItem.Files,
-        KeyboardFilterBarItem.Articles,
         KeyboardFilterBarItem.Websites,
-        KeyboardFilterBarItem.Places,
         KeyboardFilterBarItem.Tools,
         KeyboardFilterBarItem.HiddenResults,
     ),
@@ -347,7 +332,6 @@ enum class IconShape {
     Pentagon,
     Teardrop,
     Pebble,
-    EasterEgg,
 }
 
 @Serializable
@@ -455,8 +439,6 @@ enum class KeyboardFilterBarItem {
     @SerialName("online") OnlineResults,
     @SerialName("apps") Apps,
     @SerialName("websites") Websites,
-    @SerialName("articles") Articles,
-    @SerialName("places") Places,
     @SerialName("files") Files,
     @SerialName("shortcuts") Shortcuts,
     @SerialName("contacts") Contacts,

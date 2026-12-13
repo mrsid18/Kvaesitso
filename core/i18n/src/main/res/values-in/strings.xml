@@ -27,7 +27,6 @@
     <string name="wind_west_north_west">Barat-barat laut</string>
     <string name="wind_north_west">Barat laut</string>
     <string name="wind_north_north_west">Utara-barat laut</string>
-    <string name="wikipedia_source">Dari Wikipedia</string>
     <string name="file_meta_title">Judul: %1$s</string>
     <string name="file_meta_artist">Artis: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>
@@ -58,7 +57,6 @@
     <string name="close">Tutup</string>
     <string name="save">Simpan</string>
     <string name="edit_favorites_dialog_unpinned">Tidak disematkan – sering dipakai</string>
-    <string name="login_flow_continue">Lanjutkan</string>
     <string name="disclaimer">Peringatan</string>
     <string name="date_tomorrow">Besok</string>
     <string name="skip">Lewati</string>
@@ -69,7 +67,6 @@
     <string name="widget_action_replace">Ganti</string>
     <string name="wind_east_north_east">Timur-timur laut</string>
     <string name="date_today">Hari ini</string>
-    <string name="wikipedia_url">https://id.wikipedia.org</string>
     <string name="file_meta_owner">Pemilik: %1$s</string>
     <string name="alert_delete_directory">Direktori %1$s dan seluruh isinya akan dihapus secara permanen. Lanjut\?</string>
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
@@ -81,7 +78,6 @@
     <string name="menu_contacts_open_externally">Buka di aplikasi kontak</string>
     <string name="search_bar_placeholder">Cari</string>
     <string name="wallpaper">Wallpaper</string>
-    <string name="login_flow_login">Masuk</string>
     <string name="show_all">Tampilkan semua</string>
     <string name="calendar_widget_pinned_events">Akan datang</string>
     <string name="calendar_widget_next_events">Acara selanjutnya</string>
@@ -156,13 +152,7 @@
     <string name="edit_favorites_dialog_pinned_sorted">Disematkan – diurutkan secara manual</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Disematkan – diurutkan otomatis</string>
     <string name="edit_favorites_dialog_tags">Label</string>
-    <string name="nextcloud_server_invalid_url">URL ini tidak mengarah ke instalasi Nextcloud yang valid</string>
     <string name="edit_favorites_dialog_new_tag">Buat label…</string>
-    <string name="nextcloud_server_url">URL server Nextcloud</string>
-    <string name="owncloud_server_url">URL server Owncloud</string>
-    <string name="owncloud_password">Kata sandi</string>
-    <string name="owncloud_username">Nama pengguna</string>
-    <string name="owncloud_login_failed">Login gagal: nama pengguna atau kata sandi salah.</string>
     <string name="calendar_event_allday">seharian</string>
     <string name="weather_condition_partlycloudy">Sebagian berawan</string>
     <string name="weather_condition_wind">Berangin</string>
@@ -240,8 +230,6 @@
     <string name="preference_system_bar_icons_dark">Gelap</string>
     <string name="preference_hide_status_bar">Sembunyikan status bar</string>
     <string name="preference_screen_integrations_summary">Mengelola akun dan layanan yang tesambung</string>
-    <string name="preference_signin_user">Masuk sebagai %1$s</string>
-    <string name="preference_summary_not_logged_in">Anda sedang tidak masuk</string>
     <string name="preference_icon_shape_pentagon">Segi lima</string>
     <string name="preference_blur_wallpaper">Buramkan wallpaper</string>
     <string name="preference_category_wallpaper">Wallpaper</string>
@@ -253,15 +241,9 @@
     <string name="preference_enforce_icon_shape">Paksa bentuk</string>
     <string name="preference_wallpaper_summary">Pilih wallpaper</string>
     <string name="preference_notification_badges_summary">Tampilkan lencana untuk aplikasi dengan notifikasi tak terbaca</string>
-    <string name="preference_cloud_badges">Lencana cloud</string>
     <string name="preference_shortcut_badges_summary">Tampilkan lencana yang mengindikasikan aplikasi asal dari pintasan</string>
-    <string name="preference_nextcloud_signin">Masuk ke Nextcloud</string>
-    <string name="preference_nextcloud_signin_summary">Masuk untuk mencari di server Nextcloud anda</string>
-    <string name="preference_owncloud_signin">Masuk ke Owncloud</string>
     <string name="preference_about_telegram">Grup Telegram</string>
     <string name="preference_about_fdroid">Repositories F-Droid</string>
-    <string name="preference_nextcloud">Nextcloud</string>
-    <string name="preference_owncloud">Owncloud</string>
     <string name="preference_category_license">Lisensi</string>
     <string name="preference_about_license">Aplikasi ini adalah perangkat lunak bebas.</string>
     <string name="preference_grid_icon_size">Ukuran ikon</string>
@@ -301,13 +283,8 @@
     <string name="preference_search_unitconverter">Konversi unit</string>
     <string name="preference_search_currencyconverter">Kurs mata uang</string>
     <string name="preference_search_websites">Laman web</string>
-    <string name="preference_search_wikipedia_summary">Cari ensiklopedia bebas</string>
-    <string name="preference_search_wikipedia">Wikipedia</string>
     <string name="preference_search_websites_summary">Tampilkan pratinjau sebuah laman web jika kueri pencarian adalah URL</string>
     <string name="preference_search_localfiles">Berkas lokal</string>
-    <string name="preference_search_cloud_summary">Mencari berkas %1$s</string>
-    <string name="preference_search_nextcloud">Nextcloud</string>
-    <string name="preference_search_owncloud">Owncloud</string>
     <string name="preference_calendar_calendars">Kalender</string>
     <string name="preference_screen_buildinfo">Informasi build</string>
     <string name="preference_search_bar_style">Gaya</string>
@@ -342,12 +319,9 @@
     <string name="preference_cards_shape">Bentuk</string>
     <string name="weather_widget_set_location">Atur lokasi</string>
     <string name="preference_cards_shape_rounded">Melingkar</string>
-    <string name="owncloud_server_invalid_url">URL ini tidak mengarah ke instalasi Owncloud yang valid</string>
     <string name="preference_blur_wallpaper_unsupported">Tidak didukung oleh perangkat ini</string>
     <string name="missing_permission_file_search_settings_android10">Izin mengelola semua berkas diperlukan untuk mencari berkas lokal</string>
-    <string name="preference_cloud_badges_summary">Tampilkan lencana untuk berkas yang disimpan di cloud</string>
     <string name="preference_font">Font</string>
-    <string name="preference_owncloud_signin_summary">Masuk untuk mencari di server Owncloud anda</string>
     <string name="preference_debug_cleanup_database_summary">Bersihkan entri rusak dan yang tidak digunakan dari database launcher</string>
     <string name="preference_hide_nav_bar">Sembunyikan bar navigasi</string>
     <string name="preference_enforce_icon_shape_summary">Paksa bentuk ke semua ikon, termasuk yang tidak didukung</string>
@@ -363,14 +337,6 @@
     <string name="file_type_launcherbackup">%1$s cadangan</string>
     <string name="file_type_drawing">Gambar</string>
     <string name="action_import">Impor</string>
-    <string name="location_closes_other_day">tutup pada %1$s , %2$s</string>
-    <string name="location_closes">Tutup pada%1$s</string>
-    <string name="location_opens">buka pada %1$s</string>
-    <string name="location_opens_other_day">buka pada %1$s, %2$s</string>
-    <string name="location_open">Buka</string>
-    <string name="location_closed">Tutup</string>
-    <string name="menu_map">Tampillkan pada peta</string>
-    <string name="menu_website">Buka situs</string>
     <string name="preference_mdy_color_source">Sumber warna dinamis</string>
     <string name="preference_mdy_color_source_wallpaper">Walpaper</string>
     <string name="websearch_dialog_query_encoding_url">Pengkodean persen</string>
@@ -402,13 +368,11 @@
     <string name="task_due_today">Jatuh tempo hari ini</string>
     <string name="weather_condition_thunderstorm">Hujan badai</string>
     <string name="weather_condition_heavysnowandthunder">Salju lebat dan guntur</string>
-    <string name="missing_permission_location_search">Berikan izin lokasi untuk mencari lokasi terdekat.</string>
     <string name="preference_mdy_color_source_system">Sistem</string>
     <string name="provider_here">DISINI</string>
     <string name="preference_category_animations">Animasi</string>
     <string name="preference_charging_animation">Animasi pengisian daya</string>
     <string name="preference_charging_animation_summary">Putar animasi gelembung saat perangkat sedang diisi daya</string>
-    <string name="preference_signout">Keluar</string>
     <string name="preference_suspended_badges_summary">Tampilkan lencana untuk aplikasi yang ditangguhkan</string>
     <string name="preference_suspended_badges">Aplikasi yang ditangguhkan</string>
     <string name="preference_about_license_summary">Dilisensikan di bawah Lisensi Publik Umum GNU 3.0</string>
@@ -420,7 +384,6 @@
     <string name="action_done">Selesai</string>
     <string name="action_more_actions">Lebih banyak tindakan</string>
     <string name="action_clear">Bersihkan</string>
-    <string name="owncloud_login_2fa_hint">Jika Anda mengaktifkan autentikasi dua faktor, Anda harus menggunakan kata sandi aplikasi di sini.</string>
     <string name="preference_screen_plugins">Plugin</string>
     <string name="preference_screen_plugins_summary">Kelola ekstensi yang terinstal</string>
     <string name="no_plugins_installed">Tidak ada plugin yang terpasang</string>

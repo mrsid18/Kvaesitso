@@ -3,6 +3,7 @@
     <include domain="file" path="./datastore/"/>
     <include domain="database" path="."/>
     <include domain="sharedpref" path="."/>
+    <!-- Keep legacy encrypted cloud credentials out of Android backup. -->
     <exclude domain="sharedpref" path="nextcloud.xml" />
     <exclude domain="sharedpref" path="owncloud.xml" />
 </full-backup-content>

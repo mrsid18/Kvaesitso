@@ -1,7 +1,6 @@
 # Online Results
 
-Kvaesitso integrates with several online services, for example Wikipedia and OpenStreetMap.
-Additional online services can be integrated via plugins.
+Search plugins can provide online results.
 
 In order to protect your privacy and to avoid unnecessary network traffic, online results are
 disabled by default.
