@@ -20,7 +20,6 @@
     <string name="file_meta_dimensions">Dimensiones: %1$s</string>
     <string name="file_meta_app_name">Nomine del application: %1$s</string>
     <string name="file_meta_app_pkgname">Nomine del pacchetto: %1$s</string>
-    <string name="file_meta_owner">Proprietario: %1$s</string>
     <string name="file_meta_location">Location: %1$s</string>
     <string name="file_type_archive">File de archivo</string>
     <string name="file_type_source_code">File de codice fonte</string>
@@ -41,7 +40,6 @@
     <string name="menu_share">Compartir</string>
     <string name="file_meta_year">Anno: %1$s</string>
     <string name="file_meta_app_version">Version: %1$s</string>
-    <string name="file_meta_app_min_sdk">Version minime del SDK: %1$s</string>
     <string name="menu_share_apk_file">File de pacchetto</string>
     <string name="menu_contacts_open_externally">Aperir in le application de contactos</string>
     <string name="file_type_directory">Directorio</string>
@@ -67,7 +65,6 @@
     <string name="preference_about_license">Iste application es software libere.</string>
     <string name="preference_screen_buildinfo_summary">Plus de information re le compilation de iste application</string>
     <string name="widget_name_music">Musica</string>
-    <string name="widget_name_unknown">Widget de application incognite</string>
     <string name="notes_widget_action_dismiss">Dimitter</string>
     <string name="save">Salveguardar</string>
     <string name="skip">Saltar</string>
@@ -84,7 +81,6 @@
     <string name="preference_screen_colors">Schema de colores</string>
     <string name="preference_colors_bw">Blanc e nigre</string>
     <string name="preference_mdy_color_source_wallpaper">Fundo de schermo</string>
-    <string name="preference_font">Typo de litteras</string>
     <string name="preference_version">Version</string>
     <string name="preference_category_links">Ligamines</string>
     <string name="preference_category_licenses">Licentias de codice aperte</string>
@@ -94,7 +90,6 @@
     <string name="preference_weather_provider">Fornitor</string>
     <string name="provider_metno">MET Norvegia</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (solmente Germania)</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_automatic_location">Location automatic</string>
     <string name="preference_location">Location</string>
     <string name="preference_category_debug_tools">Instrumentos</string>

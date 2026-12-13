@@ -125,8 +125,6 @@ class SearchVM : ViewModel(), KoinComponent {
 
     val bestMatch = mutableStateOf<Searchable?>(null)
 
-    val selectedAppProfileType = mutableStateOf(Profile.Type.Personal)
-
     init {
         search("", forceRestart = true)
     }

@@ -29,22 +29,6 @@
     <string name="settings">Nastavenia</string>
     <string name="help">Pomoc</string>
     <string name="wallpaper">Tapeta</string>
-    <string name="wind_north">Sever</string>
-    <string name="wind_north_east">Severovýchod</string>
-    <string name="wind_north_north_east">Sever-severovýchod</string>
-    <string name="wind_east_north_east">Východ-severovýchod</string>
-    <string name="wind_east">Východ</string>
-    <string name="wind_east_south_east">Východ-juhovýchod</string>
-    <string name="wind_south_east">Juhovýchod</string>
-    <string name="wind_south_south_east">Juh-juhovýchod</string>
-    <string name="wind_south">Juh</string>
-    <string name="wind_south_south_west">Juh-juhozápad</string>
-    <string name="wind_south_west">Juhozápad</string>
-    <string name="wind_west_south_west">Západ-juhozápad</string>
-    <string name="wind_west">Západ</string>
-    <string name="wind_west_north_west">Západ-severozápad</string>
-    <string name="wind_north_west">Severozápad</string>
-    <string name="wind_north_north_west">Sever-severozápad</string>
     <string name="uv_index">UV %1$d</string>
     <string name="file_meta_title">Názov: %1$s</string>
     <string name="file_meta_artist">Interpret: %1$s</string>
@@ -59,8 +43,6 @@
     <string name="file_meta_app_name">Názov aplikácie: %1$s</string>
     <string name="file_meta_app_version">Verzia: %1$s</string>
     <string name="file_meta_app_pkgname">Názov balíčku: %1$s</string>
-    <string name="file_meta_app_min_sdk">Min. verzia SDK: %1$s</string>
-    <string name="file_meta_owner">Majiteľ: %1$s</string>
     <string name="file_meta_location">Poloha: %1$s</string>
     <string name="file_type_directory">Adresár</string>
     <string name="file_type_archive">Archív</string>
@@ -103,7 +85,6 @@
     <string name="widget_name_music">Média</string>
     <string name="widget_name_apps">Aplikácie</string>
     <string name="widget_name_notes">Poznámka</string>
-    <string name="widget_name_unknown">Neznámy</string>
     <string name="widget_add_widget">Pridať widget</string>
     <string name="widget_removed">Widget odstránený</string>
     <string name="notes_widget_placeholder">Napísať poznámku</string>
@@ -132,9 +113,7 @@
     </plurals>
     <string name="preference_widgets_edit_button_summary">Zobraziť tlačítko na pridávanie, odstraňovanie a usporiadanie widgetov</string>
     <string name="remove_font_style">Odstrániť tento štýl písma</string>
-    <string name="tag_no_items_message">K tomuto štítku nie sú priradené žiadne položky. Ak budete pokračovať, štítok sa odstráni</string>
     <string name="confirmation_delete_color_scheme">Naozaj chcete odstrániť farebnú schému %1$s?</string>
     <string name="confirmation_delete_shapes_scheme">Naozaj chcete odstrániť schému tvarov %1$s?</string>
-    <string name="confirmation_delete_typography_scheme">Naozaj chcete odstrániť typografickú schému %1$s?</string>
     <string name="confirmation_delete_transparencies_scheme">Naozaj chcete odstrániť schému priehľadnosti %1$s?</string>
 </resources>

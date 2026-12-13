@@ -9,22 +9,6 @@
     <string name="settings">Einstellungen</string>
     <string name="wallpaper">Hintergrundbild</string>
     <string name="calendar_event_allday">ganztägig</string>
-    <string name="wind_north">Nord</string>
-    <string name="wind_north_east">Nordost</string>
-    <string name="wind_north_north_east">Nordnordost</string>
-    <string name="wind_east_north_east">Ostnordost</string>
-    <string name="wind_east">Ost</string>
-    <string name="wind_east_south_east">Ostsüdost</string>
-    <string name="wind_south_east">Südost</string>
-    <string name="wind_south_south_east">Südsüdost</string>
-    <string name="wind_south">Süd</string>
-    <string name="wind_south_south_west">Südsüdwest</string>
-    <string name="wind_south_west">Südwest</string>
-    <string name="wind_west_south_west">Westsüdwest</string>
-    <string name="wind_west">West</string>
-    <string name="wind_west_north_west">Westnordwest</string>
-    <string name="wind_north_west">Nordwest</string>
-    <string name="wind_north_north_west">Nordnordwest</string>
     <string name="preference_screen_appearance">Erscheinungsbild</string>
     <string name="preference_theme">Design</string>
     <string name="preference_theme_light">Hell</string>
@@ -40,8 +24,6 @@
     <string name="preference_automatic_location">Automatischer Standort</string>
     <string name="preference_automatic_location_summary">Ortungsdienste verwenden, um den Standort automatisch zu ermitteln</string>
     <string name="preference_location">Standort</string>
-    <string name="preference_imperial_units_summary">Grad Fahrenheit und Meilen pro Stunde verwenden</string>
-    <string name="preference_imperial_units">Imperiale Einheiten</string>
     <string name="widget_config_weather_compact">Kompakter Modus</string>
     <string name="preference_category_debug">Debug</string>
     <string name="preference_category_icons">Icons</string>
@@ -80,9 +62,7 @@
     <string name="file_meta_app_name">App-Name: %1$s</string>
     <string name="file_meta_app_version">Version: %1$s</string>
     <string name="file_meta_app_pkgname">Paketname: %1$s</string>
-    <string name="file_meta_app_min_sdk">Min-SDK-Version: %1$s</string>
     <string name="file_meta_location">Ort: %1$s</string>
-    <string name="file_meta_owner">Eigentümer: %1$s</string>
     <string name="preference_screen_integrations">Integrationen</string>
     <string name="default_websearch_2_name">YouTube</string>
     <string name="default_websearch_3_name">Google Play</string>
@@ -172,7 +152,6 @@
     <string name="close">Schließen</string>
     <string name="websearch_dialog_custom_icon">Eigenes Icon</string>
     <string name="widget_action_remove">Entfernen</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_icon_shape_pentagon">Fünfeck</string>
     <string name="preference_category_wallpaper">Hintergrund</string>
     <string name="preference_wallpaper_summary">Hintergrundbild auswählen</string>
@@ -191,11 +170,6 @@
     <string name="edit_favorites_dialog_unpinned">Nicht angeheftet – häufig genutzt</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Angeheftet – automatisch sortiert</string>
     <string name="edit_favorites_dialog_pinned_sorted">Angeheftet – manuell sortiert</string>
-    <string name="preference_cards_summary">Erscheinungsbild von Karten anpassen</string>
-    <string name="preference_cards">Karten</string>
-    <string name="preference_cards_corner_radius">Eckradius</string>
-    <string name="preference_cards_stroke_width">Rahmenstärke</string>
-    <string name="preference_cards_opacity">Deckkraft</string>
     <string name="disclaimer">Haftungsausschluss</string>
     <string name="disclaimer_currency_converter">Wechselkurse so wie sie einmal täglich von der Europäischen Zentralbank herausgegeben werden. Alle Angaben sind ohne Gewähr. Es wird keine Haftung für die hier dargestellten Informationen übernommen.
 \n
@@ -307,7 +281,6 @@
     <string name="restore_invalid_file">Die gewählte Datei scheint keine Sicherung zu sein. Sind Sie sicher, dass Sie die richtige Datei ausgewählt haben\?</string>
     <string name="restore_incompatible_file">Diese Sicherung wurde mit einer anderen Version von %1$s erstellt und kann mit dieser Version nicht wiederhergestellt werden.</string>
     <string name="backup_complete">Die Sicherung wurde abgeschlossen.</string>
-    <string name="preference_cards_shape">Form</string>
     <string name="preference_cards_shape_rounded">Abgerundet</string>
     <string name="preference_cards_shape_cut">Abgeschnitten</string>
     <string name="weather_location_search_no_result">Standort nicht gefunden</string>
@@ -315,7 +288,6 @@
     <string name="file_type_launcherbackup">%1$s-Backup</string>
     <string name="preference_enforce_icon_shape">Form erzwingen</string>
     <string name="preference_enforce_icon_shape_summary">Form auch auf Icons anwenden, die dies normalerweise nicht unterstützen</string>
-    <string name="preference_font">Schriftart</string>
     <string name="preference_blur_wallpaper">Hintergrund weichzeichnen</string>
     <string name="preference_blur_wallpaper_summary">Einen Unschärfeeffekt für das Hintergrundbild verwenden</string>
     <string name="preference_blur_wallpaper_unsupported">Auf diesem Gerät nicht unterstützt</string>
@@ -367,7 +339,6 @@
     <string name="preference_system_bar_icons_light">Hell</string>
     <string name="preference_system_bar_icons_dark">Dunkel</string>
     <string name="preference_icon_shape_pebble">Pebble</string>
-    <string name="preference_search_bar_color">Farbe</string>
     <string name="search_action_event">Termin planen</string>
     <string name="create_search_action_type_intent">Benutzerdefinierter Intent</string>
     <string name="create_search_action_website_invalid_url">Die angegebene Webseite kann nicht automatisch als Websuche importiert werden. Sie können es mit einer anderen Webseite versuchen oder die benötigten Daten im nächsten Schritt manuell eingeben</string>
@@ -401,22 +372,17 @@
     <string name="action_next">Weiter</string>
     <string name="tag_exists_error">Ein Tag mit diesem Namen existiert bereits</string>
     <string name="tag_exists_message">Ein Tag mit diesem Namen existiert bereits. Wenn Sie fortfahren, werden die beiden Tags zusammengeführt</string>
-    <string name="tag_no_items_message">Diesem Tag sind keine Elemente zugeordnet. Wenn Sie fortfahren, wird das Tag gelöscht</string>
     <string name="tag_select_items">Elemente auswählen</string>
     <string name="tag_name">Tag-Name</string>
     <plurals name="tag_selected_items">
         <item quantity="one">%1$d Element ausgewählt</item>
         <item quantity="other">%1$d Elemente ausgewählt</item>
     </plurals>
-    <string name="open_search_pull_down">Nach unten wischen</string>
-    <string name="open_search_swipe_left">Nach links wischen</string>
-    <string name="open_search_swipe_right">Nach rechts wischen</string>
     <string name="search_bar_position_top">Oben</string>
     <string name="search_bar_position_bottom">Unten</string>
     <string name="preference_layout_search_results">Anordnung der Suchergebnisse</string>
     <string name="search_results_order_top_down">Von oben nach unten</string>
     <string name="search_results_order_bottom_up">Von unten nach oben</string>
-    <string name="preference_layout_open_search">Suche und App-Übersicht</string>
     <string name="preference_layout_search_bar_position">Position der Suchleiste</string>
     <string name="preference_screen_gestures">Gesten</string>
     <string name="preference_gesture_swipe_down">Nach unten wischen</string>
@@ -453,14 +419,12 @@
     <string name="preference_weather_integration">Wetter</string>
     <string name="preference_media_integration">Mediensteuerung</string>
     <string name="widget_config_calendar_no_calendars">Keine Kalender gefunden</string>
-    <string name="widget_name_unknown">Unbekannt</string>
     <string name="widget_action_replace">Ersetzen</string>
     <string name="widget_config_appwidget_borderless">Randlos</string>
     <string name="widget_config_appwidget_configure">Widget einrichten</string>
     <string name="widget_config_music_integration_settings">Einstellungen für die Mediensteuerungsintegration</string>
     <string name="widget_config_weather_integration_settings">Einstellungen für die Wetter-Integration</string>
     <string name="app_widget_loading_failed">App-Widget konnte nicht geladen werden</string>
-    <string name="preference_category_media_apps">Medienapps</string>
     <string name="preference_debug_reinstall_iconpacks">Iconpacks neu installieren</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Iconpackcache leeren und neu erstellen</string>
     <string name="widget_name_notes">Notiz</string>
@@ -534,9 +498,6 @@
     <string name="preference_mdy_color_source_wallpaper">Hintergrundbild</string>
     <string name="preference_category_advanced">Erweitert</string>
     <string name="preference_mdy_color_source">Quelle für dynamische Farben</string>
-    <string name="length_unit">Längeneinheit</string>
-    <string name="imperial">Imperial</string>
-    <string name="metric">Metrisch</string>
     <string name="unavailable_searchable">Dieses Element existiert nicht mehr</string>
     <string name="preference_clock_widget_show_seconds">Sekunden anzeigen</string>
     <string name="widget_use_theme_colors">Design-Farbe verwenden</string>
@@ -627,20 +588,13 @@
     </plurals>
     <string name="preference_compact_tags">Kompakte Tags</string>
     <string name="preference_compact_tags_summary">Beschriftungen oder Icons von Tags ausblenden, um den von Tags eingenommenen Platz zu reduzieren</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">in einer Minute</item>
-        <item quantity="other">in %1$d Minuten</item>
-    </plurals>
     <string name="preference_contacts_call_on_tap">Zum Anrufen tippen</string>
     <string name="preference_contacts_call_on_tap_summary">Beim Antippen einer Telefonnummer ohne Bestätigung einen Anruf starten</string>
     <string name="preference_search_local_calendar_summary">Kalender auf diesem Gerät durchsuchen</string>
-    <string name="weather_forecast_wind">Wind</string>
-    <string name="weather_forecast_humidity">Luftfeuchtigkeit</string>
     <string name="preference_grid_list_style">Apps als Liste anzeigen</string>
     <string name="preference_grid_list_icons">App-Icons in Liste anzeigen</string>
     <string name="preference_grid_list_style_summary">Apps als Liste statt als Raster darstellen</string>
     <string name="preference_grid_list_icons_summary">Icons in der App-Liste anzeigen</string>
-    <string name="weather_forecast_precipitation">Niederschlag</string>
     <string name="preference_clock_widget_time_format">Zeitformat</string>
     <string name="preference_clock_widget_time_format_24h">24-Stunden</string>
     <string name="preference_clock_widget_time_format_12h">12-Stunden</string>
@@ -695,7 +649,6 @@
     <string name="confirmation_delete_transparencies_scheme">Möchten Sie das Transparenzschema %1$s wirklich löschen?</string>
     <string name="new_theme_name">(unbenannt)</string>
     <string name="preference_screen_typography">Typografie</string>
-    <string name="confirmation_delete_typography_scheme">Möchten Sie das Typografie-Schema %1$s wirklich löschen?</string>
     <string name="preference_typography_fonts">Schriftstile</string>
     <string name="font_category_device_default">Gerätestandard</string>
     <string name="font_name_device_headline">Standard-Überschriften-Schrift</string>
@@ -767,7 +720,6 @@
     <string name="gesture_action_category_launcher">Launcherseiten</string>
     <string name="gesture_action_category_system">Systemaktionen</string>
     <string name="gesture_action_category_apps">Apps und Shortcuts</string>
-    <string name="gesture_action_widgets_new">Neue Widget-Seite</string>
     <string name="gesture_action_widgets_empty">Leer</string>
     <string name="gesture_action_launch_select_app">App oder Shortcut auswählen</string>
     <string name="preference_search_apps_show_details">App-Informationen anzeigen</string>

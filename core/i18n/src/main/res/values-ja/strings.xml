@@ -2,25 +2,9 @@
 <resources>
     <string name="menu_share">共有</string>
     <string name="menu_uninstall">アンインストール</string>
-    <string name="wind_north">北</string>
-    <string name="wind_east">東</string>
-    <string name="wind_north_north_east">北北東</string>
-    <string name="wind_north_east">北東</string>
     <string name="wallpaper">壁紙</string>
-    <string name="wind_east_north_east">東北東</string>
-    <string name="wind_east_south_east">東南東</string>
-    <string name="wind_south_south_east">南南東</string>
-    <string name="wind_south">南</string>
-    <string name="wind_south_south_west">南南西</string>
-    <string name="wind_south_west">南西</string>
-    <string name="wind_west_south_west">西南西</string>
-    <string name="wind_west">西</string>
-    <string name="wind_west_north_west">西北西</string>
-    <string name="wind_north_west">北西</string>
     <string name="menu_delete">削除</string>
     <string name="settings">設定</string>
-    <string name="wind_south_east">南東</string>
-    <string name="wind_north_north_west">北北西</string>
     <string name="menu_favorites_pin">お気に入りにピン留め</string>
     <string name="menu_share_apk_file">APK ファイル</string>
     <string name="menu_share_store_link">%1$s リンク</string>
@@ -41,11 +25,8 @@
     <string name="date_tomorrow">明日</string>
     <string name="preference_screen_appearance">外観</string>
     <string name="preference_colors_bw">黒と白</string>
-    <string name="preference_font">フォント</string>
     <string name="preference_category_links">リンク</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_icons">アイコン</string>
-    <string name="preference_cards_shape">形状</string>
     <string name="preference_icon_shape_teardrop">ティアドロップ</string>
     <string name="preference_icon_shape_triangle">ルーローの三角形</string>
     <string name="preference_grid_labels">ラベルの表示</string>
@@ -81,8 +62,6 @@
     <string name="file_meta_dimensions">解像度: %1$s</string>
     <string name="file_meta_app_version">バージョン: %1$s</string>
     <string name="file_meta_app_pkgname">パッケージ名: %1$s</string>
-    <string name="file_meta_app_min_sdk">最小 SDK バージョン: %1$s</string>
-    <string name="file_meta_owner">所有者: %1$s</string>
     <string name="file_type_directory">ディレクトリ</string>
     <string name="file_type_source_code">ソースコードファイル</string>
     <string name="file_type_document">文書ファイル</string>
@@ -169,7 +148,6 @@
     <string name="notes_widget_export_filename">メモ_%1$s</string>
     <string name="edit">編集</string>
     <string name="action_import">インポート</string>
-    <string name="widget_name_unknown">不明なアプリウィジェット</string>
     <string name="notes_widget_action_dismiss">閉じる</string>
     <string name="notes_widget_dismissed">メモは閉じられました。</string>
     <string name="widget_action_replace">置き換え</string>
@@ -180,7 +158,6 @@
     <string name="preference_backup_summary">設定とランチャーのデータをエクスポートします</string>
     <string name="preference_screen_clockwidget">時計</string>
     <string name="preference_screen_appearance_summary">外観のカスタマイズ</string>
-    <string name="preference_cards_opacity">透明度</string>
     <string name="preference_screen_tags">タグ</string>
     <string name="preference_theme_system">システムに従う</string>
     <string name="preference_screen_integrations_summary">接続されたアカウントとサービスを管理</string>
@@ -209,9 +186,6 @@
     <string name="preference_about_telegram">Telegram グループ</string>
     <string name="icon_picker_default_icon">デフォルト</string>
     <string name="restore_complete">バックアップが復元されました。</string>
-    <string name="preference_cards">カード</string>
-    <string name="preference_cards_summary">カードの外観をカスタマイズ</string>
-    <string name="preference_cards_corner_radius">角の丸み</string>
     <string name="preference_screen_buildinfo">ビルド情報</string>
     <string name="preference_screen_buildinfo_summary">アプリのビルドに関する詳細情報</string>
     <string name="preference_themed_icons">テーマアイコン</string>

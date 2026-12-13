@@ -23,19 +23,6 @@ class FileSearchSettings internal constructor(
         }
     }
 
-    val gdriveFiles
-        get() = launcherDataStore.data.map { it.fileSearchProviders.contains("gdrive") }
-
-    fun setGdriveFiles(gdriveFiles: Boolean) {
-        launcherDataStore.update {
-            if (gdriveFiles) {
-                it.copy(fileSearchProviders = it.fileSearchProviders + "gdrive")
-            } else {
-                it.copy(fileSearchProviders = it.fileSearchProviders - "gdrive")
-            }
-        }
-    }
-
     val enabledPlugins: Flow<Set<String>>
         get() = launcherDataStore.data.map { it.fileSearchProviders - "local" - "gdrive" }
 

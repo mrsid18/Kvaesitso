@@ -50,12 +50,10 @@ dependencies {
     implementation(libs.koin.android)
 
     implementation(project(":core:ktx"))
-    implementation(project(":data:applications"))
     implementation(project(":data:appshortcuts"))
     implementation(project(":data:notifications"))
     implementation(project(":core:preferences"))
     implementation(project(":core:profiles"))
     implementation(project(":core:base"))
-    implementation(project(":data:files"))
     implementation(project(":data:searchable"))
 }

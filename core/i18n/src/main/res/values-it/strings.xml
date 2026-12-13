@@ -2,7 +2,6 @@
 <resources>
     <string name="menu_share_store_link">Collegamento a %1$s</string>
     <string name="menu_contacts_open_externally">Apri nell\'app contatti</string>
-    <string name="wind_south_south_west">Sud sud ovest</string>
     <string name="disclaimer_currency_converter">Tassi di cambio pubblicati una volta al giorno dalla Banca Centrale Europea. Tutte le informazioni sono fornite \"così come sono\" senza alcun tipo di garanzia. Non si assume alcuna responsabilità per queste informazioni.
 \n
 \nUltimo aggiornamento: %1$s</string>
@@ -18,7 +17,6 @@
     <string name="missing_permission_contact_search">È richiesta l\'autorizzazione Contatti per cercare i tuoi contatti</string>
     <string name="open_webpage">Apri sito web</string>
     <string name="preference_automatic_location_summary">Usa i servizi di localizzazione per determinare la posizione automaticamente</string>
-    <string name="preference_cards_stroke_width">Larghezza bordo</string>
     <string name="preference_screen_buildinfo_summary">Maggiori informazioni sulla build di questa app</string>
     <string name="preference_themed_icons_summary">Icone colorate con la combinazione di colori dell\'applicazione</string>
     <string name="preference_search_bar_auto_focus_summary">Mostra automaticamente la tastiera all\'apertura del cassetto</string>
@@ -53,21 +51,6 @@
     <string name="app_info_version">Versione %1$s</string>
     <string name="settings">Impostazioni</string>
     <string name="wallpaper">Sfondo</string>
-    <string name="wind_north">Nord</string>
-    <string name="wind_north_east">Nord est</string>
-    <string name="wind_north_north_east">Nord nord est</string>
-    <string name="wind_east_north_east">Est nord est</string>
-    <string name="wind_east">Est</string>
-    <string name="wind_east_south_east">Est sud est</string>
-    <string name="wind_south_east">Sud est</string>
-    <string name="wind_south_south_east">Sud sud est</string>
-    <string name="wind_south">Sud</string>
-    <string name="wind_south_west">Sud ovest</string>
-    <string name="wind_west_south_west">Ovest sud ovest</string>
-    <string name="wind_west">Ovest</string>
-    <string name="wind_west_north_west">Ovest nord ovest</string>
-    <string name="wind_north_west">Nord ovest</string>
-    <string name="wind_north_north_west">Nord nord ovest</string>
     <string name="file_meta_title">Titolo: %1$s</string>
     <string name="file_meta_artist">Autore: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>
@@ -78,8 +61,6 @@
     <string name="file_meta_app_name">Nome app: %1$s</string>
     <string name="file_meta_app_version">Versione: %1$s</string>
     <string name="file_meta_app_pkgname">Nome pacchetto: %1$s</string>
-    <string name="file_meta_app_min_sdk">Versione minima SDK: %1$s</string>
-    <string name="file_meta_owner">Proprietario: %1$s</string>
     <string name="file_meta_location">Posizione: %1$s</string>
     <string name="file_type_directory">Cartella</string>
     <string name="file_type_archive">File archivio</string>
@@ -182,22 +163,15 @@
     <string name="provider_metno">MET Norvegia</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (solo Germania)</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_location">Posizione</string>
     <string name="preference_automatic_location">Posizione automatica</string>
     <string name="preference_location">Posizione</string>
-    <string name="preference_imperial_units_summary">Usa gradi Fahrenheit e miglia orarie</string>
-    <string name="preference_imperial_units">Unità imperiali</string>
     <string name="preference_category_debug">Debug</string>
     <string name="preference_category_icons">Icone</string>
-    <string name="preference_cards">Schede</string>
-    <string name="preference_cards_summary">Personalizza l\'aspetto delle schede</string>
     <string name="preference_icon_shape">Forma</string>
-    <string name="preference_cards_opacity">Opacità</string>
     <string name="preference_icon_shape_square">Quadrato</string>
     <string name="preference_icon_shape_rounded_square">Quadrato smussato</string>
     <string name="preference_icon_shape_squircle">Scoiattolo</string>
-    <string name="preference_cards_corner_radius">Raggio angolo</string>
     <string name="preference_icon_shape_circle">Cerchio</string>
     <string name="preference_icon_shape_hexagon">Esagono</string>
     <string name="preference_category_searchbar">Barra di ricerca</string>
@@ -273,7 +247,6 @@
     <string name="save">Salva</string>
     <string name="weather_condition_heavysleetshowers">Nevischio intenso</string>
     <string name="missing_permission_appshortcuts_search_settings">\'%1$s deve essere impostata come app Home predefinita per cercare le scorciatoie delle app</string>
-    <string name="preference_cards_shape">Forma</string>
     <string name="preference_cards_shape_rounded">Arrotondata</string>
     <string name="preference_cards_shape_cut">Tagliata</string>
     <string name="preference_force_themed_icons">Applica icone a tema</string>
@@ -304,7 +277,6 @@
     <string name="preference_screen_backup">Backup e ripristino</string>
     <string name="action_undo">Annulla</string>
     <string name="weather_location_search_no_result">Posizione non trovata</string>
-    <string name="preference_font">Carattere</string>
     <string name="restore_complete">Il backup è stato ripristinato.</string>
     <string name="preference_clockwidget_favorites_part">Dock</string>
     <string name="preference_clockwidget_favorites_part_summary">Mostra elementi appuntati nel dock</string>
@@ -365,7 +337,6 @@
     <string name="preference_system_bar_icons_auto">Auto</string>
     <string name="preference_system_bar_icons_light">Chiaro</string>
     <string name="preference_system_bar_icons_dark">Scuro</string>
-    <string name="preference_search_bar_color">Colore</string>
     <string name="preference_logs">Log</string>
     <string name="preference_logs_summary">Visualizza ed esporta i log dell\'applicazione</string>
     <string name="preference_screen_search_actions">Azioni rapide</string>
@@ -404,19 +375,14 @@
     <string name="duplicate">Duplica</string>
     <string name="action_next">Successivo</string>
     <string name="tag_exists_error">Esiste già un tag con questo nome</string>
-    <string name="tag_no_items_message">Nessun elemento è assegnato a questo tag. Se continui, il tag verrà eliminato</string>
     <string name="tag_select_items">Seleziona elementi</string>
     <string name="tag_name">Nome tag</string>
-    <string name="open_search_pull_down">Scorri in basso</string>
-    <string name="open_search_swipe_left">Scorri a sinistra</string>
-    <string name="open_search_swipe_right">Scorri a destra</string>
     <string name="preference_layout_search_bar_position">Posizione barra di ricerca</string>
     <string name="search_bar_position_top">Alto</string>
     <string name="search_bar_position_bottom">Basso</string>
     <string name="search_results_order_bottom_up">Dal basso verso l\'alto</string>
     <string name="search_results_order_top_down">Dall\'alto verso il basso</string>
     <string name="preference_layout_search_results">Organizzazione risultati della ricerca</string>
-    <string name="preference_layout_open_search">Ricerca e cassetto app</string>
     <string name="preference_screen_gestures">Gesti</string>
     <string name="preference_gesture_swipe_down">Scorri in basso</string>
     <string name="preference_gesture_swipe_left">Scorri a sinistra</string>
@@ -456,8 +422,6 @@
     <string name="preference_weather_integration">Meteo</string>
     <string name="preference_media_integration">Controllo multimediale</string>
     <string name="widget_config_calendar_no_calendars">Nessun calendario trovato</string>
-    <string name="preference_category_media_apps">App multimediali</string>
-    <string name="widget_name_unknown">Sconosciuto</string>
     <string name="widget_action_replace">Sostituisci</string>
     <string name="app_widget_loading_failed">Impossibile caricare il widget dell\'app</string>
     <string name="widget_config_music_integration_settings">Impostazioni integrazione controllo multimediale</string>
@@ -539,9 +503,6 @@
     <string name="preference_mdy_color_source_wallpaper">Sfondo</string>
     <string name="preference_clock_widget_show_seconds">Mostra secondi</string>
     <string name="widget_use_theme_colors">Usa colore del tema</string>
-    <string name="length_unit">Unità di lunghezza</string>
-    <string name="imperial">Imperiale</string>
-    <string name="metric">Metrico</string>
     <string name="clock_style_digital1">Grassetto</string>
     <string name="clock_style_digital2">Semplice</string>
     <string name="clock_style_orbit">Orbita</string>
@@ -635,18 +596,10 @@
     <string name="app_label_locked_profile">Bloccata</string>
     <string name="preference_compact_tags">Tag compatti</string>
     <string name="preference_compact_tags_summary">Nascondi le etichette o le icone dei tag per ridurre lo spazio occupato dai tag</string>
-    <string name="weather_forecast_humidity">Umidità</string>
-    <string name="weather_forecast_precipitation">Precipitazione</string>
-    <string name="weather_forecast_wind">Vento</string>
     <string name="widget_removed">Widget rimosso</string>
     <string name="preference_clock_widget_time_format">Formato ora</string>
     <string name="preference_clock_widget_time_format_24h">24 ore</string>
     <string name="preference_clock_widget_time_format_12h">12 ore</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">tra un minuto</item>
-        <item quantity="many">tra %1$d minuti</item>
-        <item quantity="other">tra %1$d minuti</item>
-    </plurals>
     <string name="preference_search_local_calendar_summary">Cerca calendari su questo dispositivo</string>
     <string name="plugin_type_contacts">Contatti</string>
     <string name="preference_grid_list_style">Mostra le app come lista</string>
@@ -705,7 +658,6 @@
     <string name="confirmation_delete_transparencies_scheme">Vuoi davvero eliminare lo schema di trasparenza %1$s?</string>
     <string name="new_theme_name">(senza titolo)</string>
     <string name="preference_screen_typography">Tipografia</string>
-    <string name="confirmation_delete_typography_scheme">Vuoi davvero eliminare lo schema tipografico %1$s?</string>
     <string name="preference_typography_fonts">Stili del font</string>
     <string name="font_category_device_default">Dispositivo predefinito</string>
     <string name="font_name_device_headline">Font predefinito per il titolo</string>
@@ -777,7 +729,6 @@
     <string name="gesture_action_category_launcher">Pagine del launcher</string>
     <string name="gesture_action_category_system">Azioni di sistema</string>
     <string name="gesture_action_category_apps">App e scorciatoie</string>
-    <string name="gesture_action_widgets_new">Nuova pagina widget</string>
     <string name="gesture_action_widgets_empty">Vuoto</string>
     <string name="gesture_action_launch_select_app">Seleziona app o scorciatoia</string>
     <string name="preference_search_apps_show_details_summary">Visualizza la versione e il nome del pacchetto di un\'app nel suo menu contestuale</string>

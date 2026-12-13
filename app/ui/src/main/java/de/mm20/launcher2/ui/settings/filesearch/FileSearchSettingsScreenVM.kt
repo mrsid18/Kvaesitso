@@ -35,12 +35,6 @@ class FileSearchSettingsScreenVM : ViewModel(), KoinComponent {
         fileSearchSettings.setLocalFiles(localFiles)
     }
 
-    val gdrive = fileSearchSettings.gdriveFiles
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-    fun setGdrive(gdrive: Boolean) {
-        fileSearchSettings.setGdriveFiles(gdrive)
-    }
-
     fun requestFilePermission(context: AppCompatActivity) {
         permissionsManager.requestPermission(context, PermissionGroup.ExternalStorage)
     }

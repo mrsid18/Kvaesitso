@@ -18,19 +18,6 @@ val KeyboardFilterBarItem.iconMedium
         KeyboardFilterBarItem.OnlineResults -> R.drawable.language_24px
     }
 
-val KeyboardFilterBarItem.iconSmall
-    get() = when (this) {
-        KeyboardFilterBarItem.Apps -> R.drawable.apps_20px
-        KeyboardFilterBarItem.Events -> R.drawable.today_20px
-        KeyboardFilterBarItem.Contacts -> R.drawable.person_20px
-        KeyboardFilterBarItem.Files -> R.drawable.description_20px
-        KeyboardFilterBarItem.Tools -> R.drawable.handyman_20px
-        KeyboardFilterBarItem.Websites -> R.drawable.public_20px
-        KeyboardFilterBarItem.Shortcuts -> R.drawable.mobile_arrow_up_right_20px
-        KeyboardFilterBarItem.HiddenResults -> R.drawable.visibility_off_20px
-        KeyboardFilterBarItem.OnlineResults -> R.drawable.language_20px
-    }
-
 fun KeyboardFilterBarItem.getLabel(context: Context): String {
     return when (this) {
         KeyboardFilterBarItem.Apps -> context.getString(R.string.search_filter_apps)

@@ -18,37 +18,21 @@
     <!-- Calendar events that last the entire day -->
     <string name="calendar_event_allday">Journée entière</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north">Nord</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_east">Nord-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_east">Nord-Nord-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_north_east">Est-Nord-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east">Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_south_east">Est-Sud-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_east">Sud-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_east">Sud-Sud-Est</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south">Sud</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_west">Sud-Sud-Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_west">Sud-Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_south_west">Ouest-Sud-Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west">Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_north_west">Ouest-Nord-Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_west">Nord-Ouest</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_west">Nord-Nord-Ouest</string>
     <!-- Appearance preference title -->
     <string name="preference_screen_appearance">Apparence</string>
     <string name="preference_theme">Thème</string>
@@ -69,8 +53,6 @@
     <string name="preference_automatic_location">Position automatique</string>
     <string name="preference_automatic_location_summary">Utiliser les services de localisation pour déterminer la localisation automatiquement</string>
     <string name="preference_location">Position</string>
-    <string name="preference_imperial_units_summary">Utiliser les degrés Fahrenheit et les miles par heure</string>
-    <string name="preference_imperial_units">Système impérial</string>
     <string name="preference_category_debug">Débogage</string>
     <string name="preference_category_icons">Icônes</string>
     <string name="preference_icon_shape">Forme</string>
@@ -107,9 +89,7 @@
     <string name="file_meta_app_name">Nom de l\'application : %1$s</string>
     <string name="file_meta_app_version">Version : %1$s</string>
     <string name="file_meta_app_pkgname">Nom du paquet : %1$s</string>
-    <string name="file_meta_app_min_sdk">Version min du SDK : %1$s</string>
     <string name="file_meta_location">Localisation : %1$s</string>
-    <string name="file_meta_owner">Propriétaire : %1$s</string>
     <string name="preference_theme_system">Suivre le système</string>
     <string name="default_websearch_2_name">YouTube</string>
     <string name="default_websearch_3_name">Google Play</string>
@@ -122,7 +102,6 @@
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (seulement pour l\'Allemagne)</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_themed_icons">Icônes avec thème</string>
     <string name="preference_themed_icons_summary">Colorer les icônes avec les couleurs de l\'application</string>
     <string name="preference_icon_pack">Pack d\'icônes</string>
@@ -171,11 +150,6 @@
     <string name="edit_favorites_dialog_unpinned">Pas épinglé – fréquemment utilisé</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Épinglé – trié automatiquement</string>
     <string name="edit_favorites_dialog_pinned_sorted">Épinglé – trié manuellement</string>
-    <string name="preference_cards_summary">Modifier l\'apparence des cartes</string>
-    <string name="preference_cards">Cartes</string>
-    <string name="preference_cards_corner_radius">Rayon d\'angle</string>
-    <string name="preference_cards_stroke_width">Épaisseur du contour</string>
-    <string name="preference_cards_opacity">Opacité</string>
     <string name="disclaimer">Clause de non-responsabilité</string>
     <string name="disclaimer_currency_converter">Les taux de change sont publiés une fois par jour par la Banque Centrale Européenne. Toutes les informations sont fournies \"en l\'état\", sans aucune sorte de garantie. Aucune responsabilité n\'est assumée pour ces informations
 \n
@@ -316,7 +290,6 @@
     <string name="restore_incompatible_file">Cette sauvegarde a été créée avec une version différente de %1$s et ne peut donc pas être restaurée sur cette version.</string>
     <string name="restore_complete">La sauvegarde a bien été restaurée.</string>
     <string name="preference_search_currencyconverter">Convertisseur de devise</string>
-    <string name="preference_cards_shape">Forme</string>
     <string name="preference_cards_shape_rounded">Arrondi</string>
     <string name="preference_cards_shape_cut">Coupé</string>
     <string name="preference_search_currencyconverter_summary">Télécharger régulièrement les taux de change pour convertir les devises</string>
@@ -339,7 +312,6 @@
     <string name="weather_location_search_no_result">Emplacement inconnu</string>
     <string name="preference_enforce_icon_shape">Imposer la forme</string>
     <string name="preference_enforce_icon_shape_summary">Appliquer la forme à toutes les icônes, y compris celles qui ne la supporteraient pas normalement</string>
-    <string name="preference_font">Police de caractères</string>
     <string name="preference_blur_wallpaper">Flouter le fond d\'écran</string>
     <string name="preference_blur_wallpaper_summary">Ajouter un effet de flou sur le fond d\'écran</string>
     <string name="preference_blur_wallpaper_unsupported">Non supporté sur cet appareil</string>
@@ -392,7 +364,6 @@
     <string name="preference_system_bar_icons_light">Clair</string>
     <string name="preference_system_bar_icons_dark">Sombre</string>
     <string name="preference_icon_shape_pebble">Galet</string>
-    <string name="preference_search_bar_color">Couleur</string>
     <string name="skip">Passer</string>
     <string name="preference_logs">Journaux</string>
     <string name="preference_logs_summary">Afficher et exporter les journaux de l\'application</string>
@@ -424,7 +395,6 @@
     <string name="create_search_action_type_intent">Intent personnalisé</string>
     <string name="search_action_websearch_url">Modèle d\'URL</string>
     <string name="tag_exists_error">Une étiquette avec ce nom existe déjà</string>
-    <string name="tag_no_items_message">Aucun élément n\'est assigné à cette étiquette. Si vous continuez, l\'étiquette sera supprimée</string>
     <string name="tag_select_items">Éléments sélectionnés</string>
     <string name="tag_name">Nom de l\'étiquette</string>
     <plurals name="tag_selected_items">
@@ -451,10 +421,8 @@
     <string name="preference_gesture_double_tap">Tapoter deux fois</string>
     <string name="gesture_action_recents">Applications récentes</string>
     <string name="missing_permission_accessibility_gesture_failed">Le service d\'accessibilité du lanceur doit être activé pour effectuer cette action.</string>
-    <string name="preference_layout_open_search">Recherche et tiroir d\'applications</string>
     <string name="preference_screen_gestures">Gestes</string>
     <string name="preference_screen_gestures_summary">Gestes et actions des gestes</string>
-    <string name="widget_name_unknown">Inconnu</string>
     <string name="widget_action_replace">Remplacer</string>
     <string name="widget_config_weather_compact">Mode compact</string>
     <string name="preference_weather_integration">Météo</string>
@@ -462,10 +430,6 @@
     <string name="search_results_order_top_down">De haut en bas</string>
     <string name="preference_gesture_swipe_left">Glisser vers la gauche</string>
     <string name="preference_debug_reinstall_iconpacks">Réinstaller les packs d\'icônes</string>
-    <string name="preference_category_media_apps">Applications multimédias</string>
-    <string name="open_search_pull_down">Glisser vers le bas</string>
-    <string name="open_search_swipe_left">Glisser vers la gauche</string>
-    <string name="open_search_swipe_right">Glisser vers la droite</string>
     <string name="preference_layout_search_bar_position">Position de la barre de recherche</string>
     <string name="search_results_order_bottom_up">De bas en haut</string>
     <string name="preference_layout_fixed_search_bar">Barre de recherche fixe</string>
@@ -573,9 +537,6 @@
     <string name="weather_condition_thunderstorm">Orage</string>
     <string name="search_action_share">Partager</string>
     <string name="preference_clock_widget_show_seconds">Afficher les secondes</string>
-    <string name="length_unit">Unité de longueur</string>
-    <string name="imperial">Impérial</string>
-    <string name="metric">Métrique</string>
     <string name="clock_style_digital2">Simple</string>
     <string name="search_filter_tools">Outils</string>
     <string name="preference_default_filter">Filtres par défaut</string>
@@ -660,9 +621,6 @@
     <string name="apps_profile_private">Privé</string>
     <string name="app_label_locked_profile">Verrouillé</string>
     <string name="profile_private_profile_action_lock">Verrouiller l\'espace privé</string>
-    <string name="weather_forecast_wind">Vent</string>
-    <string name="weather_forecast_precipitation">Précipitations</string>
-    <string name="weather_forecast_humidity">Humidité</string>
     <string name="weather_condition_thunder">Tonnerre</string>
     <string name="weather_condition_haze">Brume</string>
     <string name="provider_breezy">Breezy Weather</string>
@@ -673,11 +631,6 @@
     <string name="preference_clock_widget_time_format_24h">24 heures</string>
     <string name="missing_permission_call_contacts_settings">La permission d\'accès au téléphone est nécessaire pour démarrer un appel</string>
     <string name="widget_removed">Widget supprimé</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">dans une minute</item>
-        <item quantity="many">dans %1$d minutes</item>
-        <item quantity="other">dans %1$d minutes</item>
-    </plurals>
     <string name="plugin_type_contacts">Contacts</string>
     <string name="preference_location_breezy">Gestion de l\'emplacement dans Breezy Weather</string>
     <string name="preference_search_tasks">Tâches</string>
@@ -782,7 +735,6 @@
     <string name="preference_create_typography">Nouvelle palette typographique</string>
     <string name="preference_create_transparency">Nouvelle palette de transparence</string>
     <string name="gesture_action_widgets_indexed">Widgets (%1$d)</string>
-    <string name="confirmation_delete_typography_scheme">Voulez-vous vraiment supprimer la palette typographique %1$s ?</string>
     <string name="clock_variant_analog_ticks">Tic-tac</string>
     <string name="add_font_style">Ajouter un style de police</string>
     <string name="remove_font_style">Retirer ce style de police</string>
@@ -804,7 +756,6 @@
     <string name="gesture_action_category_launcher">Pages du lanceur</string>
     <string name="gesture_action_category_system">Actions du système</string>
     <string name="gesture_action_category_apps">Applis et raccourcis</string>
-    <string name="gesture_action_widgets_new">Nouvelle page de widgets</string>
     <string name="gesture_action_widgets_empty">Vide</string>
     <string name="gesture_action_launch_select_app">Sélectionner une appli ou un raccourci</string>
     <string name="preference_search_apps_show_details">Afficher les informations de l\'application</string>

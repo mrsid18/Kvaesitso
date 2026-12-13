@@ -19,14 +19,6 @@
     <string name="settings">تنظیمات</string>
     <string name="help">کمک</string>
     <string name="wallpaper">پس‌زمینه</string>
-    <string name="wind_north">شمال</string>
-    <string name="wind_north_east">شمال شرقی</string>
-    <string name="wind_north_north_east">شمال شمال شرقی</string>
-    <string name="wind_east_north_east">شرق شمال شرقی</string>
-    <string name="wind_east">شرق</string>
-    <string name="wind_south_east">جنوب شرقی</string>
-    <string name="wind_south_south_east">جنوب جنوب شرقی</string>
-    <string name="wind_south">جنوب</string>
     <string name="file_meta_title">عنوان: %1$s</string>
     <string name="file_meta_artist">هنرمند: %1$s</string>
     <string name="file_meta_duration">مدت زمان: %1$s</string>
@@ -37,8 +29,6 @@
     <string name="file_meta_dimensions">ابعاد: %1$s</string>
     <string name="file_meta_app_name">نام برنامه: %1$s</string>
     <string name="file_meta_app_version">نسخه: %1$s</string>
-    <string name="file_meta_app_min_sdk">حداقل نسخه SDK: %1$s</string>
-    <string name="file_meta_owner">مالک: %1$s</string>
     <string name="file_meta_location">موقعیت: %1$s</string>
     <string name="file_type_directory">پوشه</string>
     <string name="file_type_archive">پرونده بایگانی(آرشیو)</string>
@@ -79,7 +69,6 @@
     <string name="widget_name_calendar">تقویم</string>
     <string name="widget_name_music">موسیقی</string>
     <string name="widget_name_notes">یادداشت</string>
-    <string name="widget_name_unknown">ابزارک برنامه ناشناخته</string>
     <string name="widget_add_widget">افزودن ابزارک</string>
     <string name="notes_widget_placeholder">چیزی بنویسید…</string>
     <string name="notes_widget_action_new">یادداشت جدید</string>
@@ -129,7 +118,6 @@
     <string name="file_meta_app_pkgname">نام بسته: %1$s</string>
     <string name="edit">ویرایش</string>
     <string name="turn_off">خاموش کردن</string>
-    <string name="wind_east_south_east">شرق جنوب شرقی</string>
     <string name="weather_location_search_no_result">مکان یافت نشد.</string>
     <string name="missing_permission_calendar_search_settings">دسترسی تقویم برای جستجو در تقویم لازم است</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s برای جستجوی در میانبرهای برنامه لازم است به عنوان برنامه خانه انتخاب شود</string>
@@ -145,11 +133,7 @@
     <string name="edit_favorites_dialog_tag_section_empty">برچسب‌های سنجاق شده اینجا نمایش داده می‌شوند</string>
     <string name="calendar_widget_next_events">فعالیت بعدی</string>
     <string name="missing_permission_auto_location">دسترسی به مکان‌یاب برای یافتن خودکار مکان شما لازم است</string>
-    <string name="wind_west_north_west">غرب شمال غربی</string>
     <string name="preference_category_location">مکان</string>
-    <string name="preference_cards_stroke_width">عرض خط دور</string>
-    <string name="preference_cards_opacity">شفافیت</string>
-    <string name="preference_cards_shape">شکل</string>
     <string name="preference_cards_shape_cut">برش‌دار</string>
     <string name="preference_icon_shape_square">مربع</string>
     <string name="preference_icon_shape">شکل</string>
@@ -180,7 +164,6 @@
     <string name="gesture_action_lock_screen">خاموش کردن صفحه</string>
     <string name="provider_openweathermap">نقشه آزاد آب و هوا(OpenWeatherMap)</string>
     <string name="provider_brightsky">خدمات هواشناسی آلمان (فقط آلمان)</string>
-    <string name="provider_here">Here</string>
     <string name="preference_debug_dump_heap">تصویر حافظه</string>
     <string name="preference_icon_shape_hexagon">شش‌ضلعی</string>
     <string name="preference_category_searchbar">نوار جستجو</string>
@@ -197,7 +180,6 @@
     <string name="preference_colors_default">پیش‌گزیده</string>
     <string name="preference_colors_bw">سیاه و سفید</string>
     <string name="preference_custom_colors_corepalette">تخته رنگ</string>
-    <string name="preference_font">قلم</string>
     <string name="preference_screen_about">درباره</string>
     <string name="preference_category_advanced">پیشرفته</string>
     <string name="open_webpage">بازکردن وبگاه</string>
@@ -242,7 +224,6 @@
     <string name="preference_category_license">مجوز</string>
     <string name="preference_about_license">این برنامه نرم‌افزار آزاد است.</string>
     <string name="preference_screen_weatherwidget">آب و هوا</string>
-    <string name="preference_category_media_apps">برنامه‌های رسانه‌ای</string>
     <string name="preference_grid_column_count">تعداد ستون‌ها</string>
     <string name="preference_screen_clockwidget">ساعت</string>
     <string name="preference_screen_clockwidget_summary">پیکربندی سبک ساعت و اجزای آن</string>
@@ -262,7 +243,6 @@
     <string name="preference_contacts_call_on_tap_summary">شروع مستقیم تماس‌ها با لمس شماره‌های تلفن</string>
     <string name="search_action_websearch_url">قالب URL</string>
     <string name="preference_layout_search_results">چیدمان یافته‌های جستجو</string>
-    <string name="tag_no_items_message">هیچ موردی به این برچسب واگذار نشده. اگر ادامه دهید، برچسب پاک خواهد شد.</string>
     <string name="search_results_order_top_down">از بالا به پایین</string>
     <string name="widget_config_appwidget_borderless">بدون حاشیه</string>
     <string name="widget_config_appwidget_background">کارت دارای پس‌زمینه</string>
@@ -274,7 +254,6 @@
     <string name="preference_filter_bar_summary">نمایش پالایش‌های سریع بالای صفحه‌کلید</string>
     <string name="clock_style_segment">۷-بخشی</string>
     <string name="search_filter_tools">ابزارها</string>
-    <string name="weather_forecast_humidity">رطوبت</string>
     <string name="disclaimer_currency_converter">نرخ ارز منتشر شده روزانه توسط بانک مرکزی اروپا. تمامی داده‌ها «به همان صورت» ارائه شده و بدون هیچ گونه ضمانتی است. مسئولیتی در قبال این اطلاعات پذیرفته نمی‌شود.\n\nآخرین به‌روزرسانی: %1$s</string>
     <string name="preference_search_local_calendar_summary">جستجوی تقویم‌ها روی این دستگاه</string>
     <string name="preference_search_bar_auto_focus_summary">به شیوه خودکار هنگام بازکردن کشوی برنامه‌ها، صفحه‌کلید نمایش داده شود</string>
@@ -306,7 +285,6 @@
     <string name="note_widget_file_write_error_description">یادداشت نتوانست به پرونده پیوند داده‌شده نوشته شود. گمان می‌رود جابجا یا پاک‌شده باشد. یک نگارش در حافظه داخلی برنامه راه‌انداز نگه‌داری شده است.</string>
     <string name="theme_color_scheme_autogenerate">از رنگ اصلی</string>
     <string name="theme_color_scheme_palette_color">پالت</string>
-    <string name="imperial">امپراتوری</string>
     <string name="plugin_action_setup">راه‌اندازی</string>
     <string name="clock_style_custom">ابزارک سفارشی</string>
     <string name="clock_style_orbit">مدار</string>
@@ -337,12 +315,6 @@
     <string name="profile_private_profile_action_unlock">بازکردن</string>
     <string name="profile_private_profile_action_lock">قفل کردن فضای شخصی</string>
     <string name="hint_drag_and_drop_reorder">نگه‌داشتن و درگ کردن موارد برای بازچینی آن‌ها</string>
-    <string name="weather_forecast_wind">باد</string>
-    <string name="weather_forecast_precipitation">بارندگی</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">در یک دقیقه</item>
-        <item quantity="other">در %1$d دقیقه</item>
-    </plurals>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s فهرست انتخاب‌شده</item>
         <item quantity="other">%1$s فهرست انتخاب‌شده</item>
@@ -365,8 +337,6 @@
     <string name="preference_location">مکان</string>
     <string name="preference_category_debug">اشکال‌زدایی</string>
     <string name="preference_category_debug_tools">ابزارها</string>
-    <string name="preference_imperial_units_summary">به‌کار بردن درجه فارنهایت و مایل بر ساعت</string>
-    <string name="preference_imperial_units">واحدهای امپریال</string>
     <string name="widget_config_weather_compact">حالت فشرده</string>
     <string name="preference_debug_dump_heap_summary">ثبت یک نمونه برای تحلیل مصرف حافظه. برنامه تا پایان این فرآیند متوقف می‌شود.</string>
     <string name="preference_debug_dump_heap_in_progress">در حال گرفتن نگارش پشتیبان…</string>
@@ -375,9 +345,6 @@
     <string name="preference_debug_reinstall_iconpacks">نصب دوباره بسته نمادها</string>
     <string name="preference_debug_reinstall_iconpacks_summary">پاک کردن و بازسازی حافظه نهان بسته‌های نماد</string>
     <string name="preference_category_icons">نمادها</string>
-    <string name="preference_cards">کارت‌ها</string>
-    <string name="preference_cards_summary">سفارشی‌سازی ظاهر کارت‌ها</string>
-    <string name="preference_cards_corner_radius">شعاع گوشه</string>
     <string name="preference_cards_shape_rounded">گرد</string>
     <string name="preference_screen_integrations_summary">مدیریت حساب‌ها و خدمات متصل‌شده</string>
     <string name="preference_icon_shape_pentagon">پنج‌ضلعی</string>
@@ -409,11 +376,7 @@
     <string name="preference_calendar_hide_completed">پنهان کردن وظیفه‌های انجام‌شده</string>
     <string name="preference_search_bar_style_summary">سفارشی کردن ظاهر نوار جستجو</string>
     <string name="restore_meta">ساخته شده %1$s در %2$s با %3$s.</string>
-    <string name="open_search_swipe_right">کشیدن به راست</string>
     <string name="tag_name">نام برچسب</string>
-    <string name="preference_layout_open_search">جستجو / کشوی برنامه‌ها</string>
-    <string name="open_search_pull_down">کشیدن به پایین</string>
-    <string name="open_search_swipe_left">کشیدن به چپ</string>
     <string name="gesture_action_power_menu">نمایش گزینه‌های نیرو</string>
     <string name="gesture_action_recents">بازکردن برنامه‌های اخیر</string>
     <string name="gesture_failed_message">شما یک حرکت \"%1$s\" انجام داده‌اید. این حرکت هم برای اجرای کنش \"%2$s\" تنظیم شده است. با این حال، کنش دلخواه به دلیل زیر قابل اجرا نبود:</string>
@@ -449,8 +412,6 @@
     <string name="import_theme_apply">اعمال پوسته</string>
     <string name="import_theme_error">پرونده انتخاب‌شده قابل خواندن نیست. لطفاً مطمئن شوید که یک پرونده پوسته معتبر (*.kvtheme) انتخاب کرده‌اید و پرونده خراب نیست.</string>
     <string name="preference_plugin_enable">روشن‌کردن پلاگین</string>
-    <string name="length_unit">واحد طول</string>
-    <string name="metric">متریک</string>
     <string name="plugin_state_error">این افزونه به‌درستی کار نمی‌کند</string>
     <string name="plugin_state_setup_required">در آغاز باید این افزونه را تنظیم کنید</string>
     <string name="unavailable_searchable">این مورد دیگر وجود ندارد.</string>
@@ -467,10 +428,6 @@
     </plurals>
     <string name="weather_widget_no_provider">هیچ ارائه‌دهنده آب‌وهوایی انتخاب نشده یا ارائه‌دهنده انتخاب‌شده در دسترس نیست</string>
     <string name="music_widget_previous_track">عنوان قبلی</string>
-    <string name="wind_south_south_west">جنوب جنوب غربی</string>
-    <string name="wind_south_west">جنوب غربی</string>
-    <string name="wind_west_south_west">غرب جنوب غربی</string>
-    <string name="wind_west">غرب</string>
     <string name="weather_condition_hail">طوفان برف</string>
     <string name="weather_condition_thunderstorm">رعد و برق</string>
     <string name="weather_condition_heavysnowshowers">بارش سنگین برف</string>
@@ -492,10 +449,8 @@
     <string name="search_action_call">تماس</string>
     <string name="action_done">انجام شده</string>
     <string name="action_more_actions">کنش‌های بیشتر</string>
-    <string name="wind_north_west">شمال غربی</string>
     <string name="preference_layout_search_bar_position">جایگاه نوار جستجو</string>
     <string name="action_clear">پاک‌سازی</string>
-    <string name="wind_north_north_west">شمال شمال غربی</string>
     <string name="preference_layout_fixed_search_bar">نوار جستجوی ثابت</string>
     <string name="preference_layout_fixed_search_bar_summary">نوار جستجو را بیرون از دیدره پیمایش نکنید</string>
     <string name="preference_layout_fixed_rotation">چرخش ثابت صفحه</string>
@@ -564,7 +519,6 @@
     <string name="preference_search_websites_summary">اگر متن جستجو شده بک آدرس وب باشد، پیش‌نمایشی از وبگاه نمایش دهید</string>
     <string name="preference_search_localfiles">فایل‌های محلی</string>
     <string name="preference_calendar_calendars">تقویم‌ها</string>
-    <string name="preference_search_bar_color">رنگ</string>
     <string name="preference_screen_buildinfo">درباره ساخت</string>
     <string name="preference_screen_buildinfo_summary">داده‌های بیشتر درباره این نگارش از برنامه</string>
     <string name="preference_search_bar_style">سبک</string>

@@ -10,21 +10,6 @@
     <string name="app_info_version">Versão %1$s</string>
     <string name="settings">Configurações</string>
     <string name="wallpaper">Papel de parede</string>
-    <string name="wind_north">Norte</string>
-    <string name="wind_north_east">Nordeste</string>
-    <string name="wind_east">Leste</string>
-    <string name="wind_south_east">Sudeste</string>
-    <string name="wind_south">Sul</string>
-    <string name="wind_south_south_west">Sul-Sudoeste</string>
-    <string name="wind_south_west">Sudoeste</string>
-    <string name="wind_west_south_west">Oeste-Sudoeste</string>
-    <string name="wind_west">Oeste</string>
-    <string name="wind_north_west">Noroeste</string>
-    <string name="wind_north_north_west">Norte-Noroeste</string>
-    <string name="wind_north_north_east">Norte-Nordeste</string>
-    <string name="wind_east_north_east">Leste-Nordeste</string>
-    <string name="wind_east_south_east">Leste-Sudeste</string>
-    <string name="wind_south_south_east">Sul-Sudeste</string>
     <string name="uv_index">UV %1$d</string>
     <string name="file_meta_title">Título: %1$s</string>
     <string name="file_meta_artist">Artista: %1$s</string>
@@ -38,7 +23,6 @@
     <string name="file_meta_app_name">Nome do app: %1$s</string>
     <string name="file_meta_app_version">Versão: %1$s</string>
     <string name="file_meta_app_pkgname">Nome do pacote: %1$s</string>
-    <string name="file_meta_owner">Proprietário: %1$s</string>
     <string name="file_meta_location">Localização: %1$s</string>
     <string name="file_type_directory">Diretório</string>
     <string name="file_type_source_code">Arquivo de código-fonte</string>
@@ -84,8 +68,6 @@
     <string name="menu_app_info">Informação do app</string>
     <string name="menu_launch">Iniciar</string>
     <string name="menu_open_file">Abrir</string>
-    <string name="wind_west_north_west">Oeste-Noroeste</string>
-    <string name="file_meta_app_min_sdk">Versão mínima do SDK : %1$s</string>
     <string name="alert_delete_directory">O diretório %1$s e todo seu conteúdo será deletado permanentemente. Proceder?</string>
     <string name="websearch_dialog_url_error">O atributo \'${1}\' está faltando na URL</string>
     <string name="edit_favorites_dialog_unpinned">Não fixado - frequentemente usado</string>
@@ -96,7 +78,6 @@
     <string name="preference_version">Versão</string>
     <string name="preference_category_licenses">Licenças open-source</string>
     <string name="preference_category_debug">Depuração</string>
-    <string name="preference_imperial_units">Unidades imperiais</string>
     <string name="disclaimer_currency_converter">Taxas de câmbio atualizadas conforme são publicadas pelo Banco Central Europeu. Todas as informações são fornecidas \"como estão\", sem qualquer tipo de garantia. Nenhuma responsabilidade é assumida por estas informações.\n \nÚltima atualização: %1$s</string>
     <string name="weather_condition_snow">Neve</string>
     <string name="weather_widget_set_location">Definir localização</string>
@@ -114,7 +95,6 @@
     <string name="weather_condition_heavysleet">Chuva de granizo intensa</string>
     <string name="open_webpage">Abrir site</string>
     <string name="preference_category_icons">Ícones</string>
-    <string name="preference_cards_opacity">Opacidade</string>
     <string name="preference_icon_shape_square">Quadrado</string>
     <string name="preference_clockwidget_favorites_part">Gaveta de aplicativos</string>
     <string name="preference_clockwidget_dock_rows">Linhas da gaveta de aplicativos</string>
@@ -214,7 +194,6 @@
     <string name="provider_brightsky">Deutscher Wetterdienst (apenas Alemanha)</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_location">Localização</string>
     <string name="preference_automatic_location">Localização automática</string>
     <string name="preference_location">Localização</string>
@@ -263,7 +242,6 @@
     <string name="file_type_launcherbackup">Backup do %1$s</string>
     <string name="weather_location_search_no_result">Localização não encontrada.</string>
     <string name="missing_permission_calendar_widget">Conceda permissão de calendário para exibir compromissos e eventos futuros aqui.</string>
-    <string name="preference_font">Fonte</string>
     <string name="alert_delete_shortcut">O atalho %1$s será removido permanentemente. Continuar?</string>
     <string name="menu_remove">Remover</string>
     <string name="save">Salvar</string>
@@ -278,15 +256,10 @@
     <string name="help">Ajuda</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="preference_cards_shape_rounded">Arredondado</string>
-    <string name="preference_cards_shape">Formato</string>
     <string name="preference_icon_shape">Formato</string>
     <string name="preference_force_themed_icons_summary">Aplique o esquema de cores do aplicativo a todos os ícones, incluindo os não suportados (não recomendado)</string>
-    <string name="preference_search_bar_color">Cor</string>
     <string name="preference_icon_shape_triangle">Triângulo Reuleaux</string>
     <string name="preference_suspended_badges_summary">Mostra um selo para aplicativos suspensos</string>
-    <string name="preference_imperial_units_summary">Use graus Fahrenheit e milhas por hora</string>
-    <string name="preference_cards">Cartões</string>
-    <string name="preference_cards_summary">Personalizar aparência dos cartões</string>
     <string name="widget_config_weather_compact">Modo compacto</string>
     <string name="preference_cards_shape_cut">Cortado</string>
     <string name="preference_icon_shape_rounded_square">Quadrado arredondado</string>
@@ -344,8 +317,6 @@
     <string name="preference_category_debug_tools">Ferramentas</string>
     <string name="preference_debug_cleanup_database">Limpar banco de dados</string>
     <string name="preference_debug_cleanup_database_summary">Remove entradas quebradas e não utilizadas do banco de dados do iniciador</string>
-    <string name="preference_cards_corner_radius">Raio de canto</string>
-    <string name="preference_cards_stroke_width">Largura do traçado</string>
     <string name="preference_blur_wallpaper">Desfocar papel de parede</string>
     <string name="preference_status_bar_icons">Ícones da barra de pesquisa</string>
     <string name="preference_nav_bar_icons">Ícones da barra de navegação</string>
@@ -395,7 +366,6 @@
     <string name="search_action_app">Aplicativo</string>
     <string name="search_action_websearch_url">Modelo de URL</string>
     <string name="search_bar_position_top">Em cima</string>
-    <string name="open_search_swipe_right">Deslize para a direita</string>
     <string name="preference_layout_search_bar_position">Posição da barra de pesquisa</string>
     <string name="preference_screen_gestures">Gestos</string>
     <string name="preference_screen_gestures_summary">Gestos e ações gestuais</string>
@@ -432,12 +402,8 @@
     <string name="search_action_websearch_url_hint">O modelo de URL é usado para construir o URL de pesquisa na web. Use \'${1}\' como espaço reservado para o termo de pesquisa real, por exemplo https://google.com/search?q=${1}.</string>
     <string name="more_information">Mais Informações</string>
     <string name="experimental_feature">Experimental</string>
-    <string name="tag_no_items_message">Nenhum item foi atribuído a essa etiqueta. Se você continuar, ela será excluída.</string>
     <string name="tag_select_items">Selecione itens:</string>
     <string name="tag_name">Nome da etiqueta</string>
-    <string name="preference_layout_open_search">Pesquisa / gaveta de aplicativos</string>
-    <string name="open_search_pull_down">Deslize para baixo</string>
-    <string name="open_search_swipe_left">Deslize para a esquerda</string>
     <string name="search_bar_position_bottom">Em baixo</string>
     <string name="search_results_order_bottom_up">De baixo para cima</string>
     <string name="preference_layout_fixed_search_bar">Barra de pesquisa fixa</string>
@@ -474,7 +440,6 @@
     <string name="note_widget_file_read_error">Erro ao ler anotação</string>
     <string name="note_widget_file_write_error">Erro ao salvar anotação</string>
     <string name="widget_config_calendar_missing_calendars_hint">Não consegue encontrar seus calendários\?</string>
-    <string name="preference_category_media_apps">Aplicativos de mídia</string>
     <string name="preference_screen_clockwidget_summary">Configure o estilo do relógio e seus componentes</string>
     <string name="preference_hidden_items_reveal_button">Mostrar bootão de revelação</string>
     <string name="preference_hidden_items_reveal_button_summary">Mostre um botão para revelar os resultados escondidos de pesquisa</string>
@@ -500,7 +465,6 @@
     <string name="notes_widget_export_filename">Nota_%1$s</string>
     <string name="notes_widget_action_dismiss">Descartar</string>
     <string name="notes_widget_dismissed">Nota descartada.</string>
-    <string name="widget_name_unknown">Aplicativo de widget desconhecido</string>
     <string name="preference_debug_dump_heap_summary">Captura um snapshot para analisar o uso de memória. O app vai congelar até que o processo complete.</string>
     <string name="preference_gesture_home_button">Botão Home/Gesto</string>
     <string name="preference_debug_dump_heap_in_progress">Capturando tela…</string>
@@ -545,7 +509,6 @@
     <string name="preference_clock_widget_alignment">Alinhamento</string>
     <string name="preference_search_supportedunits">Unidades suportadas</string>
     <string name="shortcut_label_unavailable">Indisponível</string>
-    <string name="length_unit">Unidade de comprimento</string>
     <string name="shortcut_unavailable_description">Esse atalho esta indisponível porque o %1$s não é o launcher padrão</string>
     <string name="preference_plugin_enable">Habilitar o plugin</string>
     <string name="filter_settings_network_warning">O filtro atual habilita pesquisas online por padrão. Suas pesquisas talvez sejam intencionalmente enviadas para serviços web externos. Por razões de privacidade, isso não é recomendado.</string>
@@ -570,13 +533,11 @@
     <string name="preference_clock_widget_alignment_center">No meio</string>
     <string name="preference_calendar_hide_completed">Esconder tarefas completas</string>
     <string name="preference_customize_filter_bar_summary">Personalizar quais itens serão inclusos na barra de filtro</string>
-    <string name="imperial">Imperial</string>
     <string name="search_filter_online">Resultados online</string>
     <string name="preference_default_filter">Filtro padrão</string>
     <string name="preference_filter_bar">Mostrar barra de filtros</string>
     <string name="app_label_locked_profile">Trancado</string>
     <string name="search_filter_apps">Aplicativos</string>
-    <string name="metric">Métrico</string>
     <string name="plugin_state_error">Esse plugin não está funcionando corretamente</string>
     <string name="plugin_state_setup_required">Você precisa configurar o plugin primeiro</string>
     <string name="plugin_type_weather">Provedor de clima</string>
@@ -600,11 +561,6 @@
     <string name="weather_condition_haze">Neblina</string>
     <string name="widget_removed">Widget removido</string>
     <string name="action_install">Instalar</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">em um minuto</item>
-        <item quantity="many">em %1$d minutos</item>
-        <item quantity="other">em %1$d minutos</item>
-    </plurals>
     <string name="item_visibility_search_only">Resultados de busca</string>
     <string name="plugin_type_contacts">Contatos</string>
     <string name="item_visibility_hidden">Nunca</string>
@@ -633,8 +589,6 @@
     <string name="preference_search_tasks_summary">Procurar tarefas no aplicativo Tasks</string>
     <string name="preference_tasks_integration_ready">A integração com Tasks está totalmente configurada e pronta para uso.</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar a chamada imediatamente ao tocar em um número de telefone</string>
-    <string name="weather_forecast_humidity">Umidade</string>
-    <string name="weather_forecast_wind">Vento</string>
     <string name="profile_private_profile_state_locked">Espaço Privado está bloqueado.</string>
     <string name="calendar_widget_previous_day">Dia anterior</string>
     <string name="preference_grid_list_style">Exibir aplicativos em lista</string>
@@ -678,7 +632,6 @@
     <string name="preference_gesture_swipe_up">Deslize para cima</string>
     <string name="calendar_widget_next_day">Próximo dia</string>
     <string name="preference_launch_tasks_app">Abrir aplicativo Tasks</string>
-    <string name="weather_forecast_precipitation">Chuva</string>
     <string name="preference_colors_high_contrast">Alto contraste</string>
     <string name="preference_breezyweather_integration_instructions">Para usar o Breezy Weather como provedor de clima:\n\n1. Vá para Breezy Weather &gt; Configurações &gt; Widgets e papel de parede animado &gt; Enviar dados meteorológicos para Gadgetbridge &gt; Ativar %1$s\n\n2. No %1$s, selecione Breezy Weather como provedor de clima</string>
     <string name="no_selection">Nenhuma seleção</string>
@@ -721,7 +674,6 @@
         <item quantity="other">%1$s números de telefone</item>
     </plurals>
     <string name="preference_screen_typography">Tipografia</string>
-    <string name="confirmation_delete_typography_scheme">Tem certeza que deseja excluir o esquema de tipografia %1$s?</string>
     <string name="preference_typography_fonts">Fontes</string>
     <string name="add_font_style">Adicionar estilo de fonte</string>
     <string name="remove_font_style">Remover este estilo de fonte</string>

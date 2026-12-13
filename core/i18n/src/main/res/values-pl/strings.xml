@@ -13,11 +13,6 @@
     <string name="app_info_version">Wersja %1$s</string>
     <string name="settings">Ustawienia</string>
     <string name="wallpaper">Tapeta</string>
-    <string name="wind_north">Północ</string>
-    <string name="wind_north_east">Północny-wschód</string>
-    <string name="wind_south_east">Południowy-wschód</string>
-    <string name="wind_south">Południe</string>
-    <string name="wind_north_west">Północny-zachód</string>
     <string name="file_meta_title">Tytuł: %1$s</string>
     <string name="file_meta_artist">Artysta: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>
@@ -27,8 +22,6 @@
     <string name="file_meta_type">Typ: %1$s</string>
     <string name="file_meta_app_name">Nazwa aplikacji: %1$s</string>
     <string name="file_meta_app_version">Wersja: %1$s</string>
-    <string name="file_meta_app_min_sdk">Minimalna wersja SDK: %1$s</string>
-    <string name="file_meta_owner">Właściciel: %1$s</string>
     <string name="file_meta_location">Lokalizacja: %1$s</string>
     <string name="file_type_directory">Folder</string>
     <string name="file_meta_dimensions">Rozdzielczość: %1$s</string>
@@ -120,16 +113,12 @@
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (jedynie w Niemczech)</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_links">Linki</string>
     <string name="preference_screen_about_summary">Informacje o aplikacji i licencji</string>
     <string name="preference_category_location">Lokalizacja</string>
-    <string name="preference_imperial_units">Jednostki imperialne</string>
     <string name="preference_category_icons">Ikonki</string>
     <string name="preference_location">Lokalizacja</string>
     <string name="preference_category_debug">Debug</string>
-    <string name="preference_cards">Karty</string>
-    <string name="preference_cards_summary">Dostosuj wygląd kart</string>
     <string name="preference_icon_shape">Kształt</string>
     <string name="preference_icon_shape_square">Kwadrat</string>
     <string name="preference_icon_shape_rounded_square">Zaokrąglony kwadrat</string>
@@ -186,11 +175,8 @@
     <string name="menu_delete">Usuń</string>
     <string name="search_bar_placeholder">Szukaj</string>
     <string name="preference_screen_search">Wyszukiwanie</string>
-    <string name="wind_east">Wschód</string>
     <string name="preference_search_favorites">Ulubione</string>
-    <string name="wind_south_west">Południowy-zachód</string>
     <string name="preference_search_favorites_summary">Pokazuje przypięte oraz często używane rzeczy nad listą aplikacji</string>
-    <string name="wind_west">Zachód</string>
     <string name="preference_search_files_summary">Szukaj lokalnych plików oraz plików zapisanych w chmurze</string>
     <string name="file_meta_path">Ścieżka: %1$s</string>
     <string name="file_meta_app_pkgname">Nazwa pakietu: %1$s</string>
@@ -228,7 +214,6 @@
     <string name="open_webpage">Otwórz stronę internetową</string>
     <string name="preference_automatic_location">Automatyczna lokalizacja</string>
     <string name="preference_icon_shape_circle">Okrąg</string>
-    <string name="preference_imperial_units_summary">Użyj stopni Fahrenheit\'a oraz mil na godzinę</string>
     <string name="preference_category_searchbar">Pasek wyszukiwania</string>
     <string name="preference_screen_integrations_summary">Zarządzaj połączonymi kontami i usługami</string>
     <string name="preference_search_currencyconverter_summary">Cyklicznie pobieraj kurs walut do konwersji walut</string>
@@ -238,14 +223,8 @@
     <string name="action_undo">Cofnij</string>
     <string name="preference_hidden_items_summary">Zarządzaj ukrytymi aplikacjami i wynikami wyszukiwania</string>
     <string name="preference_hidden_items">Ukryte elementy</string>
-    <string name="wind_east_south_east">Wschodni południowy wschód</string>
-    <string name="wind_south_south_east">Południowy południowy zachód</string>
-    <string name="wind_west_south_west">Zachodni południowy zachód</string>
-    <string name="wind_west_north_west">Zachodni północny zachód</string>
     <string name="music_widget_no_data">Nie odtworzono jeszcze żadnych mediów</string>
-    <string name="wind_north_north_east">Północny północny wschód</string>
     <string name="missing_permission_auto_location">Dostęp do lokalizacji jest wymagany, by aktualizować położenie automatycznie</string>
-    <string name="wind_east_north_east">Wschodni północny wschód</string>
     <string name="websearch_dialog_url_error">W tym adresie URL brakuje wyrazu \'${1}\'</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d wydarzenie w toku z poprzednich dni</item>
@@ -256,8 +235,6 @@
     <string name="save">Zapisz</string>
     <string name="missing_permission_calendar_widget_settings">Ten widżet potrzebuje uprawnień dostępu do kalendarza</string>
     <string name="file_type_launcherbackup">Kopia zapasowa %1$s</string>
-    <string name="wind_south_south_west">Południowy południowy zachód</string>
-    <string name="wind_north_north_west">Północny północny zachód</string>
     <string name="calendar_widget_next_events">Następne wydarzenie</string>
     <string name="music_widget_default_title">%1$s odtwarza media</string>
     <string name="weather_location_search_no_result">Nie znaleziono położenia.</string>
@@ -288,7 +265,6 @@
     <string name="preference_restore">Przywróć</string>
     <string name="tag_exists_error">Tag o tej nazwie już istnieje.</string>
     <string name="tag_exists_message">Tag o tej nazwie już istnieje. Jeśli będziesz kontynuować, oba tagi zostaną połączone.</string>
-    <string name="tag_no_items_message">Do tego tagu nie są przypisane żadne elementy. Jeśli będziesz kontynuować, tag zostanie usunięty.</string>
     <string name="tag_name">Nazwa tagu</string>
     <plurals name="tag_selected_items">
         <item quantity="one">%1$d element zaznaczony</item>
@@ -321,7 +297,6 @@
     <string name="restore_incompatible_file">Ta kopia zapasowa została utworzona przy użyciu innej wersji %1$s i nie może być przywrócona przy użyciu tej wersji.</string>
     <string name="preference_notification_badges">Plakietki powiadomień</string>
     <string name="preference_screen_backup_summary">Eksport i import danych launchera</string>
-    <string name="preference_font">Czcionka</string>
     <string name="preference_logs">Dzienniki zdarzeń</string>
     <string name="preference_logs_summary">Wyświetlanie i eksportowanie dzienników zdarzeń aplikacji</string>
     <string name="preference_widgets_edit_button_summary">Pokaż przycisk do dodawania, usuwania i zmiany układu widżetów</string>
@@ -359,7 +334,6 @@
     <string name="preference_backup">Kopia zapasowa</string>
     <string name="preference_backup_summary">Eksportowanie preferencji i danych launchera</string>
     <string name="websearch_dialog_advanced">Zaawansowane</string>
-    <string name="preference_cards_corner_radius">Promień narożnika</string>
     <string name="websearch_dialog_query_encoding">Kodowanie zapytania</string>
     <string name="websearch_dialog_query_encoding_url">Kodowanie procentowe</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
@@ -368,9 +342,6 @@
     <string name="missing_permission_notification_badges">Dostęp do powiadomień jest wymagany do wyświetlania plakietek powiadomień</string>
     <string name="missing_permission_appshortcuts_create">Ustaw %1$s jako domyślną aplikację ekranu głownego aby tworzyć skróty.</string>
     <string name="preference_debug_cleanup_database_summary">Usuń uszkodzone i nieużywane wpisy z bazy danych launchera</string>
-    <string name="preference_cards_stroke_width">Grubość linii</string>
-    <string name="preference_cards_opacity">Nieprzejrzystość</string>
-    <string name="preference_cards_shape">Kształt</string>
     <string name="preference_cards_shape_rounded">Zaokrąglone</string>
     <string name="preference_cards_shape_cut">Przycięte</string>
     <string name="preference_icon_shape_squircle">Squircle</string>
@@ -380,10 +351,6 @@
     <string name="preference_suspended_badges">Zawieszone aplikacje</string>
     <string name="preference_shortcut_badges">Plakietki skrótów</string>
     <string name="preference_clock_widget_fill_height">Wypełnij wysokość ekranu</string>
-    <string name="preference_layout_open_search">Wyszukiwarka / szuflada aplikacji</string>
-    <string name="open_search_pull_down">Przeciągnij w dół</string>
-    <string name="open_search_swipe_left">Przeciągnij w lewo</string>
-    <string name="open_search_swipe_right">Przeciągnij w prawo</string>
     <string name="preference_layout_search_bar_position">Pozycja paska wyszukiwania</string>
     <string name="search_bar_position_top">Góra</string>
     <string name="search_bar_position_bottom">Dół</string>
@@ -395,7 +362,6 @@
     <string name="preference_search_appshortcuts_summary">Przeszukuj skróty aplikacji</string>
     <string name="preference_screen_buildinfo">Informacje o wersji</string>
     <string name="preference_screen_buildinfo_summary">Więcej informacji o tej wersji aplikacji</string>
-    <string name="preference_search_bar_color">Kolor</string>
     <string name="preference_edit_favorites_summary">Zmiana kolejności przypiętych elementów</string>
     <string name="preference_category_favorites_frequently_used">Często używane</string>
     <string name="preference_favorites_frequently_used_summary">Pokaż często używane elementy w ulubionych</string>
@@ -449,7 +415,6 @@
     <string name="preference_mdy_color_source">Źródło dynamicznych kolorów</string>
     <string name="preference_mdy_color_source_wallpaper">Tapeta</string>
     <string name="preference_screen_icons">Siatka i ikony</string>
-    <string name="preference_category_media_apps">Aplikacje multimedialne</string>
     <string name="preference_weather_integration">Pogoda</string>
     <string name="preference_hidden_items_reveal_button">Pokaż przycisk ujawniania</string>
     <string name="clock_style_digital2">Prosty</string>
@@ -463,7 +428,6 @@
     <string name="widget_config_calendar_no_calendars">Brak kalendarza</string>
     <string name="widget_config_calendar_missing_calendars_hint">Nie możesz znaleźć kalendarza?</string>
     <string name="shortcut_unavailable_description">Ten skrót jest niedostępny, ponieważ %1$s nie jest domyślnym programem uruchamiającym</string>
-    <string name="metric">Metryczne</string>
     <string name="gesture_action_launch_app">Uruchom aplikację</string>
     <string name="notes_widget_placeholder">Napisz notatkę…</string>
     <string name="notes_widget_action_new">Nowa notatka</string>
@@ -477,7 +441,6 @@
     <string name="note_widget_conflict_keep_selected">Zachowaj wybrane</string>
     <string name="note_widget_file_read_error">Błąd odczytu notatki</string>
     <string name="note_widget_file_write_error">Błąd zapisu notatki</string>
-    <string name="imperial">Imperialne</string>
     <string name="preference_restore_default">Przywróć domyślne</string>
     <string name="theme_color_scheme_custom_color">Własny</string>
     <string name="import_theme_error">Nie można odczytać wybranego pliku. Upewnij się, że wybrano prawidłowy plik motywu (*.kvtheme) i że nie jest on uszkodzony.</string>
@@ -496,7 +459,6 @@
     <string name="confirmation_delete_color_scheme">Czy naprawdę chcesz usunąć schemat kolorów %1$s?</string>
     <string name="theme_color_scheme_autogenerate">Z koloru podstawowego</string>
     <string name="preference_plugin_enable">Włącz wtyczkę</string>
-    <string name="length_unit">Jednostka długości</string>
     <string name="weather_condition_thunderstorm">Burza z piorunami</string>
     <string name="widget_name_notes">Widżet przechowujący pojedynczą notatkę</string>
     <string name="edit">Edytuj</string>
@@ -536,7 +498,6 @@
     <string name="preference_filter_bar">Pokaż pasek filtrów</string>
     <string name="preference_filter_bar_summary">Pokaż szybkie filtry nad klawiaturą</string>
     <string name="action_import">Importuj</string>
-    <string name="widget_name_unknown">Nieznany widżet</string>
     <string name="widget_action_replace">Zamień</string>
     <string name="preference_category_advanced">Zaawansowane</string>
     <string name="widget_config_weather_compact">Tryb kompaktowy</string>

@@ -48,22 +48,6 @@
     <string name="app_info_version">版本 %1$s</string>
     <string name="settings">設定</string>
     <string name="wallpaper">桌布</string>
-    <string name="wind_north">北</string>
-    <string name="wind_north_east">東北</string>
-    <string name="wind_north_north_east">北北東</string>
-    <string name="wind_east_north_east">東北東</string>
-    <string name="wind_east">東</string>
-    <string name="wind_east_south_east">東南東</string>
-    <string name="wind_south_east">東南</string>
-    <string name="wind_south_south_east">南南東</string>
-    <string name="wind_south">南</string>
-    <string name="wind_south_south_west">南南西</string>
-    <string name="wind_south_west">西南</string>
-    <string name="wind_west_south_west">西南西</string>
-    <string name="wind_west">西</string>
-    <string name="wind_west_north_west">西北西</string>
-    <string name="wind_north_west">西北</string>
-    <string name="wind_north_north_west">北北西</string>
     <string name="file_meta_title">標題：%1$s</string>
     <string name="file_meta_artist">作者：%1$s</string>
     <string name="file_meta_album">專輯：%1$s</string>
@@ -75,8 +59,6 @@
     <string name="file_meta_app_name">應用程式名稱：%1$s</string>
     <string name="file_meta_app_version">版本：%1$s</string>
     <string name="file_meta_app_pkgname">套件名稱：%1$s</string>
-    <string name="file_meta_app_min_sdk">最小 SDK 版本：%1$s</string>
-    <string name="file_meta_owner">擁有者：%1$s</string>
     <string name="file_meta_location">地理位置：%1$s</string>
     <string name="file_type_archive">存檔檔案</string>
     <string name="file_type_android">Android 套件檔案</string>
@@ -210,7 +192,6 @@
     <string name="preference_screen_colors">配色方案</string>
     <string name="preference_colors_default">預設</string>
     <string name="preference_colors_bw">黑白</string>
-    <string name="preference_font">字型</string>
     <string name="preference_screen_about">關於</string>
     <string name="preference_version">版本</string>
     <string name="preference_category_links">連結</string>
@@ -222,25 +203,16 @@
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst（只限德國）</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_location">位置</string>
     <string name="preference_automatic_location">自動定位</string>
     <string name="preference_automatic_location_summary">使用定位服務自動定位</string>
     <string name="preference_location">位置</string>
-    <string name="preference_imperial_units_summary">使用華氏度與英里/小時</string>
-    <string name="preference_imperial_units">英制單位</string>
     <string name="widget_config_weather_compact">緊湊模式</string>
     <string name="preference_category_debug">除錯</string>
     <string name="preference_category_debug_tools">工具</string>
     <string name="preference_debug_cleanup_database">清理資料庫</string>
     <string name="preference_debug_cleanup_database_summary">從啟動器資料庫中刪除損壞與未使用項</string>
     <string name="preference_category_icons">圖示</string>
-    <string name="preference_cards">卡片</string>
-    <string name="preference_cards_summary">自訂卡片外觀</string>
-    <string name="preference_cards_corner_radius">頂角半徑</string>
-    <string name="preference_cards_stroke_width">描邊寬度</string>
-    <string name="preference_cards_opacity">不透明度</string>
-    <string name="preference_cards_shape">形狀</string>
     <string name="preference_cards_shape_rounded">圓角</string>
     <string name="preference_cards_shape_cut">切角</string>
     <string name="preference_icon_shape">形狀</string>
@@ -341,7 +313,6 @@
     <string name="preference_screen_buildinfo_summary">有關此版本應用程式的更多資訊</string>
     <string name="preference_search_bar_style">風格</string>
     <string name="preference_search_bar_style_summary">自訂搜尋欄外觀</string>
-    <string name="preference_search_bar_color">顏色</string>
     <string name="preference_search_bar_auto_focus">開啟鍵盤</string>
     <string name="preference_search_bar_auto_focus_summary">開啟應用程式抽屜時自動顯示鍵盤</string>
     <string name="preference_hidden_items">已排除的搜尋結果</string>
@@ -396,13 +367,8 @@
     <string name="experimental_feature">實驗性的</string>
     <string name="tag_exists_error">以此命名的標籤已經存在</string>
     <string name="tag_exists_message">已有同名的標籤。如果繼續，則會合併兩個標籤</string>
-    <string name="tag_no_items_message">這個標籤沒有任何內容。如果繼續，將會刪除此標籤</string>
     <string name="tag_select_items">選擇項目</string>
     <string name="tag_name">標籤名字</string>
-    <string name="preference_layout_open_search">搜尋與應用程式抽屜</string>
-    <string name="open_search_pull_down">向下滑動</string>
-    <string name="open_search_swipe_left">向左滑動</string>
-    <string name="open_search_swipe_right">向右滑動</string>
     <string name="preference_layout_search_bar_position">搜尋欄位置</string>
     <string name="search_bar_position_top">頂部</string>
     <string name="search_bar_position_bottom">底部</string>
@@ -454,7 +420,6 @@
     <string name="note_widget_conflict_description">筆記連結的文件含有文字，且與上次儲存的筆記內容不同。您要保留哪個版本？</string>
     <string name="note_widget_file_write_error">儲存筆記時發生錯誤</string>
     <string name="note_widget_file_read_error_description">無法讀取連結的檔案。已從啟動器中還原副本。如果您編輯筆記，連結的檔案可能會被覆寫</string>
-    <string name="preference_category_media_apps">媒體應用程式</string>
     <string name="preference_screen_icons_summary">網格、圖示、標記</string>
     <string name="preference_weather_integration">天氣</string>
     <string name="preference_media_integration">媒體控制</string>
@@ -482,7 +447,6 @@
     <string name="notes_widget_dismissed">已刪除筆記</string>
     <string name="widget_action_replace">替換</string>
     <string name="preference_screen_clockwidget_summary">設定時鐘樣式與組件</string>
-    <string name="widget_name_unknown">未知的應用程式小工具</string>
     <string name="preference_custom_colors_corepalette">調色盤</string>
     <string name="customize_item_tags">標籤</string>
     <string name="import_theme_apply">應用主題</string>
@@ -501,7 +465,6 @@
     <string name="preference_location_managed">由外掛程式管理</string>
     <string name="contact_info_home">住家</string>
     <string name="contact_info_work">工作</string>
-    <string name="length_unit">長度單位</string>
     <plurals name="app_info_notifications">
         <item quantity="other">%1$s 個通知</item>
     </plurals>
@@ -519,9 +482,6 @@
     <string name="theme_color_scheme_palette_color">調色盤</string>
     <string name="confirmation_delete_color_scheme">確定要刪除色彩方案「%1$s」嗎？</string>
     <string name="theme_color_scheme_custom_color">自訂</string>
-    <string name="weather_forecast_humidity">濕度</string>
-    <string name="weather_forecast_wind">風</string>
-    <string name="weather_forecast_precipitation">降水</string>
     <string name="widget_config_appwidget_resize">調整大小</string>
     <string name="preference_debug_dump_heap">記憶體快照</string>
     <string name="edit">編輯</string>
@@ -552,7 +512,6 @@
     <string name="shortcut_label_unavailable">無法使用</string>
     <string name="shortcut_unavailable_description">此捷徑無法使用，因為 %1$s 不是預設啟動器</string>
     <string name="plugin_action_setup">設定</string>
-    <string name="imperial">英制</string>
     <string name="plugin_state_error">此外掛程式未正常運作</string>
     <string name="plugin_state_setup_required">請先設定此外掛程式</string>
     <string name="clock_style_digital1">粗體</string>
@@ -594,7 +553,6 @@
     <string name="preference_clock_widget_alignment_top">頂部</string>
     <string name="preference_location_managed_summary">此供應商的位置由外掛應用程式管理</string>
     <string name="preference_clock_widget_alignment">位置</string>
-    <string name="metric">公制</string>
     <string name="preference_compact_tags">緊湊標籤</string>
     <string name="preference_compact_tags_summary">隱藏標籤文字或圖示以減少標籤佔用空間</string>
     <string name="profile_private_profile_action_lock">鎖定私人空間</string>
@@ -624,9 +582,6 @@
     <string name="widget_removed">小工具已移除</string>
     <string name="preference_contacts_call_on_tap">輕觸以撥打</string>
     <string name="preference_contacts_call_on_tap_summary">輕觸電話號碼時不經確認立即撥號</string>
-    <plurals name="departure_time_in">
-        <item quantity="other">在 %1$d 分鐘內</item>
-    </plurals>
     <string name="plugin_type_contacts">聯絡人</string>
     <string name="preference_grid_list_icons">在列表中顯示應用程式圖示</string>
     <string name="preference_grid_list_style_summary">以列表而不是網格顯示應用程式</string>
@@ -681,7 +636,6 @@
     <string name="preference_tasks_integration_description">Tasks 是一個開源待辦事項與備忘錄應用程式。若已安裝，%1$s 可以顯示並從 Tasks 應用程式中搜尋任務。</string>
     <string name="preference_tasks_integration_ready">已將 Tasks 整合並可供使用。</string>
     <string name="preference_screen_typography">字體</string>
-    <string name="confirmation_delete_typography_scheme">確定要刪除字體設定「%1$s」嗎？</string>
     <string name="preference_widgets_on_home_screen">在主畫面上顯示小工具</string>
     <string name="preference_widgets_on_home_screen_summary">直接於主畫面顯示小工具而不放置於另一個頁面</string>
     <string name="preference_gesture_swipe_up">向上滑動</string>
@@ -747,7 +701,6 @@
     <string name="gesture_action_category_system">系統動作</string>
     <string name="gesture_action_category_launcher">啟動器頁面</string>
     <string name="gesture_action_category_apps">應用程式與捷徑</string>
-    <string name="gesture_action_widgets_new">新增小工具頁面</string>
     <string name="gesture_action_widgets_empty">沒有小工具</string>
     <string name="gesture_action_launch_select_app">選擇應用程式或捷徑</string>
     <string name="preference_search_apps_show_details">顯示應用程式資訊</string>

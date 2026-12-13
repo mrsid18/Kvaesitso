@@ -31,8 +31,6 @@
     <string name="file_meta_app_name">Aplikazioaren izena: %1$s</string>
     <string name="file_meta_app_version">Bertsioa: %1$s</string>
     <string name="file_meta_app_pkgname">Paketearen izena: %1$s</string>
-    <string name="file_meta_app_min_sdk">SDK gutxieneko bertsioa: %1$s</string>
-    <string name="file_meta_owner">Jabea: %1$s</string>
     <string name="file_meta_location">Kokapena: %1$s</string>
     <string name="file_type_directory">Karpeta</string>
     <string name="file_type_archive">Fitxategia</string>
@@ -68,7 +66,6 @@
     <string name="widget_name_weather">Eguraldia</string>
     <string name="widget_name_calendar">Egutegia</string>
     <string name="widget_name_music">Media</string>
-    <string name="widget_name_unknown">Ezezaguna</string>
     <string name="widget_add_widget">Trepeta gehitu</string>
     <string name="notes_widget_placeholder">Ohar bat idatzi</string>
     <string name="notes_widget_action_new">Ohar berria</string>
@@ -144,7 +141,6 @@
     <string name="preference_screen_colors">Kolore eskema</string>
     <string name="preference_colors_default">Lehenetsia</string>
     <string name="preference_colors_bw">Zuri-beltza</string>
-    <string name="preference_font">Letra-tipoa</string>
     <string name="preference_screen_about">Honi buruz</string>
     <string name="preference_version">Bertsioa</string>
     <string name="preference_category_links">Estekak</string>
@@ -159,19 +155,11 @@
     <string name="preference_category_location">Kokapena</string>
     <string name="preference_automatic_location">Kokapen automatikoa</string>
     <string name="preference_automatic_location_summary">Kokapen zerbitzuak erabili kokapena automatikoki zehazteko</string>
-    <string name="preference_imperial_units_summary">Fahrenheit graduak eta miliak orduko erabili</string>
-    <string name="preference_imperial_units">Unitate inperialak</string>
     <string name="widget_config_weather_compact">Modu trinkoa</string>
     <string name="preference_category_debug_tools">Tresnak</string>
     <string name="preference_debug_cleanup_database">Datu-basea garbitu</string>
     <string name="preference_debug_reinstall_iconpacks">Ikono paketeak berrinstalatu</string>
     <string name="preference_category_icons">Ikonoak</string>
-    <string name="preference_cards">Txartelak</string>
-    <string name="preference_cards_summary">Txartelaren itxura pertsonalizatu</string>
-    <string name="preference_cards_corner_radius">Izkinen erradioa</string>
-    <string name="preference_cards_stroke_width">Ertzen zabalera</string>
-    <string name="preference_cards_opacity">Opakutasuna</string>
-    <string name="preference_cards_shape">Forma</string>
     <string name="preference_cards_shape_rounded">Biribildua</string>
     <string name="preference_cards_shape_cut">Ebakia</string>
     <string name="preference_icon_shape">Forma</string>
@@ -296,7 +284,6 @@
     <string name="preference_force_themed_icons_summary">Aplikatu aplikazioaren kolore-eskema ikono guztiei, onartzen ez direnei barne (ez da gomendatzen)</string>
     <string name="preference_blur_wallpaper_unsupported">Gailu honetan ez da onartzen</string>
     <string name="preference_enforce_icon_shape_summary">Aplikatu forma ikono guztiei, normalean onartzen ez dutenei barne</string>
-    <string name="preference_category_media_apps">Multimedia-aplikazioak</string>
     <string name="preference_screen_clockwidget_summary">Ordulariaren estiloa eta osagaiak konfiguratu</string>
     <string name="preference_clockwidget_music_part">Multimedia</string>
     <string name="preference_clockwidget_music_part_summary">Multimedia-kontrolak erakutsi multimedia-saio aktibo bat dagoenean</string>
@@ -316,7 +303,6 @@
     <string name="preference_screen_buildinfo_summary">Aplikazio honen konpilazioari buruzko informazio gehiago</string>
     <string name="preference_search_bar_style">Estiloa</string>
     <string name="preference_search_bar_style_summary">Bilaketa-barraren itxura pertsonalizatu</string>
-    <string name="preference_search_bar_color">Kolorea</string>
     <string name="preference_search_bar_auto_focus">Teklatua ireki</string>
     <string name="preference_search_bar_auto_focus_summary">Aplikazioen tiradera irekitzean teklatua automatikoki erakutsi</string>
     <string name="preference_search_bar_launch_on_enter">Enter sakatzean abiarazi</string>
@@ -393,14 +379,12 @@
     <string name="gesture_action_quick_settings">Ezarpen azkarrak ireki</string>
     <string name="gesture_action_notifications">Jakinarazpenen tiradera ireki</string>
     <string name="gesture_action_power_menu">Itzaltze-menua erakutsi</string>
-    <string name="tag_no_items_message">Etiketa honi ez zaio elementurik esleitu. Jarraitzen baduzu, etiketa ezabatu egingo da</string>
     <plurals name="tag_selected_items">
         <item quantity="one">Elementu %1$d aukeratua</item>
         <item quantity="other">%1$d elementu aukeratuta</item>
     </plurals>
     <string name="shortcut_summary">%1$s-(r)ena</string>
     <string name="calendar_event_allday">Egun osoan</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_crash_reporter">Akatsen txostena</string>
     <string name="preference_crash_reporter_summary">Errore eta akatsen txostenak</string>
     <string name="preference_search_currencyconverter_summary">Aldian-aldian deskargatu truke-tasak dibisak bihurtzeko</string>
@@ -411,10 +395,6 @@
     <string name="tag_exists_message">Izen hau duen etiketa bat badago. Jarraitzen baduzu, bi etiketak batu egingo dira</string>
     <string name="tag_select_items">Elementuak aukeratu:</string>
     <string name="tag_name">Etiketaren izena</string>
-    <string name="preference_layout_open_search">Bilatu eta aplikazioen tiradera</string>
-    <string name="open_search_pull_down">Hatza behera irristatu</string>
-    <string name="open_search_swipe_left">Hatza ezkerrera irristatu</string>
-    <string name="open_search_swipe_right">Hatza eskuinera irristatu</string>
     <string name="preference_layout_search_bar_position">Bilaketa-barraren posizioa</string>
     <string name="search_bar_position_top">Goian</string>
     <string name="search_bar_position_bottom">Behean</string>
@@ -499,7 +479,6 @@
     <string name="apps_profile_main">Pertsonala</string>
     <string name="search_action_share">Partekatu</string>
     <string name="widget_pick_widget">Trepeta hautatu</string>
-    <string name="imperial">Inperiala</string>
     <string name="plugin_state_error">Gehigarri honek ez du ongi funtzionatzen</string>
     <string name="plugin_type_weather">Eguraldi hornitzailea</string>
     <string name="clock_style_binary">Bitarra</string>
@@ -515,8 +494,6 @@
     <string name="shortcut_label_unavailable">Eskuraezina</string>
     <string name="app_label_locked_profile">Blokeatua</string>
     <string name="preference_plugin_enable">Gehigarria baimendu</string>
-    <string name="length_unit">Luzera unitatea</string>
-    <string name="metric">Metrikoa</string>
     <string name="preference_calendar_hide_completed">Amaitutako zereginak ezkutatu</string>
     <string name="action_import">Inportatu</string>
     <string name="preference_mdy_color_source">Kolore dinamikoen jatorria</string>
@@ -555,19 +532,11 @@
     <string name="preference_search_tasks">Zereginak</string>
     <string name="preference_contacts_call_on_tap">Deitzeko sakatu</string>
     <string name="preference_contacts_call_on_tap_summary">Dei bat hasi baieztapenik gabe telefono zenbaki bat sakatzean</string>
-    <string name="wind_north_east">Ipar-ekialdeko haizea</string>
-    <string name="wind_north">Ipar haizea</string>
     <string name="action_done">Egina</string>
-    <string name="wind_west">Mendebalde haizea</string>
-    <string name="wind_north_west">Ipar-mendebalde haizea</string>
     <string name="weather_condition_thunderstorm">Trumoi-ekaitza</string>
     <string name="preference_clock_widget_time_format">Ordu formatua</string>
     <string name="preference_clock_widget_time_format_24h">24 ordu</string>
     <string name="preference_clock_widget_time_format_12h">12 ordu</string>
-    <string name="wind_east">Ekialde haizea</string>
-    <string name="wind_south_east">Hego-ekialde haizea</string>
-    <string name="wind_south">Hego haizea</string>
-    <string name="wind_south_west">Hego-mendebaldeko haizea</string>
     <string name="weather_widget_no_provider">Ez da eguraldi hornitzailerik hautatu edo hautatutako hornitzailea ez dago eskuragarri</string>
     <string name="widget_removed">Trepeta ezabatua</string>
     <string name="missing_permission_call_contacts_settings">Telefonoa erabiltzeko baimena behar da deiak hasteko</string>
@@ -618,7 +587,6 @@
     <string name="preference_gesture_swipe_up">Gora irristatu</string>
     <string name="gesture_action_widgets">Trepetak</string>
     <string name="confirmation_delete_shapes_scheme">Benetan %1$s forma-eskema ezabatu nahi duzu?</string>
-    <string name="confirmation_delete_typography_scheme">Benetan %1$s letra-tipo eskema ezabatu nahi duzu?</string>
     <string name="confirmation_delete_transparencies_scheme">Benetan %1$s gardentasun eskema ezabatu nahi duzu?</string>
     <string name="new_theme_name">(izengabea)</string>
     <string name="import_theme_contents">Edukia</string>
@@ -664,13 +632,6 @@
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">Lista %1$s hautatuta</item>
         <item quantity="other">%1$s lista hautatuta</item>
-    </plurals>
-    <string name="weather_forecast_humidity">Hezetasuna</string>
-    <string name="weather_forecast_wind">Haizea</string>
-    <string name="weather_forecast_precipitation">Prezipitazioa</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">minutu batean</item>
-        <item quantity="other">%1$d minututan</item>
     </plurals>
     <string name="bad_configuration_summary">Bilaketa eta ezarpenak eskuraezinak bihurtzen dituen ezarpenen konbinazio bat aurkitu duzu, abiarazletik kanpo utziz</string>
     <string name="theme_export_title">Gaia esportatu</string>

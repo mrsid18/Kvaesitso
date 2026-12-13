@@ -85,26 +85,6 @@ class UiSettings internal constructor(
         }
     }
 
-    val cardStyle
-        get() = launcherDataStore.data.map {
-            CardStyle(
-                opacity = it.surfacesOpacity,
-                borderWidth = it.surfacesBorderWidth,
-            )
-        }
-
-    fun setCardOpacity(opacity: Float) {
-        launcherDataStore.update {
-            it.copy(surfacesOpacity = opacity)
-        }
-    }
-
-    fun setCardBorderWidth(borderWidth: Int) {
-        launcherDataStore.update {
-            it.copy(surfacesBorderWidth = borderWidth)
-        }
-    }
-
     val dimWallpaper
         get() = launcherDataStore.data.map {
             it.wallpaperDim
@@ -208,11 +188,6 @@ class UiSettings internal constructor(
             it.copy(animationsCharging = chargingAnimation)
         }
     }
-
-    val clockFillScreen
-        get() = launcherDataStore.data.map {
-            it.homeScreenWidgets
-        }.distinctUntilChanged()
 
     val searchBarStyle
         get() = launcherDataStore.data.map {

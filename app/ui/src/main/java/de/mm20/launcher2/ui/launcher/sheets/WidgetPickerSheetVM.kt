@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
@@ -32,9 +31,6 @@ class WidgetPickerSheetVM(
 ) : ViewModel() {
 
     val searchQuery = MutableStateFlow("")
-
-    private val enabledWidgets = widgetsService.getWidgets()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(100), emptyList())
 
     private val allBuiltInWidgets =
         widgetsService.getAvailableBuiltInWidgets()

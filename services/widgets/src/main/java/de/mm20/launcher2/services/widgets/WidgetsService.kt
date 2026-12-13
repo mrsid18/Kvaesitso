@@ -81,8 +81,6 @@ class WidgetsService(
         widgetRepository.update(widget)
     }
 
-    fun getWidgets() = widgetRepository.get()
-
     fun countWidgets(type: String) = widgetRepository.count(type)
 
     fun removeWidget(widget: Widget) {

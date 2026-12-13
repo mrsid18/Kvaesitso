@@ -44,37 +44,21 @@
     <!-- Set the device's wallpaper -->
     <string name="wallpaper">Duvar Kağıdı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north">Kuzey</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_east">Kuzeydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_east">Kuzey kuzeydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_north_east">Doğu kuzeydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east">Doğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_south_east">Doğu güneydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_east">Güneydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_east">Güney güneydoğu</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south">Güney</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_west">Güney güneybatı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_west">Güneybatı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_south_west">Batı güneybatı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west">Batı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_north_west">Batı kuzeybatı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_west">Kuzeybatı</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_west">Kuzey kuzeybatı</string>
     <!-- No rain or snow, used in weather widget -->
     <!-- File meta data, title of audio tracks -->
     <string name="file_meta_title">Başlık: %1$s</string>
@@ -101,9 +85,7 @@
     <!-- File meta, package name of APK files -->
     <string name="file_meta_app_pkgname">Paket adı: %1$s</string>
     <!-- File meta, min SDK version (=lowest Android version this APK file is compatible with) of APK files -->
-    <string name="file_meta_app_min_sdk">Min SDK sürümü: %1$s</string>
     <!-- File meta, owner (for files that are stored in a cloud) -->
-    <string name="file_meta_owner">Sahip: %1$s</string>
     <!-- File meta, location (e.g. location where a photo has been taken) -->
     <string name="file_meta_location">Konum: %1$s</string>
     <string name="file_type_directory">Dizin</string>
@@ -205,7 +187,6 @@
     <string name="widget_name_calendar">Takvim</string>
     <string name="widget_name_music">Medya</string>
     <string name="widget_name_notes">Not</string>
-    <string name="widget_name_unknown">Bilinmeyen</string>
     <string name="widget_add_widget">Araç ekle</string>
     <string name="widget_removed">Araç kaldırıldı</string>
     <!-- Add a third party widget (=a standard Android app widget) -->
@@ -397,7 +378,6 @@
     <string name="preference_screen_transparencies">Şeffaflık</string>
     <string name="preference_transparencies_default">Varsayılan</string>
     <string name="preference_transparencies_semi_transparent">Yarı şeffaf</string>
-    <string name="preference_font">Yazı Tipi</string>
     <string name="preference_screen_about">Hakkında</string>
     <string name="preference_version">Sürüm</string>
     <string name="preference_category_links">Bağlantılar</string>
@@ -411,7 +391,6 @@
     <string name="provider_metno">MET Norveç</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (sadece Almanya)</string>
-    <string name="provider_here">HERE</string>
     <string name="provider_breezy">Breezy Weather</string>
     <string name="preference_category_location">Konum</string>
     <string name="preference_automatic_location">Otomatik konum</string>
@@ -420,8 +399,6 @@
     <string name="preference_location_managed_summary">Bu sağlayıcının konumu eklenti uygulaması tarafından yönetilmektedir</string>
     <string name="preference_location">Konum</string>
     <string name="preference_location_breezy">Breezy Weather\'da konumu yönet</string>
-    <string name="preference_imperial_units_summary">Fahrenheit ve mil/saat kullan</string>
-    <string name="preference_imperial_units">İmparatorluk birimleri</string>
     <string name="widget_config_weather_compact">Kompakt mod</string>
     <string name="preference_category_debug">Hata Ayıklama</string>
     <string name="preference_category_debug_tools">Araçlar</string>
@@ -437,12 +414,6 @@
         <item quantity="other">%1$d giriş kaldırıldı</item>
     </plurals>
     <string name="preference_category_icons">Simgeler</string>
-    <string name="preference_cards">Kartlar</string>
-    <string name="preference_cards_summary">Kart görünümünü özelleştir</string>
-    <string name="preference_cards_corner_radius">Köşe yarıçapı</string>
-    <string name="preference_cards_stroke_width">Kontur genişliği</string>
-    <string name="preference_cards_opacity">Opaklık</string>
-    <string name="preference_cards_shape">Şekil</string>
     <string name="preference_cards_shape_rounded">Yuvarlak</string>
     <string name="preference_cards_shape_cut">Kesik</string>
     <string name="preference_icon_shape">Şekil</string>
@@ -517,7 +488,6 @@
     <string name="preference_screen_debug_summary">Sorun giderme araçları</string>
     <string name="preference_category_widgets">Widgetlar</string>
     <string name="preference_screen_weatherwidget">Hava Durumu</string>
-    <string name="preference_category_media_apps">Medya uygulamaları</string>
     <string name="preference_screen_clockwidget">Saat</string>
     <string name="preference_screen_clockwidget_summary">Saat stilini ve bileşenleri yapılandır</string>
     <string name="preference_clockwidget_layout_vertical">Varsayılan</string>
@@ -584,7 +554,6 @@
     <string name="preference_screen_buildinfo_summary">Bu uygulamanın bu yapısı hakkında daha fazla bilgi</string>
     <string name="preference_search_bar_style">Stil</string>
     <string name="preference_search_bar_style_summary">Arama çubuğu görünümünü özelleştir</string>
-    <string name="preference_search_bar_color">Renk</string>
     <string name="preference_search_bar_auto_focus">Klavyeyi aç</string>
     <string name="preference_search_bar_auto_focus_summary">Uygulama çekmecesini açarken klavyeyi otomatik olarak göster</string>
     <string name="preference_search_bar_launch_on_enter">Enter ile başlat</string>
@@ -676,17 +645,12 @@
     <string name="experimental_feature">Deneysel</string>
     <string name="tag_exists_error">Bu ada sahip bir etiket zaten var</string>
     <string name="tag_exists_message">Bu ada sahip bir etiket zaten var. Devam ederseniz, iki etiket birleştirilecektir</string>
-    <string name="tag_no_items_message">Bu etikete atanmış öğe yok. Devam ederseniz, etiket silinecektir</string>
     <string name="tag_select_items">Öğeleri seçin</string>
     <string name="tag_name">Etiket adı</string>
     <plurals name="tag_selected_items">
         <item quantity="one">%1$d öğe seçildi</item>
         <item quantity="other">%1$d öğe seçildi</item>
     </plurals>
-    <string name="preference_layout_open_search">Arama ve uygulama çekmecesi</string>
-    <string name="open_search_pull_down">Aşağı kaydır</string>
-    <string name="open_search_swipe_left">Sola kaydır</string>
-    <string name="open_search_swipe_right">Sağa kaydır</string>
     <string name="preference_layout_search_bar_position">Arama çubuğu konumu</string>
     <string name="search_bar_position_top">Üst</string>
     <string name="search_bar_position_bottom">Alt</string>
@@ -748,7 +712,6 @@
     <string name="note_widget_file_write_error_description">Not, bağlantılı dosyaya yazılamadı. Başlatıcının dahili depolamasına bir kopya kaydedildi</string>
     <string name="confirmation_delete_color_scheme">%1$s renk şemasını gerçekten silmek istiyor musunuz?</string>
     <string name="confirmation_delete_shapes_scheme">%1$s şekil şemasını gerçekten silmek istiyor musunuz?</string>
-    <string name="confirmation_delete_typography_scheme">%1$s tipografi şemasını gerçekten silmek istiyor musunuz?</string>
     <string name="confirmation_delete_transparencies_scheme">%1$s şeffaflık şemasını gerçekten silmek istiyor musunuz?</string>
     <string name="new_theme_name">(isimsiz)</string>
     <string name="preference_use_system_default">Sistem varsayılanını kullan</string>
@@ -765,9 +728,6 @@
     <!-- %1$s: app name -->
     <string name="shortcut_unavailable_description">Bu kısayol kullanılamıyor çünkü %1$s varsayılan başlatıcı değil</string>
     <string name="preference_plugin_enable">Eklentiyi etkinleştir</string>
-    <string name="length_unit">Uzunluk birimi</string>
-    <string name="imperial">İmparatorluk</string>
-    <string name="metric">Metrik</string>
     <string name="plugin_state_error">Bu eklenti düzgün çalışmıyor</string>
     <string name="plugin_state_setup_required">Öncelikle bu eklentiyi kurmanız gerekiyor</string>
     <string name="plugin_action_setup">Kur</string>
@@ -846,13 +806,6 @@
         <item quantity="one">%1$s liste seçildi</item>
         <item quantity="other">%1$s liste seçildi</item>
     </plurals>
-    <string name="weather_forecast_humidity">Nem</string>
-    <string name="weather_forecast_wind">Rüzgar</string>
-    <string name="weather_forecast_precipitation">Yağış</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">bir dakika içinde</item>
-        <item quantity="other">%1$d dakika içinde</item>
-    </plurals>
     <string name="bad_configuration_title">Tebrikler, kendinizi dışarıda kilitlediniz!</string>
     <string name="bad_configuration_summary">Hem aramayı hem de ayarları erişilemez kılan bir ayar kombinasyonu buldunuz — bu da sizi başlatıcının dışında bırakıyor</string>
     <string name="theme_export_title">Temayı dışa aktar</string>
@@ -928,7 +881,6 @@
     <string name="gesture_action_category_launcher">Başlatıcı sayfaları</string>
     <string name="gesture_action_category_system">Sistem eylemleri</string>
     <string name="gesture_action_category_apps">Uygulamalar ve kısayollar</string>
-    <string name="gesture_action_widgets_new">Yeni widget sayfası</string>
     <string name="gesture_action_widgets_empty">Boş</string>
     <string name="gesture_action_launch_select_app">Uygulama veya kısayol seç</string>
 </resources>

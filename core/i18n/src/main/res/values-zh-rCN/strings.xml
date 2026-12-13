@@ -16,15 +16,12 @@
 \n最后更新: %1$s</string>
     <string name="missing_permission_auto_location">需要位置访问权限以便自动确定位置</string>
     <string name="preference_automatic_location_summary">使用定位服务自动确定位置</string>
-    <string name="wind_north_north_east">东北偏北</string>
     <string name="missing_permission_file_search_settings_android10">需要\"访问所有文件\"权限以便搜索本地文件</string>
-    <string name="preference_cards">卡片</string>
     <string name="weather_condition_clearsky">晴朗无云</string>
     <string name="file_meta_year">年份: %1$s</string>
     <string name="alert_delete_directory">目录 %1$s 及其所有内容将被永久删除. 继续？</string>
     <string name="edit_favorites_dialog_unpinned">未固定 – 常用</string>
     <string name="weather_condition_heavysleetandthunder">重度雨夹雪伴雷</string>
-    <string name="preference_cards_stroke_width">描边宽度</string>
     <string name="menu_share">分享</string>
     <string name="menu_share_apk_file">安装包</string>
     <string name="menu_uninstall">卸载</string>
@@ -41,21 +38,6 @@
     <string name="app_info_version">版本 %1$s</string>
     <string name="settings">设置</string>
     <string name="wallpaper">壁纸</string>
-    <string name="wind_north">北</string>
-    <string name="wind_north_east">东北</string>
-    <string name="wind_east_north_east">东北偏东</string>
-    <string name="wind_east">东</string>
-    <string name="wind_east_south_east">东南偏东</string>
-    <string name="wind_south_east">东南</string>
-    <string name="wind_south_south_east">东南偏南</string>
-    <string name="wind_south">南</string>
-    <string name="wind_south_south_west">西南偏南</string>
-    <string name="wind_south_west">西南</string>
-    <string name="wind_west_south_west">西南偏西</string>
-    <string name="wind_west">西</string>
-    <string name="wind_west_north_west">西北偏西</string>
-    <string name="wind_north_west">西北</string>
-    <string name="wind_north_north_west">西北偏北</string>
     <string name="file_meta_title">标题: %1$s</string>
     <string name="file_meta_artist">艺术家: %1$s</string>
     <string name="file_meta_album">专辑: %1$s</string>
@@ -67,8 +49,6 @@
     <string name="file_meta_dimensions">尺寸: %1$s</string>
     <string name="file_meta_app_name">应用名称: %1$s</string>
     <string name="file_meta_app_version">版本: %1$s</string>
-    <string name="file_meta_app_min_sdk">最小 SDK 版本: %1$s</string>
-    <string name="file_meta_owner">所有者: %1$s</string>
     <string name="file_meta_location">地理位置: %1$s</string>
     <string name="file_type_directory">文件夹</string>
     <string name="file_type_android">Android 档案</string>
@@ -186,12 +166,9 @@
     <string name="provider_openweathermap">OpenWeatherMap开源天气</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (只限德国)</string>
-    <string name="provider_here">这里</string>
     <string name="preference_category_location">位置</string>
     <string name="preference_automatic_location">自动定位</string>
     <string name="preference_location">位置</string>
-    <string name="preference_imperial_units_summary">使用华氏度和英里/小时</string>
-    <string name="preference_imperial_units">英制单位</string>
     <string name="preference_category_debug">调试</string>
     <string name="preference_category_icons">图标</string>
     <string name="preference_themed_icons">主题图标</string>
@@ -205,9 +182,6 @@
     <string name="preference_icon_shape_pentagon">五角形</string>
     <string name="preference_category_wallpaper">壁纸</string>
     <string name="preference_dim_wallpaper">调暗壁纸</string>
-    <string name="preference_cards_summary">自定义卡片外观</string>
-    <string name="preference_cards_corner_radius">顶角半径</string>
-    <string name="preference_cards_opacity">不透明度</string>
     <string name="preference_icon_shape">形状</string>
     <string name="preference_icon_shape_square">正方形</string>
     <string name="preference_icon_shape_rounded_square">圆角方形</string>
@@ -304,14 +278,12 @@
     <string name="save">保存</string>
     <string name="preference_cards_shape_rounded">圆角</string>
     <string name="preference_cards_shape_cut">切角</string>
-    <string name="preference_cards_shape">形状</string>
     <string name="file_type_launcherbackup">%1$s备份</string>
     <string name="preference_enforce_icon_shape">强制设置形状</string>
     <string name="preference_enforce_icon_shape_summary">给所有包括正常情况下不支持调整形状的图标设置形状</string>
     <string name="preference_blur_wallpaper">模糊壁纸</string>
     <string name="preference_blur_wallpaper_summary">在壁纸上 使用模糊效果</string>
     <string name="preference_blur_wallpaper_unsupported">在此设备上不受支持</string>
-    <string name="preference_font">字体</string>
     <string name="alert_delete_shortcut">快捷方式%1$s将被永久移除. 继续\?</string>
     <string name="preference_force_themed_icons_summary">将应用程序的配色方案应用于所有的图标，包括不支持的图标(不建议)</string>
     <string name="icon_picker_default_icon">默认</string>
@@ -359,7 +331,6 @@
     <string name="preference_system_bar_icons_auto">自动</string>
     <string name="preference_system_bar_icons_light">浅色</string>
     <string name="preference_system_bar_icons_dark">深色</string>
-    <string name="preference_search_bar_color">颜色</string>
     <string name="preference_screen_search_actions">快捷操作</string>
     <string name="preference_search_search_actions_summary">配置快捷操作和搜索栏快捷方式</string>
     <string name="search_action_call">拨号</string>
@@ -390,7 +361,6 @@
     <string name="duplicate">复制</string>
     <string name="action_next">下一步</string>
     <string name="tag_exists_error">以此命名的标签已经存在</string>
-    <string name="tag_no_items_message">没有项目被分配给此标签。如果你执意而为，此标签将会被删除</string>
     <string name="tag_exists_message">以此命名的标签已经存在。如果你执意而为，两个标签将会被合并</string>
     <string name="tag_select_items">选择项目：</string>
     <string name="tag_name">标签名字</string>
@@ -399,16 +369,12 @@
     </plurals>
     <string name="preference_screen_tags_summary">管理标签与标记项目</string>
     <string name="preference_screen_tags">标签</string>
-    <string name="open_search_swipe_left">左滑</string>
-    <string name="open_search_swipe_right">右滑</string>
     <string name="search_bar_position_top">顶部</string>
     <string name="search_bar_position_bottom">底部</string>
     <string name="preference_layout_search_results">搜索结果排列方式</string>
     <string name="search_results_order_top_down">从顶部到底部</string>
     <string name="search_results_order_bottom_up">从底部到顶部</string>
-    <string name="open_search_pull_down">下滑</string>
     <string name="preference_layout_search_bar_position">搜索栏位置</string>
-    <string name="preference_layout_open_search">搜索与应用抽屉</string>
     <string name="preference_screen_gestures">手势</string>
     <string name="preference_screen_gestures_summary">手势与动作</string>
     <string name="preference_gesture_swipe_down">下滑</string>
@@ -445,7 +411,6 @@
     <string name="preference_screen_integrations">兼容方式</string>
     <string name="preference_weather_integration">天气</string>
     <string name="preference_media_integration">媒体控制</string>
-    <string name="preference_category_media_apps">媒体应用</string>
     <string name="widget_config_weather_integration_settings">天气综合设置</string>
     <string name="preference_screen_homescreen">主屏幕</string>
     <string name="preference_screen_homescreen_summary">时钟, 搜索栏, 壁纸, 系统栏</string>
@@ -453,7 +418,6 @@
     <string name="preference_screen_clockwidget_summary">配置时钟风格和组件</string>
     <string name="widget_config_appwidget_borderless">无边框</string>
     <string name="widget_config_appwidget_configure">配置组件</string>
-    <string name="widget_name_unknown">未知</string>
     <string name="notes_widget_dismissed">笔记已删除</string>
     <string name="preference_hidden_items_reveal_button_summary">显示一个按钮展示未包含的搜索结果</string>
     <string name="widget_config_appwidget_background">背景卡片</string>
@@ -472,7 +436,6 @@
     <string name="preference_screen_plugins">插件</string>
     <string name="preference_charging_animation">充电动画</string>
     <string name="preference_clockwidget_dynamic_zone">动态区域</string>
-    <string name="imperial">英制</string>
     <string name="preference_debug_dump_heap_summary">捕获一个快照来分析内存使用。处理完成前应用将会冻结。</string>
     <string name="edit">编辑</string>
     <string name="preference_screen_plugins_summary">管理已安装扩展</string>
@@ -508,7 +471,6 @@
     <string name="preference_use_system_default">使用系统默认</string>
     <string name="preference_restore_default">恢复默认</string>
     <string name="import_theme_apply">应用主题</string>
-    <string name="metric">公制</string>
     <string name="clock_style_orbit">轨道</string>
     <string name="clock_style_binary">二进制</string>
     <string name="clock_style_analog">指针</string>
@@ -524,7 +486,6 @@
     <string name="preference_search_result_ordering_weight_factor_default">平衡</string>
     <string name="plugin_state_setup_required">您需要先设置此插件</string>
     <string name="plugin_state_error">此插件未正常运行</string>
-    <string name="length_unit">长度单位</string>
     <string name="preference_charging_animation_summary">设备充电时播放气泡动画</string>
     <string name="preference_clock_widget_alignment_bottom">底部</string>
     <string name="preference_search_result_ordering_weight_factor_high">多变</string>
@@ -611,7 +572,6 @@
         <item quantity="other">%1$s个邮政地址</item>
     </plurals>
     <string name="weather_widget_no_provider">未选择天气提供商或所选提供商不可用</string>
-    <string name="weather_forecast_humidity">湿度</string>
     <string name="preference_contacts_call_on_tap">点击呼叫</string>
     <string name="preference_contacts_call_on_tap_summary">点击电话号码即可立即拨打电话，无需确认</string>
     <string name="profile_work_profile_action_unlock">未暂停</string>
@@ -622,11 +582,6 @@
     <string name="music_widget_pause">暂停</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="other">%1$s个列表已选择</item>
-    </plurals>
-    <string name="weather_forecast_wind">风</string>
-    <string name="weather_forecast_precipitation">季节</string>
-    <plurals name="departure_time_in">
-        <item quantity="other">%1$d分钟内</item>
     </plurals>
     <string name="calendar_widget_previous_day">上一天</string>
     <string name="profile_private_profile_action_lock">锁定私人空间</string>
@@ -674,7 +629,6 @@
     <string name="new_theme_name">(新建)</string>
     <string name="font_category_device_default">设备默认的</string>
     <string name="music_widget_interactive_progress_bar">可交互进度条</string>
-    <string name="confirmation_delete_typography_scheme">删除字体预设“%1$s”吗？</string>
     <string name="bad_configuration_title">恭喜！你给你自个儿锁里头了！</string>
     <string name="missing_permission_tasks_integration">需要 Tasks 权限来接入 Tasks 应用</string>
     <string name="preference_breezyweather_integration_instructions">要使用 Breezy Weather 作为天气数据源：\n\n1. 启用 Breezy Weather &gt; 设置 &gt; 微件与动态壁纸 &gt; 发送天气数据到 Gadgetbridge 中的 %1$s\n\n2. 在 %1$s 中将 Breezy Weather 设为天气数据源</string>
@@ -751,7 +705,6 @@
     <string name="gesture_action_category_launcher">启动器页面</string>
     <string name="gesture_action_category_system">系统动作</string>
     <string name="gesture_action_category_apps">应用与快捷方式</string>
-    <string name="gesture_action_widgets_new">新建组件页面</string>
     <string name="gesture_action_widgets_empty">没有组件</string>
     <string name="gesture_action_launch_select_app">选择应用或快捷方式</string>
     <string name="preference_calendar_system">历制</string>

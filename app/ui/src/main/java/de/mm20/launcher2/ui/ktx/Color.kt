@@ -37,5 +37,3 @@ val Color.hue: Float
         // sqrt(3)
         return atan2(1.7320508f * (g - b), 2f * r - g - b)
     }
-
-fun android.graphics.Color.toComposeColor() = Color(this.toArgb())

@@ -12,18 +12,6 @@
     <string name="app_info_version">Versiunea %1$s</string>
     <string name="settings">Setari</string>
     <string name="wallpaper">Imagine fundal</string>
-    <string name="wind_north_east">Nord-est</string>
-    <string name="wind_east_north_east">Est nord-est</string>
-    <string name="wind_east">Est</string>
-    <string name="wind_east_south_east">Est sud-est</string>
-    <string name="wind_south_east">Sud-est</string>
-    <string name="wind_south_south_east">Sud, sud-est</string>
-    <string name="wind_south">Sud</string>
-    <string name="wind_south_south_west">Sud sud-vest</string>
-    <string name="wind_south_west">Sud-vest</string>
-    <string name="wind_west_south_west">Vest sud-vest</string>
-    <string name="wind_west_north_west">Vest nord-vest</string>
-    <string name="wind_north_west">Nord-vest</string>
     <string name="file_meta_title">Titlu: %1$s</string>
     <string name="file_meta_artist">Artist: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>
@@ -34,8 +22,6 @@
     <string name="file_meta_type">Tip: %1$s</string>
     <string name="file_meta_dimensions">Dimensiuni: %1$s</string>
     <string name="file_meta_app_version">Versiune: %1$s</string>
-    <string name="file_meta_app_min_sdk">Versiune minima SDK: %1$s</string>
-    <string name="file_meta_owner">Proprietar: %1$s</string>
     <string name="file_meta_location">Locatie: %1$s</string>
     <string name="file_type_directory">Director</string>
     <string name="file_type_archive">Fișier arhivă</string>
@@ -68,12 +54,8 @@
     <string name="menu_open_file">Deschide</string>
     <string name="default_websearch_3_name">Google Play</string>
     <string name="widget_name_weather">Vreme</string>
-    <string name="wind_north">Nord</string>
     <string name="close">Închide</string>
-    <string name="wind_north_north_east">Nord, nord-est</string>
-    <string name="wind_west">Vest</string>
     <string name="calendar_widget_next_events">Următorul eveniment</string>
-    <string name="wind_north_north_west">Nord nord-vest</string>
     <string name="file_meta_app_name">Denumire aplicatie: %1$s</string>
     <string name="file_meta_app_pkgname">Nume pachet: %1$s</string>
     <string name="file_type_presentation">Prezentare</string>
@@ -166,19 +148,12 @@
     <string name="preference_weather_provider">Furnizor</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="provider_here">HERE</string>
     <string name="preference_category_location">Locație</string>
     <string name="preference_automatic_location">Locație automată</string>
     <string name="preference_automatic_location_summary">Utilizați GPS-ul și serviciile de localizare pentru a determina locația în mod automat</string>
     <string name="preference_location">Locație</string>
-    <string name="preference_imperial_units_summary">Utilizați grade Fahrenheit și mile pe oră</string>
-    <string name="preference_imperial_units">Unități imperiale</string>
     <string name="preference_category_debug">Depanare</string>
     <string name="preference_category_icons">Pictograme</string>
-    <string name="preference_cards">Carduri</string>
-    <string name="preference_cards_corner_radius">Raza colțurilor</string>
-    <string name="preference_cards_stroke_width">Lățimea conturului</string>
-    <string name="preference_cards_opacity">Opacitate</string>
     <string name="preference_icon_shape">Formă</string>
     <string name="preference_icon_shape_square">Pătrat</string>
     <string name="preference_icon_shape_rounded_square">Pătrat rotunjit</string>
@@ -273,7 +248,6 @@
     <string name="provider_brightsky">Deutscher Wetterdienst (doar Germania)</string>
     <string name="preference_screen_integrations_summary">Gestionează conturile și serviciile conectate</string>
     <string name="weather_condition_lightrainshowersandthunder">Averse ușoare de ploaie și tunete</string>
-    <string name="preference_cards_summary">Particularizarea aspectului cardului</string>
     <string name="weather_condition_lightsleetshowers">Averse ușoare de lapoviță</string>
     <string name="missing_permission_appshortcuts_search">Seteaza %1$s ca aplicație de pornire implicită pentru a căuta comenzi rapide pentru aplicații.</string>
     <string name="weather_condition_lightsnowandthunder">Zăpadă ușoară și tunete</string>
@@ -293,7 +267,6 @@
     <string name="preference_search_favorites_summary">Afișarea elementelor fixate și utilizate frecvent deasupra grilei de aplicații</string>
     <string name="preference_search_localfiles">Fișiere locale</string>
     <string name="preference_mdy_color_source_wallpaper">Imagine fundal</string>
-    <string name="preference_font">Font</string>
     <string name="menu_remove">Înlătură</string>
     <string name="menu_customize">Personalizează</string>
     <string name="help">Ajutor</string>
@@ -317,7 +290,6 @@
     <string name="edit_favorites_dialog_new_tag">Creați o etichetă…</string>
     <string name="widget_config_weather_compact">Mod compact</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Eliminați şi reconstruiți cachr-ul pictogramelor</string>
-    <string name="preference_cards_shape">Formă</string>
     <string name="preference_cards_shape_cut">Tăiată</string>
     <string name="preference_cards_shape_rounded">Rotunjită</string>
     <string name="preference_screen_plugins_summary">Gestionați extensiile instalate</string>
@@ -349,7 +321,6 @@
     <string name="notes_widget_placeholder">Scrieți o notiță…</string>
     <string name="notes_widget_action_new">Notiță nouă</string>
     <string name="notes_widget_action_save">Salvați</string>
-    <string name="widget_name_unknown">Widget necunoscut</string>
     <string name="preference_category_animations">Animații</string>
     <string name="preference_debug_dump_heap">Snapshot de memorie</string>
     <string name="edit">Editați</string>
@@ -393,7 +364,6 @@
     <string name="preference_layout_search_bar_position">Poziția barei de căutare</string>
     <string name="preference_clock_widget_fill_height">Umpleți înălțimea ecranului</string>
     <string name="preference_clock_widget_alignment">Aliniere</string>
-    <string name="preference_category_media_apps">Aplicați Media</string>
     <string name="widget_use_theme_colors">Folosește temă colorată</string>
     <string name="preference_plugin_badges">Plugin \"badges\"</string>
     <string name="preference_blur_wallpaper_radius">Raza de vedere burată</string>
@@ -408,7 +378,6 @@
     <string name="preference_search_bar_style_transparent">Transparent</string>
     <string name="preference_search_bar_style_solid">Solid</string>
     <string name="create_search_action_website_url">Introduceți adresa site-ului web:</string>
-    <string name="open_search_swipe_right">Glisează dreapta</string>
     <string name="favorites">Favorite</string>
     <string name="widget_config_appwidget_borderless">Fără margini</string>
     <string name="preference_search_result_ordering_weight_factor_low">Stabil</string>
@@ -416,8 +385,6 @@
     <string name="create_search_action_type_web">Caută pe un site</string>
     <string name="more_information">Mai multe informații</string>
     <string name="preference_gesture_swipe_down">Glisează jos</string>
-    <string name="open_search_pull_down">Glisează în jos</string>
-    <string name="open_search_swipe_left">Glisează stânga</string>
     <string name="preference_search_result_ordering_weight_factor_default">Echilibrat</string>
     <string name="frequently_used_show_in_favorites">Afișează în favorite</string>
     <string name="preference_gesture_swipe_left">Glisează stânga</string>
@@ -476,7 +443,6 @@
     <string name="preference_screen_typography">Tipografie</string>
     <string name="preference_grid_list_style_summary">Afișează aplicatii intr-o lista in loc de o grila</string>
     <string name="create_search_action_type_app">Căutare cu aplicație</string>
-    <string name="preference_search_bar_color">Culoare</string>
     <string name="preference_hidden_items_reveal_button">Afișează butonul de dezvăluire</string>
     <string name="preference_contacts_call_on_tap_summary">Inițiați imediat un apel când atingeți un număr de telefon</string>
     <string name="preference_widgets_on_home_screen">Widgeturi pe ecranul de pornire</string>

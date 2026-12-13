@@ -47,37 +47,21 @@
     <!-- Set the device's wallpaper -->
     <string name="wallpaper">Wallpaper</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north">North</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_east">North east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_east">North north east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_north_east">East north east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east">East</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_east_south_east">East south east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_east">South east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_east">South south east</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south">South</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_south_west">South south west</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_south_west">South west</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_south_west">West south west</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west">West</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_west_north_west">West north west</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_west">North west</string>
     <!-- Wind direction, used in weather widget -->
-    <string name="wind_north_north_west">North north west</string>
     <string name="uv_index">UV %1$d</string>
     <!-- No rain or snow, used in weather widget -->
     <!-- File metadata, title of audio tracks -->
@@ -106,9 +90,7 @@
     <!-- File metadata, package name of APK files -->
     <string name="file_meta_app_pkgname">Package name: %1$s</string>
     <!-- File metadata, minimum SDK version of APK files -->
-    <string name="file_meta_app_min_sdk">Min SDK version: %1$s</string>
     <!-- File metadata, owner (for cloud files) -->
-    <string name="file_meta_owner">Owner: %1$s</string>
     <!-- File metadata, location -->
     <string name="file_meta_location">Location: %1$s</string>
     <string name="file_type_directory">Directory</string>
@@ -211,7 +193,6 @@
     <string name="widget_name_music">Media</string>
     <string name="widget_name_apps">Apps</string>
     <string name="widget_name_notes">Note</string>
-    <string name="widget_name_unknown">Unknown</string>
     <string name="widget_add_widget">Add widget</string>
     <string name="widget_removed">Widget removed</string>
     <string name="notes_widget_placeholder">Write a note</string>
@@ -407,7 +388,6 @@
     <string name="preference_create_transparency">New transparency scheme</string>
     <string name="preference_transparencies_default">Default</string>
     <string name="preference_transparencies_semi_transparent">Semi-transparent</string>
-    <string name="preference_font">Font</string>
     <string name="preference_screen_about">About</string>
     <string name="preference_version">Version</string>
     <string name="preference_category_links">Links</string>
@@ -421,7 +401,6 @@
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (Germany only)</string>
-    <string name="provider_here">HERE</string>
     <string name="provider_breezy">Breezy Weather</string>
     <string name="preference_category_location">Location</string>
     <string name="preference_automatic_location">Automatic location</string>
@@ -430,8 +409,6 @@
     <string name="preference_location_managed_summary">The location for this provider is managed by the plugin app</string>
     <string name="preference_location">Location</string>
     <string name="preference_location_breezy">Manage location in Breezy Weather</string>
-    <string name="preference_imperial_units_summary">Use degrees Fahrenheit and miles per hour</string>
-    <string name="preference_imperial_units">Imperial units</string>
     <string name="widget_config_weather_compact">Compact mode</string>
     <string name="preference_category_debug">Debug</string>
     <string name="preference_category_debug_tools">Tools</string>
@@ -447,12 +424,6 @@
         <item quantity="other">%1$d entries have been removed</item>
     </plurals>
     <string name="preference_category_icons">Icons</string>
-    <string name="preference_cards">Cards</string>
-    <string name="preference_cards_summary">Customize card appearance</string>
-    <string name="preference_cards_corner_radius">Corner radius</string>
-    <string name="preference_cards_stroke_width">Stroke width</string>
-    <string name="preference_cards_opacity">Opacity</string>
-    <string name="preference_cards_shape">Shape</string>
     <string name="preference_cards_shape_rounded">Rounded</string>
     <string name="preference_cards_shape_cut">Cut</string>
     <string name="preference_icon_shape">Shape</string>
@@ -529,7 +500,6 @@
     <string name="preference_screen_debug_summary">Troubleshooting tools</string>
     <string name="preference_category_widgets">Widgets</string>
     <string name="preference_screen_weatherwidget">Weather</string>
-    <string name="preference_category_media_apps">Media apps</string>
     <string name="preference_screen_clockwidget">Clock</string>
     <string name="preference_screen_clockwidget_summary">Configure clock style and components</string>
     <string name="preference_clockwidget_layout_vertical">Default</string>
@@ -609,7 +579,6 @@
     <string name="preference_search_bar_style_transparent">Transparent</string>
     <string name="preference_search_bar_style_solid">Solid</string>
     <string name="preference_search_bar_style_hidden">Hidden</string>
-    <string name="preference_search_bar_color">Color</string>
     <string name="preference_search_bar_auto_focus">Open keyboard</string>
     <string name="preference_search_bar_auto_focus_summary">Automatically show the keyboard when opening the app drawer</string>
     <string name="preference_search_bar_launch_on_enter">Launch on enter</string>
@@ -926,7 +895,6 @@
     <string name="tag_exists_error">A tag with this name already exists</string>
     <string name="tag_name_empty_error">Name cannot be empty</string>
     <string name="tag_exists_message">A tag with this name already exists. If you continue, the two tags will be merged</string>
-    <string name="tag_no_items_message">No items are assigned to this tag. If you continue, the tag will be deleted</string>
     <string name="tag_select_items">Select items</string>
     <string name="tag_name">Tag name</string>
     <string name="tag_icon_customicon">Icon</string>
@@ -935,10 +903,6 @@
         <item quantity="one">%1$d item selected</item>
         <item quantity="other">%1$d items selected</item>
     </plurals>
-    <string name="preference_layout_open_search">Search and app drawer</string>
-    <string name="open_search_pull_down">Swipe down</string>
-    <string name="open_search_swipe_left">Swipe left</string>
-    <string name="open_search_swipe_right">Swipe right</string>
     <string name="preference_layout_search_bar_position">Search bar position</string>
     <string name="search_bar_position_top">Top</string>
     <string name="search_bar_position_bottom">Bottom</string>
@@ -964,7 +928,6 @@
     <string name="gesture_action_category_apps">Apps and shortcuts</string>
     <string name="gesture_action_open_search">Search / app drawer</string>
     <string name="gesture_action_widgets">Widgets</string>
-    <string name="gesture_action_widgets_new">New widgets page</string>
     <string name="gesture_action_widgets_empty">Empty</string>
     <string name="gesture_action_widgets_indexed">Widgets (%1$d)</string>
     <string name="gesture_action_launch_app">Launch app</string>
@@ -1008,7 +971,6 @@
     <string name="note_widget_file_write_error_description">The note could not be written to the linked file. A copy has been saved to the launcher\'s internal storage</string>
     <string name="confirmation_delete_color_scheme">Do you really want to delete the color scheme %1$s\?</string>
     <string name="confirmation_delete_shapes_scheme">Do you really want to delete the shape scheme %1$s?</string>
-    <string name="confirmation_delete_typography_scheme">Do you really want to delete the typography scheme %1$s?</string>
     <string name="confirmation_delete_transparencies_scheme">Do you really want to delete the transparency scheme %1$s?</string>
     <string name="new_theme_name">(untitled)</string>
     <string name="preference_use_system_default">Use system default</string>
@@ -1025,9 +987,6 @@
     <!-- %1$s: app name -->
     <string name="shortcut_unavailable_description">This shortcut is unavailable because %1$s isn\'t the default launcher</string>
     <string name="preference_plugin_enable">Enable plugin</string>
-    <string name="length_unit">Unit of length</string>
-    <string name="imperial">Imperial</string>
-    <string name="metric">Metric</string>
     <string name="plugin_state_error">This plugin isn\'t working correctly</string>
     <string name="plugin_state_setup_required">You need to set up this plugin first</string>
     <string name="plugin_action_setup">Set up</string>
@@ -1106,13 +1065,6 @@
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s list selected</item>
         <item quantity="other">%1$s lists selected</item>
-    </plurals>
-    <string name="weather_forecast_humidity">Humidity</string>
-    <string name="weather_forecast_wind">Wind</string>
-    <string name="weather_forecast_precipitation">Precipitation</string>
-    <plurals name="departure_time_in">
-        <item quantity="one">in one minute</item>
-        <item quantity="other">in %1$d minutes</item>
     </plurals>
     <string name="bad_configuration_title">Congratulations, you\'ve locked yourself out!</string>
     <string name="bad_configuration_summary">You\'ve discovered a combination of settings that makes both the search and settings inaccessible — effectively locking you out of the launcher</string>

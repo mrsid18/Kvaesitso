@@ -56,7 +56,5 @@ dependencies {
     implementation(libs.koin.android)
 
     implementation(project(":core:ktx"))
-    implementation(project(":core:preferences"))
     implementation(project(":core:crashreporter"))
-    implementation(project(":core:base"))
 }

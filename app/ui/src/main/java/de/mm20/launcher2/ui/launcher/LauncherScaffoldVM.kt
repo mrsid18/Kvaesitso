@@ -87,8 +87,6 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), 32)
 
 
-    val fillClockHeight = uiSettings.clockFillScreen
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
     val searchBarColor = uiSettings.searchBarColor
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchBarColors.Auto)
     val searchBarStyle = uiSettings.searchBarStyle

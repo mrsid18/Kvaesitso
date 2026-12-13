@@ -14,19 +14,6 @@
     <string name="app_info_version">Versi %1$s</string>
     <string name="settings">Pengaturan</string>
     <string name="help">Bantuan</string>
-    <string name="wind_north_east">Timur laut</string>
-    <string name="wind_east">Timur</string>
-    <string name="wind_east_south_east">Timur tenggara</string>
-    <string name="wind_south_east">Tenggara</string>
-    <string name="wind_south_south_east">Selatan tenggara</string>
-    <string name="wind_south">Selatan</string>
-    <string name="wind_south_south_west">Selatan barat daya</string>
-    <string name="wind_south_west">Barat daya</string>
-    <string name="wind_west_south_west">Barat-barat daya</string>
-    <string name="wind_west">Barat</string>
-    <string name="wind_west_north_west">Barat-barat laut</string>
-    <string name="wind_north_west">Barat laut</string>
-    <string name="wind_north_north_west">Utara-barat laut</string>
     <string name="file_meta_title">Judul: %1$s</string>
     <string name="file_meta_artist">Artis: %1$s</string>
     <string name="file_meta_album">Album: %1$s</string>
@@ -62,12 +49,8 @@
     <string name="skip">Lewati</string>
     <string name="action_next">Selanjutnya</string>
     <string name="turn_off">Matikan</string>
-    <string name="wind_north">Utara</string>
-    <string name="wind_north_north_east">Utara timur laut</string>
     <string name="widget_action_replace">Ganti</string>
-    <string name="wind_east_north_east">Timur-timur laut</string>
     <string name="date_today">Hari ini</string>
-    <string name="file_meta_owner">Pemilik: %1$s</string>
     <string name="alert_delete_directory">Direktori %1$s dan seluruh isinya akan dihapus secara permanen. Lanjut\?</string>
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
@@ -123,7 +106,6 @@
     <string name="weather_condition_lightssnowshowersandthunder">Salju ringan singkat disertai petir</string>
     <string name="file_meta_path">Jalur: %1$s</string>
     <string name="file_meta_app_pkgname">Nama paket: %1$s</string>
-    <string name="file_meta_app_min_sdk">Versi SDK minimal: %1$s</string>
     <string name="file_type_archive">Berkas arsip</string>
     <string name="file_type_image">Gambar</string>
     <string name="file_type_none">Berkas</string>
@@ -141,7 +123,6 @@
     <string name="websearch_dialog_advanced">Lanjutan</string>
     <string name="websearch_dialog_query_encoding_none">Tidak ada</string>
     <string name="menu_edit_widgets">Sunting widget</string>
-    <string name="widget_name_unknown">Aplikasi widget tidak diketahui</string>
     <string name="widget_add_widget">Tambahkan widget</string>
     <string name="notes_widget_action_dismiss">Buang</string>
     <string name="notes_widget_placeholder">Tulis catatan…</string>
@@ -165,7 +146,6 @@
     <string name="weather_location_search_no_result">Lokasi tidak ditemukan.</string>
     <string name="missing_permission_auto_location">Akses lokasi diperlukan untuk menentukan lokasi secara otomatis</string>
     <string name="missing_permission_music_widget">Akses notifikasi diperlukan untuk mengontrol pemutaran media</string>
-    <string name="preference_imperial_units_summary">Gunakan Fahrenheit dan mil per jam</string>
     <string name="missing_permission_contact_search_settings">Izin kontak diperlukan untuk mencari daftar kontak</string>
     <string name="missing_permission_calendar_search_settings">Pengizinan kalender diperlukan untuk mencari kalender</string>
     <string name="missing_permission_calendar_widget_settings">Widget ini memerlukan izin kalender</string>
@@ -196,18 +176,13 @@
     <string name="preference_category_location">Lokasi</string>
     <string name="preference_automatic_location">Lokasi otomatis</string>
     <string name="preference_location">Lokasi</string>
-    <string name="preference_imperial_units">Unit Imperial</string>
     <string name="widget_config_weather_compact">Mode padat</string>
     <string name="preference_category_debug_tools">Alat</string>
     <string name="preference_debug_reinstall_iconpacks">Pasang ulang paket ikon</string>
-    <string name="preference_cards">Kartu</string>
     <string name="preference_category_icons">Ikon</string>
-    <string name="preference_cards_summary">Sesuaikan penampilan kartu</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Bersihkan dan bangun ulang cache paket ikon</string>
     <string name="preference_icon_shape">Bentuk</string>
-    <string name="preference_cards_stroke_width">Garis tepi</string>
     <string name="preference_cards_shape_cut">Potongan</string>
-    <string name="preference_cards_opacity">Transparansi</string>
     <string name="preference_icon_shape_square">Kotak</string>
     <string name="preference_icon_shape_rounded_square">Kotak melingkar</string>
     <string name="preference_icon_shape_circle">Lingkaran</string>
@@ -255,7 +230,6 @@
     <string name="preference_screen_debug_summary">Alat penyelesaian masalah</string>
     <string name="preference_screen_weatherwidget">Cuaca</string>
     <string name="preference_screen_clockwidget">Jam</string>
-    <string name="preference_category_media_apps">Media</string>
     <string name="preference_clockwidget_layout_horizontal">Padat</string>
     <string name="preference_screen_clockwidget_summary">Atur gaya jam dan bagian-bagiannya</string>
     <string name="preference_clockwidget_layout_vertical">Default</string>
@@ -289,7 +263,6 @@
     <string name="preference_screen_buildinfo">Informasi build</string>
     <string name="preference_search_bar_style">Gaya</string>
     <string name="preference_search_bar_style_summary">Atur</string>
-    <string name="preference_search_bar_color">Warna</string>
     <string name="preference_search_bar_auto_focus">Buka keyboard</string>
     <string name="preference_search_bar_auto_focus_summary">Otomatis tampilkan keyboard ketika membuka pencarian</string>
     <string name="preference_search_bar_launch_on_enter">Enter untuk membuka</string>
@@ -298,9 +271,6 @@
     <string name="search_action_label">Nama</string>
     <string name="search_action_app">Aplikasi</string>
     <string name="more_information">Informasi lebih</string>
-    <string name="open_search_pull_down">Geser ke bawah</string>
-    <string name="open_search_swipe_left">Geser ke kiri</string>
-    <string name="open_search_swipe_right">Geser ke kanan</string>
     <string name="preference_layout_search_bar_position">Posisi bar pencarian</string>
     <string name="search_bar_position_top">Atas</string>
     <string name="search_bar_position_bottom">Bawah</string>
@@ -314,14 +284,11 @@
     <string name="preference_debug_cleanup_database">Bersihkan database</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s harus diatur sebagai aplikasi layar utama untuk mencari pintasan aplikasi</string>
     <string name="edit_favorites_dialog_empty_section">Seret item kesini</string>
-    <string name="preference_cards_corner_radius">Radius sudut</string>
     <string name="missing_permission_appshortcuts_search">Atur %1$s sebagai aplikasi layar utama untuk mencari pintasan aplikasi.</string>
-    <string name="preference_cards_shape">Bentuk</string>
     <string name="weather_widget_set_location">Atur lokasi</string>
     <string name="preference_cards_shape_rounded">Melingkar</string>
     <string name="preference_blur_wallpaper_unsupported">Tidak didukung oleh perangkat ini</string>
     <string name="missing_permission_file_search_settings_android10">Izin mengelola semua berkas diperlukan untuk mencari berkas lokal</string>
-    <string name="preference_font">Font</string>
     <string name="preference_debug_cleanup_database_summary">Bersihkan entri rusak dan yang tidak digunakan dari database launcher</string>
     <string name="preference_hide_nav_bar">Sembunyikan bar navigasi</string>
     <string name="preference_enforce_icon_shape_summary">Paksa bentuk ke semua ikon, termasuk yang tidak didukung</string>
@@ -369,7 +336,6 @@
     <string name="weather_condition_thunderstorm">Hujan badai</string>
     <string name="weather_condition_heavysnowandthunder">Salju lebat dan guntur</string>
     <string name="preference_mdy_color_source_system">Sistem</string>
-    <string name="provider_here">DISINI</string>
     <string name="preference_category_animations">Animasi</string>
     <string name="preference_charging_animation">Animasi pengisian daya</string>
     <string name="preference_charging_animation_summary">Putar animasi gelembung saat perangkat sedang diisi daya</string>

@@ -52,12 +52,8 @@ dependencies {
 
     implementation(libs.koin.android)
 
-    implementation(project(":data:weather"))
-    implementation(project(":data:calendar"))
-    implementation(project(":services:music"))
     implementation(project(":core:ktx"))
     implementation(project(":core:base"))
-    implementation(project(":core:preferences"))
     implementation(project(":data:database"))
     implementation(project(":core:crashreporter"))
 

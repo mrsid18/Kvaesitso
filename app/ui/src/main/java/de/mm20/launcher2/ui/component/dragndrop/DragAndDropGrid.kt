@@ -190,35 +190,6 @@ fun LazyVerticalDragAndDropGrid(
     )
 }
 
-@Composable
-fun LazyHorizontalDragAndDropGrid(
-    state: LazyDragAndDropGridState,
-    rows: GridCells,
-    modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
-    horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
-    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
-    userScrollEnabled: Boolean = true,
-    content: LazyGridScope.() -> Unit
-) {
-    LazyHorizontalGrid(
-        rows,
-        modifier.dragAndDrop(
-            state,
-            LocalHapticFeedback.current
-        ),
-        state.gridState,
-        contentPadding,
-        false,
-        horizontalArrangement,
-        verticalArrangement,
-        flingBehavior,
-        userScrollEnabled,
-        content = content,
-    )
-}
-
 fun Modifier.dragAndDrop(
     state: LazyDragAndDropGridState,
     hapticFeedback: HapticFeedback

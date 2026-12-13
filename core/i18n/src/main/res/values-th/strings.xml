@@ -14,22 +14,12 @@
     <string name="app_info_version">เวอร์ชั่น %1$s</string>
     <string name="help">ช่วยเหลือ</string>
     <string name="wallpaper">ภาพพื้นหลัง</string>
-    <string name="wind_north_east">ตะวันออกเฉียงเหนือ</string>
-    <string name="wind_east_north_east">ตะวันออกค่อนไปทางเหนือ</string>
-    <string name="wind_east">ตะวันออก</string>
-    <string name="wind_east_south_east">ตะวันออกค่อนไปทางใต้</string>
-    <string name="wind_south">ใต้</string>
-    <string name="wind_south_south_west">ใต้ค่อนไปทางตะวันตก</string>
-    <string name="wind_west_south_west">ตะวันตกค่อนไปทางใต้</string>
-    <string name="wind_west">ตะวันตก</string>
-    <string name="wind_north_north_west">เหนือค่อนไปทางตะวันตก</string>
     <string name="file_meta_artist">ศิลปิน: %1$s</string>
     <string name="file_meta_album">อัลบั้ม: %1$s</string>
     <string name="file_meta_year">ปี: %1$s</string>
     <string name="file_meta_size">ขนาด: %1$s</string>
     <string name="file_meta_type">ชนิด: %1$s</string>
     <string name="file_meta_app_name">ชื่อแอป: %1$s</string>
-    <string name="file_meta_app_min_sdk">เวอร์ชั่น SDK ขั้นต่ำ: %1$s</string>
     <string name="file_type_directory">โฟลเดอร์</string>
     <string name="file_type_archive">ไฟล์เก็บถาวร</string>
     <string name="file_type_document">เอกสาร</string>
@@ -55,7 +45,6 @@
     <string name="widget_name_calendar">ปฏิทิน</string>
     <string name="widget_name_music">สื่อ</string>
     <string name="widget_name_notes">โน้ต</string>
-    <string name="widget_name_unknown">ไม่รู้จัก</string>
     <string name="notes_widget_placeholder">เขียนโน้ต</string>
     <string name="notes_widget_action_new">สร้างโน้ต</string>
     <string name="notes_widget_action_dismiss">ลบโน้ต</string>
@@ -116,7 +105,6 @@
     <string name="preference_screen_colors">โทนสี</string>
     <string name="preference_colors_default">ค่าเริ่มต้น</string>
     <string name="preference_custom_colors_corepalette">จานสี</string>
-    <string name="preference_font">ชุดแบบอักษร</string>
     <string name="preference_screen_about">เกี่ยวกับ</string>
     <string name="preference_version">เวอร์ชั่น</string>
     <string name="open_webpage">เปิดเว็บไซต์</string>
@@ -124,11 +112,9 @@
     <string name="preference_weather_provider">ผู้ให้บริการ</string>
     <string name="provider_metno">สถาบันอุตุนิยมวิทยานอร์เวย์</string>
     <string name="provider_brightsky">บริการอุตุนิยมวิทยาเยอรมัน (ประเทศเยอรมันเท่านั้น)</string>
-    <string name="provider_here">ที่นี่</string>
     <string name="preference_category_location">ตำแหน่ง</string>
     <string name="preference_automatic_location">ตำแหน่งอัตโนมัติ</string>
     <string name="preference_location">ตำแหน่ง</string>
-    <string name="preference_imperial_units">หน่วยวัดแบบอังกฤษ</string>
     <string name="preference_category_debug">แก้ไขข้อผิดพลาด</string>
     <string name="preference_category_debug_tools">เครื่องมือ</string>
     <string name="preference_debug_reinstall_iconpacks">ติดตั้งชุดไอคอนใหม่อีกครั้ง</string>
@@ -138,12 +124,7 @@
     <plurals name="debug_cleanup_database_result">
         <item quantity="other">%1$d รายการถูกลบแล้ว</item>
     </plurals>
-    <string name="preference_cards">การ์ด</string>
-    <string name="preference_cards_corner_radius">ความมนของมุม</string>
-    <string name="preference_cards_stroke_width">ความหนาของเส้น</string>
     <string name="preference_icon_shape_square">สี่เหลี่ยม</string>
-    <string name="preference_cards_opacity">ความทึบ</string>
-    <string name="preference_cards_shape">รูปร่าง</string>
     <string name="preference_cards_shape_rounded">มุมมน</string>
     <string name="preference_cards_shape_cut">มุมตัด</string>
     <string name="preference_icon_shape_squircle">สี่เหลี่ยมบวม</string>
@@ -182,7 +163,6 @@
     <string name="preference_screen_debug">แก้ไขข้อผิดพลาด</string>
     <string name="preference_screen_debug_summary">เครื่องมือแก้ไขปัญหา</string>
     <string name="preference_category_widgets">วิดเจ็ต</string>
-    <string name="preference_category_media_apps">แอปสื่อ</string>
     <string name="preference_screen_clockwidget">นาฬิกา</string>
     <string name="preference_clockwidget_layout_horizontal">กะทัดรัด</string>
     <string name="preference_clock_widget_fill_height">เติมให้เต็มความสูงของหน้าจอ</string>
@@ -215,7 +195,6 @@
     <string name="preference_calendar_calendars">ปฏิทิน</string>
     <string name="preference_screen_buildinfo">ข้อมูลบิลด์</string>
     <string name="preference_search_bar_style">รูปแบบ</string>
-    <string name="preference_search_bar_color">สี</string>
     <string name="preference_search_bar_auto_focus">เปิดคีย์บอร์ด</string>
     <string name="preference_search_bar_launch_on_enter">เปิดแอปเมื่อกด Enter</string>
     <string name="preference_hidden_items">ผลการค้นหาที่ถูกตัดออก</string>
@@ -254,13 +233,9 @@
     <string name="search_action_app">แอป</string>
     <string name="more_information">ข้อมูลเพิ่มเติม</string>
     <string name="experimental_feature">ฟีเจอร์ทดลองใช้</string>
-    <string name="tag_no_items_message">ไม่มีสิ่งใดใช้แท็กนี้ ถ้าคุณไปต่อ แท็กนี้จะถูกลบ</string>
     <plurals name="tag_selected_items">
         <item quantity="other">เลือกแล้ว %1$d อย่าง</item>
     </plurals>
-    <string name="open_search_pull_down">ปัดลง</string>
-    <string name="open_search_swipe_left">ปัดซ้าย</string>
-    <string name="open_search_swipe_right">ปัดขวา</string>
     <string name="preference_layout_search_bar_position">ตำแหน่งของแถบค้นหา</string>
     <string name="search_bar_position_top">ด้านบน</string>
     <string name="search_results_order_top_down">จากด้านบนไปด้านล่าง</string>
@@ -298,12 +273,7 @@
     <string name="theme_color_scheme_custom_color">กำหนดเอง</string>
     <string name="preference_restore_default">กู้คืนค่าเริ่มต้น</string>
     <string name="preference_screen_icons">ลิ้นชักและไอคอน</string>
-    <string name="wind_south_east">ตะวันออกเฉียงใต้</string>
     <string name="preference_icon_pack">ชุดไอคอน</string>
-    <string name="wind_south_south_east">ใต้ค่อนไปทางตะวันออก</string>
-    <string name="wind_south_west">ตะวันตกเฉียงใต้</string>
-    <string name="wind_west_north_west">ตะวันตกค่อนไปทางเหนือ</string>
-    <string name="wind_north_west">ตะวันตกเฉียงเหนือ</string>
     <string name="preference_screen_icons_summary">ลิ้นชักแอป ไอคอน ป้าย</string>
     <string name="icon_picker_search_icon">ค้นหาในชุดไอคอน</string>
     <string name="websearch_dialog_replace_icon">แทนที่ไอคอน</string>
@@ -318,7 +288,6 @@
     <string name="preference_icon_shape_rounded_square">สีเหลี่ยมมุมมน</string>
     <string name="file_meta_app_pkgname">ชื่อแพ็กเกจ: %1$s</string>
     <string name="preference_icon_shape_pebble">ก้อนหิน</string>
-    <string name="file_meta_owner">เจ้าของ: %1$s</string>
     <string name="preference_themed_icons">ปรับสีไอคอน</string>
     <string name="file_meta_location">สถานที่: %1$s</string>
     <string name="preference_themed_icons_summary">ปรับสีไอคอนให้เข้ากับโทนสีของแอป</string>
@@ -359,8 +328,6 @@
     <string name="menu_contacts_open_externally">เปิดในแอปรายชื่อผู้ติดต่อ</string>
     <string name="search_bar_placeholder">ค้นหา</string>
     <string name="settings">การตั้งค่า</string>
-    <string name="wind_north">เหนือ</string>
-    <string name="wind_north_north_east">เหนือค่อนไปทางตะวันออก</string>
     <string name="disclaimer_currency_converter">ธนาคารกลางยุโรปทำการประกาศอัตราแรกเปลี่ยนวันละครั้ง ข้อมูลทั้งหมดนี้มีให้ \"ตามสภาพ\" โดยไม่มีการรับประกันใดๆ จะไม่มีความรับผิดชอบใดๆต่อความเสียหายจากข้อมูลเหล่านี้
 \n
 \nอัพเดตครั้งล่าสุด: %1$s</string>
@@ -381,7 +348,6 @@
     <string name="music_widget_default_title">%1$s กำลังเล่นสื่อ</string>
     <string name="preference_automatic_location_summary">ใช้บริการตำแหน่งเพื่อกำหนดตำแหน่งอัตโนมัติ</string>
     <string name="weather_condition_sleetshowers">ฝนน้ำแข็งตกบางแห่ง</string>
-    <string name="preference_imperial_units_summary">ใช้องศาฟาเรนไฮต์และไมล์ต่อชั่วโมง</string>
     <string name="weather_condition_heavysleet">ฝนน้ำแข็งตกหนัก</string>
     <string name="widget_config_weather_compact">โหมดกะทัดรัด</string>
     <string name="weather_condition_heavyrain">ฝนตกหนัก</string>
@@ -389,7 +355,6 @@
     <string name="weather_condition_lightrainshowers">ฝนตกเล็กน้อยบางแห่ง</string>
     <string name="preference_debug_dump_heap_summary">จับสแนปช็อตเพื่อวิเคราะห์การใช้งานเมมโมรี่ แอปจะค้างจนกว่ากระบวนการนี้จะสิ้นสุด</string>
     <string name="weather_condition_heavysleetshowersandthunder">ฝนน้ำแข็งตกหนักบางแห่งและมีท้องฟ้าคำราม</string>
-    <string name="preference_cards_summary">ปรับแต่งลักษณะการ์ด</string>
     <string name="weather_condition_heavysleetshowers">ฝนน้ำแข็งตกหนักบางแห่ง</string>
     <string name="preference_category_searchbar">แถบค้นหา</string>
     <string name="weather_condition_cloudy">ท้องฟ้ามีเมฆปกคลุม</string>
@@ -478,7 +443,6 @@
     <string name="tag_exists_message">มีแท็กชื่อนี้อยู่แล้ว ถ้าคุณไปต่อ ทั้งสองแท็กจะถูกนำมารวมกัน</string>
     <string name="tag_select_items">สิ่งที่ถูกเลือก:</string>
     <string name="tag_name">ชื่อแท็ก</string>
-    <string name="preference_layout_open_search">ค้นหาและลิ้นชักรวมแอป</string>
     <string name="search_bar_position_bottom">ด้านล่าง</string>
     <string name="preference_layout_search_results">การจัดเรียงของผลการค้นหา</string>
     <string name="preference_layout_fixed_search_bar_summary">ไม่เลื่อนแถบค้นหาออกไปจากหน้าจอ</string>
@@ -522,15 +486,12 @@
     <string name="plugin_weather_provider_enabled">ตั้งเป็นผู้ให้บริการสภาพอากาศอยู่</string>
     <string name="preference_plugin_enable">เปิดใช้งานปลั๊กอิน</string>
     <string name="widget_pick_widget">เลือกวิดเจ็ต</string>
-    <string name="length_unit">หน่วยวัดความยาว</string>
-    <string name="imperial">หน่วยวัดแบบอังกฤษ</string>
     <string name="widget_use_theme_colors">ใช้สีตามธีม</string>
     <string name="widget_config_appwidget_resize">ปรับขนาด</string>
     <string name="preference_category_advanced">ขั้นสูง</string>
     <string name="preference_location_managed_summary">ตำแหน่งของผู้ให้บริการนี้ถูกควบคุมโดยปลั๊กอิน</string>
     <string name="plugin_state_setup_required">คุณต้องตั้งค่าปลั๊กอินนี้ก่อน</string>
     <string name="weather_condition_thunderstorm">พายุฝนฟ้าคะนอง</string>
-    <string name="metric">หน่วยวัดแบบเมตริก</string>
     <string name="plugin_action_setup">ตั้งค่า</string>
     <string name="plugin_type_filesearch">ไฟล์</string>
     <string name="plugin_type_weather">ผู้ให้บริการสภาพอากาศ</string>
@@ -617,16 +578,10 @@
     <string name="calendar_widget_create_event">สร้างกิจกรรมใหม่</string>
     <string name="preference_compact_tags">แท็กขนาดกะทัดรัด</string>
     <string name="preference_compact_tags_summary">ซ่อนชื่อหรือไอคอนของแท็กเพื่อทำให้แท็กใช้พื้นที่น้อยลง</string>
-    <string name="weather_forecast_precipitation">หยาดน้ำฟ้า</string>
-    <string name="weather_forecast_humidity">ความชื้น</string>
-    <string name="weather_forecast_wind">ลม</string>
     <string name="preference_clock_widget_time_format">รูปแบบเวลา</string>
     <string name="preference_clock_widget_time_format_24h">24 ชั่วโมง</string>
     <string name="widget_removed">ลบวิดเจ็ตแล้ว</string>
     <string name="preference_clock_widget_time_format_12h">12 ชั่วโมง</string>
-    <plurals name="departure_time_in">
-        <item quantity="other">ในอีก %1$d นาที</item>
-    </plurals>
     <string name="preference_search_local_calendar_summary">ค้นหาปฏิทินบนอุปกรณ์นี้</string>
     <string name="plugin_type_contacts">ผู้ติดต่อ</string>
     <string name="preference_grid_list_icons">แสดงไอคอนแอปในรายการ</string>
@@ -683,7 +638,6 @@
     <string name="preference_screen_transparencies">ความโปร่งใส</string>
     <string name="confirmation_delete_transparencies_scheme">คุณต้องการลบชุดความโปร่งใส %1$s ใช่หรือไม่?</string>
     <string name="preference_screen_typography">ฟอนต์</string>
-    <string name="confirmation_delete_typography_scheme">คุณต้องการลบชุดฟอนต์ %1$s ใช่หรือไม่?</string>
     <string name="preference_typography_fonts">รูปแบบฟอนต์</string>
     <string name="font_category_device_default">ค่าเริ่มต้นของอุปกรณ์</string>
     <string name="font_name_device_body">ชุดแบบอักษรของอุปกรณ์</string>
@@ -728,7 +682,6 @@
     <string name="gesture_action_category_launcher">หน้าต่างๆของลอนเชอร์</string>
     <string name="gesture_action_category_system">แอกชันระบบ</string>
     <string name="gesture_action_category_apps">ทางลัดและแอปต่างๆ</string>
-    <string name="gesture_action_widgets_new">หน้าวิดเจ็ตใหม่</string>
     <string name="gesture_action_widgets_empty">ว่าง</string>
     <string name="gesture_action_widgets_indexed">วิดเจ็ต (%1$d)</string>
     <string name="gesture_action_launch_select_app">เลือกแอปหรือทางลัด</string>

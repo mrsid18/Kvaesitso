@@ -13,21 +13,6 @@
     <string name="settings">Configuració</string>
     <string name="help">Ajuda</string>
     <string name="wallpaper">Fons de pantalla</string>
-    <string name="wind_north">Nord</string>
-    <string name="wind_north_east">Nord-est</string>
-    <string name="wind_north_north_east">Nord-est</string>
-    <string name="wind_east_north_east">Nord-est</string>
-    <string name="wind_east">Est</string>
-    <string name="wind_east_south_east">Sud-Est</string>
-    <string name="wind_south_east">Sud-Est</string>
-    <string name="wind_south_south_east">Sud-Est</string>
-    <string name="wind_south">Sud</string>
-    <string name="wind_south_south_west">Sud-oest</string>
-    <string name="wind_west_south_west">Sud-oest</string>
-    <string name="wind_west">Oest</string>
-    <string name="wind_west_north_west">Nord-oest</string>
-    <string name="wind_north_west">Nord-oest</string>
-    <string name="wind_north_north_west">Nord-oest</string>
     <string name="file_meta_album">Àlbum: %1$s</string>
     <string name="file_meta_duration">Duració: %1$s</string>
     <string name="file_meta_year">Any: %1$s</string>
@@ -37,8 +22,6 @@
     <string name="file_meta_dimensions">Mida: %1$s</string>
     <string name="file_meta_app_name">Nom: %1$s</string>
     <string name="file_meta_app_pkgname">Nom del paquet: %1$s</string>
-    <string name="file_meta_app_min_sdk">Versió SDK: %1$s</string>
-    <string name="file_meta_owner">Propietari: %1$s</string>
     <string name="file_meta_location">Localització: %1$s</string>
     <string name="file_type_directory">Directori</string>
     <string name="file_type_archive">Nom del fitxer</string>
@@ -73,7 +56,6 @@
     <string name="widget_name_calendar">Calendari</string>
     <string name="widget_name_music">Media</string>
     <string name="widget_name_notes">Nota</string>
-    <string name="widget_name_unknown">Desconegut</string>
     <string name="widget_add_widget">Afegeix un giny</string>
     <string name="notes_widget_placeholder">Escriu una nota</string>
     <string name="notes_widget_action_new">Crea una nota nova</string>
@@ -169,7 +151,6 @@
     <string name="preference_screen_colors">Esquema de colors</string>
     <string name="preference_colors_default">Per defecte</string>
     <string name="preference_colors_bw">Negre i Blanc</string>
-    <string name="preference_font">Font</string>
     <string name="preference_screen_about">Sobre</string>
     <string name="preference_version">Versió</string>
     <string name="open_webpage">Lloc web obert</string>
@@ -178,8 +159,6 @@
     <string name="preference_weather_provider">Proveïdor</string>
     <string name="preference_automatic_location">Ubicació automàtica</string>
     <string name="preference_location">Ubicació</string>
-    <string name="preference_imperial_units_summary">Utilitzeu graus Fahrenheit i milles per hora</string>
-    <string name="preference_imperial_units">Unitats imperials</string>
     <string name="widget_config_weather_compact">Mode compacte</string>
     <string name="preference_category_debug">Depuració</string>
     <string name="preference_category_debug_tools">Eines</string>
@@ -190,12 +169,6 @@
     <string name="preference_debug_reinstall_iconpacks">Torneu a instal·lar els paquets d\'icones</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Esborra i reconstrueix la memòria cau del paquet d\'icones</string>
     <string name="preference_category_icons">Icones</string>
-    <string name="preference_cards">Targetes</string>
-    <string name="preference_cards_summary">Personalitza l\'aspecte de la targeta</string>
-    <string name="preference_cards_corner_radius">Radi de cantonada</string>
-    <string name="preference_cards_stroke_width">Gruix del traç</string>
-    <string name="preference_cards_opacity">Opacitat</string>
-    <string name="preference_cards_shape">Forma</string>
     <string name="preference_cards_shape_rounded">Arrodonit</string>
     <string name="preference_cards_shape_cut">Tallat</string>
     <string name="preference_icon_shape">Forma</string>
@@ -249,7 +222,6 @@
     <string name="preference_screen_debug">Depuració</string>
     <string name="preference_category_widgets">Ginys</string>
     <string name="preference_screen_weatherwidget">El temps</string>
-    <string name="preference_category_media_apps">Aplicacions multimèdia</string>
     <string name="preference_screen_clockwidget">Rellotge</string>
     <string name="preference_screen_clockwidget_summary">Configura l\'estil i els components del rellotge</string>
     <string name="preference_clockwidget_layout_vertical">Per defecte</string>
@@ -298,7 +270,6 @@
     <string name="preference_screen_buildinfo">Informació de la compilació</string>
     <string name="preference_screen_buildinfo_summary">Més informació sobre aquesta compilació</string>
     <string name="preference_search_bar_style">Estil</string>
-    <string name="preference_search_bar_color">Color</string>
     <string name="preference_search_bar_auto_focus">Mostrar el teclat</string>
     <string name="preference_search_bar_auto_focus_summary">Mostra automàticament el teclat en obrir el calaix d\'aplicacions</string>
     <string name="preference_search_bar_launch_on_enter">Llançar a l\'entrar</string>
@@ -359,18 +330,13 @@
     <string name="experimental_feature">Experimental</string>
     <string name="tag_exists_error">Ja existeix una etiqueta amb aquest nom</string>
     <string name="tag_exists_message">Ja existeix una etiqueta amb aquest nom. Si continueu, les dues etiquetes es fusionaran</string>
-    <string name="tag_no_items_message">No s\'ha assignat cap element a aquesta etiqueta. Si continueu, l\'etiqueta se suprimirà</string>
     <string name="tag_select_items">Seleccioneu elements:</string>
     <string name="tag_name">Nom de l\'etiqueta</string>
-    <string name="preference_layout_open_search">Cerca al calaix d\'aplicacions</string>
-    <string name="open_search_pull_down">Llisca cap avall</string>
     <plurals name="tag_selected_items">
         <item quantity="one">%1$d element seleccionat</item>
         <item quantity="many">%1$d elements seleccionats</item>
         <item quantity="other">%1$d elements seleccionats</item>
     </plurals>
-    <string name="open_search_swipe_left">Llisca cap a l\'esquerra</string>
-    <string name="open_search_swipe_right">Llisca cap a la dreta</string>
     <string name="preference_layout_search_bar_position">Posició de la barra de cerca</string>
     <string name="search_bar_position_top">Superior</string>
     <string name="search_bar_position_bottom">Inferior</string>
@@ -440,7 +406,6 @@
     </plurals>
     <string name="menu_open_file">Obrir</string>
     <string name="file_type_source_code">fitxer de codi font</string>
-    <string name="provider_here">HERE</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d esdeveniment en curs</item>
         <item quantity="many">+%1$d esdeveniments en curs</item>
@@ -478,7 +443,6 @@
     <string name="missing_permission_file_search_settings">Cal permís d\'emmagatzematge extern per cercar fitxers en aquest dispositiu</string>
     <string name="music_widget_no_data">No s\'ha reproduit cap fitxer multimèdia encara</string>
     <string name="preference_blur_wallpaper">Desenfoca el fons de pantalla</string>
-    <string name="wind_south_west">Sud-oest</string>
     <string name="gesture_action_quick_settings">Obrir la configuració ràpida</string>
     <string name="missing_permission_file_search_settings_android10">Cal accés a tots els fitxers per cercar fitxers locals</string>
     <string name="preference_blur_wallpaper_summary">Utilitzeu un efecte borrós al fons de pantalla</string>
@@ -538,9 +502,6 @@
     <string name="plugin_type_filesearch">Fitxers</string>
     <string name="plugin_type_weather">Proveïdor de dades climatològiques</string>
     <string name="preference_plugin_enable">Activa el connector</string>
-    <string name="length_unit">Unitat de longitud</string>
-    <string name="imperial">Imperial</string>
-    <string name="metric">Mètric</string>
     <string name="preference_clock_widget_show_seconds">Mostra els segons</string>
     <string name="widget_use_theme_colors">Utilitzeu el color del tema</string>
     <string name="clock_style_digital1">Negreta</string>
@@ -598,11 +559,6 @@
         <item quantity="many">%1$s llistes seleccionades</item>
         <item quantity="other">%1$s llistes seleccionades</item>
     </plurals>
-    <plurals name="departure_time_in">
-        <item quantity="one">en un minut</item>
-        <item quantity="many">d\'aquí a %1$d minuts</item>
-        <item quantity="other">d\'aquí a %1$d minuts</item>
-    </plurals>
     <string name="weather_widget_no_provider">No s\'ha seleccionat cap proveïdor meteorològic o el proveïdor seleccionat no està disponible</string>
     <string name="task_due_time">Realitzat a %1$s</string>
     <string name="task_due_date">Realitzat al dia %1$s</string>
@@ -613,8 +569,6 @@
     <string name="music_widget_next_track">Següent títol</string>
     <string name="music_widget_pause">Pausa</string>
     <string name="profile_work_profile_state_locked">Les aplicacions de treball estan en pausa</string>
-    <string name="weather_forecast_humidity">Humitat</string>
-    <string name="weather_forecast_wind">Vent</string>
     <string name="action_done">Fet</string>
     <string name="action_more_actions">Més accions</string>
     <string name="action_clear">Borra el camp</string>
@@ -639,7 +593,6 @@
     <string name="calendar_widget_create_event">Crea un nou esdeveniment</string>
     <string name="calendar_widget_open_calendar">Obre l\'aplicació de calendari</string>
     <string name="profile_private_profile_action_lock">Tanca l\'espai privat</string>
-    <string name="weather_forecast_precipitation">Precipitació</string>
     <string name="preference_clock_widget_time_format">Format horari</string>
     <string name="profile_work_profile_action_unlock">Reactivar</string>
     <string name="profile_work_profile_action_lock">Posa en pausa les aplicacions de treball</string>
@@ -693,7 +646,6 @@
     <string name="preference_screen_typography">Tipografia</string>
     <string name="preference_tasks_integration">Tasques</string>
     <string name="preference_breezyweather_integration_instructions">Per utilitzar Breezy Weather com a proveïdor meteorològic:\n\n1. Aneu a Breezy Weather &gt; Configuració &gt; Widgets i fons de pantalla animats &gt; Envia dades de Gadgetbridge &gt; Activa %1$s\n\n2. A %1$s, seleccioneu Breezy Weather com a proveïdor meteorològic</string>
-    <string name="confirmation_delete_typography_scheme">De veritat voleu suprimir l\'esquema tipogràfic %1$s?</string>
     <string name="confirmation_delete_transparencies_scheme">De veritat voleu suprimir l\'esquema de transparència %1$s?</string>
     <string name="new_theme_name">(sense títol)</string>
     <string name="preference_typography_fonts">Fonts</string>

@@ -149,15 +149,6 @@ class ProfileManager(
     }
 
     /**
-     * Returns the state of the given profile, or null if it doesn't exist.
-     */
-    fun getProfileState(profile: Profile): Flow<Profile.State?> {
-        return profileMap.map {
-            it[profile.type]?.state
-        }
-    }
-
-    /**
      * Returns the current state of the given profile, or null if it doesn't exist.
      */
     fun getCurrentProfileState(profile: Profile): Profile.State? {

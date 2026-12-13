@@ -58,8 +58,6 @@ dependencies {
     implementation(project(":data:search-actions"))
 
     implementation(project(":core:base"))
-    implementation(project(":core:preferences"))
     implementation(project(":core:profiles"))
-    implementation(project(":core:crashreporter"))
     implementation(project(":core:ktx"))
 }
