@@ -65,6 +65,7 @@ fun GestureSettingsScreen() {
         add(GestureAction.Search::class)
         if (minimalHome) add(GestureAction.AllApps::class)
         if (minimalHome) add(GestureAction.People::class)
+        if (minimalHome) add(GestureAction.Plans::class)
         add(GestureAction.Widgets::class)
         add(GestureAction.Launch::class)
     }

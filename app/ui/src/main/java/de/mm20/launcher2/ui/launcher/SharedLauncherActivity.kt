@@ -49,6 +49,7 @@ import de.mm20.launcher2.ui.component.NavBarEffects
 import de.mm20.launcher2.ui.ktx.animateTo
 import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsComponent
 import de.mm20.launcher2.ui.launcher.minimal.MinimalPeopleComponent
+import de.mm20.launcher2.ui.launcher.minimal.MinimalPlansComponent
 import de.mm20.launcher2.ui.launcher.minimal.MinimalHomeComponent
 import de.mm20.launcher2.ui.launcher.minimal.MinimalSearchComponent
 import de.mm20.launcher2.ui.launcher.scaffold.Gesture
@@ -307,6 +308,13 @@ abstract class SharedLauncherActivity(
                                             is GestureAction.People -> if (minimalHome == true) {
                                                 ScaffoldGesture(
                                                     component = MinimalPeopleComponent,
+                                                    animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
+                                                )
+                                            } else null
+
+                                            is GestureAction.Plans -> if (minimalHome == true) {
+                                                ScaffoldGesture(
+                                                    component = MinimalPlansComponent,
                                                     animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
                                                 )
                                             } else null

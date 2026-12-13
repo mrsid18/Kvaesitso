@@ -125,7 +125,8 @@ internal class PermissionsManagerImpl(
             PermissionGroup.Tasks -> {
                 ActivityCompat.requestPermissions(
                     context,
-                    taskPermissions,
+                    // Older versions of Tasks.org don't have this one, so it could never be granted
+                    if (isPermissionDefined(context, WRITE_TASKS)) taskPermissions + WRITE_TASKS else taskPermissions,
                     permissionGroup.ordinal
                 )
             }
@@ -299,7 +300,8 @@ internal class PermissionsManagerImpl(
         val granted = grantResults.all { it == PackageManager.PERMISSION_GRANTED }
         when (permissionGroup) {
             PermissionGroup.Calendar -> calendarPermissionState.value = granted
-            PermissionGroup.Tasks -> tasksPermissionState.value = granted
+            // Reading works without the permission to write
+            PermissionGroup.Tasks -> tasksPermissionState.value = checkPermissionOnce(PermissionGroup.Tasks)
             PermissionGroup.Location -> locationPermissionState.value = granted
             PermissionGroup.Contacts -> contactsPermissionState.value = granted
             PermissionGroup.ExternalStorage -> externalStoragePermissionState.value = granted
@@ -330,6 +332,14 @@ internal class PermissionsManagerImpl(
     companion object {
         private val calendarPermissions = arrayOf(Manifest.permission.READ_CALENDAR)
         private val taskPermissions = arrayOf("org.tasks.permission.READ_TASKS")
+        private const val WRITE_TASKS = "org.tasks.permission.WRITE_TASKS"
+
+        private fun isPermissionDefined(context: Context, permission: String) = try {
+            context.packageManager.getPermissionInfo(permission, 0)
+            true
+        } catch (e: PackageManager.NameNotFoundException) {
+            false
+        }
         private val locationPermissions = arrayOf(
             Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.ACCESS_FINE_LOCATION

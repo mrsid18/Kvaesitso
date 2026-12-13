@@ -53,6 +53,9 @@ internal object MinimalIcons {
     const val Play = "M8 5l11 7-11 7z"
     const val Pause = "M8 5v14 M16 5v14"
     const val Next = "M6 5l9 7-9 7z M18 5v14"
+    const val Box = "M4 4h16v16H4z"
+    const val Ticked = "M4 4h16v16H4z M8 12l3 3 5-6"
+    const val Note = "M4 20l1-5L16 4l4 4L9 19z"
 }
 
 /** An icon of the bar. [on] is null for those that open something instead of switching it. */

@@ -778,6 +778,70 @@
     <string name="minimal_allow_call_log">Allow access to calls</string>
     <string name="minimal_allow_contacts">Allow access to contacts</string>
     <string name="minimal_allow_notifications">Allow access to notifications</string>
+    <!-- The page with the week and the notes of today, in the gesture settings -->
+    <string name="minimal_plans">Week and notes</string>
+    <string name="minimal_plans_week">Week</string>
+    <string name="minimal_plans_notes">Notes</string>
+    <string name="minimal_plans_day">Day</string>
+    <string name="minimal_plans_all_day">All day</string>
+    <!-- Instead of a time, for an event from an earlier day. %1$s: when it ends -->
+    <string name="minimal_plans_until">to %1$s</string>
+    <string name="minimal_plans_today">Today</string>
+    <string name="minimal_plans_tomorrow">Tomorrow</string>
+    <!-- How far away a day is, two or more -->
+    <plurals name="minimal_plans_in_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+    <!-- %1$s: "Today" or a weekday, %2$s: "three events" or "one to-do" -->
+    <string name="minimal_plans_has">%1$s has %2$s.</string>
+    <!-- %1$s: "Today" or a weekday, %2$s: "three events", %3$s: "two to-dos" -->
+    <string name="minimal_plans_has_both">%1$s has %2$s and %3$s.</string>
+    <string name="minimal_plans_clear">%1$s is clear.</string>
+    <!-- %1$s: title of an event that isn’t the first of the day, %2$s: time -->
+    <string name="minimal_plans_next">%1$s is next, at %2$s.</string>
+    <!-- The number 1 as a word, for "one event", "one to-do" and "one note" -->
+    <string name="minimal_plans_one">one</string>
+    <!-- %1$s: the number as a word -->
+    <plurals name="minimal_plans_events">
+        <item quantity="one">%1$s event</item>
+        <item quantity="other">%1$s events</item>
+    </plurals>
+    <plurals name="minimal_plans_todos">
+        <item quantity="one">%1$s to-do</item>
+        <item quantity="other">%1$s to-dos</item>
+    </plurals>
+    <plurals name="minimal_plans_note_count">
+        <item quantity="one">%1$s note</item>
+        <item quantity="other">%1$s notes</item>
+    </plurals>
+    <!-- %1$s: "three notes" -->
+    <string name="minimal_plans_jotted">You jotted %1$s today.</string>
+    <string name="minimal_plans_jotted_none">Nothing jotted down today.</string>
+    <!-- In the field to write in. %1$s: "today", "tomorrow" or a weekday -->
+    <string name="minimal_plans_field_todo">To-do for %1$s</string>
+    <string name="minimal_plans_field_note">Jot something</string>
+    <string name="minimal_plans_field">Write a to-do or note</string>
+    <string name="minimal_plans_to_note">Saving as a to-do. Switch to note</string>
+    <string name="minimal_plans_to_todo">Saving as a note. Switch to to-do</string>
+    <!-- In the middle of a sentence. Also typed at the end of a to-do to set its day -->
+    <string name="minimal_plans_word_today">today</string>
+    <string name="minimal_plans_word_tomorrow">tomorrow</string>
+    <string name="minimal_plans_slide_hint">Slide to another day</string>
+    <string name="minimal_plans_notes_hint">Tap to open in Obsidian</string>
+    <!-- %1$s: "today", "tomorrow" or a weekday -->
+    <string name="minimal_plans_saves_todo">Saves to Tasks for %1$s</string>
+    <string name="minimal_plans_saves_note">Saves to Obsidian</string>
+    <string name="minimal_plans_saved_todo">Saved to Tasks for %1$s</string>
+    <string name="minimal_plans_saved_note">Added to today’s note</string>
+    <string name="minimal_plans_failed">That didn’t work</string>
+    <string name="minimal_plans_no_tasks">Needs the Tasks app</string>
+    <string name="minimal_plans_old_tasks">Needs a newer Tasks app</string>
+    <string name="minimal_plans_no_vault">Choose your vault first</string>
+    <string name="minimal_plans_not_vault">That isn’t an Obsidian vault</string>
+    <string name="minimal_plans_choose_vault">Choose your Obsidian vault</string>
+    <string name="minimal_allow_calendar">Allow access to your calendar</string>
+    <string name="minimal_allow_tasks">Allow access to your tasks</string>
     <string name="preference_screen_homescreen">Home screen</string>
     <string name="preference_screen_homescreen_summary">Clock, search bar, wallpaper, system bars</string>
     <string name="preference_screen_icons">Grid and icons</string>

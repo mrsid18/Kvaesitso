@@ -508,7 +508,7 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
 
 /** A line of small text on the page, a button if there is an [onClick]. */
 @Composable
-private fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onClick: (() -> Unit)?) {
+internal fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onClick: (() -> Unit)?) {
     Box(
         modifier
             .fillMaxWidth()
@@ -534,7 +534,7 @@ private fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onClic
  * the scaffold still gets the others: swiping left on the last tab goes home, as on the rest of the page.
  */
 @Composable
-private fun Modifier.tabSwipe(
+internal fun Modifier.tabSwipe(
     canSwipe: (left: Boolean) -> Boolean,
     onDrag: (dx: Float) -> Unit,
     onEnd: (switch: Boolean) -> Unit,

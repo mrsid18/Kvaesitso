@@ -11,7 +11,7 @@ import java.util.UUID
 @Serializable
 @ConsistentCopyVisibility
 data class LauncherSettingsData internal constructor(
-    val schemaVersion: Int = 7,
+    val schemaVersion: Int = 8,
 
     val uiColorScheme: ColorScheme = ColorScheme.System,
     @Serializable(with = UUIDSerializer::class)
@@ -148,7 +148,7 @@ data class LauncherSettingsData internal constructor(
     val widgetScreenCount: Int = 1,
 
     val gesturesSwipeDown: GestureAction = GestureAction.Search,
-    val gesturesSwipeLeft: GestureAction = GestureAction.NoAction,
+    val gesturesSwipeLeft: GestureAction = GestureAction.Plans,
     val gesturesSwipeRight: GestureAction = GestureAction.People,
     val gesturesSwipeUp: GestureAction = GestureAction.Widgets(),
     val gesturesDoubleTap: GestureAction = GestureAction.ScreenLock,
@@ -408,6 +408,11 @@ sealed interface GestureAction {
     @Serializable
     @SerialName("people")
     data object People : GestureAction
+
+    /** The page with the week and today's notes of the minimal home screen. */
+    @Serializable
+    @SerialName("plans")
+    data object Plans : GestureAction
 
     @Serializable
     @SerialName("widgets")
