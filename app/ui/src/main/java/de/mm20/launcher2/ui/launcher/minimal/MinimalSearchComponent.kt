@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -19,12 +20,16 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -37,9 +42,13 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -72,8 +81,10 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -81,10 +92,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -108,6 +119,7 @@ import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.component.SearchActionIcon
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.search.SearchCategory
@@ -123,6 +135,12 @@ import java.util.concurrent.atomic.AtomicLong
 
 private val SidePadding = 28.dp
 private const val MaxMatches = 8
+
+/** Typed matches and people go in one column, so they stay short; favourites wrap and may be more. */
+private const val MaxListed = 5
+
+/** Stands in for the name while the translated note is formatted, to find where the name lands. */
+private const val NameMark = "@@name@@"
 
 /** Results this long after the last keystroke or result change count as belonging to the query. */
 private const val SettleMs = 150L
@@ -306,13 +324,17 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val bestIndex = if (query.isBlank()) null
         else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] })
         val best = bestIndex?.let { matches[it] }
+        // Favourites are for browsing and wrap; everything else is a column above the field
+        val listed = query.isNotBlank() || prefix != null
+        val limit = if (listed) MaxListed else MaxMatches
         val others = if (query.isBlank()) {
-            (if (prefix == null) favorites else people.filter { prefix.accepts(it) }).map { Match(it, null, false) }
+            (if (prefix == null) favorites else people.filter { prefix.accepts(it) })
+                .take(limit).map { Match(it, null, false) }
         }
-        else matches.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
+        else matches.filterIndexed { i, _ -> i != bestIndex }.take(limit)
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
-                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > MaxMatches ||
+                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > limit ||
                         searchVM.privateSpaceAppResults.isNotEmpty())
 
         val actions = searchVM.searchActionResults
@@ -424,63 +446,60 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 .padding(horizontal = SidePadding),
         ) {
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(stringResource(R.string.minimal_search_close), tone, Modifier.weight(1f)) {
-                    scope.launch { state.navigateBack() }
+                // The buttons pad their glyphs by 12dp; moved out so the glyphs line up with the side padding
+                IconButton(
+                    onClick = { scope.launch { state.navigateBack() } },
+                    modifier = Modifier.offset(x = (-12).dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.arrow_back_24px),
+                        stringResource(R.string.minimal_search_close),
+                        tint = tone.muted,
+                    )
                 }
-                TextButton(stringResource(R.string.minimal_search_settings), tone) {
-                    context.startActivity(
-                        Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                Spacer(Modifier.weight(1f))
+                IconButton(
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    },
+                    modifier = Modifier.offset(x = 12.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.settings_24px),
+                        stringResource(R.string.minimal_search_settings),
+                        tint = tone.muted,
                     )
                 }
             }
 
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
                 Column(Modifier.verticalScroll(scroll, reverseScrolling = true)) {
-                    if (others.isNotEmpty() || hasMore) {
-                        FlowRow(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(24.dp),
-                        ) {
-                            // Best nearest the field, so the list reads bottom-up.
-                            others.asReversed().forEach { match ->
-                                val contact = match.item as? Contact
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    MatchText(match, tone, Modifier.weight(1f, fill = false)) { bounds ->
-                                        open(match.item, bounds)
-                                    }
-                                    if (contact != null && contact.phoneNumbers.isNotEmpty() &&
-                                        prefix != SearchPrefix.Message && prefix != SearchPrefix.WhatsApp
-                                    ) {
-                                        val description = stringResource(R.string.minimal_search_call, match.label)
-                                        TextButton(
-                                            stringResource(R.string.search_action_call),
-                                            tone,
-                                            Modifier
-                                                .padding(start = 4.dp)
-                                                .semantics { contentDescription = description },
-                                            color = tone.ink,
-                                            contentPadding = 12.dp,
-                                        ) {
-                                            callFirst(contact)
-                                        }
-                                    }
+                    if (others.isNotEmpty()) {
+                        // Best nearest the field, so the list reads bottom-up.
+                        val shown = others.asReversed()
+                        val row: @Composable (Match) -> Unit = { match ->
+                            val contact = match.item as? Contact
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                MatchText(match, tone, Modifier.weight(1f, fill = false)) { bounds ->
+                                    open(match.item, bounds)
                                 }
-                            }
-                            if (hasMore) {
-                                Box(
-                                    Modifier
-                                        .heightIn(min = 48.dp)
-                                        .clickable(role = Role.Button) { showAll = true },
-                                    contentAlignment = Alignment.CenterStart,
+                                if (contact != null && contact.phoneNumbers.isNotEmpty() &&
+                                    prefix != SearchPrefix.Message && prefix != SearchPrefix.WhatsApp
                                 ) {
-                                    Text(
-                                        stringResource(R.string.minimal_search_all_results),
-                                        color = tone.muted,
-                                        style = searchStyle(15.sp, FontWeight.W400),
-                                    )
+                                    val description = stringResource(R.string.minimal_search_call, match.label)
+                                    IconButton(onClick = { callFirst(contact) }) {
+                                        Icon(painterResource(R.drawable.call_24px), description, tint = tone.ink)
+                                    }
                                 }
                             }
                         }
+                        if (listed) Column(Modifier.fillMaxWidth()) { shown.forEach { row(it) } }
+                        else FlowRow(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        ) { shown.forEach { row(it) } }
                     }
                 }
             }
@@ -538,43 +557,76 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
             )
 
             val direct = prefix?.isDirect == true && query.isNotBlank()
-            val noteText = if (direct) stringResource(
+            val noteText: AnnotatedString = if (direct) AnnotatedString(stringResource(
                 if (prefix == SearchPrefix.Maps) R.string.minimal_search_maps else R.string.minimal_search_web
-            ) else when (note) {
-                SearchNote.Hint -> stringResource(prefix?.label ?: R.string.minimal_search_hint)
-                SearchNote.NoMatches -> stringResource(R.string.minimal_search_no_matches)
-                SearchNote.NoMatchesWeb -> stringResource(R.string.minimal_search_no_matches_web)
-                SearchNote.Silent -> ""
-                is SearchNote.Opens -> stringResource(
-                    when (prefix) {
-                        SearchPrefix.Phone -> R.string.minimal_search_calls
-                        SearchPrefix.Message -> R.string.minimal_search_messages
-                        SearchPrefix.WhatsApp -> R.string.minimal_search_opens_whatsapp
-                        else -> R.string.minimal_search_opens
-                    },
-                    note.name,
-                )
-                is SearchNote.NoMatchesAction -> stringResource(R.string.minimal_search_no_matches_action, note.label)
-                is SearchNote.Result -> note.text
-            }
-            Text(
-                text = noteText,
-                color = tone.muted,
-                style = searchStyle(18.sp, FontWeight.W400).copy(lineHeight = 26.sp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (direct) Modifier.clickable(role = Role.Button, onClick = onEnter)
-                        else when (note) {
-                            is SearchNote.Result -> Modifier.clickable {
-                                clipboard.setText(AnnotatedString(result!!.copyText))
-                            }
-                            is SearchNote.Opens -> Modifier.clickable(role = Role.Button, onClick = onEnter)
-                            else -> Modifier
-                        }
+            )) else when (note) {
+                SearchNote.Hint -> AnnotatedString(stringResource(prefix?.label ?: R.string.minimal_search_hint))
+                SearchNote.NoMatches -> AnnotatedString(stringResource(R.string.minimal_search_no_matches))
+                SearchNote.NoMatchesWeb -> AnnotatedString(stringResource(R.string.minimal_search_no_matches_web))
+                SearchNote.Silent -> AnnotatedString("")
+                is SearchNote.Opens -> {
+                    // The translation decides where the name goes, so format with a mark and look for it
+                    val formatted = stringResource(
+                        when (prefix) {
+                            SearchPrefix.Phone -> R.string.minimal_search_calls
+                            SearchPrefix.Message -> R.string.minimal_search_messages
+                            SearchPrefix.WhatsApp -> R.string.minimal_search_opens_whatsapp
+                            else -> R.string.minimal_search_opens
+                        },
+                        NameMark,
                     )
-                    .padding(vertical = 4.dp),
-            )
+                    val at = formatted.indexOf(NameMark)
+                    if (at < 0) AnnotatedString(formatted) else buildAnnotatedString {
+                        append(formatted.substring(0, at))
+                        withStyle(SpanStyle(color = tone.ink, fontWeight = FontWeight.W600)) { append(note.name) }
+                        append(formatted.substring(at + NameMark.length).replace(NameMark, note.name))
+                    }
+                }
+                is SearchNote.NoMatchesAction -> AnnotatedString(
+                    stringResource(R.string.minimal_search_no_matches_action, note.label)
+                )
+                is SearchNote.Result -> AnnotatedString(note.text)
+            }
+            val isResult = note is SearchNote.Result && !direct
+            val copyLabel = stringResource(R.string.minimal_search_copy)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .then(
+                            if (direct) Modifier.clickable(role = Role.Button, onClick = onEnter)
+                            else when (note) {
+                                is SearchNote.Result -> Modifier.clickable(onClickLabel = copyLabel) {
+                                    clipboard.setText(AnnotatedString(result!!.copyText))
+                                }
+                                is SearchNote.Opens -> Modifier.clickable(role = Role.Button, onClick = onEnter)
+                                else -> Modifier
+                            }
+                        )
+                        .heightIn(min = if (isResult) 48.dp else 0.dp)
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = noteText,
+                        color = tone.muted,
+                        style = searchStyle(18.sp, FontWeight.W400).copy(lineHeight = 26.sp),
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (isResult) Icon(
+                        painterResource(R.drawable.content_copy_24px),
+                        null,
+                        Modifier.padding(start = 8.dp).size(20.dp),
+                        tint = tone.muted,
+                    )
+                }
+                // After the note, not between the matches and the field
+                if (hasMore) TextButton(
+                    stringResource(R.string.minimal_search_all_results),
+                    tone,
+                    Modifier.padding(start = 8.dp),
+                ) { showAll = true }
+            }
 
             val bestContact = best?.item as? Contact
             val numbers = bestContact?.phoneNumbers.orEmpty()
@@ -593,7 +645,15 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                     }
                     numbers.forEach { (number) ->
                         val label = if (numbers.size == 1) stringResource(short) else stringResource(long, number)
-                        ActionChip(label, tone) {
+                        val icon = when (prefix) {
+                            SearchPrefix.Message -> R.drawable.sms_24px
+                            // No WhatsApp glyph here; it opens another app
+                            SearchPrefix.WhatsApp -> R.drawable.open_in_new_24px
+                            else -> R.drawable.call_24px
+                        }
+                        ActionChip(label, tone, {
+                            Icon(painterResource(icon), null, Modifier.size(20.dp), tint = tone.ink)
+                        }) {
                             when (prefix) {
                                 SearchPrefix.Message -> launcher.message(context, bestContact!!, number)
                                 SearchPrefix.WhatsApp -> launcher.whatsApp(context, bestContact!!, number)
@@ -602,7 +662,11 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         }
                     }
                     actions.forEach { action ->
-                        ActionChip(action.label, tone) { action.start(context) }
+                        ActionChip(action.label, tone, {
+                            CompositionLocalProvider(LocalContentColor provides tone.ink) {
+                                SearchActionIcon(action, 20.dp)
+                            }
+                        }) { action.start(context) }
                     }
                 }
             } else {
@@ -645,21 +709,43 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
 /** The letters that can go in front of a search. Tapping one types it. */
 @Composable
 private fun PrefixList(tone: MinimalTone, onClick: (SearchPrefix) -> Unit) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-        SearchPrefix.entries.forEach { prefix ->
-            val label = stringResource(prefix.label)
-            Box(
-                Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onClick(prefix) },
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(color = tone.ink, fontWeight = FontWeight.W700)) { append(prefix.letter) }
-                        append(" $label")
-                    },
-                    color = tone.muted,
-                    style = searchStyle(16.sp, FontWeight.W400),
-                )
+    val style = searchStyle(16.sp, FontWeight.W400)
+    val gap = 12.dp
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val labels = SearchPrefix.entries.map { it to stringResource(it.label) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Three columns when the longest label fits one, else two; large fonts and narrow screens end up there
+        val widest = labels.maxOf { (prefix, label) ->
+            with(density) { measurer.measure(AnnotatedString("${prefix.letter} $label"), style, maxLines = 1).size.width.toDp() }
+        }
+        val columns = if (widest + 2.dp <= (maxWidth - gap * 2) / 3) 3 else 2 // the letter is bold, so a little wider
+        Column(Modifier.fillMaxWidth()) {
+            labels.chunked(columns).forEach { rowItems ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    rowItems.forEach { (prefix, label) ->
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button) { onClick(prefix) },
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Text(
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(color = tone.ink, fontWeight = FontWeight.W700)) { append(prefix.letter) }
+                                    append(" $label")
+                                },
+                                color = tone.muted,
+                                style = style,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    // Keeps the last row's cells the same width as the rest
+                    repeat(columns - rowItems.size) { Spacer(Modifier.weight(1f)) }
+                }
             }
         }
     }
@@ -667,6 +753,14 @@ private fun PrefixList(tone: MinimalTone, onClick: (SearchPrefix) -> Unit) {
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
     val label: String = item.labelOverride ?: item.label
+}
+
+private fun kindIcon(kind: Int) = when (kind) {
+    R.string.minimal_search_kind_contact -> R.drawable.person_24px
+    R.string.minimal_search_kind_event -> R.drawable.event_24px
+    R.string.minimal_search_kind_file -> R.drawable.description_24px
+    R.string.minimal_search_kind_website -> R.drawable.language_24px
+    else -> R.drawable.bolt_24px // app shortcuts
 }
 
 private class ResultLine(val display: String, val copyText: String)
@@ -682,32 +776,31 @@ private fun TextButton(
     text: String,
     tone: MinimalTone,
     modifier: Modifier = Modifier,
-    color: Color = tone.muted,
-    contentPadding: Dp = 0.dp,
     onClick: () -> Unit,
 ) {
     Box(
         modifier
             .heightIn(min = 48.dp)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = contentPadding),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(text, color = color, style = searchStyle(16.sp, FontWeight.W400))
+        Text(text, color = tone.muted, style = searchStyle(16.sp, FontWeight.W400))
     }
 }
 
 @Composable
-private fun ActionChip(label: String, tone: MinimalTone, onClick: () -> Unit) {
-    Box(
+private fun ActionChip(label: String, tone: MinimalTone, icon: @Composable () -> Unit, onClick: () -> Unit) {
+    Row(
         Modifier
             .height(48.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(tone.soft)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp),
-        contentAlignment = Alignment.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        icon()
+        Spacer(Modifier.width(8.dp))
         Text(label, color = tone.ink, maxLines = 1, style = searchStyle(17.sp, FontWeight.W500))
     }
 }
@@ -720,11 +813,8 @@ private fun MatchText(
     onClick: (IntRect?) -> Unit,
 ) {
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
-    val suffix = when {
-        match.work -> stringResource(R.string.minimal_work_suffix)
-        match.kind != null -> stringResource(match.kind)
-        else -> null
-    }
+    val suffix = if (match.work) stringResource(R.string.minimal_work_suffix) else null
+    val kindDescription = match.kind?.let { stringResource(it) }
     Row(
         modifier
             .heightIn(min = 48.dp)
@@ -742,6 +832,15 @@ private fun MatchText(
             overflow = TextOverflow.Ellipsis,
             style = searchStyle(24.sp, FontWeight.W300),
         )
+        if (match.kind != null) {
+            // An icon says the type at a glance; the word stays for screen readers
+            Icon(
+                painterResource(kindIcon(match.kind)),
+                kindDescription,
+                Modifier.padding(start = 8.dp).size(18.dp),
+                tint = tone.muted,
+            )
+        }
         if (suffix != null) {
             Text(
                 suffix,

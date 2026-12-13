@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.icu.util.LocaleData
 import android.icu.util.ULocale
 import android.net.Uri
@@ -44,6 +45,7 @@ import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.weather.Forecast
 import de.mm20.launcher2.weather.WeatherRepository
 import kotlinx.coroutines.CancellationException
@@ -76,6 +78,9 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlin.time.Duration.Companion.milliseconds
@@ -310,9 +315,70 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     /** The sentence for the time last passed to [setTime]. Empty until the first data arrives. */
     val brief: StateFlow<List<BriefPart>> = combine(sources, time) { s, t ->
-        buildBrief(inputOf(s, t)).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
+        // Resolved per sentence, so that a language change applies without a restart
+        val strings = ResourceBriefStrings(localizedContext())
+        buildBrief(inputOf(s, t), strings).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /** Start minutes of day of today's timed events, the same ones the sentence is made of. For the slider's marks. */
+    val eventMinutes: StateFlow<List<Int>> = combine(events, time) { list, t ->
+        val zone = t.zone
+        list.filter(::isTimed)
+            .map { Instant.ofEpochMilli(it.startTime!!).atZone(zone).toLocalDateTime() }
+            .filter { it.toLocalDate() == t.toLocalDate() }
+            .map { it.hour * 60 + it.minute }
+            .distinct()
+            .sorted()
+    }.distinctUntilChanged().flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    private fun isTimed(e: CalendarEvent) = !e.isTask && !e.allDay && e.startTime != null
+
+    private fun localizedContext(): Context {
+        val config = Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) }
+        return context.createConfigurationContext(config)
+    }
+
+    private class ResourceBriefStrings(context: Context) : BriefStrings {
+        private val res = context.resources
+        private val locale = Locale.getDefault()
+
+        override fun template(text: BriefText): String = res.getString(
+            when (text) {
+                BriefText.CalendarWord -> R.string.minimal_brief_calendar_word
+                BriefText.RunsUntil -> R.string.minimal_brief_runs_until
+                BriefText.IsFirstAt -> R.string.minimal_brief_first_at
+                BriefText.IsAt -> R.string.minimal_brief_at
+                BriefText.TomorrowStartsAt -> R.string.minimal_brief_tomorrow
+                BriefText.NothingElse -> R.string.minimal_brief_nothing_else
+                BriefText.RainUntil -> R.string.minimal_brief_rain_until
+                BriefText.SnowUntil -> R.string.minimal_brief_snow_until
+                BriefText.RainFrom -> R.string.minimal_brief_rain_from
+                BriefText.SnowFrom -> R.string.minimal_brief_snow_from
+                BriefText.HighToday -> R.string.minimal_brief_high
+                BriefText.Outside -> R.string.minimal_brief_outside
+                BriefText.OutsideWithCondition -> R.string.minimal_brief_outside_condition
+                BriefText.AlarmSet -> R.string.minimal_brief_alarm
+            }
+        )
+
+        // Without arguments, so that the placeholders stay for fill()
+        override fun dueToday(count: Int): String = res.getQuantityString(R.plurals.minimal_brief_due_today, count)
+
+        override fun tasks(count: Int): String {
+            val number = res.getStringArray(R.array.minimal_brief_numbers).getOrNull(count - 2) ?: count.toString()
+            return res.getQuantityString(R.plurals.minimal_brief_tasks, count, number)
+                .replaceFirstChar { it.uppercase(locale) }
+        }
+
+        // Like the home clock: the locale's best pattern, lowercase am/pm
+        override fun time(time: LocalTime, is24Hour: Boolean): String {
+            val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hma")
+            val text = DateTimeFormatter.ofPattern(pattern, locale).format(time)
+            return if (is24Hour) text else text.lowercase(locale)
+        }
+    }
 
     private fun inputOf(s: Sources, t: ZonedDateTime): BriefInput {
         val zone = t.zone
@@ -320,7 +386,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         return BriefInput(
             at = t.toLocalDateTime(),
             is24Hour = DateFormat.is24HourFormat(context),
-            events = s.events.filter { !it.isTask && !it.allDay && it.startTime != null }
+            events = s.events.filter(::isTimed)
                 .map { BriefEvent(it.label, local(it.startTime!!), local(it.endTime)) },
             calendarGranted = s.calendarGranted,
             tasks = s.events.filter { it.isTask && it.isCompleted != true }

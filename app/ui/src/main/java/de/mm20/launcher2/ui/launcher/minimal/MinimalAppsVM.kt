@@ -26,6 +26,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.text.Collator
 import java.text.Normalizer
+import kotlin.math.floor
 
 @Immutable
 data class AppEntry(val app: Application, val label: String, val isWork: Boolean, val normalizedLabel: String)
@@ -107,4 +108,25 @@ class MinimalAppsVM : ViewModel(), KoinComponent {
             return if (first != null && first in 'A'..'Z') first.toString() else OTHER
         }
     }
+}
+
+/** Where the menu of a held app goes: [tops] are the items, [shortcuts] of them being shortcuts, App info last. */
+internal class HoldLayout(val nameTop: Float, val tops: List<Float>, val shortcuts: Int, val below: Boolean)
+
+/**
+ * The held app's name stays on its row (shifted only to be fully inside the area), the items go on
+ * rows below it, or above it where there is no room below. As many shortcuts as fit are kept, and
+ * App info always.
+ */
+internal fun holdLayout(rowTop: Float, areaHeight: Float, rowHeight: Float, shortcuts: Int): HoldLayout {
+    val last = (areaHeight - rowHeight).coerceAtLeast(0f)
+    val name = rowTop.coerceIn(0f, last)
+    if (rowHeight <= 0f) return HoldLayout(name, listOf(name), 0, true)
+    val below = floor((areaHeight - name - rowHeight) / rowHeight + 0.01f).toInt().coerceAtLeast(0)
+    val above = floor(name / rowHeight + 0.01f).toInt().coerceAtLeast(0)
+    val needed = shortcuts + 1
+    val down = below >= needed || (above < needed && below >= above)
+    val n = needed.coerceAtMost((if (down) below else above).coerceAtLeast(1))
+    val tops = List(n) { k -> (if (down) name + rowHeight * (k + 1) else name - rowHeight * (k + 1)).coerceIn(0f, last) }
+    return HoldLayout(name, tops, n - 1, down)
 }

@@ -65,6 +65,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -110,6 +113,7 @@ import de.mm20.launcher2.ui.launcher.widgets.weather.weatherIconById
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -139,8 +143,15 @@ import kotlin.math.sign
 
 private val RowHeight = 54.dp
 private const val HoldMillis = 350L
-private const val MinuteStart = 6 * 60
+private val ClockRowHeight = 48.dp
+private val MediaSlotHeight = 56.dp
+private val BottomBarHeight = 48.dp
+
+/** The least the sentence may get beside a clock row and the media row. */
+private val ReadableSentence = 96.dp
+private const val MinuteStart = 0
 private const val MinuteEnd = 23 * 60 + 45
+private val MarkHeight = 10.dp
 private const val MinuteStep = 15
 private const val StepCount = (MinuteEnd - MinuteStart) / MinuteStep
 
@@ -177,6 +188,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
         val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
+        val eventMinutes by vm.eventMinutes.collectAsStateWithLifecycle()
 
         // Time
         var now by remember { mutableStateOf(ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES)) }
@@ -298,7 +310,12 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = reveal.value }) {
                 val listHeight = RowHeight * appList.size
                 val availableHeight = maxHeight
-                val roomy = maxHeight >= listHeight + 20.dp + 28.dp + 48.dp + 48.dp + 120.dp
+                val fixed = listHeight + BottomBarHeight + ClockRowHeight + MediaSlotHeight
+                // Row and slider both fit
+                val roomy = maxHeight >= fixed + 120.dp
+                // Short screens get the row without the slider. The room for media is counted whether or not
+                // it shows, so that the apps don't move when it comes and goes.
+                val showRow = roomy || maxHeight >= fixed + ReadableSentence
                 Column(Modifier.fillMaxSize()) {
                     // Sentence
                     val sentenceBox = Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)
@@ -441,73 +458,70 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         }
                     }
 
+                    if (showRow) {
+                        ClockRow(
+                            clockText, hint, ink, muted,
+                            clockEnabled = heldApp == null,
+                            // The date shares its place with hints, which open nothing
+                            dateEnabled = heldApp == null && ahead == null,
+                            onClock = { vm.openClock(context) },
+                            onDate = { vm.openCalendar(context) },
+                        )
+                    }
                     if (roomy) {
-                        // Same height either way, so nothing else moves. Holding an app needs the hint.
-                        val media = music.takeIf { held < 0 }
-                        var lastMedia by remember { mutableStateOf(media) } // kept for the fade out
-                        if (media != null) lastMedia = media
+                        // Media and slider share one fixed slot, so that nothing else moves.
+                        var lastMedia by remember { mutableStateOf(music) } // kept for the fade out
+                        if (music != null) lastMedia = music
                         Crossfade(
-                            media != null,
-                            Modifier.fillMaxWidth().height(96.dp),
+                            music != null,
+                            Modifier.fillMaxWidth().height(MediaSlotHeight),
                             animationSpec = out(MinimalMotion.LabelMs),
                             label = "media",
                         ) { showMedia ->
                             if (showMedia) lastMedia?.let {
-                                MediaRow(it, ink, muted, Modifier.fillMaxHeight(), titleLines = 2, openPlayer, togglePause, skipToNext)
-                            } else Column {
-                                Row(
-                                    Modifier.fillMaxWidth().height(48.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                ) {
-                                    val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
-                                    // Padded inside, so that the touch targets are 48 dp high
-                                    Box(
-                                        Modifier
-                                            .fillMaxHeight()
-                                            .clickable(heldApp == null, role = Role.Button) { vm.openClock(context) }
-                                            .padding(top = 20.dp),
-                                        contentAlignment = Alignment.CenterStart,
-                                    ) { BasicText(clockText, style = small) }
-                                    AnimatedContent(
-                                        hint,
-                                        transitionSpec = {
-                                            (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
-                                                .using(SizeTransform(clip = false) { _, _ -> snap() })
-                                        },
-                                        // The date shares its place with hints, which open nothing
-                                        modifier = Modifier
-                                            .fillMaxHeight()
-                                            .clickable(heldApp == null && ahead == null, role = Role.Button) { vm.openCalendar(context) }
-                                            .padding(top = 20.dp)
-                                            .wrapContentHeight(),
-                                        contentAlignment = Alignment.CenterEnd,
-                                        label = "hint",
-                                    ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
-                                }
+                                MediaRow(it, ink, muted, Modifier.fillMaxHeight(), titleLines = 1, openPlayer, togglePause, skipToNext)
+                            } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 DaySlider(
                                     minute = position,
                                     ink = ink,
                                     description = clockText,
+                                    marks = eventMinutes,
                                     onMinute = ::setMinute,
                                     onScrub = { scrubbing = it },
                                 )
                             }
                         }
                     }
-                    Box(Modifier.fillMaxWidth().height(48.dp)) {
-                        val label = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
-                        BottomLabel(stringResource(R.string.minimal_search), label, Modifier.align(Alignment.CenterStart).padding(end = 24.dp)) {
-                            close()
-                            scope.launch { state.onSearchBarTap() }
-                        }
-                        FadeScale(ahead != null, Modifier.align(Alignment.Center)) {
-                            BottomLabel(stringResource(R.string.minimal_back_to_now), label, Modifier.padding(horizontal = 16.dp)) {
-                                lookAhead = null
+                    // Where there is no row for it, the hint of a hold takes the place of the labels.
+                    val hintInBar = !showRow && heldApp != null
+                    val label = TextStyle(fontFamily = MinimalFontFamily, fontSize = 18.sp, fontWeight = FontWeight.W500, color = ink)
+                    Crossfade(
+                        if (hintInBar) hint else null,
+                        Modifier.fillMaxWidth().height(BottomBarHeight),
+                        animationSpec = out(MinimalMotion.LabelMs),
+                        label = "bar",
+                    ) { barHint ->
+                        if (barHint != null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            BasicText(
+                                barHint,
+                                style = label.copy(color = muted, fontWeight = FontWeight.W400),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        } else Box(Modifier.fillMaxSize()) {
+                            BottomLabel(stringResource(R.string.minimal_search), label, Modifier.align(Alignment.CenterStart).padding(end = 24.dp)) {
+                                close()
+                                scope.launch { state.onSearchBarTap() }
                             }
-                        }
-                        BottomLabel(stringResource(R.string.minimal_all_apps), label, Modifier.align(Alignment.CenterEnd).padding(start = 24.dp)) {
-                            close()
-                            scope.launch { state.openApps() }
+                            FadeScale(ahead != null, Modifier.align(Alignment.Center)) {
+                                BottomLabel(stringResource(R.string.minimal_back_to_now), label, Modifier.padding(horizontal = 16.dp)) {
+                                    lookAhead = null
+                                }
+                            }
+                            BottomLabel(stringResource(R.string.minimal_all_apps), label, Modifier.align(Alignment.CenterEnd).padding(start = 24.dp)) {
+                                close()
+                                scope.launch { state.openApps() }
+                            }
                         }
                     }
                 }
@@ -645,9 +659,22 @@ private fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State
     val context = LocalContext.current
     val linkInk = tone.ink
     val icons = remember(brief, tone) {
-        brief.mapNotNull { it.icon }.distinct().associate { icon ->
+        brief.filter { it.icon != null }.associate { part ->
+            val icon = part.icon!!
+            val tap = part.onTap
             icon.toString() to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
-                BriefWeatherIcon(icon, tone)
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        // The text link beside it is the screen reader's stop, so not a second one
+                        .clearAndSetSemantics { }
+                        .then(
+                            if (tap == null) Modifier else Modifier.clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                            ) { tap(context) }
+                        )
+                ) { BriefWeatherIcon(icon, tone) }
             }
         }
     }
@@ -778,6 +805,47 @@ private fun BottomLabel(text: String, style: TextStyle, modifier: Modifier, onCl
     ) { BasicText(text, style = style) }
 }
 
+/** The time on the left, the date or a hint on the right. Padded inside, so that the touch targets are 48 dp high. */
+@Composable
+private fun ClockRow(
+    clockText: String,
+    hint: String,
+    ink: Color,
+    muted: Color,
+    clockEnabled: Boolean,
+    dateEnabled: Boolean,
+    onClock: () -> Unit,
+    onDate: () -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().height(ClockRowHeight),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        val small = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, color = ink, fontWeight = FontWeight.W500)
+        Box(
+            Modifier
+                .fillMaxHeight()
+                .clickable(clockEnabled, role = Role.Button, onClick = onClock)
+                .padding(top = 20.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) { BasicText(clockText, style = small) }
+        AnimatedContent(
+            hint,
+            transitionSpec = {
+                (fadeIn(out(MinimalMotion.LabelMs)) togetherWith fadeOut(out(80)))
+                    .using(SizeTransform(clip = false) { _, _ -> snap() })
+            },
+            modifier = Modifier
+                .fillMaxHeight()
+                .clickable(dateEnabled, role = Role.Button, onClick = onDate)
+                .padding(top = 20.dp)
+                .wrapContentHeight(),
+            contentAlignment = Alignment.CenterEnd,
+            label = "hint",
+        ) { BasicText(it, style = small.copy(color = muted, fontWeight = FontWeight.W400)) }
+    }
+}
+
 /** Material slider with our look. Steps are applied by [onMinute], not by the slider, so the thumb is free while dragging. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -785,6 +853,8 @@ private fun DaySlider(
     minute: Int,
     ink: Color,
     description: String,
+    /** Start minutes of today's events. Decorative, the sentence says what they are. */
+    marks: List<Int>,
     onMinute: (Int) -> Unit,
     onScrub: (Boolean) -> Unit,
 ) {
@@ -828,6 +898,26 @@ private fun DaySlider(
                     .background(ink)
             )
         },
-        track = { Box(Modifier.fillMaxWidth().height(2.dp).background(ink)) },
+        // The track starts half a thumb in from the edge and is as wide as the thumb's travel (SliderImpl),
+        // so a mark at the same fraction is exactly under the thumb's centre.
+        track = {
+            Box(
+                Modifier.fillMaxWidth().height(MarkHeight).drawBehind {
+                    val line = 2.dp.toPx()
+                    drawRect(ink, Offset(0f, (size.height - line) / 2), Size(size.width, line))
+                    val width = 2.dp.toPx()
+                    for (m in marks) {
+                        val along = size.width * (m - MinuteStart) / (MinuteEnd - MinuteStart).toFloat()
+                        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - along else along
+                        drawRoundRect(
+                            ink.copy(alpha = 0.55f),
+                            Offset(x.coerceIn(0f, size.width) - width / 2, 0f),
+                            Size(width, size.height),
+                            CornerRadius(width / 2),
+                        )
+                    }
+                }
+            )
+        },
     )
 }
