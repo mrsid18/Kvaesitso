@@ -735,6 +735,41 @@
     <string name="minimal_search_kind_event">Event</string>
     <string name="minimal_search_kind_file">File</string>
     <string name="minimal_search_kind_website">Website</string>
+    <string name="minimal_people">People</string>
+    <string name="minimal_calls">Calls</string>
+    <string name="minimal_all_contacts">All contacts</string>
+    <string name="minimal_keypad">Keypad</string>
+    <string name="minimal_people_hint">Hold a name for more</string>
+    <string name="minimal_people_hold_hint">Slide to a choice, let go</string>
+    <string name="minimal_person_message">Message</string>
+    <string name="minimal_person_call">Call</string>
+    <string name="minimal_person_video_call">Video call</string>
+    <string name="minimal_person_call_history">Call history</string>
+    <!-- %1$s: name -->
+    <string name="minimal_person_waiting">%1$s is waiting for a reply.</string>
+    <!-- %1$s: name, %2$s: time -->
+    <string name="minimal_person_missed">You missed a call from %1$s at %2$s.</string>
+    <string name="minimal_calls_missed_one">You missed %1$s at %2$s.</string>
+    <string name="minimal_calls_missed_two">You missed %1$s at %2$s and %3$s at %4$s.</string>
+    <string name="minimal_people_quiet">Nobody is waiting for you.</string>
+    <string name="minimal_calls_quiet">No missed calls today.</string>
+    <string name="minimal_people_empty">Nobody here yet</string>
+    <string name="minimal_calls_empty">No calls yet</string>
+    <plurals name="minimal_person_new">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+    <string name="minimal_allow_call_log">Allow access to calls</string>
+    <string name="minimal_allow_contacts">Allow access to contacts</string>
+    <string name="minimal_allow_notifications">Allow access to notifications</string>
+    <string name="minimal_flashlight">Flashlight</string>
+    <string name="minimal_flashlight_on">Flashlight is on</string>
+    <string name="minimal_flashlight_off">Flashlight is off</string>
+    <string name="minimal_sound">Sound</string>
+    <string name="minimal_sound_on">Sound is on</string>
+    <string name="minimal_sound_vibrate">Phone will vibrate</string>
+    <string name="minimal_wifi">Wi-Fi</string>
+    <string name="minimal_bluetooth">Bluetooth</string>
     <string name="preference_screen_homescreen">Home screen</string>
     <string name="preference_screen_homescreen_summary">Clock, search bar, wallpaper, system bars</string>
     <string name="preference_screen_icons">Grid and icons</string>

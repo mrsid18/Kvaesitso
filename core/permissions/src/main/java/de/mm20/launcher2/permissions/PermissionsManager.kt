@@ -69,6 +69,8 @@ enum class PermissionGroup {
     ManageProfiles,
     Call,
     LockApps,
+    // Keep new entries last: the ordinal is the request code
+    CallLog,
 }
 
 internal class PermissionsManagerImpl(
@@ -105,6 +107,9 @@ internal class PermissionsManagerImpl(
     )
     private val callPermissionState = MutableStateFlow(
         checkPermissionOnce(PermissionGroup.Call)
+    )
+    private val callLogPermissionState = MutableStateFlow(
+        checkPermissionOnce(PermissionGroup.CallLog)
     )
 
     override fun requestPermission(context: AppCompatActivity, permissionGroup: PermissionGroup) {
@@ -197,6 +202,14 @@ internal class PermissionsManagerImpl(
                     permissionGroup.ordinal
                 )
             }
+
+            PermissionGroup.CallLog -> {
+                ActivityCompat.requestPermissions(
+                    context,
+                    callLogPermissions,
+                    permissionGroup.ordinal
+                )
+            }
         }
     }
 
@@ -253,6 +266,10 @@ internal class PermissionsManagerImpl(
             PermissionGroup.Call -> {
                 callPermissions.all { context.checkPermission(it) }
             }
+
+            PermissionGroup.CallLog -> {
+                callLogPermissions.all { context.checkPermission(it) }
+            }
         }
     }
 
@@ -268,6 +285,7 @@ internal class PermissionsManagerImpl(
             PermissionGroup.Accessibility -> accessibilityPermissionState
             PermissionGroup.ManageProfiles -> manageProfilesPermissionState
             PermissionGroup.Call -> callPermissionState
+            PermissionGroup.CallLog -> callLogPermissionState
             PermissionGroup.LockApps -> lockAppsPermissionState
         }
     }
@@ -290,6 +308,7 @@ internal class PermissionsManagerImpl(
             PermissionGroup.Accessibility -> accessibilityPermissionState.value = granted
             PermissionGroup.ManageProfiles -> manageProfilesPermissionState.value = granted
             PermissionGroup.Call -> callPermissionState.value = granted
+            PermissionGroup.CallLog -> callLogPermissionState.value = granted
             PermissionGroup.LockApps -> lockAppsPermissionState.value = granted
         }
     }
@@ -321,5 +340,6 @@ internal class PermissionsManagerImpl(
             Manifest.permission.WRITE_EXTERNAL_STORAGE
         )
         private val callPermissions = arrayOf(Manifest.permission.CALL_PHONE)
+        private val callLogPermissions = arrayOf(Manifest.permission.READ_CALL_LOG)
     }
 }

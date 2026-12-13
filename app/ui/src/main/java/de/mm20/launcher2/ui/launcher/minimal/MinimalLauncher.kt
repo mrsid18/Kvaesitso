@@ -3,6 +3,8 @@ package de.mm20.launcher2.ui.launcher.minimal
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.telecom.TelecomManager
+import android.telecom.VideoProfile
 import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
 import androidx.appcompat.app.AppCompatActivity
@@ -43,6 +45,15 @@ class MinimalLauncher : KoinComponent {
         val started = direct && context.tryStartActivity(Intent(Intent.ACTION_CALL, uri)) ||
                 context.tryStartActivity(Intent(Intent.ACTION_DIAL, uri))
         if (started) reportLaunch(context, contact, SearchPrefix.Phone)
+    }
+
+    /** Like the above for a number from the call log. [video] asks for a video call. False if nothing opened. */
+    fun call(context: Context, number: String, direct: Boolean, video: Boolean = false): Boolean {
+        val uri = Uri.fromParts("tel", number, null)
+        val call = Intent(Intent.ACTION_CALL, uri).apply {
+            if (video) putExtra(TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE, VideoProfile.STATE_BIDIRECTIONAL)
+        }
+        return direct && context.tryStartActivity(call) || context.tryStartActivity(Intent(Intent.ACTION_DIAL, uri))
     }
 
     fun message(context: Context, contact: Contact, number: String) {

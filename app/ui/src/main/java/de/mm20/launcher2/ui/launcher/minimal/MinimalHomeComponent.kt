@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -107,6 +108,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import de.mm20.launcher2.ui.component.weather.WeatherIcon
 import de.mm20.launcher2.ui.component.weather.WeatherIconColors
 import de.mm20.launcher2.ui.launcher.widgets.weather.weatherIconById
@@ -142,7 +144,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 
 private val RowHeight = 54.dp
-private const val HoldMillis = 350L
+internal const val HoldMillis = 350L
 private val ClockRowHeight = 48.dp
 private val MediaSlotHeight = 56.dp
 private val BottomBarHeight = 48.dp
@@ -448,7 +450,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                 }
                             }
                             HomeRow(
-                                rowModifier, app, badges[app.app.key], slot, holding, isHeld,
+                                rowModifier, app.label, app.weight, badges[app.app.key], slot?.label, holding, isHeld,
                                 toward = if (holding) (held - i).sign else 0,
                                 distance = if (holding) kotlin.math.abs(held - i) else 0,
                                 pressed = pressed == i,
@@ -538,15 +540,17 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
 private class RowMemo(var shortcut: String? = null, var from: Float = 0f)
 
 /**
- * One app row. The name and the shortcut that takes its place in hold mode are separate layers,
- * so each can fade on its own. Everything animated is read in graphicsLayer only.
+ * One row. The name and the choice that takes its place in hold mode ([slot]) are separate layers,
+ * so each can fade on its own. Everything animated is read in graphicsLayer only. With [trailing],
+ * the name takes the rest of the row, so that [trailing] ends at the edge and is never pushed off.
  */
 @Composable
-private fun HomeRow(
+internal fun HomeRow(
     modifier: Modifier,
-    app: MinimalApp,
+    label: String,
+    fontWeight: FontWeight,
     badge: Int?,
-    slot: AppShortcut?,
+    slot: String?,
     holding: Boolean,
     isHeld: Boolean,
     toward: Int,
@@ -554,10 +558,13 @@ private fun HomeRow(
     pressed: Boolean,
     lit: Boolean,
     ink: Color,
+    fontSize: TextUnit = 36.sp,
+    height: Dp = RowHeight,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val memo = remember { RowMemo() }
-    slot?.let { memo.shortcut = it.label }
+    slot?.let { memo.shortcut = it }
     if (toward != 0) memo.from = toward * with(density) { MinimalMotion.ShortcutSlide.toPx() }
     val nameHidden = holding && !isHeld
     val showShortcut = slot != null
@@ -583,7 +590,7 @@ private fun HomeRow(
         } else press.animateTo(1f, MinimalMotion.Snappy)
     }
 
-    Box(modifier.fillMaxWidth().height(RowHeight), contentAlignment = Alignment.CenterStart) {
+    Box(modifier.fillMaxWidth().height(height), contentAlignment = Alignment.CenterStart) {
         Row(
             Modifier
                 .graphicsLayer {
@@ -595,13 +602,13 @@ private fun HomeRow(
                 .then(if (nameHidden) Modifier.clearAndSetSemantics { } else Modifier),
         ) {
             BasicText(
-                app.label,
-                modifier = Modifier.weight(1f, fill = false),
+                label,
+                modifier = Modifier.weight(1f, fill = trailing != null),
                 style = TextStyle(
                     fontFamily = MinimalFontFamily,
-                    fontWeight = if (isHeld) FontWeight.W800 else app.weight,
+                    fontWeight = if (isHeld) FontWeight.W800 else fontWeight,
                     color = ink,
-                    fontSize = 36.sp,
+                    fontSize = fontSize,
                     letterSpacing = (-0.02).em,
                 ),
                 maxLines = 1,
@@ -609,10 +616,11 @@ private fun HomeRow(
                 overflow = TextOverflow.Ellipsis,
             )
             badge?.let { MinimalBadge(it, ink) }
+            trailing?.invoke(this)
         }
-        memo.shortcut?.let { label ->
+        memo.shortcut?.let { choice ->
             BasicText(
-                label,
+                choice,
                 modifier = Modifier
                     .graphicsLayer {
                         alpha = shortcut.value
@@ -660,7 +668,7 @@ private fun BriefWeatherIcon(icon: BriefIcon, tone: MinimalTone) {
 
 /** [muted] is read in the draw phase only, so the tone tween never rebuilds the text. */
 @Composable
-private fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State<Color>) {
+internal fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State<Color>) {
     val context = LocalContext.current
     val linkInk = tone.ink
     val icons = remember(brief, tone) {
@@ -803,7 +811,7 @@ private fun FadeScale(visible: Boolean, modifier: Modifier, content: @Composable
 }
 
 @Composable
-private fun BottomLabel(
+internal fun BottomLabel(
     text: String,
     style: TextStyle,
     modifier: Modifier,

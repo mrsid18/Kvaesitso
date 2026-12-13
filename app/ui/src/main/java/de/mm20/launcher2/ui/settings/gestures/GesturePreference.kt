@@ -168,6 +168,17 @@ internal fun GesturePreference(
                                     }
                                 )
                             }
+                            if (options.contains(GestureAction.People::class)) {
+                                GestureItem(
+                                    title = stringResource(R.string.minimal_people),
+                                    icon = R.drawable.group_24px,
+                                    selected = value is GestureAction.People,
+                                    onClick = {
+                                        onValueChanged(GestureAction.People, null)
+                                        showSheet = false
+                                    }
+                                )
+                            }
                             if (options.contains(GestureAction.Feed::class)) {
                                 GestureItem(
                                     title = stringResource(R.string.gesture_action_feed),
@@ -422,6 +433,7 @@ private fun getActionLabel(
         GestureAction.Recents -> resources.getString(R.string.gesture_action_recents)
         GestureAction.ScreenLock -> resources.getString(R.string.gesture_action_lock_screen)
         GestureAction.AllApps -> resources.getString(R.string.minimal_all_apps)
+        GestureAction.People -> resources.getString(R.string.minimal_people)
         GestureAction.Search -> resources.getString(R.string.gesture_action_open_search)
         GestureAction.LauncherSettings -> resources.getString(R.string.settings)
         is GestureAction.Widgets -> {
