@@ -509,7 +509,12 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                 overflow = TextOverflow.Ellipsis,
                             )
                         } else Box(Modifier.fillMaxSize()) {
-                            BottomLabel(stringResource(R.string.minimal_search), label, Modifier.align(Alignment.CenterStart).padding(end = 24.dp)) {
+                            // Half the bar, so that it is easy to hit. The other labels are above it and take their own taps.
+                            BottomLabel(
+                                stringResource(R.string.minimal_search), label,
+                                Modifier.align(Alignment.CenterStart).fillMaxWidth(0.5f),
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
                                 close()
                                 scope.launch { state.onSearchBarTap() }
                             }
@@ -798,10 +803,16 @@ private fun FadeScale(visible: Boolean, modifier: Modifier, content: @Composable
 }
 
 @Composable
-private fun BottomLabel(text: String, style: TextStyle, modifier: Modifier, onClick: () -> Unit) {
+private fun BottomLabel(
+    text: String,
+    style: TextStyle,
+    modifier: Modifier,
+    contentAlignment: Alignment = Alignment.Center,
+    onClick: () -> Unit,
+) {
     Box(
         modifier.height(48.dp).clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
+        contentAlignment = contentAlignment,
     ) { BasicText(text, style = style) }
 }
 
