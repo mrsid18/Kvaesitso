@@ -29,6 +29,16 @@ internal fun splitPrefix(typed: String): Pair<SearchPrefix?, String> {
     return prefix to typed.drop(1).trimStart()
 }
 
+/** The keys counted for [prefix] in [counts] ("Phone|key" to count), highest count first. */
+internal fun mostUsedKeys(counts: Map<String, *>, prefix: SearchPrefix, limit: Int): List<String> {
+    val start = "${prefix.name}|"
+    return counts.entries
+        .filter { it.key.startsWith(start) }
+        .sortedWith(compareByDescending<Map.Entry<String, *>> { it.value as? Int ?: 0 }.thenBy { it.key })
+        .take(limit)
+        .map { it.key.removePrefix(start) }
+}
+
 /**
  * Index of the match Enter opens: the first whose name starts with [query] (case-insensitive),
  * else the one with the best [scores]. The scores are Kvaesitso's own (`ResultScore`), which

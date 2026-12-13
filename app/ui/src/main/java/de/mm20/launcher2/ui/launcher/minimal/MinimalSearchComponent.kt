@@ -104,6 +104,8 @@ import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.search.isUnspecified
 import de.mm20.launcher2.searchactions.actions.PrivateSpaceLockAction
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
+import de.mm20.launcher2.searchable.SavableSearchableRepository
+import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -113,6 +115,7 @@ import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.settings.SettingsActivity
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import java.time.LocalTime
@@ -184,6 +187,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val lazyListState = rememberLazyListState()
         val clipboard = LocalClipboardManager.current
         val favoritesService: FavoritesService = koinInject()
+        val searchableRepository: SavableSearchableRepository = koinInject()
         val contactSettings: ContactSearchSettings = koinInject()
         val callOnTap by remember(contactSettings) { contactSettings.callOnTap }
             .collectAsStateWithLifecycle(false)
@@ -263,6 +267,20 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 .collect { value = it }
         }
 
+        // The people reached most with this prefix, until a name is typed
+        val people by produceState<List<SavableSearchable>>(emptyList(), isActive, prefix) {
+            value = emptyList()
+            if (!isActive || prefix?.category != SearchCategory.Contacts) return@produceState
+            // Some may be hidden or deleted by now
+            val keys = MinimalUsage.mostUsed(context, prefix, MaxMatches * 2)
+            if (keys.isEmpty()) return@produceState
+            searchableRepository.getByKeys(keys)
+                .combine(searchableRepository.getKeys(maxVisibility = VisibilityLevel.Hidden)) { found, hidden ->
+                    found.filter { it.key !in hidden }.sortedBy { keys.indexOf(it.key) }.take(MaxMatches)
+                }
+                .collect { value = it }
+        }
+
         // Candidates in display priority; the query decides which one is best.
         val candidates by remember(searchVM) {
             derivedStateOf {
@@ -289,7 +307,9 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val bestIndex = if (query.isBlank()) null
         else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] })
         val best = bestIndex?.let { matches[it] }
-        val others = if (query.isBlank()) favorites.takeIf { prefix == null }.orEmpty().map { Match(it, null, false) }
+        val others = if (query.isBlank()) {
+            (if (prefix == null) favorites else people.filter { prefix.accepts(it) }).map { Match(it, null, false) }
+        }
         else matches.filterIndexed { i, _ -> i != bestIndex }.take(MaxMatches)
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here

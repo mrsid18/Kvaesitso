@@ -24,6 +24,21 @@ class MinimalSearchRulesTest {
     }
 
     @Test
+    fun mostUsedCountsEachPrefixSeparately() {
+        val counts = mapOf(
+            "Phone|contact://1" to 2, "Phone|contact://2" to 5, "WhatsApp|contact://3" to 9,
+            "Morning|contact://4" to 9, "Phone|contact://5" to 1,
+        )
+        assertEquals(listOf("contact://2", "contact://1"), mostUsedKeys(counts, SearchPrefix.Phone, 2))
+        assertEquals(listOf("contact://3"), mostUsedKeys(counts, SearchPrefix.WhatsApp, 2))
+        assertEquals(emptyList<String>(), mostUsedKeys(counts, SearchPrefix.Message, 2))
+    }
+
+    @Test
+    fun prefixNamesDontOverlapDayParts() =
+        assertEquals(emptySet<String>(), SearchPrefix.entries.map { it.name }.toSet() intersect DayPart.entries.map { it.name }.toSet())
+
+    @Test
     fun blankQueryHasNoBestMatch() {
         assertNull(bestMatchIndex("", labels, scores))
         assertNull(bestMatchIndex("  ", labels, scores))
