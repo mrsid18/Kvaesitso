@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.util.lerp
@@ -26,10 +27,17 @@ import kotlin.math.sqrt
 
 /**
  * What a Minimal page is painted with. [colors] starts with the main one, their meaning depends on
- * [kind]. [x] and [y] place the sun, as fractions of the page.
+ * [kind]. [x] and [y] place the sun or the window, as fractions of the page. [rim] is a thin line around
+ * the sun and on top of the dunes.
  */
 @Immutable
-data class MinimalPaint(val kind: Kind, val colors: List<Color>, val x: Float = 0f, val y: Float = 0f) {
+data class MinimalPaint(
+    val kind: Kind,
+    val colors: List<Color>,
+    val x: Float = 0f,
+    val y: Float = 0f,
+    val rim: Color = Color.Transparent,
+) {
     enum class Kind {
         Flat,
         Horizon, // top, middle, bottom
@@ -37,6 +45,7 @@ data class MinimalPaint(val kind: Kind, val colors: List<Color>, val x: Float = 
         Sun, // sky, glow, disc
         Bloom, // base, then the three blooms from top to bottom
         Dunes, // sky, then the dunes from back to front
+        Window, // wall, light on it
     }
 }
 
@@ -48,6 +57,7 @@ internal fun lerpPaint(from: MinimalPaint, to: MinimalPaint, fraction: Float): M
         from.colors.zip(to.colors) { a, b -> lerp(a, b, fraction) },
         lerp(from.x, to.x, fraction),
         lerp(from.y, to.y, fraction),
+        lerp(from.rim, to.rim, fraction),
     )
 
 /** [target], blended in over [ms] from whatever is shown when it changes. */
@@ -95,13 +105,25 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
         }
 
         MinimalPaint.Kind.Sun -> {
+            val center = Offset(size.width * p.x, size.height * p.y)
+            // With a rim it is an eclipse, whose glow stays closer
+            val reach = lerp(440f, 320f, p.rim.alpha)
             val brush = Brush.radialGradient(
-                0f to colors[2], 84f / 440f to colors[2],
-                85f / 440f to colors[1], 1f to colors[0],
-                center = Offset(size.width * p.x, size.height * p.y),
-                radius = 440f * unit,
+                0f to colors[2], SunRadius / reach to colors[2],
+                (SunRadius + 1f) / reach to colors[1], 1f to colors[0],
+                center = center,
+                radius = reach * unit,
             )
-            onDrawBehind { drawRect(brush) }
+            val radius = SunRadius * unit
+            val corner = Offset(radius, radius)
+            val rim = Brush.linearGradient(
+                listOf(p.rim, p.rim.copy(alpha = p.rim.alpha * 0.15f)), center - corner, center + corner,
+            )
+            val stroke = Stroke((RimWidth * unit).coerceAtLeast(1f))
+            onDrawBehind {
+                drawRect(brush)
+                if (p.rim.alpha > 0f) drawCircle(rim, radius, center, style = stroke)
+            }
         }
 
         MinimalPaint.Kind.Bloom -> {
@@ -122,9 +144,42 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
         MinimalPaint.Kind.Dunes -> {
             val scale = Matrix().apply { scale(size.width / DesignWidth, size.height / DesignHeight) }
             val dunes = DunePaths.map { Path().apply { addPath(it); transform(scale) } }
+            val ridges = RidgePaths.map { Path().apply { addPath(it); transform(scale) } }
+            val stroke = Stroke((RimWidth * unit).coerceAtLeast(1f))
             onDrawBehind {
                 drawRect(colors[0])
-                dunes.forEachIndexed { i, path -> drawPath(path, colors[i + 1]) }
+                dunes.forEachIndexed { i, path ->
+                    drawPath(path, colors[i + 1])
+                    // Fainter further down, where the names are
+                    if (p.rim.alpha > 0f) drawPath(ridges[i], p.rim, alpha = 0.9f - 0.2f * i, style = stroke)
+                }
+            }
+        }
+
+        MinimalPaint.Kind.Window -> {
+            val center = Offset(size.width * p.x, size.height * p.y)
+            val half = WindowHeight / 2 * unit
+            val brush = Brush.verticalGradient(
+                listOf(colors[1], mix(colors[1], colors[0], 0.55f)), center.y - half, center.y + half,
+            )
+            // The light falls in from the other side as the day goes on
+            val slant = (0.72f - p.x) * 3f
+            val panes = Path().apply {
+                for (row in 0 until 3) for (column in 0 until 2) {
+                    val left = -WindowWidth / 2 + column * (PaneWidth + PaneGap)
+                    val top = -WindowHeight / 2 + row * (PaneHeight + PaneGap)
+                    fun corner(x: Float, y: Float) = center + Offset(x + slant * y, y) * unit
+                    addPolygon(
+                        listOf(
+                            corner(left, top), corner(left + PaneWidth, top),
+                            corner(left + PaneWidth, top + PaneHeight), corner(left, top + PaneHeight),
+                        )
+                    )
+                }
+            }
+            onDrawBehind {
+                drawRect(colors[0])
+                drawPath(panes, brush)
             }
         }
     }
@@ -140,13 +195,28 @@ private const val DesignWidth = 390f
 private const val DesignHeight = 844f
 
 private const val BandCount = 8
+private const val SunRadius = 84f
+private const val RimWidth = 1.5f
+private const val PaneWidth = 85f
+private const val PaneHeight = 94f
+private const val PaneGap = 9f
+private const val WindowWidth = 2 * PaneWidth + PaneGap
+private const val WindowHeight = 3 * PaneHeight + 2 * PaneGap
+
 private val BloomCenters = listOf(Offset(0.18f, 0.12f), Offset(0.96f, 0.46f), Offset(0.22f, 0.92f))
 
-private val DunePaths by lazy {
-    listOf(
-        "M0 250C90 190 190 210 260 262S350 300 390 276V844H0z",
-        "M0 400C60 420 120 330 220 340S330 420 390 384V844H0z",
-        "M0 520C110 450 180 560 270 540S360 470 390 486V844H0z",
-        "M0 690C80 720 170 620 260 640S350 700 390 668V844H0z",
-    ).map { PathParser().parsePathString(it).toPath() }
+private fun Path.addPolygon(points: List<Offset>) {
+    moveTo(points[0].x, points[0].y)
+    for (i in 1 until points.size) lineTo(points[i].x, points[i].y)
+    close()
 }
+
+private val Ridges =
+    listOf(
+        "M0 250C90 190 190 210 260 262S350 300 390 276",
+        "M0 400C60 420 120 330 220 340S330 420 390 384",
+        "M0 520C110 450 180 560 270 540S360 470 390 486",
+        "M0 690C80 720 170 620 260 640S350 700 390 668",
+    )
+private val RidgePaths by lazy { Ridges.map { PathParser().parsePathString(it).toPath() } }
+private val DunePaths by lazy { Ridges.map { PathParser().parsePathString(it + "V844H0z").toPath() } }

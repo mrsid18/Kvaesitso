@@ -3,7 +3,8 @@ package de.mm20.launcher2.ui.settings.appearance
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.preferences.ColorScheme
-import de.mm20.launcher2.preferences.MinimalTheme
+import de.mm20.launcher2.preferences.MinimalBackground
+import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.themes.ThemeRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,11 +29,18 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
     val minimalHome = uiSettings.homeScreenMinimal
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    val minimalTheme = uiSettings.homeScreenMinimalTheme
+    val minimalBackground = uiSettings.homeScreenMinimalBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    fun setMinimalTheme(theme: MinimalTheme) {
-        uiSettings.setHomeScreenMinimalTheme(theme)
+    fun setMinimalBackground(background: MinimalBackground) {
+        uiSettings.setHomeScreenMinimalBackground(background)
+    }
+
+    val minimalColors = uiSettings.homeScreenMinimalColors
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    fun setMinimalColors(colors: MinimalColors) {
+        uiSettings.setHomeScreenMinimalColors(colors)
     }
 
     val colorThemeName = uiSettings.colorsId.flatMapLatest {

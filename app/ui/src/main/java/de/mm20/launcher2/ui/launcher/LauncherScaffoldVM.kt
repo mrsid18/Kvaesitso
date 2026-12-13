@@ -12,6 +12,7 @@ import de.mm20.launcher2.preferences.SearchBarStyle
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
+import de.mm20.launcher2.ui.launcher.minimal.MinimalLook
 import de.mm20.launcher2.ui.launcher.minimal.MinimalThemes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -74,8 +75,8 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
     val minimalHome = uiSettings.homeScreenMinimal
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    /** Null until [MinimalThemes] has the stored theme, so the pages never start in another one */
-    val minimalTheme = uiSettings.homeScreenMinimalTheme
+    /** Null until [MinimalThemes] has the stored look, so the pages never start in another one */
+    val minimalLook = combine(uiSettings.homeScreenMinimalBackground, uiSettings.homeScreenMinimalColors, ::MinimalLook)
         .onEach { MinimalThemes.current = it }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 

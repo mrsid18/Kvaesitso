@@ -13,12 +13,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.ColorScheme
-import de.mm20.launcher2.preferences.MinimalTheme
+import de.mm20.launcher2.preferences.MinimalBackground
+import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
+import de.mm20.launcher2.ui.launcher.minimal.MinimalLook
 import de.mm20.launcher2.ui.launcher.minimal.MinimalThemeSwatch
 import de.mm20.launcher2.ui.launcher.minimal.label
 import de.mm20.launcher2.ui.locals.LocalBackStack
@@ -67,19 +69,32 @@ fun AppearanceSettingsScreen() {
                     }
                 )
                 val minimalHome by viewModel.minimalHome.collectAsState()
-                val minimalTheme by viewModel.minimalTheme.collectAsState()
-                if (minimalHome == true) ListPreference(
-                    title = stringResource(R.string.preference_minimal_theme),
-                    items = MinimalTheme.entries.map { stringResource(it.label) to it },
-                    value = minimalTheme,
-                    onValueChanged = {
-                        if (it != null) viewModel.setMinimalTheme(it)
-                    },
-                    itemLabel = { (label, theme) ->
-                        Text(label, Modifier.weight(1f))
-                        if (theme != null) MinimalThemeSwatch(theme)
-                    },
-                )
+                val minimalBackground by viewModel.minimalBackground.collectAsState()
+                val minimalColors by viewModel.minimalColors.collectAsState()
+                val background = minimalBackground
+                val colors = minimalColors
+                if (minimalHome == true && background != null && colors != null) {
+                    ListPreference(
+                        title = stringResource(R.string.preference_minimal_background),
+                        items = MinimalBackground.entries.map { stringResource(it.label) to it },
+                        value = background,
+                        onValueChanged = { viewModel.setMinimalBackground(it) },
+                        itemLabel = { (label, item) ->
+                            Text(label, Modifier.weight(1f))
+                            MinimalThemeSwatch(MinimalLook(item, colors))
+                        },
+                    )
+                    ListPreference(
+                        title = stringResource(R.string.preference_minimal_colors),
+                        items = MinimalColors.entries.map { stringResource(it.label) to it },
+                        value = colors,
+                        onValueChanged = { viewModel.setMinimalColors(it) },
+                        itemLabel = { (label, item) ->
+                            Text(label, Modifier.weight(1f))
+                            MinimalThemeSwatch(MinimalLook(background, item))
+                        },
+                    )
+                }
             }
         }
         item {

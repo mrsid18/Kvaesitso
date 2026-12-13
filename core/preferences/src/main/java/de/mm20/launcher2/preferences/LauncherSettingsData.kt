@@ -11,7 +11,7 @@ import java.util.UUID
 @Serializable
 @ConsistentCopyVisibility
 data class LauncherSettingsData internal constructor(
-    val schemaVersion: Int = 8,
+    val schemaVersion: Int = 9,
 
     val uiColorScheme: ColorScheme = ColorScheme.System,
     @Serializable(with = UUIDSerializer::class)
@@ -64,7 +64,10 @@ data class LauncherSettingsData internal constructor(
     val homeScreenDockRows: Int = 1,
     val homeScreenWidgets: Boolean = false,
     val homeScreenMinimal: Boolean = true,
+    @Deprecated("No longer in use, only used for migration")
     val homeScreenMinimalTheme: MinimalTheme = MinimalTheme.Daylight,
+    val homeScreenMinimalBackground: MinimalBackground = MinimalBackground.Plain,
+    val homeScreenMinimalColors: MinimalColors = MinimalColors.Light,
 
     val favoritesEnabled: Boolean = true,
     val favoritesFrequentlyUsed: Boolean = true,
@@ -223,7 +226,30 @@ data class LauncherSettingsData internal constructor(
     )
 }
 
-/** Colors of the minimal home screen. All but Black follow the time of day. */
+/** What the minimal home screen is painted with. */
+@Serializable
+enum class MinimalBackground {
+    Plain,
+    Horizon,
+    Sun,
+    Bands,
+    Bloom,
+    Dunes,
+    Window,
+}
+
+/** Colors of the minimal home screen, for every [MinimalBackground]. They follow the time of day. */
+@Serializable
+enum class MinimalColors {
+    /** Dark at night */
+    Light,
+    Dark,
+    Black,
+    /** [Light] by day, [Black] at night */
+    Auto,
+}
+
+/** Replaced by [MinimalBackground] and [MinimalColors], only used for migration. */
 @Serializable
 enum class MinimalTheme {
     Daylight,
