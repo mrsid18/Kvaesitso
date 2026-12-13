@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.plugin.serialization)
-    alias(libs.plugins.dokka)
     `maven-publish`
     signing
 }
@@ -32,10 +31,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-        }
-        create("nightly") {
-            initWith(getByName("release"))
-            matchingFallbacks += "release"
         }
     }
 
@@ -66,25 +61,12 @@ dependencies {
 }
 
 
-dokka {
-    dokkaPublications.html {
-        outputDirectory.set(layout.buildDirectory.dir("dokka"))
-    }
-}
-
-val javadocJar by tasks.registering(Jar::class) {
-    archiveClassifier.set("javadoc")
-    from(tasks.dokkaGeneratePublicationHtml)
-}
-
 publishing {
     publications {
         register<MavenPublication>("release") {
             groupId = "de.mm20.launcher2"
             artifactId = "plugin-sdk"
             version = libs.versions.pluginSdk.get()
-
-            artifact(javadocJar)
 
             pom {
                 name = "Kvaesitso SDK"
