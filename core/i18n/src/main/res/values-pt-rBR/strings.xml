@@ -96,12 +96,6 @@
     <string name="open_webpage">Abrir site</string>
     <string name="preference_category_icons">Ícones</string>
     <string name="preference_icon_shape_square">Quadrado</string>
-    <string name="preference_clockwidget_favorites_part">Gaveta de aplicativos</string>
-    <string name="preference_clockwidget_dock_rows">Linhas da gaveta de aplicativos</string>
-    <string name="preference_clockwidget_music_part">Mídia</string>
-    <string name="preference_clockwidget_battery_part">Bateria</string>
-    <string name="preference_clockwidget_battery_part_hide">Desabilitado</string>
-    <string name="preference_clockwidget_alarm_part">Alarmes</string>
     <string name="preference_crash_reporter_summary">Relatórios de erros e falhas</string>
     <string name="preference_crash_reporter">Reportar falha</string>
     <string name="preference_screen_search">Pesquisar</string>
@@ -123,12 +117,6 @@
     <string name="missing_permission_music_widget">O acesso às notificações é necessário para controlar a reprodução de mídia</string>
     <string name="weather_no_data">Não há dados meteorológicos disponíveis.</string>
     <string name="missing_permission_contact_search_settings">O acesso aos contatos é necessário para pesquisar contatos</string>
-    <string name="preference_search_bar_style">Estilo</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Completo em %1$s minuto</item>
-        <item quantity="many">Completo em %1$s minutos</item>
-        <item quantity="other">Completo em %1$s minutos</item>
-    </plurals>
     <string name="preference_theme">Tema</string>
     <string name="preference_theme_light">Claro</string>
     <string name="preference_theme_dark">Escuro</string>
@@ -143,7 +131,6 @@
     <string name="preference_notification_badges">Selos de notificação</string>
     <string name="preference_category_wallpaper">Papel de parede</string>
     <string name="preference_about_telegram">Grupo do Telegram</string>
-    <string name="battery_part_charging">Carregando</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d evento em andamento nos últimos dias</item>
         <item quantity="many">+%1$d eventos em andamento nos últimos dias</item>
@@ -216,11 +203,6 @@
     <string name="preference_screen_debug_summary">Ferramentas de solução de problemas</string>
     <string name="preference_category_widgets">Widgets</string>
     <string name="preference_screen_weatherwidget">Clima</string>
-    <string name="preference_screen_clockwidget">Relógio</string>
-    <string name="preference_clockwidget_layout_vertical">Vertical</string>
-    <string name="preference_clockwidget_layout_horizontal">Horizontal</string>
-    <string name="preference_clockwidget_date_part">Data</string>
-    <string name="preference_clockwidget_date_part_summary">Mostra a data atual</string>
     <string name="websearch_dialog_query_encoding_none">Nenhum</string>
     <string name="websearch_dialog_query_encoding">Codificação de consulta</string>
     <string name="websearch_dialog_query_encoding_url">Codificação de porcentagem</string>
@@ -280,10 +262,6 @@
     <string name="preference_grid_icon_size">Tamanho do ícone</string>
     <string name="preference_grid_labels">Mostrar rótulos</string>
     <string name="preference_grid_labels_summary">Mostrar o nome do aplicativo abaixo do ícone</string>
-    <string name="preference_clock_widget_fill_height">Preencher altura da tela</string>
-    <string name="preference_clockwidget_favorites_part_summary">Mostra a primeira linha de itens fixados</string>
-    <string name="preference_clockwidget_music_part_summary">Mostra controles de mídia quando houver uma sessão de mídia ativa</string>
-    <string name="preference_clockwidget_alarm_part_summary">Mostra alarmes que tocarão nas próximas 8 horas</string>
     <string name="preference_screen_backup">Backup e Restauração</string>
     <string name="preference_screen_backup_summary">Exportar e importar dados do iniciador</string>
     <string name="preference_backup">Backup</string>
@@ -304,7 +282,6 @@
     <string name="preference_calendar_calendars">Calendários</string>
     <string name="preference_screen_buildinfo_summary">Mais informações sobre esta compilação deste aplicativo</string>
     <string name="preference_screen_buildinfo">informações de compilação</string>
-    <string name="preference_search_bar_style_summary">Personalize a aparência da barra de pesquisa</string>
     <string name="preference_search_bar_auto_focus">Abrir o teclado</string>
     <string name="preference_search_bar_auto_focus_summary">Mostra o teclado automaticamente ao abrir a gaveta de aplicativos</string>
     <string name="preference_screen_tags">Etiquetas</string>
@@ -425,7 +402,7 @@
     <string name="widget_config_calendar_no_calendars">Nenhum calendário encontrado</string>
     <string name="preference_screen_integrations">Integrações</string>
     <string name="preference_screen_homescreen">Tela inicial</string>
-    <string name="preference_screen_homescreen_summary">Relógio, barra de pesquisa, papel de parede,barras de sistema</string>
+    <string name="preference_screen_homescreen_summary">Barra de pesquisa, papel de parede,barras de sistema</string>
     <string name="preference_media_integration">Controle de mídia</string>
     <string name="preference_weather_integration">Tempo</string>
     <string name="note_widget_linked_file_summary">Conectado ao %1$s</string>
@@ -440,7 +417,6 @@
     <string name="note_widget_file_read_error">Erro ao ler anotação</string>
     <string name="note_widget_file_write_error">Erro ao salvar anotação</string>
     <string name="widget_config_calendar_missing_calendars_hint">Não consegue encontrar seus calendários\?</string>
-    <string name="preference_screen_clockwidget_summary">Configure o estilo do relógio e seus componentes</string>
     <string name="preference_hidden_items_reveal_button">Mostrar bootão de revelação</string>
     <string name="preference_hidden_items_reveal_button_summary">Mostre um botão para revelar os resultados escondidos de pesquisa</string>
     <string name="widget_config_appwidget_background">Cartão de fundo</string>
@@ -504,21 +480,16 @@
     <string name="preference_compact_tags_summary">Esconde etiquetas ou ícones para reduzir o espaço ocupado pelas tags</string>
     <string name="customize_item_tags">Tags</string>
     <string name="widget_pick_widget">Escolher widget</string>
-    <string name="clock_style_custom">Widget personalizado</string>
     <string name="widget_use_theme_colors">Use a cor do tema</string>
-    <string name="preference_clock_widget_alignment">Alinhamento</string>
     <string name="preference_search_supportedunits">Unidades suportadas</string>
     <string name="shortcut_label_unavailable">Indisponível</string>
     <string name="shortcut_unavailable_description">Esse atalho esta indisponível porque o %1$s não é o launcher padrão</string>
     <string name="preference_plugin_enable">Habilitar o plugin</string>
     <string name="filter_settings_network_warning">O filtro atual habilita pesquisas online por padrão. Suas pesquisas talvez sejam intencionalmente enviadas para serviços web externos. Por razões de privacidade, isso não é recomendado.</string>
-    <string name="widget_config_appwidget_resize">Redimensionar</string>
     <string name="preference_plugin_badges">Emblemas do Plugin</string>
-    <string name="preference_clockwidget_dynamic_zone">Zona dinâmica</string>
     <string name="confirmation_delete_color_scheme">Tem certeza que quer apagar o esquema de cor %1$s?</string>
     <string name="search_action_share">Compartilhar</string>
     <string name="preference_filter_bar_summary">Mostrar filtros rápidos sobre o teclado</string>
-    <string name="clock_style_binary">Binário</string>
     <string name="search_filter_tools">Ferramentas</string>
     <string name="preference_customize_filter_bar">Personalizar barra de filtros</string>
     <string name="plugin_type_calendar">Calendário</string>
@@ -527,10 +498,6 @@
     <string name="task_due_date">Vence em %1$s</string>
     <string name="task_due_today">Vence hoje</string>
     <string name="preference_plugin_badges_summary">Indica por qual plugin uma pesquisa foi criada</string>
-    <string name="preference_clock_widget_show_seconds">Mostrar segundos</string>
-    <string name="preference_clock_widget_alignment_bottom">Embaixo</string>
-    <string name="preference_clock_widget_alignment_top">Em cima</string>
-    <string name="preference_clock_widget_alignment_center">No meio</string>
     <string name="preference_calendar_hide_completed">Esconder tarefas completas</string>
     <string name="preference_customize_filter_bar_summary">Personalizar quais itens serão inclusos na barra de filtro</string>
     <string name="search_filter_online">Resultados online</string>
@@ -549,13 +516,6 @@
     <string name="plugin_weather_provider_enable">Definir como provedor de clima</string>
     <string name="plugin_weather_provider_enabled">Definido como o provedor de clima</string>
     <string name="unavailable_searchable">Esse item não existe mais.</string>
-    <string name="clock_style_digital1">Negrito</string>
-    <string name="clock_style_digital2">Simples</string>
-    <string name="clock_style_orbit">Órbita</string>
-    <string name="clock_style_analog">Mãos</string>
-    <string name="clock_style_segment">Segmento de 7</string>
-    <string name="clock_style_empty">Sem relógio</string>
-    <string name="clock_variant_outlined">Contornado</string>
     <string name="menu_show_filters">Mostrar filtros</string>
     <string name="weather_condition_thunder">Trovões</string>
     <string name="weather_condition_haze">Neblina</string>
@@ -596,7 +556,6 @@
     <string name="preference_clock_widget_time_format_24h">24-horas</string>
     <string name="preference_grid_list_style_summary">Exibir aplicativos por lista em vez de grade</string>
     <string name="preference_grid_list_icons_summary">Mostrar ícones na exibição por lista</string>
-    <string name="preference_clock_widget_monospaced">Dígitos monoespaçados</string>
     <string name="preference_clock_widget_time_format">Formato de horário</string>
     <string name="preference_search_local_calendar_summary">Procurar calendários no dispositivo</string>
     <string name="customize_item_visibility">Exibir em</string>
@@ -625,10 +584,6 @@
     <string name="item_visibility_calendar_default">Widget de calendário e resultado de busca</string>
     <string name="item_visibility_app_default">Grade de apps e resultados de busca</string>
     <string name="profile_private_profile_action_lock">Bloquear Espaço Privado</string>
-    <string name="preference_widgets_on_home_screen">Widgets na tela inicial</string>
-    <string name="bad_configuration_title">Parabéns, você se bloqueou!</string>
-    <string name="bad_configuration_summary">Voce descobriu uma combinação de configurações que faz tanto a busca quanto as configurações inacessíveis — efetivamente o bloqueando do launcher.</string>
-    <string name="preference_widgets_on_home_screen_summary">Exibir widgets na tela inicial em vez de uma página extra</string>
     <string name="preference_gesture_swipe_up">Deslize para cima</string>
     <string name="calendar_widget_next_day">Próximo dia</string>
     <string name="preference_launch_tasks_app">Abrir aplicativo Tasks</string>
@@ -681,10 +636,6 @@
     <string name="font_name_device_headline">Fonte padrão do título</string>
     <string name="font_name_device_body">Fonte de texto do dispositivo</string>
     <string name="font_category_generic">Genérico</string>
-    <string name="preference_search_bar_style_transparent">Transparente</string>
-    <string name="preference_search_bar_style_hidden">Oculto</string>
-    <string name="preference_search_bar_style_solid">Sólido</string>
-    <string name="clock_variant_analog_ticks">Tique-taques</string>
     <string name="music_widget_interactive_progress_bar">Barra de progresso interativa</string>
     <string name="tag_icon_customicon">Ícone</string>
     <string name="preference_screen_locale">Idioma e região</string>
@@ -712,7 +663,6 @@
     <string name="preference_category_feed_provider">Provedor de feed</string>
     <string name="preference_feed_enable_summary">Deslize para a direita na tela inicial para abrir o feed</string>
     <string name="preference_feed_integration">Feed</string>
-    <string name="preference_clockwidget_battery_part_always_show">Mostrar sempre</string>
     <string name="select_tag">Selecionar etiqueta</string>
     <string name="create_tag_title">Nova etiqueta</string>
     <string name="edit_tag_title">Editar etiqueta</string>
@@ -720,7 +670,6 @@
     <string name="typo_preview_extra_short">Aa</string>
     <string name="typo_preview_short1">Ava</string>
     <string name="typo_preview_short2">Typ</string>
-    <string name="preference_clockwidget_battery_part_show">Mostrar quando fraca ou carregando</string>
     <string name="create_search_action_title">Nova ação rápida</string>
     <string name="preference_transliteration">Transliteração preferida</string>
     <string name="tag_icon_emoji">Emoji</string>

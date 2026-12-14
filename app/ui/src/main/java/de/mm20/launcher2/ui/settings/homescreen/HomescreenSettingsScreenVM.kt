@@ -5,7 +5,6 @@ import android.content.Intent
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.getSystemService
 import androidx.lifecycle.ViewModel
@@ -15,11 +14,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.ScreenOrientation
-import de.mm20.launcher2.preferences.SearchBarColors
-import de.mm20.launcher2.preferences.SearchBarStyle
 import de.mm20.launcher2.preferences.SystemBarColors
-import de.mm20.launcher2.preferences.ui.ClockWidgetSettings
-import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -31,12 +26,7 @@ import org.koin.core.component.get
 
 class HomescreenSettingsScreenVM(
     private val uiSettings: UiSettings,
-    private val clockWidgetSettings: ClockWidgetSettings,
-    private val gestureSettings: GestureSettings,
 ) : ViewModel() {
-
-    var showClockWidgetSheet by mutableStateOf(false)
-
 
     val dimWallpaper = uiSettings.dimWallpaper
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
@@ -96,20 +86,6 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHideNavigationBar(hideNavBar)
     }
 
-    val searchBarColor = uiSettings.searchBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setSearchBarColor(color: SearchBarColors) {
-        uiSettings.setSearchBarColor(color)
-    }
-
-    val searchBarStyle = uiSettings.searchBarStyle
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setSearchBarStyle(searchBarStyle: SearchBarStyle) {
-        uiSettings.setSearchBarStyle(searchBarStyle)
-    }
-
     val fixedSearchBar = uiSettings.fixedSearchBar
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
@@ -122,20 +98,6 @@ class HomescreenSettingsScreenVM(
 
     fun setBottomSearchBar(bottomSearchBar: Boolean) {
         uiSettings.setBottomSearchBar(bottomSearchBar)
-    }
-
-    val dock = uiSettings.dock
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setDock(dock: Boolean) {
-        uiSettings.setDock(dock)
-    }
-
-    val dockRows = uiSettings.dockRows
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), 1)
-
-    fun setDockRows(rows: Int) {
-        uiSettings.setDockRows(rows)
     }
 
     val fixedRotation = uiSettings.orientation.map { it != ScreenOrientation.Auto }
@@ -159,27 +121,11 @@ class HomescreenSettingsScreenVM(
         uiSettings.setChargingAnimation(chargingAnimation)
     }
 
-    val widgetsOnHomeScreen = uiSettings.homeScreenWidgets
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setWidgetsOnHomeScreen(widgetsOnHomeScreen: Boolean) {
-        uiSettings.setHomeScreenWidgets(widgetsOnHomeScreen)
-    }
-
-    val minimalHome = uiSettings.homeScreenMinimal
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setMinimalHome(minimal: Boolean) {
-        uiSettings.setHomeScreenMinimal(minimal)
-    }
-
     companion object : KoinComponent {
         val Factory = viewModelFactory {
             initializer {
                 HomescreenSettingsScreenVM(
                     uiSettings = get(),
-                    clockWidgetSettings = get(),
-                    gestureSettings = get(),
                 )
             }
         }

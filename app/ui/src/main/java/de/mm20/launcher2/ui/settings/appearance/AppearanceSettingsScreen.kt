@@ -68,12 +68,11 @@ fun AppearanceSettingsScreen() {
                         viewModel.setColorScheme(newValue)
                     }
                 )
-                val minimalHome by viewModel.minimalHome.collectAsState()
                 val minimalBackground by viewModel.minimalBackground.collectAsState()
                 val minimalColors by viewModel.minimalColors.collectAsState()
                 val background = minimalBackground
                 val colors = minimalColors
-                if (minimalHome == true && background != null && colors != null) {
+                if (background != null && colors != null) {
                     ListPreference(
                         title = stringResource(R.string.preference_minimal_background),
                         items = MinimalBackground.entries.map { stringResource(it.label) to it },

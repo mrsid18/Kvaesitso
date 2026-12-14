@@ -49,14 +49,8 @@
     <plurals name="debug_cleanup_database_result">
         <item quantity="other">Mục %1$d đã bị xóa</item>
     </plurals>
-    <string name="preference_clockwidget_date_part">Ngày</string>
-    <string name="preference_clockwidget_date_part_summary">Hiển thị ngày hiện tại</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
     <string name="preference_weather_integration">Thời tiết</string>
     <string name="preference_media_integration">Kiểm soát phương tiện</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="other">Đầy sau %1$s phút</item>
-    </plurals>
     <string name="restore_complete">Bản sao lưu đã được khôi phục.</string>
     <string name="search_action_open_url">Xem trang web</string>
     <string name="search_action_event">Lên lịch sự kiện</string>
@@ -323,24 +317,7 @@
     <string name="preference_screen_debug_summary">Công cụ khắc phục sự cố</string>
     <string name="preference_category_widgets">Tiện ích</string>
     <string name="preference_screen_weatherwidget">Thời tiết</string>
-    <string name="preference_screen_clockwidget">Đồng hồ</string>
-    <string name="preference_screen_clockwidget_summary">Định cấu hình kiểu và thành phần đồng hồ</string>
-    <string name="preference_clockwidget_layout_vertical">Mặc định</string>
-    <string name="preference_clockwidget_layout_horizontal">Nhỏ gọn</string>
-    <string name="preference_clock_widget_show_seconds">Hiển thị giây</string>
     <string name="widget_use_theme_colors">Sử dụng màu chủ đề</string>
-    <string name="preference_clock_widget_fill_height">Lấp đầy chiều cao màn hình</string>
-    <string name="preference_clock_widget_alignment">Căn chỉnh</string>
-    <string name="preference_clock_widget_alignment_top">Trên cùng</string>
-    <string name="preference_clock_widget_alignment_center">Trung tâm</string>
-    <string name="preference_clock_widget_alignment_bottom">Dưới cùng</string>
-    <string name="preference_clockwidget_dynamic_zone">Vùng động</string>
-    <string name="preference_clockwidget_favorites_part_summary">Hiển thị hàng đầu tiên của các mục được ghim</string>
-    <string name="preference_clockwidget_music_part">Phương tiện</string>
-    <string name="preference_clockwidget_music_part_summary">Hiển thị các điều khiển phương tiện khi có phiên phương tiện đang hoạt động</string>
-    <string name="preference_clockwidget_battery_part">Pin</string>
-    <string name="preference_clockwidget_alarm_part">Báo thức</string>
-    <string name="preference_clockwidget_alarm_part_summary">Hiển thị báo thức sẽ đổ chuông trong vòng 8 giờ tới</string>
     <string name="preference_screen_backup">Sao lưu &amp; Khôi phục</string>
     <string name="preference_screen_backup_summary">Xuất và nhập dữ liệu trình khởi chạy</string>
     <string name="preference_backup">Sao lưu</string>
@@ -376,8 +353,6 @@
     <string name="preference_calendar_calendars">Lịch</string>
     <string name="preference_screen_buildinfo">Xây dựng thông tin</string>
     <string name="preference_screen_buildinfo_summary">Thông tin thêm về bản dựng của ứng dụng này</string>
-    <string name="preference_search_bar_style">Phong cách</string>
-    <string name="preference_search_bar_style_summary">Tùy chỉnh giao diện thanh tìm kiếm</string>
     <string name="preference_search_bar_auto_focus">Mở bàn phím</string>
     <string name="preference_search_bar_auto_focus_summary">Tự động hiển thị bàn phím khi mở ngăn kéo ứng dụng</string>
     <string name="preference_search_bar_launch_on_enter">Khởi chạy khi nhập</string>
@@ -395,10 +370,9 @@
     <string name="preference_favorites_edit_button_summary">Hiển thị nút để sắp xếp lại các mục yêu thích</string>
     <string name="preference_widgets_edit_button_summary">Hiển thị nút để thêm, xóa và sắp xếp lại các tiện ích</string>
     <string name="preference_screen_homescreen">Màn hình chính</string>
-    <string name="preference_screen_homescreen_summary">Đồng hồ, thanh tìm kiếm, hình nền, thanh hệ thống</string>
+    <string name="preference_screen_homescreen_summary">Thanh tìm kiếm, hình nền, thanh hệ thống</string>
     <string name="preference_screen_icons">Lưới &amp; biểu tượng</string>
     <string name="preference_screen_icons_summary">Lưới, kích thước biểu tượng, gói biểu tượng, dấu hiệu</string>
-    <string name="battery_part_charging">Sạc</string>
     <string name="backup_complete">Việc sao lưu đã hoàn tất.</string>
     <string name="restore_invalid_file">Tệp đã chọn dường như không phải là bản sao lưu. Bạn có chắc là mình đã chọn đúng tệp không?</string>
     <string name="restore_incompatible_file">Bản sao lưu này đã được tạo bằng phiên bản khác của %1$s và không thể khôi phục bằng phiên bản này.</string>
@@ -475,7 +449,6 @@
     <string name="widget_config_appwidget_borderless">Không viền</string>
     <string name="widget_config_appwidget_background">Thẻ nền</string>
     <string name="widget_config_appwidget_configure">Định cấu hình tiện ích</string>
-    <string name="widget_config_appwidget_resize">Thay đổi kích thước</string>
     <string name="widget_config_weather_integration_settings">Thiết đặt tích hợp thời tiết</string>
     <string name="widget_config_calendar_no_calendars">Không tìm thấy lịch</string>
     <string name="widget_pick_widget">Chọn tiện ích</string>
@@ -515,15 +488,6 @@
     <string name="plugin_weather_provider_enable">Đặt làm nhà cung cấp thời tiết</string>
     <string name="plugin_weather_provider_enabled">Hiện được đặt làm nhà cung cấp thời tiết</string>
     <string name="unavailable_searchable">Mục này không còn tồn tại nữa.</string>
-    <string name="clock_style_digital1">Đậm</string>
-    <string name="clock_style_digital2">Đơn giản</string>
-    <string name="clock_style_orbit">Quỹ đạo</string>
-    <string name="clock_style_binary">Nhị phân</string>
-    <string name="clock_style_analog">Bàn tay</string>
-    <string name="clock_style_segment">7-đoạn</string>
-    <string name="clock_style_empty">Không có đồng hồ</string>
-    <string name="clock_style_custom">Tiện ích tùy chỉnh</string>
-    <string name="clock_variant_outlined">Phác thảo</string>
     <string name="search_filter_tools">Công cụ</string>
     <string name="search_filter_online">Kết quả trực tuyến</string>
     <string name="search_filter_apps">Ứng dụng</string>

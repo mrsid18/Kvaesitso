@@ -218,7 +218,6 @@ internal data class ScaffoldConfiguration(
      * Used for assistant mode.
      */
     val finishOnBack: Boolean = false,
-    val darkSearchBar: Boolean = false,
     /**
      * How far a page must be pushed to open or close without a fling, as a fraction of the screen
      */
@@ -228,23 +227,6 @@ internal data class ScaffoldConfiguration(
         component = searchComponent,
         animation = ScaffoldAnimation.ZoomIn,
     )
-
-    /**
-     * Returns true if the given config prevents the user from accessing search or settings,
-     * so that the user is locked out and the launcher is soft-bricked
-     */
-    fun isUseless(): Boolean {
-        return searchBarStyle == SearchBarStyle.Hidden &&
-                listOfNotNull(
-                    swipeUp,
-                    swipeDown,
-                    swipeLeft,
-                    swipeRight,
-                    doubleTap,
-                    longPress,
-                    homeButton,
-                ).none { it.component.showSearchBar }
-    }
 }
 
 private operator fun ScaffoldConfiguration.get(gesture: Gesture): ScaffoldGesture? {
@@ -1505,7 +1487,6 @@ internal fun LauncherScaffold(
                             { searchVM.launchBestMatchOrAction(activity) }
                         } else null,
                         highlightedAction = highlightedResult as? SearchAction,
-                        darkColors = config.darkSearchBar,
                         isSearchOpen = state.currentComponent is SearchComponent && state.isSettledOnSecondaryPage ||
                                 config.homeComponent is SearchComponent && !state.isSettledOnSecondaryPage,
                     )

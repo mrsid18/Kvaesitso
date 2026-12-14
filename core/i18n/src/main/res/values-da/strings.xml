@@ -80,11 +80,6 @@
     <string name="preference_grid_labels">Vis mærkater</string>
     <string name="preference_grid_labels_summary">Vis appens navn under ikonet</string>
     <string name="preference_screen_weatherwidget">Vejr</string>
-    <string name="preference_screen_clockwidget_summary">Konfigurér urets stil og komponenter</string>
-    <string name="preference_clockwidget_layout_horizontal">Kompakt</string>
-    <string name="preference_clockwidget_date_part">Dato</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_battery_part">Batteri</string>
     <string name="preference_screen_search">Søg</string>
     <string name="preference_search_files">Filer</string>
     <string name="preference_search_calendar">Kalender</string>
@@ -247,16 +242,6 @@
     <string name="preference_screen_debug">Fejlretning</string>
     <string name="preference_screen_debug_summary">Fejlfindingsværktøjer</string>
     <string name="preference_category_widgets">Widgets</string>
-    <string name="preference_clockwidget_layout_vertical">Standard</string>
-    <string name="preference_clock_widget_fill_height">Udfyld skærmhøjde</string>
-    <string name="preference_clock_widget_alignment">Justering</string>
-    <string name="preference_clock_widget_alignment_center">Midten</string>
-    <string name="preference_clock_widget_alignment_bottom">Bund</string>
-    <string name="preference_clockwidget_dynamic_zone">Dynamisk zone</string>
-    <string name="preference_clockwidget_date_part_summary">Vis nuværende dato</string>
-    <string name="preference_clockwidget_music_part">Medier</string>
-    <string name="preference_clockwidget_music_part_summary">Vis mediekontrol, når der er en aktiv mediesession</string>
-    <string name="preference_clockwidget_alarm_part">Alarmer</string>
     <string name="preference_screen_backup_summary">Eksportér og importér launcher-data</string>
     <string name="preference_backup">Sikkerhedskopiér</string>
     <string name="preference_crash_reporter_summary">Fejl- og nedbrudsrapporter</string>
@@ -272,8 +257,6 @@
     <string name="preference_search_websites_summary">Vis en forhåndsvisning af en hjemmeside, hvis søgeforespørgslen er en URL</string>
     <string name="preference_search_localfiles">Lokale filer</string>
     <string name="preference_search_localfiles_summary">Søg i dokumenter, fotos og andre filer gemt på denne enhed</string>
-    <string name="preference_search_bar_style">Stil</string>
-    <string name="preference_search_bar_style_summary">Tilpas søgefeltets udseende</string>
     <string name="preference_search_bar_auto_focus">Åbn tastatur</string>
     <string name="preference_search_bar_launch_on_enter">Start ved enter</string>
     <string name="preference_hidden_items_reveal_button_summary">Vis en knap for at afsløre skjulte søgeresultater</string>
@@ -289,11 +272,6 @@
     <string name="preference_screen_icons_summary">Gitter, ikonstørrelse, ikonpakker, badges</string>
     <string name="preference_weather_integration">Vejr</string>
     <string name="preference_media_integration">Mediekontrol</string>
-    <string name="battery_part_charging">Oplader</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Fuld om %1$s minut</item>
-        <item quantity="other">Fuld om %1$s minutter</item>
-    </plurals>
     <string name="preference_debug_dump_heap">Snapshot af hukommelse</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Ryd og genopbyg ikonpakkens cache</string>
     <string name="preference_suspended_badges">Suspenderede apps</string>
@@ -335,12 +313,9 @@
     <string name="preference_about_license">Denne app er fri software.</string>
     <string name="preference_grid_column_count">Antal kolonner</string>
     <string name="preference_blur_wallpaper">Slør baggrund</string>
-    <string name="preference_screen_clockwidget">Ur</string>
-    <string name="preference_clock_widget_alignment_top">Top</string>
     <string name="preference_screen_backup">Sikkerhedskopiér &amp; Gendan</string>
     <string name="preference_mdy_color_source_system">System</string>
     <string name="widget_config_weather_compact">Kompakt tilstand</string>
-    <string name="preference_clockwidget_favorites_part_summary">Vis den første række af fastgjorte elementer</string>
     <string name="preference_version">Version</string>
     <string name="preference_blur_wallpaper_unsupported">Understøttes ikke på denne enhed</string>
     <string name="preference_plugin_badges_summary">Vis hvilken udvidelse et søgeresultat blev oprettet af</string>
@@ -355,12 +330,11 @@
     <string name="preference_enforce_icon_shape_summary">Anvend form på alle ikoner, inklusive dem, der normalt ikke understøtter det</string>
     <string name="preference_about_telegram">Telegram-gruppe</string>
     <string name="preference_about_license_summary">Licenseret under GNU General Public License 3.0</string>
-    <string name="preference_clockwidget_alarm_part_summary">Vis alarmer, der ringer inden for de næste 8 timer</string>
     <string name="preference_search_favorites_summary">Vis fastgjorte og ofte brugte elementer over app-gitter</string>
     <string name="preference_search_unitconverter_summary">Anvendelse: 1,5 kg eller 4 cm &gt;&gt; in</string>
     <string name="preference_favorites_edit_button_summary">Vis en knap for at omarrangere favoritterne</string>
     <string name="preference_search_currencyconverter_summary">Hent jævnligt valutakurser for at konvertere valutaer</string>
-    <string name="preference_screen_homescreen_summary">Ur, søgefelt, baggrund, systemslinjer</string>
+    <string name="preference_screen_homescreen_summary">Søgefelt, baggrund, systemslinjer</string>
     <string name="preference_screen_buildinfo_summary">Flere oplysninger om denne udgave af denne app</string>
     <string name="preference_search_bar_launch_on_enter_summary">Start fremhævet match eller hurtig handling, når du trykker gå</string>
     <string name="search_action_message">Send besked</string>
@@ -497,19 +471,9 @@
     <string name="default_websearch_3_url">https://play.google.com/store/search?q=${1}</string>
     <string name="shortcut_unavailable_description">Denne genvej er utilgængelig, fordi %1$s ikke er din standard launcher</string>
     <string name="default_websearch_2_url">https://www.youtube.com/results?search_query=${1}</string>
-    <string name="preference_clock_widget_show_seconds">Vis sekunder</string>
     <string name="widget_use_theme_colors">Brug temafarve</string>
-    <string name="clock_style_digital1">Fed</string>
-    <string name="clock_style_digital2">Enkel</string>
-    <string name="clock_style_orbit">Orbit</string>
-    <string name="clock_style_binary">Binær</string>
-    <string name="clock_style_analog">Hænder</string>
-    <string name="clock_style_segment">7-segment</string>
-    <string name="clock_style_empty">Intet ur</string>
-    <string name="clock_variant_outlined">Omridset</string>
     <string name="unavailable_searchable">Dette element findes ikke længere.</string>
     <string name="widget_pick_widget">Vælg widget</string>
-    <string name="widget_config_appwidget_resize">Ændr størrelse</string>
     <string name="search_action_share">Del</string>
     <string name="preference_location_managed">Håndteret af udvidelse</string>
     <string name="preference_location_managed_summary">Lokaliteten for denne udbyder håndteres af udvidelsesappen</string>
@@ -558,7 +522,6 @@
     <string name="preference_clock_widget_time_format">Tidsformat</string>
     <string name="preference_clock_widget_time_format_24h">24 timer</string>
     <string name="preference_clock_widget_time_format_12h">12 timer</string>
-    <string name="clock_style_custom">Brugerdefineret widget</string>
     <string name="menu_show_filters">Vis filtre</string>
     <string name="menu_hide_filters">Skjul filtre</string>
     <string name="plugin_type_calendar">Kalender</string>

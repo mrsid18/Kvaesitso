@@ -7,8 +7,6 @@ import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.ScreenOrientation
-import de.mm20.launcher2.preferences.SearchBarColors
-import de.mm20.launcher2.preferences.SearchBarStyle
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
@@ -69,12 +67,6 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         .map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
 
-    val widgetsOnHomeScreen = uiSettings.homeScreenWidgets
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    val minimalHome = uiSettings.homeScreenMinimal
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
     /** Null until [MinimalThemes] has the stored look, so the pages never start in another one */
     val minimalLook = combine(uiSettings.homeScreenMinimalBackground, uiSettings.homeScreenMinimalColors, ::MinimalLook)
         .onEach { MinimalThemes.current = it }
@@ -87,11 +79,6 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
     val wallpaperBlurRadius = uiSettings.wallpaperBlurRadius
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), 32)
 
-
-    val searchBarColor = uiSettings.searchBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchBarColors.Auto)
-    val searchBarStyle = uiSettings.searchBarStyle
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchBarStyle.Transparent)
 
     val gestureState: StateFlow<GestureState?> = gestureSettings.map { settings ->
             val swipeLeftAction = settings.swipeLeft

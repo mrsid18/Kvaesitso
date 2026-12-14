@@ -31,7 +31,6 @@
     <string name="preference_icon_shape_triangle">ルーローの三角形</string>
     <string name="preference_grid_labels">ラベルの表示</string>
     <string name="preference_grid_icon_size">アイコンのサイズ</string>
-    <string name="battery_part_charging">充電中</string>
     <string name="search_action_email">メール</string>
     <string name="search_bar_placeholder">検索</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
@@ -44,14 +43,12 @@
     <string name="preference_category_wallpaper">壁紙</string>
     <string name="preference_icon_shape_pentagon">五角形</string>
     <string name="preference_backup">バックアップ</string>
-    <string name="preference_clockwidget_battery_part">電池</string>
     <string name="help">ヘルプ</string>
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="widget_name_calendar">カレンダー</string>
     <string name="widget_name_weather">天気</string>
     <string name="preference_icon_shape_rounded_square">角丸</string>
     <string name="preference_icon_shape_square">スクエア</string>
-    <string name="preference_clockwidget_alarm_part">アラーム</string>
     <string name="file_meta_title">タイトル: %1$s</string>
     <string name="file_meta_artist">アーティスト: %1$s</string>
     <string name="file_meta_size">サイズ: %1$s</string>
@@ -156,19 +153,16 @@
     <string name="weather_condition_clearsky">快晴</string>
     <string name="weather_condition_hail">雹</string>
     <string name="preference_backup_summary">設定とランチャーのデータをエクスポートします</string>
-    <string name="preference_screen_clockwidget">時計</string>
     <string name="preference_screen_appearance_summary">外観のカスタマイズ</string>
     <string name="preference_screen_tags">タグ</string>
     <string name="preference_theme_system">システムに従う</string>
     <string name="preference_screen_integrations_summary">接続されたアカウントとサービスを管理</string>
-    <string name="preference_clockwidget_layout_vertical">デフォルト</string>
-    <string name="preference_screen_clockwidget_summary">時計のスタイルとコンポーネントを設定</string>
     <string name="preference_use_system_default">システムのデフォルトを使用</string>
     <string name="preference_screen_search_summary">検索、タグ、非表示のアイテム</string>
     <string name="preference_screen_plugins">プラグイン</string>
     <string name="preference_screen_homescreen">ホーム画面</string>
     <string name="preference_restore_summary">以前に作成されたバックアップをインポートします</string>
-    <string name="preference_screen_homescreen_summary">時計、検索バー、壁紙、システムバー</string>
+    <string name="preference_screen_homescreen_summary">検索バー、壁紙、システムバー</string>
     <string name="preference_screen_icons">グリッド、アイコン</string>
     <string name="preference_screen_about_summary">アプリ情報、ライセンス情報</string>
     <string name="preference_theme">テーマ</string>

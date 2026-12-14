@@ -222,19 +222,6 @@
     <string name="preference_screen_debug">Depuració</string>
     <string name="preference_category_widgets">Ginys</string>
     <string name="preference_screen_weatherwidget">El temps</string>
-    <string name="preference_screen_clockwidget">Rellotge</string>
-    <string name="preference_screen_clockwidget_summary">Configura l\'estil i els components del rellotge</string>
-    <string name="preference_clockwidget_layout_vertical">Per defecte</string>
-    <string name="preference_clock_widget_fill_height">Omplir l\'alçada de la pantalla</string>
-    <string name="preference_clockwidget_date_part">Data</string>
-    <string name="preference_clockwidget_date_part_summary">Mostra la data actual</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_favorites_part_summary">Mostra la primera fila d\'elements fixats</string>
-    <string name="preference_clockwidget_music_part">Media</string>
-    <string name="preference_clockwidget_music_part_summary">Mostra els controls multimèdia quan hi ha una sessió multimèdia activa</string>
-    <string name="preference_clockwidget_battery_part">Bateria</string>
-    <string name="preference_clockwidget_alarm_part">Alarmes</string>
-    <string name="preference_clockwidget_alarm_part_summary">Mostra les alarmes que sonaran en les properes 8 hores</string>
     <string name="preference_screen_backup">Fes una còpia de seguretat i restaura</string>
     <string name="preference_screen_backup_summary">Exporta i importa les dades del llançador</string>
     <string name="preference_backup">Còpia de seguretat</string>
@@ -269,7 +256,6 @@
     <string name="preference_calendar_calendars">Calendaris</string>
     <string name="preference_screen_buildinfo">Informació de la compilació</string>
     <string name="preference_screen_buildinfo_summary">Més informació sobre aquesta compilació</string>
-    <string name="preference_search_bar_style">Estil</string>
     <string name="preference_search_bar_auto_focus">Mostrar el teclat</string>
     <string name="preference_search_bar_auto_focus_summary">Mostra automàticament el teclat en obrir el calaix d\'aplicacions</string>
     <string name="preference_search_bar_launch_on_enter">Llançar a l\'entrar</string>
@@ -285,7 +271,7 @@
     <string name="preference_edit_button">Botó \"Edita\"</string>
     <string name="preference_favorites_edit_button_summary">Mostra un botó per reorganitzar els preferits</string>
     <string name="preference_screen_homescreen">Pantalla inicial</string>
-    <string name="preference_screen_homescreen_summary">Rellotge, barra de cerca, fons de pantalla, barres del sistema</string>
+    <string name="preference_screen_homescreen_summary">Barra de cerca, fons de pantalla, barres del sistema</string>
     <string name="preference_screen_icons">Quadrícula i icones</string>
     <string name="preference_screen_icons_summary">Quadrícula, mida d\'icones, paquets d\'icones, insígnies</string>
     <string name="preference_weather_integration">El temps</string>
@@ -391,7 +377,6 @@
     <string name="provider_metno">MET Noruega</string>
     <string name="file_meta_artist">Artista: %1$s</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="battery_part_charging">Carregant</string>
     <string name="menu_share_store_link">%1$s enllaç</string>
     <string name="disclaimer_currency_converter">Tipus de canvi publicats un cop al dia pel Banc Central Europeu. Tota la informació es facilita \"tal i com està\" sense cap tipus de garantia. No s\'assumeix cap responsabilitat per aquesta informació.
 \n
@@ -399,11 +384,6 @@
     <string name="menu_share_apk_file">fitxer APK</string>
     <string name="file_meta_app_version">Versió: %1$s</string>
     <string name="provider_brightsky">Servei meteorològic alemany (només Alemanya)</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Càrrega completa en %1$s minut</item>
-        <item quantity="many">Càrrega completa en %1$s minuts</item>
-        <item quantity="other">Càrrega completa en %1$s minuts</item>
-    </plurals>
     <string name="menu_open_file">Obrir</string>
     <string name="file_type_source_code">fitxer de codi font</string>
     <plurals name="calendar_widget_running_events">
@@ -456,9 +436,7 @@
     <string name="preference_enforce_icon_shape_summary">Apliqueu la forma a totes les icones, incloses les que normalment no l\'admeten</string>
     <string name="preference_category_licenses">Llicències de codi obert</string>
     <string name="preference_screen_debug_summary">Eines de resolució de problemes</string>
-    <string name="preference_clockwidget_layout_horizontal">Compacte</string>
     <string name="preference_search_favorites_summary">Mostra els elements fixats i utilitzats freqüentment a sobre de la graella de les aplicacions</string>
-    <string name="preference_search_bar_style_summary">Personalitza l\'aparença de la barra de cerca</string>
     <string name="preference_search_bar_launch_on_enter_summary">Llança el resultat de la cerca o executa un acció ràpida prement \"go\"</string>
     <string name="preference_widgets_edit_button_summary">Mostra un botó per afegir, eliminar i reorganitzar ginys</string>
     <string name="preference_use_system_default">Sistema predeterminat</string>
@@ -473,10 +451,6 @@
     <string name="preference_charging_animation_summary">Reprodueix una animació de bombolles mentre el dispositiu s\'està carregant</string>
     <string name="preference_custom_colors_corepalette">Paleta de colors</string>
     <string name="import_theme_error">No s\'ha pogut llegir el fitxer seleccionat. Assegureu-vos que heu seleccionat un fitxer de tema vàlid (*.kvtheme) i que el fitxer no està malmès.</string>
-    <string name="preference_clock_widget_alignment">Alineació</string>
-    <string name="preference_clock_widget_alignment_top">Superior</string>
-    <string name="preference_clock_widget_alignment_center">Centre</string>
-    <string name="preference_clock_widget_alignment_bottom">Inferior</string>
     <string name="shortcut_label_unavailable">No disponible</string>
     <string name="shortcut_unavailable_description">Aquesta drecera no està disponible perquè %1$s no és el llançador predeterminat</string>
     <string name="action_import">Importa</string>
@@ -484,7 +458,6 @@
     <string name="import_theme_apply">Aplica el tema</string>
     <string name="preference_blur_wallpaper_radius">Radi desenfocat</string>
     <string name="preference_plugin_badges">Insígnies de connectors</string>
-    <string name="preference_clockwidget_dynamic_zone">Zona dinàmica</string>
     <string name="preference_screen_plugins">Connectors</string>
     <string name="preference_screen_plugins_summary">Gestioneu les extensions instal·lades</string>
     <string name="no_plugins_installed">No hi ha connectors instal·lats</string>
@@ -502,21 +475,10 @@
     <string name="plugin_type_filesearch">Fitxers</string>
     <string name="plugin_type_weather">Proveïdor de dades climatològiques</string>
     <string name="preference_plugin_enable">Activa el connector</string>
-    <string name="preference_clock_widget_show_seconds">Mostra els segons</string>
     <string name="widget_use_theme_colors">Utilitzeu el color del tema</string>
-    <string name="clock_style_digital1">Negreta</string>
-    <string name="clock_style_digital2">Simple</string>
-    <string name="clock_style_orbit">Orbit</string>
-    <string name="clock_style_binary">Digital</string>
-    <string name="clock_style_analog">Analògic</string>
-    <string name="clock_style_segment">7 segments</string>
-    <string name="clock_style_empty">Sense rellotge</string>
-    <string name="clock_variant_outlined">Perfilat</string>
     <string name="widget_pick_widget">Trieu el giny</string>
-    <string name="widget_config_appwidget_resize">Canvia la mida</string>
     <string name="search_action_share">Compartir</string>
     <string name="weather_condition_thunderstorm">Tempesta</string>
-    <string name="clock_style_custom">Giny personalitzat</string>
     <string name="preference_default_filter_summary">Personalitzeu el filtre predeterminat per a les cerques</string>
     <string name="search_filter_online">Resultats en línia</string>
     <string name="search_filter_tools">Eines</string>
@@ -617,7 +579,6 @@
     <string name="preference_breezyweather_integration">Breezy Weather</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather és una aplicació meteorològica gratuïta i de codi obert. Si està instal·lada, %1$s pot utilitzar Breezy Weather com a font de dades per a les dades meteorològiques.</string>
     <string name="preference_launch_breezyweather_app">Obre Breezy Weather</string>
-    <string name="clock_variant_analog_ticks">Ticks</string>
     <string name="theme_bundle_name">Nom</string>
     <string name="action_install">Instal·la</string>
     <string name="preference_colors_high_contrast">Alt contrast</string>
@@ -652,21 +613,13 @@
     <string name="theme_export_title">Exporta el tema</string>
     <string name="font_name_device_body">Font del text del dispositiu</string>
     <string name="font_name_device_headline">Font predeterminada del títol</string>
-    <string name="preference_clock_widget_monospaced">Dígits monoespaiats</string>
     <string name="plugin_type_contacts">Contactes</string>
     <string name="font_category_device_default">Dispositiu per defecte</string>
     <string name="font_category_generic">Genèric</string>
     <string name="missing_permission_call_contacts_settings">Cal permís d\'accés al telèfon per iniciar trucades</string>
     <string name="preference_contacts_call_on_tap">Toca per trucar</string>
-    <string name="preference_widgets_on_home_screen">Widgets a la pantalla d\'inici</string>
-    <string name="preference_widgets_on_home_screen_summary">Mostra els widgets a la pantalla d\'inici en comptes d\'una pàgina separada</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar una trucada sense confirmació en tocar un número de telèfon</string>
     <string name="preference_gesture_swipe_up">Llisca cap amunt</string>
     <string name="gesture_action_widgets">Ginys</string>
-    <string name="bad_configuration_title">Felicitats, t\'has tancat fora!</string>
-    <string name="bad_configuration_summary">Has descobert una combinació de configuracions que fa que tant la cerca com la configuració siguin inaccessibles, cosa que et bloqueja l\'accés al llançador</string>
-    <string name="preference_search_bar_style_transparent">Transparent</string>
-    <string name="preference_search_bar_style_solid">Sòlid</string>
-    <string name="preference_search_bar_style_hidden">Ocult</string>
     <string name="preference_launch_tasks_app">Obre l\'aplicació Tasques</string>
 </resources>

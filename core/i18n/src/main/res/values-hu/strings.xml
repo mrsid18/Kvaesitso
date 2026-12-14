@@ -266,8 +266,6 @@
     <string name="plugin_action_setup">Beállítás</string>
     <string name="plugin_type_weather">Időjáráselőrejelzési szolgáltató</string>
     <string name="plugin_weather_provider_enable">Beállítás időjáráselőrejelzési szolgáltatónak</string>
-    <string name="preference_clock_widget_alignment_bottom">Alulra</string>
-    <string name="preference_clockwidget_alarm_part_summary">Azon riasztások megjelenítése, amelyek a következő 8 órán belül megszólalnak</string>
     <string name="preference_logs">Naplók</string>
     <string name="preference_logs_summary">Alkalmazásnaplók megtekintése és exportálása</string>
     <string name="preference_screen_buildinfo_summary">További tudnivalók az alkalmazás ezen verziójáról</string>
@@ -294,7 +292,6 @@
     <string name="note_widget_conflict_keep_selected">Maradjon kiválasztva</string>
     <string name="preference_screen_buildinfo">Összeállítási adatok</string>
     <string name="preference_screen_debug">Hibakeresés</string>
-    <string name="battery_part_charging">⚡︎ Töltés ⚡︎</string>
     <string name="search_action_email">E-mail</string>
     <string name="search_action_alarm">Riasztás beállítása</string>
     <string name="create_search_action_type">Milyen típusú műveletet szeretne létrehozni?</string>
@@ -305,7 +302,6 @@
     <string name="preference_screen_weatherwidget">Időjárás</string>
     <string name="preference_shortcut_badges">Parancsikonjelvények</string>
     <string name="preference_grid_labels_summary">Alkalmazás nevének megjelenítése az ikon alatt</string>
-    <string name="preference_screen_clockwidget_summary">Óra stílusának és összetevőinek beállítása</string>
     <string name="preference_blur_wallpaper_summary">Használjon elmosódást a háttérképen</string>
     <string name="preference_blur_wallpaper_unsupported">Nem támogatott ezen az eszközön</string>
     <string name="preference_wallpaper_summary">Háttérkép kiválasztása</string>
@@ -314,7 +310,6 @@
     <string name="preference_screen_search">Keresés</string>
     <string name="preference_screen_debug_summary">Hibaelhárítási eszközök</string>
     <string name="preference_category_widgets">Modulok</string>
-    <string name="preference_clockwidget_music_part_summary">Médiavezérlők megjelenítése, ha aktív médiamunkamenet van</string>
     <string name="plugin_type_filesearch">Fájlok</string>
     <string name="preference_crash_reporter_summary">Hiba- és összeomlási jelentések</string>
     <string name="preference_search_result_ordering_weight_factor_high">Változtatható</string>
@@ -345,10 +340,6 @@
     <string name="preference_screen_tags">Címkék</string>
     <string name="restore_meta">Létrehozva ekkor: %1$s, a(z) %2$s nevű eszközön, ezzel: %3$s.</string>
     <string name="search_action_websearch_url_hint">A webcím-sablon, az internetes keresés webcímének létrehozásához használatos. Használja a(z) „${1}” kulcsot a tényleges keresési kifejezés helyőrzőjeként</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">%1$s perc múlva feltöltődik</item>
-        <item quantity="other">%1$s perc múlva feltöltődik</item>
-    </plurals>
     <string name="search_action_event">Esemény ütemezése</string>
     <string name="create_search_action_website_url">Adja meg a weboldal címét:</string>
     <string name="search_results_order_bottom_up">Lentről-felfelé</string>
@@ -411,21 +402,6 @@
     <string name="preference_grid_labels">Alkalmazások neveinek megjelenítése</string>
     <string name="preference_about_license_summary">Licensed under the GNU General Public License 3.0</string>
     <string name="preference_category_grid">Rács</string>
-    <string name="preference_screen_clockwidget">Óra</string>
-    <string name="preference_clockwidget_layout_vertical">Alapértelmezés</string>
-    <string name="preference_clockwidget_layout_horizontal">Kompakt</string>
-    <string name="preference_clock_widget_fill_height">Képernyő magasságának kitöltése</string>
-    <string name="preference_clock_widget_alignment">Igazítás</string>
-    <string name="preference_clock_widget_alignment_center">Középre</string>
-    <string name="preference_clock_widget_alignment_top">Felülre</string>
-    <string name="preference_clockwidget_dynamic_zone">Dinamikus zóna</string>
-    <string name="preference_clockwidget_date_part">Dátum</string>
-    <string name="preference_clockwidget_date_part_summary">Jelenlegi dátum megjelenítése</string>
-    <string name="preference_clockwidget_favorites_part">Dokk</string>
-    <string name="preference_clockwidget_favorites_part_summary">Kitűzött elemek megjelenítése a dokkon</string>
-    <string name="preference_clockwidget_music_part">Média</string>
-    <string name="preference_clockwidget_battery_part">Akkumulátor</string>
-    <string name="preference_clockwidget_alarm_part">Riasztások</string>
     <string name="preference_screen_backup">Biztonsági mentés és visszaállítás</string>
     <string name="preference_screen_backup_summary">Indító alkalmazás adatainak exportálása és importálása</string>
     <string name="preference_backup">Biztonsági mentés</string>
@@ -446,13 +422,11 @@
     <string name="preference_search_currencyconverter_summary">Rendszeresen töltse le az árfolyamokat a valuták átváltásához</string>
     <string name="preference_search_localfiles">Helyi fájlok</string>
     <string name="preference_search_localfiles_summary">Dokumentumok, fényképek és egyéb, ezen az eszközön tárolt fájlok keresése ezen az eszközön</string>
-    <string name="preference_search_bar_style">Stílus</string>
-    <string name="preference_search_bar_style_summary">Keresősáv megjelenésének testreszabása</string>
     <string name="preference_hidden_items_reveal_button_summary">Egy gomb megjelenítése a kizárt keresési eredmények megjelenítéséhez</string>
     <string name="preference_screen_tags_summary">Címkék és címkézett elemek kezelése</string>
     <string name="preference_category_favorites_frequently_used">Gyakran használt</string>
     <string name="preference_screen_homescreen">Kezdőképernyő</string>
-    <string name="preference_screen_homescreen_summary">Óra, keresősáv, háttérkép, rendszersávok</string>
+    <string name="preference_screen_homescreen_summary">Keresősáv, háttérkép, rendszersávok</string>
     <string name="preference_weather_integration">Időjárás</string>
     <string name="preference_media_integration">Médiavezérlés</string>
     <string name="restore_invalid_file">A kiválasztott fájl nem tűnik biztonsági mentésnek. Biztosan a megfelelő fájlt választotta ki?</string>
@@ -496,19 +470,8 @@
     <string name="preference_category_advanced">Haladó</string>
     <string name="preference_plugin_enable">Bővítmény engedélyezése</string>
     <string name="unavailable_searchable">Ez az elem már nem létezik</string>
-    <string name="clock_style_segment">7-szegmenses</string>
     <string name="widget_use_theme_colors">Téma színének használata</string>
-    <string name="preference_clock_widget_show_seconds">Másodperc megjelenítése</string>
-    <string name="clock_style_digital1">Félkövér</string>
-    <string name="clock_style_digital2">Egyszerű</string>
-    <string name="clock_style_orbit">Orbitális</string>
-    <string name="clock_style_binary">Bináris</string>
-    <string name="clock_style_analog">Analóg</string>
-    <string name="clock_style_empty">Nincs óra</string>
-    <string name="clock_variant_outlined">Körvonalazott</string>
     <string name="widget_pick_widget">Modul kiválasztása</string>
-    <string name="clock_style_custom">Egyéni modul</string>
-    <string name="widget_config_appwidget_resize">Átméretezés</string>
     <string name="search_action_share">Megosztás</string>
     <string name="search_filter_online">Internetes keresési találat</string>
     <string name="search_filter_tools">Eszközök</string>
@@ -619,12 +582,8 @@
         <item quantity="one">+%1$d befejezetlen feladat</item>
         <item quantity="other">+%1$d befejezetlen feladat</item>
     </plurals>
-    <string name="preference_widgets_on_home_screen">Modulok a kezdőképernyőn</string>
-    <string name="preference_widgets_on_home_screen_summary">Modulok megjelenítése a kezdőképernyőn további oldal helyett</string>
     <string name="preference_gesture_swipe_up">Felfelé húzás</string>
     <string name="gesture_action_widgets">Modulok</string>
-    <string name="bad_configuration_title">Gratulálunk, kizárta saját magát!</string>
-    <string name="bad_configuration_summary">Felfedezte a beállítások olyan kombinációját, amely a keresést és a beállításokat is elérhetetlenné teszi — gyakorlatilag kizárja Önt az indítóból</string>
     <string name="preference_screen_shapes">Alakzatok</string>
     <string name="preference_shapes_default">Alapértelmezés</string>
     <string name="preference_shapes_extra_round">Nagyon lekerekített</string>
@@ -651,13 +610,7 @@
     <string name="font_name_device_headline">Címsor alapértelmezett betűtípusa</string>
     <string name="font_name_device_body">Eszköz szövegének betűtípusa</string>
     <string name="font_category_generic">Általános</string>
-    <string name="preference_search_bar_style_transparent">Átlátszó</string>
-    <string name="preference_search_bar_style_hidden">Rejtett</string>
-    <string name="preference_search_bar_style_solid">Homogén</string>
-    <string name="clock_variant_analog_ticks">Tickek</string>
     <string name="music_widget_interactive_progress_bar">Interaktív folyamatsáv</string>
-    <string name="preference_clock_widget_monospaced">Azonos szélességű számjegyek</string>
-    <string name="preference_clockwidget_dock_rows">Dokksorok</string>
     <string name="preference_search_apps">Alkalmazások</string>
     <string name="preference_search_apps_summary">Összes alkalmazás megjelenítése, ha a keresőmező üres</string>
     <string name="preference_screen_locale">Nyelv és régió</string>
@@ -710,9 +663,6 @@
     <string name="preference_calendar_system_primary">Elsődleges naptár</string>
     <string name="preference_calendar_system_secondary">Másodlagos naptár</string>
     <string name="preference_category_donate">Fejlesztés támogatása</string>
-    <string name="preference_clockwidget_battery_part_always_show">Megjelenítés mindig</string>
-    <string name="preference_clockwidget_battery_part_show">Megjelenítés csak akkor, amikor alacsony vagy töltődik</string>
-    <string name="preference_clockwidget_battery_part_hide">Kikapcsolás</string>
     <string name="uv_index">UV: %1$d</string>
     <string name="gesture_action_category_launcher">Indítólapok</string>
     <string name="gesture_action_category_system">Rendszerműveletek</string>

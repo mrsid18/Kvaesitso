@@ -500,35 +500,10 @@
     <string name="preference_screen_debug_summary">Troubleshooting tools</string>
     <string name="preference_category_widgets">Widgets</string>
     <string name="preference_screen_weatherwidget">Weather</string>
-    <string name="preference_screen_clockwidget">Clock</string>
-    <string name="preference_screen_clockwidget_summary">Configure clock style and components</string>
-    <string name="preference_clockwidget_layout_vertical">Default</string>
-    <string name="preference_clockwidget_layout_horizontal">Compact</string>
-    <string name="preference_clock_widget_show_seconds">Show seconds</string>
-    <string name="preference_clock_widget_monospaced">Monospaced digits</string>
     <string name="preference_clock_widget_time_format">Time format</string>
     <string name="preference_clock_widget_time_format_24h">24-hour</string>
     <string name="preference_clock_widget_time_format_12h">12-hour</string>
     <string name="widget_use_theme_colors">Use theme color</string>
-    <string name="preference_clock_widget_fill_height">Fill screen height</string>
-    <string name="preference_clock_widget_alignment">Alignment</string>
-    <string name="preference_clock_widget_alignment_top">Top</string>
-    <string name="preference_clock_widget_alignment_center">Center</string>
-    <string name="preference_clock_widget_alignment_bottom">Bottom</string>
-    <string name="preference_clockwidget_dynamic_zone">Dynamic zone</string>
-    <string name="preference_clockwidget_date_part">Date</string>
-    <string name="preference_clockwidget_date_part_summary">Show the current date</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_favorites_part_summary">Show pinned items in dock</string>
-    <string name="preference_clockwidget_dock_rows">Dock rows</string>
-    <string name="preference_clockwidget_music_part">Media</string>
-    <string name="preference_clockwidget_music_part_summary">Show media controls when there is an active media session</string>
-    <string name="preference_clockwidget_battery_part">Battery</string>
-    <string name="preference_clockwidget_battery_part_always_show">Always show</string>
-    <string name="preference_clockwidget_battery_part_show">Show when low or charging</string>
-    <string name="preference_clockwidget_battery_part_hide">Off</string>
-    <string name="preference_clockwidget_alarm_part">Alarms</string>
-    <string name="preference_clockwidget_alarm_part_summary">Show alarms that will ring within the next 8 hours</string>
     <string name="preference_screen_backup">Backup and restore</string>
     <string name="preference_screen_backup_summary">Export and import launcher data</string>
     <string name="preference_backup">Backup</string>
@@ -574,11 +549,6 @@
     <string name="preference_calendar_hide_completed">Hide completed tasks</string>
     <string name="preference_screen_buildinfo">Build information</string>
     <string name="preference_screen_buildinfo_summary">More information about this build of this app</string>
-    <string name="preference_search_bar_style">Style</string>
-    <string name="preference_search_bar_style_summary">Customize search bar appearance</string>
-    <string name="preference_search_bar_style_transparent">Transparent</string>
-    <string name="preference_search_bar_style_solid">Solid</string>
-    <string name="preference_search_bar_style_hidden">Hidden</string>
     <string name="preference_search_bar_auto_focus">Open keyboard</string>
     <string name="preference_search_bar_auto_focus_summary">Automatically show the keyboard when opening the app drawer</string>
     <string name="preference_search_bar_launch_on_enter">Launch on enter</string>
@@ -597,10 +567,6 @@
     <string name="preference_compact_tags">Compact tags</string>
     <string name="preference_compact_tags_summary">Hide tag labels or icons to reduce the space occupied by tags</string>
     <string name="preference_widgets_edit_button_summary">Show a button to add, remove and rearrange widgets</string>
-    <string name="preference_widgets_on_home_screen">Widgets on home screen</string>
-    <string name="preference_widgets_on_home_screen_summary">Show widgets on the home screen instead of a separate page</string>
-    <string name="preference_minimal_home">Minimal home</string>
-    <string name="preference_minimal_home_summary">A sentence about your day and six apps. Swipe up for all apps, down to search</string>
     <string name="preference_minimal_background">Minimal home background</string>
     <string name="minimal_background_plain">Plain</string>
     <string name="minimal_background_horizon">Horizon</string>
@@ -815,7 +781,7 @@
     <string name="minimal_allow_calendar">Allow access to your calendar</string>
     <string name="minimal_allow_tasks">Allow access to your tasks</string>
     <string name="preference_screen_homescreen">Home screen</string>
-    <string name="preference_screen_homescreen_summary">Clock, search bar, wallpaper, system bars</string>
+    <string name="preference_screen_homescreen_summary">Search bar, wallpaper, system bars</string>
     <string name="preference_screen_icons">Grid and icons</string>
     <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>
@@ -836,11 +802,6 @@
     <string name="preference_contacts_call_on_tap">Tap to call</string>
     <string name="preference_contacts_call_on_tap_summary">Start a call without confirmation when tapping a phone number</string>
     <!-- Used in an info banner if a specific feature requires a Google account -->
-    <string name="battery_part_charging">Charging</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Full in %1$s minute</item>
-        <item quantity="other">Full in %1$s minutes</item>
-    </plurals>
     <string name="backup_complete">The backup has been completed.</string>
     <string name="restore_invalid_file">The selected file does not appear to be a backup. Are you sure you selected the right file?</string>
     <!-- %1$s: app name -->
@@ -951,7 +912,6 @@
     <string name="widget_config_appwidget_borderless">Borderless</string>
     <string name="widget_config_appwidget_background">Background card</string>
     <string name="widget_config_appwidget_configure">Configure widget</string>
-    <string name="widget_config_appwidget_resize">Resize</string>
     <string name="widget_config_weather_integration_settings">Weather integration settings</string>
     <string name="widget_config_calendar_no_calendars">No calendars found</string>
     <string name="widget_pick_widget">Pick widget</string>
@@ -999,16 +959,6 @@
     <string name="plugin_weather_provider_enable">Set as weather provider</string>
     <string name="plugin_weather_provider_enabled">Currently set as weather provider</string>
     <string name="unavailable_searchable">This item does not exist anymore</string>
-    <string name="clock_style_digital1">Bold</string>
-    <string name="clock_style_digital2">Simple</string>
-    <string name="clock_style_orbit">Orbit</string>
-    <string name="clock_style_binary">Binary</string>
-    <string name="clock_style_analog">Hands</string>
-    <string name="clock_style_segment">7-segment</string>
-    <string name="clock_style_empty">No clock</string>
-    <string name="clock_style_custom">Custom widget</string>
-    <string name="clock_variant_outlined">Outlined</string>
-    <string name="clock_variant_analog_ticks">Ticks</string>
     <string name="menu_show_filters">Show filters</string>
     <string name="menu_hide_filters">Hide filters</string>
     <string name="search_filter_tools">Tools</string>
@@ -1069,8 +1019,6 @@
         <item quantity="one">%1$s list selected</item>
         <item quantity="other">%1$s lists selected</item>
     </plurals>
-    <string name="bad_configuration_title">Congratulations, you\'ve locked yourself out!</string>
-    <string name="bad_configuration_summary">You\'ve discovered a combination of settings that makes both the search and settings inaccessible — effectively locking you out of the launcher</string>
     <string name="theme_export_title">Export theme</string>
     <string name="theme_import_title">Import theme</string>
     <string name="theme_bundle_name">Name</string>

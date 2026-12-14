@@ -186,20 +186,6 @@
     <string name="preference_grid_labels_summary">Rodyti programos pavadinimą žemiau ikonos</string>
     <string name="preference_category_widgets">Valdikliai</string>
     <string name="preference_screen_weatherwidget">Orai</string>
-    <string name="preference_screen_clockwidget">Laikrodis</string>
-    <string name="preference_screen_clockwidget_summary">Tinkinti laikrodžio stilių ir komponentus</string>
-    <string name="preference_clockwidget_layout_horizontal">Kompaktiškas</string>
-    <string name="preference_clock_widget_fill_height">Užpildyti ekrano aukštį</string>
-    <string name="preference_clock_widget_alignment">Lygiavimas</string>
-    <string name="preference_clock_widget_alignment_center">Centras</string>
-    <string name="preference_clock_widget_alignment_bottom">Apačia</string>
-    <string name="preference_clockwidget_dynamic_zone">Dinaminė zona</string>
-    <string name="preference_clockwidget_date_part_summary">Rodyti dabartinę data</string>
-    <string name="preference_clockwidget_favorites_part">Užduočių juosta</string>
-    <string name="preference_clockwidget_favorites_part_summary">Rodyti pirmą eilę prisegtų daiktų</string>
-    <string name="preference_clockwidget_music_part">Medija</string>
-    <string name="preference_clockwidget_battery_part">Baterija</string>
-    <string name="preference_clockwidget_alarm_part_summary">Rodyti žadintuvua kuris skambės per sekančias 15 minučių</string>
     <string name="preference_screen_backup">Išsaugoti ir atstatyti</string>
     <string name="preference_screen_backup_summary">Exportuoti ir importuoti paleidėjo duomenis</string>
     <string name="preference_backup">Išsaugoti</string>
@@ -282,12 +268,10 @@
     <string name="preference_icon_shape_triangle">Reuleaux trikampis</string>
     <string name="preference_icon_shape_pebble">Akmenėlis</string>
     <string name="preference_screen_integrations">Integracijos</string>
-    <string name="preference_clockwidget_music_part_summary">Rodyti medijos kontrolę kai yra aktyvi medijos sesija</string>
     <string name="preference_screen_appearance_summary">Tinkinti išvaizda ir jausma</string>
     <string name="preference_theme_system">Sekti sistemą</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (tik Vokietijai)</string>
     <string name="preference_themed_icons">Temuotos ikonos</string>
-    <string name="preference_clockwidget_alarm_part">Žadintuvas</string>
     <string name="preference_automatic_location">Automatinė vietovė</string>
     <string name="preference_themed_icons_summary">Spalvotos ikonos su programos spalvų schema</string>
     <string name="preference_restore_summary">Importuoti prieš tai sukurta atsarginę kopija</string>
@@ -311,9 +295,6 @@
     <string name="preference_enforce_icon_shape_summary">Nustatyti formą visom ikonom įskaitant tas kurios įprastai nepalaikytų</string>
     <string name="preference_screen_debug">Taisymas (Debug)</string>
     <string name="preference_screen_debug_summary">Taisymo įrankiai</string>
-    <string name="preference_clockwidget_layout_vertical">Numatytas</string>
-    <string name="preference_clock_widget_alignment_top">Viršus</string>
-    <string name="preference_clockwidget_date_part">Data</string>
     <string name="preference_search_calendar_summary">Ieškoti sekančių susitikimū ir įvykių</string>
     <string name="preference_screen_plugins_summary">Tvarkyti instaliuotus priedus</string>
     <string name="restore_invalid_file">Pasirinktas failas atrodo ,kad nėra atsarginė kopija. Ar esate tikri ,kad čia teisingas failas\?</string>
@@ -342,8 +323,6 @@
     <string name="preference_search_localfiles">Vietiniai failai</string>
     <string name="preference_calendar_calendars">Kalendoriai</string>
     <string name="preference_screen_buildinfo">Build informacija</string>
-    <string name="preference_search_bar_style">Stilius</string>
-    <string name="preference_search_bar_style_summary">Tinkinti paieškos lauko įšvaizda</string>
     <string name="preference_search_bar_launch_on_enter_summary">Atidaryti pažymėta mąča at greita veiksmą paspaudus go</string>
     <string name="preference_hidden_items">Paslėpti paieškos rezultatus</string>
     <string name="preference_hidden_items_summary">Tvarkyti paslėptas programas ir paieškos rezultatus</string>
@@ -356,13 +335,8 @@
     <string name="preference_favorites_frequently_used_summary">Rodyti dažnai naudojamus mėgstamiausiose</string>
     <string name="preference_widgets_edit_button_summary">Rodyti mygtuką pridėti ,pašalinti ir perstatyti valdiklius</string>
     <string name="preference_screen_homescreen">Namų ekranas</string>
-    <string name="preference_screen_homescreen_summary">Laikrodis ,paieškos juosta ,fonas ,sistemos juostos</string>
+    <string name="preference_screen_homescreen_summary">Paieškos juosta ,fonas ,sistemos juostos</string>
     <string name="preference_weather_integration">Oras</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Pilnas po %1$s minutės</item>
-        <item quantity="few">Pilnas po %1$s minučių</item>
-        <item quantity="other">Pilnas po %1$s minučių</item>
-    </plurals>
     <string name="restore_different_minor_version">Ši atsarginė kopija buvo sukurta %1$s versijoje. Kažkurie duomenys gali būti neteisingai atstatyti.</string>
     <string name="restore_meta">Sukurta %1$s prietaise %2$s su %3$s.</string>
     <string name="restore_complete">Atsarginė kopija buvo atstatyta.</string>
@@ -421,7 +395,6 @@
     <string name="preference_screen_icons">Išdėstymas ir ikonos</string>
     <string name="preference_screen_icons_summary">Išdėstymas ,ikonų dydis , ikonų paketai , ženkleliai</string>
     <string name="preference_media_integration">Medijos kontrolė</string>
-    <string name="battery_part_charging">Įkraunama</string>
     <string name="backup_complete">Išsaugojimas baigtas.</string>
     <string name="restore_incompatible_file">Ši atsarginė kopija buvo sukurta %1$s versijoje ir ji negali būti atstatyta šioje versijoje.</string>
     <string name="icon_picker_default_icon">Numatyta</string>

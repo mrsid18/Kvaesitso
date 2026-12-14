@@ -267,19 +267,6 @@
     <string name="preference_screen_debug_summary">故障排除工具</string>
     <string name="preference_category_widgets">小工具</string>
     <string name="preference_screen_weatherwidget">天氣</string>
-    <string name="preference_screen_clockwidget">時鐘</string>
-    <string name="preference_clockwidget_layout_vertical">預設</string>
-    <string name="preference_clockwidget_layout_horizontal">簡潔</string>
-    <string name="preference_clock_widget_fill_height">全螢幕高度</string>
-    <string name="preference_clockwidget_date_part">日期</string>
-    <string name="preference_clockwidget_date_part_summary">顯示目前的日期</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_favorites_part_summary">在 Dock 中顯示釘選的項目</string>
-    <string name="preference_clockwidget_music_part">媒體</string>
-    <string name="preference_clockwidget_music_part_summary">在有活動媒體會話時顯示媒體控制元件</string>
-    <string name="preference_clockwidget_battery_part">電池</string>
-    <string name="preference_clockwidget_alarm_part">鬧鐘</string>
-    <string name="preference_clockwidget_alarm_part_summary">顯示未來 8 小時內響起的鬧鐘</string>
     <string name="preference_screen_backup">備份與還原</string>
     <string name="preference_screen_backup_summary">匯出與匯入啟動器資料</string>
     <string name="preference_backup">備份</string>
@@ -311,8 +298,6 @@
     <string name="preference_search_localfiles_summary">搜尋儲存在此裝置上的文件、照片與其它檔案</string>
     <string name="preference_calendar_calendars">日曆</string>
     <string name="preference_screen_buildinfo_summary">有關此版本應用程式的更多資訊</string>
-    <string name="preference_search_bar_style">風格</string>
-    <string name="preference_search_bar_style_summary">自訂搜尋欄外觀</string>
     <string name="preference_search_bar_auto_focus">開啟鍵盤</string>
     <string name="preference_search_bar_auto_focus_summary">開啟應用程式抽屜時自動顯示鍵盤</string>
     <string name="preference_hidden_items">已排除的搜尋結果</string>
@@ -325,7 +310,6 @@
     <string name="preference_edit_button">編輯按鈕</string>
     <string name="preference_favorites_edit_button_summary">顯示一個按鈕以重新排列我的最愛</string>
     <string name="preference_widgets_edit_button_summary">顯示一個按鈕以新增、移除與重新排列小工具</string>
-    <string name="battery_part_charging">充電中</string>
     <string name="backup_complete">備份已完成。</string>
     <string name="restore_invalid_file">您選擇的檔案似乎不是備份檔。確定這是正確的檔案嗎？</string>
     <string name="restore_incompatible_file">此備份在不同的版本 %1$s 建立且無法在目前的版本還原。</string>
@@ -391,9 +375,6 @@
     </plurals>
     <string name="preference_search_bar_launch_on_enter">輸入時啟動</string>
     <string name="preference_search_bar_launch_on_enter_summary">在點擊「前往」後執行焦點上的結果</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="other">%1$s 分鐘內完成</item>
-    </plurals>
     <plurals name="tag_selected_items">
         <item quantity="other">已選擇 %1$d 個項目</item>
     </plurals>
@@ -408,7 +389,7 @@
     <string name="preference_hidden_items_reveal_button">顯示揭露按鈕</string>
     <string name="preference_hidden_items_reveal_button_summary">顯示按鈕以顯示已排除的搜尋結果</string>
     <string name="preference_screen_homescreen">主畫面</string>
-    <string name="preference_screen_homescreen_summary">時鐘、搜尋欄、桌布、系統列</string>
+    <string name="preference_screen_homescreen_summary">搜尋欄、桌布、系統列</string>
     <string name="widget_config_weather_integration_settings">氣象整合設定</string>
     <string name="app_widget_loading_failed">應用程式小工具載入失敗</string>
     <string name="widget_config_music_integration_settings">媒體控制整合設定</string>
@@ -446,7 +427,6 @@
     <string name="notes_widget_action_dismiss">解除</string>
     <string name="notes_widget_dismissed">已刪除筆記</string>
     <string name="widget_action_replace">替換</string>
-    <string name="preference_screen_clockwidget_summary">設定時鐘樣式與組件</string>
     <string name="preference_custom_colors_corepalette">調色盤</string>
     <string name="customize_item_tags">標籤</string>
     <string name="import_theme_apply">應用主題</string>
@@ -482,7 +462,6 @@
     <string name="theme_color_scheme_palette_color">調色盤</string>
     <string name="confirmation_delete_color_scheme">確定要刪除色彩方案「%1$s」嗎？</string>
     <string name="theme_color_scheme_custom_color">自訂</string>
-    <string name="widget_config_appwidget_resize">調整大小</string>
     <string name="preference_debug_dump_heap">記憶體快照</string>
     <string name="edit">編輯</string>
     <string name="preference_blur_wallpaper_radius">模糊半徑</string>
@@ -497,10 +476,6 @@
     <string name="search_filter_tools">工具</string>
     <string name="search_filter_online">線上結果</string>
     <string name="search_filter_apps">應用程式</string>
-    <string name="preference_clock_widget_alignment_center">中間</string>
-    <string name="preference_clock_widget_show_seconds">顯示秒數</string>
-    <string name="preference_clock_widget_alignment_bottom">底部</string>
-    <string name="preference_clockwidget_dynamic_zone">動態區域</string>
     <string name="preference_customize_filter_bar">自訂篩選器列</string>
     <string name="preference_customize_filter_bar_summary">自訂篩選器列上的選項</string>
     <string name="plugin_type_calendar">日曆</string>
@@ -514,20 +489,11 @@
     <string name="plugin_action_setup">設定</string>
     <string name="plugin_state_error">此外掛程式未正常運作</string>
     <string name="plugin_state_setup_required">請先設定此外掛程式</string>
-    <string name="clock_style_digital1">粗體</string>
-    <string name="clock_style_digital2">簡易</string>
-    <string name="clock_style_binary">二進制</string>
-    <string name="clock_style_analog">指針</string>
-    <string name="clock_style_segment">七段顯示器</string>
-    <string name="clock_style_empty">無時鐘</string>
-    <string name="clock_style_custom">自訂小工具</string>
-    <string name="clock_style_orbit">軌道</string>
     <string name="preference_filter_bar">顯示篩選器列</string>
     <string name="menu_hide_filters">隱藏篩選器</string>
     <string name="menu_show_filters">顯示篩選器</string>
     <string name="preference_default_filter">預設篩選器</string>
     <string name="preference_filter_bar_summary">在鍵盤上方顯示快速篩選器</string>
-    <string name="clock_variant_outlined">輪廓</string>
     <string name="profile_private_profile_action_unlock">解鎖</string>
     <string name="music_widget_play">播放</string>
     <string name="profile_private_profile_state_locked">私人空間被鎖定</string>
@@ -550,9 +516,7 @@
     <string name="preference_category_advanced">進階</string>
     <string name="preference_screen_plugins">外掛程式</string>
     <string name="preference_calendar_hide_completed">隱藏完成的任務</string>
-    <string name="preference_clock_widget_alignment_top">頂部</string>
     <string name="preference_location_managed_summary">此供應商的位置由外掛應用程式管理</string>
-    <string name="preference_clock_widget_alignment">位置</string>
     <string name="preference_compact_tags">緊湊標籤</string>
     <string name="preference_compact_tags_summary">隱藏標籤文字或圖示以減少標籤佔用空間</string>
     <string name="profile_private_profile_action_lock">鎖定私人空間</string>
@@ -600,8 +564,6 @@
     <string name="preference_screen_shapes">形狀</string>
     <string name="preference_shapes_default">預設</string>
     <string name="preference_shapes_base">基底形狀</string>
-    <string name="bad_configuration_title">恭喜，您將您自己鎖在外面！</string>
-    <string name="bad_configuration_summary">您成功的找到了能讓搜尋與設定同時不可取用的設定組合—讓您成功地鎖在啟動器外</string>
     <string name="preference_shapes_rect">正方形</string>
     <string name="confirmation_delete_shapes_scheme">確定要刪除形狀設定「%1$s」嗎？</string>
     <string name="preference_screen_transparencies">透明度</string>
@@ -636,18 +598,10 @@
     <string name="preference_tasks_integration_description">Tasks 是一個開源待辦事項與備忘錄應用程式。若已安裝，%1$s 可以顯示並從 Tasks 應用程式中搜尋任務。</string>
     <string name="preference_tasks_integration_ready">已將 Tasks 整合並可供使用。</string>
     <string name="preference_screen_typography">字體</string>
-    <string name="preference_widgets_on_home_screen">在主畫面上顯示小工具</string>
-    <string name="preference_widgets_on_home_screen_summary">直接於主畫面顯示小工具而不放置於另一個頁面</string>
     <string name="preference_gesture_swipe_up">向上滑動</string>
     <string name="gesture_action_widgets">小工具</string>
     <string name="preference_launch_tasks_app">開啟 Tasks 應用程式</string>
-    <string name="preference_search_bar_style_solid">不透明</string>
-    <string name="preference_search_bar_style_hidden">隱藏</string>
-    <string name="preference_search_bar_style_transparent">透明</string>
-    <string name="clock_variant_analog_ticks">時鐘標記</string>
     <string name="music_widget_interactive_progress_bar">互動式播放器進度條</string>
-    <string name="preference_clock_widget_monospaced">等寬字形</string>
-    <string name="preference_clockwidget_dock_rows">Dock 欄位數</string>
     <string name="preference_search_apps">應用程式</string>
     <string name="preference_search_apps_summary">搜尋欄沒有文字時顯示所有應用程式</string>
     <string name="preference_screen_locale">語言與地區</string>
@@ -695,9 +649,6 @@
     <string name="preference_calendar_system_secondary">第二曆制</string>
     <string name="preference_category_donate">支持開發</string>
     <string name="uv_index">UV %1$d</string>
-    <string name="preference_clockwidget_battery_part_always_show">永遠顯示</string>
-    <string name="preference_clockwidget_battery_part_show">低電量時或充電時顯示</string>
-    <string name="preference_clockwidget_battery_part_hide">關閉</string>
     <string name="gesture_action_category_system">系統動作</string>
     <string name="gesture_action_category_launcher">啟動器頁面</string>
     <string name="gesture_action_category_apps">應用程式與捷徑</string>

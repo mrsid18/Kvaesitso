@@ -45,7 +45,6 @@ fun LauncherSearchBar(
     actions: List<SearchAction>,
     highlightedAction: SearchAction? = null,
     isSearchOpen: Boolean = false,
-    darkColors: Boolean = false,
     bottomSearchBar: Boolean = false,
     searchBarOffset: () -> Int = { 0 },
     onKeyboardActionGo: (KeyboardActionScope.() -> Unit)? = null
@@ -76,7 +75,6 @@ fun LauncherSearchBar(
                 searchVM.search(it)
             },
             reverse = bottomSearchBar,
-            darkColors = darkColors,
             menu = {
                 AnimatedVisibility(
                     hiddenItemsButtonEnabled && isSearchOpen && hiddenItems.isNotEmpty(),

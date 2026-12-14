@@ -118,9 +118,6 @@
         <item quantity="other">%1$d개 항목을 제거했습니다.</item>
     </plurals>
     <string name="preference_category_icons">아이콘</string>
-    <string name="preference_screen_clockwidget">시계</string>
-    <string name="preference_screen_clockwidget_summary">시계 스타일 및 구성 요소 설정</string>
-    <string name="preference_clockwidget_battery_part">배터리</string>
     <string name="preference_search_favorites">즐겨찾기</string>
     <string name="preference_screen_homescreen">홈 화면</string>
     <string name="websearch_dialog_query_encoding">검색어 인코딩</string>
@@ -132,9 +129,6 @@
     <string name="preference_backup">백업</string>
     <string name="preference_backup_summary">설정 및 런처 데이터 내보내기</string>
     <string name="preference_restore">복원</string>
-    <string name="preference_clockwidget_layout_vertical">기본</string>
-    <string name="preference_clockwidget_date_part">날짜</string>
-    <string name="preference_clockwidget_alarm_part">알람</string>
     <string name="preference_screen_search">검색</string>
     <string name="preference_screen_backup">백업 및 복원</string>
     <string name="edit_favorites_dialog_unpinned">고정되지 않음 – 자주 사용함</string>
@@ -144,7 +138,7 @@
     <string name="weather_condition_partlycloudy">구름 조금</string>
     <string name="weather_condition_unknown">알 수 없음</string>
     <string name="weather_no_data">사용할 수 있는 날씨 데이터가 없습니다.</string>
-    <string name="preference_screen_homescreen_summary">시계, 검색 표시줄, 배경화면, 시스템 표시줄</string>
+    <string name="preference_screen_homescreen_summary">검색 표시줄, 배경화면, 시스템 표시줄</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (독일 한정)</string>
     <string name="preference_location">위치</string>
     <string name="preference_debug_cleanup_database_summary">런처 데이터베이스에서 사용하지 않거나 잘못된 항목 제거</string>
@@ -156,16 +150,11 @@
     <string name="preference_grid_labels">라벨 표시</string>
     <string name="preference_grid_labels_summary">아이콘 밑에 앱 이름 표시</string>
     <string name="preference_category_widgets">위젯</string>
-    <string name="preference_clockwidget_favorites_part_summary">고정된 항목의 첫째 줄 표시</string>
-    <string name="preference_clockwidget_music_part">미디어</string>
     <string name="preference_screen_appearance">외관</string>
     <string name="preference_status_bar_icons">상태 표시줄 아이콘</string>
     <string name="preference_nav_bar_icons">내비게이션 바 아이콘</string>
-    <string name="preference_clockwidget_alarm_part_summary">15분 안에 울리는 알람이 있으면 표시</string>
     <string name="preference_category_grid">격자</string>
     <string name="preference_grid_icon_size">아이콘 크기</string>
-    <string name="preference_clockwidget_date_part_summary">오늘 날짜 표시</string>
-    <string name="preference_clockwidget_favorites_part">즐겨찾기</string>
     <string name="preference_screen_backup_summary">런처 데이터 내보내기 및 가져오기</string>
     <string name="preference_logs">로그</string>
     <string name="preference_system_bar_icons_light">밝게</string>
@@ -215,15 +204,11 @@
     <string name="preference_search_unitconverter">단위 변환</string>
     <string name="preference_search_localfiles">로컬 파일</string>
     <string name="preference_calendar_calendars">캘린더</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="other">%1$s분 뒤 충전 완료</item>
-    </plurals>
     <string name="search_action_websearch_url">URL 템플릿</string>
     <string name="search_action_timer">타이머 시작</string>
     <string name="gesture_action_power_menu">전원 메뉴 표시</string>
     <string name="widget_config_appwidget_background">배경 카드</string>
     <string name="preference_edit_favorites_summary">고정된 항목 순서 바꾸기</string>
-    <string name="battery_part_charging">충전 중</string>
     <string name="icon_picker_default_icon">기본값</string>
     <string name="icon_picker_suggestions">제안</string>
     <string name="icon_picker_search_icon">아이콘 검색</string>
@@ -251,7 +236,6 @@
     <string name="preference_search_calculator">계산기</string>
     <string name="preference_screen_buildinfo">빌드 정보</string>
     <string name="preference_screen_buildinfo_summary">이 빌드에 대한 추가 정보</string>
-    <string name="preference_search_bar_style_summary">검색 표시줄 외관 사용자 정의</string>
     <string name="preference_media_integration">미디어 제어</string>
     <string name="gesture_action_open_search">검색 열기</string>
     <string name="gesture_action_lock_screen">화면 끄기</string>
@@ -266,14 +250,11 @@
     <string name="gesture_action_quick_settings">빠른 설정 열기</string>
     <string name="search_action_app">앱</string>
     <string name="preference_search_websites">웹사이트</string>
-    <string name="preference_search_bar_style">스타일</string>
     <string name="preference_colors_default">기본</string>
     <string name="preference_colors_bw">흑백</string>
     <string name="missing_permission_calendar_search_settings">캘린더를 검색하기 위해 캘린더 권한이 필요합니다.</string>
     <string name="preference_about_license">이 앱은 자유 소프트웨어입니다.</string>
     <string name="preference_about_license_summary">GNU 일반 공중 사용 허가서(GPL) 3.0을 따름</string>
-    <string name="preference_clock_widget_fill_height">화면 높이 맞춤</string>
-    <string name="preference_clockwidget_music_part_summary">활성 미디어 세션이 있을 경우 미디어 제어 기능 표시</string>
     <string name="preference_screen_icons_summary">격자, 아이콘 크기, 아이콘 팩, 배지</string>
     <string name="preference_weather_integration">날씨</string>
     <string name="gesture_action_launch_app">앱 열기</string>

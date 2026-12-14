@@ -8,7 +8,6 @@
     <string name="preference_search_unitconverter_summary">用法: 1.5 kg 或者 4 cm &gt;&gt; in</string>
     <string name="preference_search_localfiles_summary">搜索储存在此设备上的文档、照片和其它文件</string>
     <string name="weather_widget_set_location">设置位置</string>
-    <string name="preference_search_bar_style_summary">自定义搜索栏外观</string>
     <string name="menu_share_store_link">链接 %1$s</string>
     <string name="default_websearch_3_name">Google Play商店</string>
     <string name="disclaimer_currency_converter">欧洲中央银行每天公布一次的汇率。所有信息均按\"原样\"提供，不提供任何保证。对于这些信息，我们不承担任何责任。
@@ -208,16 +207,6 @@
     <string name="preference_screen_debug_summary">故障排除工具</string>
     <string name="preference_category_widgets">组件</string>
     <string name="preference_screen_weatherwidget">天气</string>
-    <string name="preference_screen_clockwidget">时钟</string>
-    <string name="preference_clockwidget_layout_vertical">默认</string>
-    <string name="preference_clockwidget_layout_horizontal">简洁</string>
-    <string name="preference_clockwidget_date_part">日期</string>
-    <string name="preference_clockwidget_date_part_summary">显示当前日期</string>
-    <string name="preference_clockwidget_music_part">媒体</string>
-    <string name="preference_clockwidget_music_part_summary">在有活动媒体会话时显示媒体控件</string>
-    <string name="preference_clockwidget_battery_part">电池</string>
-    <string name="preference_clockwidget_alarm_part">闹钟</string>
-    <string name="preference_clockwidget_alarm_part_summary">显示将在接下来的 8 小时内响起的闹钟</string>
     <string name="preference_screen_search">搜索</string>
     <string name="preference_screen_search_summary">搜索, 标签, 不包括的项目</string>
     <string name="preference_search_favorites">收藏夹</string>
@@ -237,13 +226,8 @@
     <string name="preference_screen_buildinfo">构建信息</string>
     <string name="preference_screen_buildinfo_summary">有关此版本应用的更多信息</string>
     <string name="file_meta_app_pkgname">安装包名称: %1$s</string>
-    <string name="preference_search_bar_style">风格</string>
     <string name="preference_search_bar_auto_focus">打开键盘</string>
     <string name="preference_search_bar_auto_focus_summary">打开搜索时自动显示键盘</string>
-    <string name="battery_part_charging">充电中</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="other">将在%1$s分钟内充满</item>
-    </plurals>
     <plurals name="calendar_widget_running_events">
         <item quantity="other">过去日期运行了 %1$d 个事件</item>
     </plurals>
@@ -253,8 +237,6 @@
     <string name="missing_permission_appshortcuts_search">设置 %1$s 成为默认桌面以搜索应用快捷方式.</string>
     <string name="preference_search_appshortcuts">应用快捷方式</string>
     <string name="preference_search_appshortcuts_summary">搜索应用快捷方式</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_favorites_part_summary">在 Dock 中显示已固定项目</string>
     <string name="preference_grid_icon_size">图标大小</string>
     <string name="preference_search_currencyconverter">货币转换器</string>
     <string name="preference_search_currencyconverter_summary">定期下载汇率来转换货币</string>
@@ -293,7 +275,6 @@
     <string name="menu_customize">自定义</string>
     <string name="preference_grid_labels">显示应用名</string>
     <string name="preference_grid_labels_summary">在图标底下显示应用名称</string>
-    <string name="preference_clock_widget_fill_height">全屏高度</string>
     <string name="websearch_dialog_query_encoding">查询的编码方式</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="websearch_dialog_query_encoding_none">无</string>
@@ -413,9 +394,8 @@
     <string name="preference_media_integration">媒体控制</string>
     <string name="widget_config_weather_integration_settings">天气综合设置</string>
     <string name="preference_screen_homescreen">主屏幕</string>
-    <string name="preference_screen_homescreen_summary">时钟, 搜索栏, 壁纸, 系统栏</string>
+    <string name="preference_screen_homescreen_summary">搜索栏, 壁纸, 系统栏</string>
     <string name="preference_screen_icons">网格与图标</string>
-    <string name="preference_screen_clockwidget_summary">配置时钟风格和组件</string>
     <string name="widget_config_appwidget_borderless">无边框</string>
     <string name="widget_config_appwidget_configure">配置组件</string>
     <string name="notes_widget_dismissed">笔记已删除</string>
@@ -435,7 +415,6 @@
     <string name="preference_custom_colors_corepalette">调色板</string>
     <string name="preference_screen_plugins">插件</string>
     <string name="preference_charging_animation">充电动画</string>
-    <string name="preference_clockwidget_dynamic_zone">动态区域</string>
     <string name="preference_debug_dump_heap_summary">捕获一个快照来分析内存使用。处理完成前应用将会冻结。</string>
     <string name="edit">编辑</string>
     <string name="preference_screen_plugins_summary">管理已安装扩展</string>
@@ -447,11 +426,9 @@
     <string name="note_widget_link_file">链接到文件</string>
     <string name="widget_config_calendar_missing_calendars_hint">找不到你的日历了吗？</string>
     <string name="action_import">导入</string>
-    <string name="widget_config_appwidget_resize">调整大小</string>
     <string name="widget_pick_widget">选择组件</string>
     <string name="note_widget_link_file_summary">将组件的内容与外部文件同步</string>
     <string name="note_widget_conflict">冲突</string>
-    <string name="clock_style_digital2">简单</string>
     <string name="preference_debug_dump_heap">内存快照</string>
     <string name="preference_debug_dump_heap_in_progress">捕获快照中…</string>
     <string name="preference_category_animations">动画</string>
@@ -471,23 +448,16 @@
     <string name="preference_use_system_default">使用系统默认</string>
     <string name="preference_restore_default">恢复默认</string>
     <string name="import_theme_apply">应用主题</string>
-    <string name="clock_style_orbit">轨道</string>
-    <string name="clock_style_binary">二进制</string>
-    <string name="clock_style_analog">指针</string>
     <string name="preference_category_advanced">高级</string>
     <string name="plugin_weather_provider_enabled">当前设为天气供应商</string>
     <string name="search_action_share">分享</string>
     <string name="search_filter_tools">工具</string>
-    <string name="preference_clock_widget_alignment_center">中间</string>
-    <string name="preference_clock_widget_show_seconds">显示秒钟</string>
-    <string name="preference_clock_widget_alignment_top">顶部</string>
     <string name="preference_search_result_ordering_weight_factor">排序灵活度</string>
     <string name="preference_search_result_ordering_weight_factor_low">稳定</string>
     <string name="preference_search_result_ordering_weight_factor_default">平衡</string>
     <string name="plugin_state_setup_required">您需要先设置此插件</string>
     <string name="plugin_state_error">此插件未正常运行</string>
     <string name="preference_charging_animation_summary">设备充电时播放气泡动画</string>
-    <string name="preference_clock_widget_alignment_bottom">底部</string>
     <string name="preference_search_result_ordering_weight_factor_high">多变</string>
     <string name="note_widget_conflict_keep_selected">保留所选</string>
     <string name="preference_calendar_hide_completed">隐藏完成的任务</string>
@@ -495,10 +465,6 @@
     <string name="plugin_type_filesearch">文件</string>
     <string name="plugin_type_weather">天气供应商</string>
     <string name="plugin_weather_provider_enable">设为天气供应商</string>
-    <string name="clock_style_digital1">粗体</string>
-    <string name="clock_style_segment">七段式</string>
-    <string name="clock_style_empty">无时钟</string>
-    <string name="clock_style_custom">自定义组件</string>
     <string name="menu_show_filters">显示过滤器</string>
     <string name="menu_hide_filters">隐藏过滤器</string>
     <string name="preference_plugin_badges_summary">表明搜索结果是由哪个插件创建的</string>
@@ -516,7 +482,6 @@
     <string name="unavailable_searchable">此项目已不存在</string>
     <string name="search_filter_online">在线答案</string>
     <string name="search_filter_apps">应用</string>
-    <string name="preference_clock_widget_alignment">位置</string>
     <string name="preference_default_filter">默认过滤器</string>
     <string name="preference_filter_bar">显示过滤栏</string>
     <string name="preference_customize_filter_bar_summary">自定义过滤栏中包含的项目</string>
@@ -532,7 +497,6 @@
     <string name="apps_profile_private">私人</string>
     <string name="preference_gesture_home_button">首页建/手势</string>
     <string name="shortcut_unavailable_description">此快捷方式不可用，因为 %1$s 不是默认启动器</string>
-    <string name="clock_variant_outlined">概述</string>
     <string name="preference_filter_bar_summary">在键盘上方显示快速过滤器</string>
     <string name="contact_info_home">家</string>
     <string name="contact_info_work">工作</string>
@@ -592,13 +556,9 @@
     <string name="preference_clock_widget_time_format_12h">12小时</string>
     <string name="missing_permission_call_contacts_settings">需要通话权限才能开始通话</string>
     <string name="import_theme_exists">已有的样式将会被覆盖</string>
-    <string name="preference_search_bar_style_transparent">透明</string>
-    <string name="preference_search_bar_style_hidden">隐藏</string>
-    <string name="preference_search_bar_style_solid">填充</string>
     <string name="import_theme_contents">文件包含</string>
     <string name="font_name_device_headline">标题字体</string>
     <string name="theme_import_title">导入样式</string>
-    <string name="clock_variant_analog_ticks">刻度</string>
     <string name="theme_export_title">导出样式</string>
     <string name="preference_colors_high_contrast">高对比度</string>
     <string name="preference_screen_shapes">形状</string>
@@ -609,7 +569,6 @@
     <string name="preference_gesture_swipe_up">向上滑动</string>
     <string name="gesture_action_widgets">组件页</string>
     <string name="confirmation_delete_shapes_scheme">删除形状预设“%1$s”吗？</string>
-    <string name="bad_configuration_summary">你探索出了一套访问不了搜索和设置的配置，使你无法进入设置 — 让启动器桌面变成了启动弃</string>
     <string name="preference_transparencies_default">默认</string>
     <string name="preference_screen_transparencies">透明度</string>
     <string name="preference_transparencies_semi_transparent">半透明</string>
@@ -629,7 +588,6 @@
     <string name="new_theme_name">(新建)</string>
     <string name="font_category_device_default">设备默认的</string>
     <string name="music_widget_interactive_progress_bar">可交互进度条</string>
-    <string name="bad_configuration_title">恭喜！你给你自个儿锁里头了！</string>
     <string name="missing_permission_tasks_integration">需要 Tasks 权限来接入 Tasks 应用</string>
     <string name="preference_breezyweather_integration_instructions">要使用 Breezy Weather 作为天气数据源：\n\n1. 启用 Breezy Weather &gt; 设置 &gt; 微件与动态壁纸 &gt; 发送天气数据到 Gadgetbridge 中的 %1$s\n\n2. 在 %1$s 中将 Breezy Weather 设为天气数据源</string>
     <string name="action_install">安装</string>
@@ -645,14 +603,10 @@
     <string name="preference_breezyweather_integration_description">Breezy Weather 是一款免费的开源天气应用。安装后 %1$s 可将其作为天气数据的数据源。</string>
     <string name="font_name_device_body">正文字体</string>
     <string name="font_category_generic">常规字体</string>
-    <string name="preference_widgets_on_home_screen">直达组件</string>
-    <string name="preference_widgets_on_home_screen_summary">在主屏幕而不是独立页面显示组件</string>
     <string name="preference_launch_tasks_app">打开 Tasks 应用</string>
-    <string name="preference_clock_widget_monospaced">等宽</string>
     <string name="widget_name_apps">应用</string>
     <string name="preference_category_enabled_plugins">已启用</string>
     <string name="preference_category_installed_plugins">已安装</string>
-    <string name="preference_clockwidget_dock_rows">Dock 栏位数</string>
     <string name="preference_search_apps">应用</string>
     <string name="preference_search_apps_summary">搜索栏为空时显示所有应用</string>
     <string name="tag_icon_customicon">图标</string>
@@ -699,9 +653,6 @@
     <string name="typo_preview_long">汉字笔画结构多样\n1234567890，。！？</string>
     <string name="gesture_action_widgets_indexed">"组件（第  %1$d 页）"</string>
     <string name="uv_index">UV %1$d</string>
-    <string name="preference_clockwidget_battery_part_always_show">总是显示</string>
-    <string name="preference_clockwidget_battery_part_show">低电量或充电时显示</string>
-    <string name="preference_clockwidget_battery_part_hide">关闭</string>
     <string name="gesture_action_category_launcher">启动器页面</string>
     <string name="gesture_action_category_system">系统动作</string>
     <string name="gesture_action_category_apps">应用与快捷方式</string>

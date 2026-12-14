@@ -10,14 +10,12 @@ import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.preferences.ui.GestureSettings
-import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.widgets.Widget
 import de.mm20.launcher2.widgets.WidgetRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -28,7 +26,6 @@ import org.koin.core.component.inject
 
 internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     private val gestureSettings: GestureSettings by inject()
-    private val uiSettings: UiSettings by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val iconService: IconService by inject()
@@ -36,8 +33,6 @@ internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
 
     val hasPermission = permissionsManager.hasPermission(PermissionGroup.Accessibility)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    val minimalHome = uiSettings.homeScreenMinimal
 
     val swipeDown = gestureSettings.swipeDown
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
@@ -107,11 +102,9 @@ internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     }
 
     val widgetOptions: Flow<List<WidgetPageOption>> =
-        combine(uiSettings.homeScreenWidgets, gestureSettings) { home, gestures ->
+        gestureSettings.map {
             val options = mutableListOf<WidgetPageOption>()
             for (target in WidgetScreenTarget.entries) {
-                // Never offer the default screen as an option when widgets on home is enabled
-                if (home && target == WidgetScreenTarget.Default) continue
                 val widgets = widgetRepository.get(
                     parent = target.id,
                 ).first()

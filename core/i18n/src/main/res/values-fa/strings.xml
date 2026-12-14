@@ -156,7 +156,6 @@
     <string name="preference_icon_shape_pebble">سنگریزه</string>
     <string name="preference_dim_wallpaper_summary">در پوسته‌های تیره، پس‌زمینه را تیره کنید</string>
     <string name="preference_about_telegram">گروه تلگرام</string>
-    <string name="preference_clockwidget_layout_vertical">پیش‌گزیده</string>
     <string name="create_search_action_pick_app">انتخاب یک برنامه برای جستجو:</string>
     <string name="create_search_action_website_url">نشانی وبگاه را وارد کنید:</string>
     <string name="preference_icon_pack_summary_empty">هیچ بسته نمادی نصب نشده است</string>
@@ -193,14 +192,13 @@
     <string name="preference_about_license_summary">تحت مجوز عمومی GNU نگارش 3.0 منتشر شده است</string>
     <string name="preference_category_grid">شبکه</string>
     <string name="preference_grid_icon_size">اندازه نماد</string>
-    <string name="preference_clockwidget_alarm_part">آلارم‌ها</string>
     <string name="preference_search_contacts_summary">جستجوی مخاطبین روی این دستگاه</string>
     <string name="preference_search_appshortcuts_summary">جستجوی میانبرهای برنامه</string>
     <string name="preference_search_bar_launch_on_enter">اجرایی شدن با ورود</string>
     <string name="preference_search_bar_launch_on_enter_summary">اجرای مورد برجسته یا کنش سریع هنگام فشار دادن دکمه \'برو\'</string>
     <string name="preference_hidden_items">یافته‌های جستجوی مخفی</string>
     <string name="preference_hidden_items_summary">مدیریت برنامه‌ها و یافته‌های جستجوی مخفی</string>
-    <string name="preference_screen_homescreen_summary">ساعت، نوار جستجو، تصویر زمینه، نوارهای سامانه</string>
+    <string name="preference_screen_homescreen_summary">نوار جستجو، تصویر زمینه، نوارهای سامانه</string>
     <string name="restore_invalid_file">گمان میرود پرونده انتخاب‌شده یک پشتیبان نباشد. آیا باور دارید پرونده درست را انتخاب کرده‌اید؟</string>
     <string name="note_widget_file_read_error_description">پرونده پیوند داده‌شده را نمی‌توان خواند. گمان میرود جابجا یا پاک‌شده است. یک نگارش از حافظه داخلی برنامه راه‌انداز بازیابی شده است. اگر یادداشت را ویرایش کنید، پرونده پیوند داده‌شده احتمالاً بازنویسی خواهد شد.</string>
     <string name="theme_color_scheme_custom_color">سفارشی</string>
@@ -225,11 +223,6 @@
     <string name="preference_about_license">این برنامه نرم‌افزار آزاد است.</string>
     <string name="preference_screen_weatherwidget">آب و هوا</string>
     <string name="preference_grid_column_count">تعداد ستون‌ها</string>
-    <string name="preference_screen_clockwidget">ساعت</string>
-    <string name="preference_screen_clockwidget_summary">پیکربندی سبک ساعت و اجزای آن</string>
-    <string name="preference_clockwidget_music_part">رسانه</string>
-    <string name="preference_clockwidget_music_part_summary">هنگامی که جلسه رسانه‌ای فعال است، نمایش کنترل‌های رسانه‌ای</string>
-    <string name="preference_clockwidget_battery_part">باتری</string>
     <string name="preference_search_calendar">تقویم</string>
     <string name="preference_search_calendar_summary">جستجوی تعهدات و رویدادهای آینده</string>
     <string name="preference_search_localfiles_summary">جستجوی اسناد، عکس‌ها و سایر فایل‌های ذخیره‌شده روی این دستگاه</string>
@@ -249,10 +242,7 @@
     <string name="app_label_locked_profile">قفل شده</string>
     <string name="plugin_weather_provider_enable">تنظیم به عنوان ارائه‌دهنده آب و هوا</string>
     <string name="plugin_weather_provider_enabled">در حال حاضر به عنوان ارائه‌دهنده آب و هوا تنظیم شده است</string>
-    <string name="clock_style_binary">دودویی</string>
-    <string name="clock_style_analog">عقربه‌ای</string>
     <string name="preference_filter_bar_summary">نمایش پالایش‌های سریع بالای صفحه‌کلید</string>
-    <string name="clock_style_segment">۷-بخشی</string>
     <string name="search_filter_tools">ابزارها</string>
     <string name="disclaimer_currency_converter">نرخ ارز منتشر شده روزانه توسط بانک مرکزی اروپا. تمامی داده‌ها «به همان صورت» ارائه شده و بدون هیچ گونه ضمانتی است. مسئولیتی در قبال این اطلاعات پذیرفته نمی‌شود.\n\nآخرین به‌روزرسانی: %1$s</string>
     <string name="preference_search_local_calendar_summary">جستجوی تقویم‌ها روی این دستگاه</string>
@@ -272,7 +262,6 @@
     <string name="preference_search_result_ordering_weight_factor_default">متوازن</string>
     <string name="preference_search_result_ordering_weight_factor">انعطاف‌پذیری رتبه‌بندی</string>
     <string name="widget_config_appwidget_configure">تنظیم ابزارک</string>
-    <string name="widget_config_appwidget_resize">تغییر اندازه</string>
     <string name="app_widget_loading_failed">بارگذاری ابزارک برنامه با شکست مواجه شد.</string>
     <string name="widget_config_music_integration_settings">تنظیمات یکپارچگی کنترل رسانه</string>
     <string name="note_widget_link_file">پیوند به پرونده</string>
@@ -286,9 +275,6 @@
     <string name="theme_color_scheme_autogenerate">از رنگ اصلی</string>
     <string name="theme_color_scheme_palette_color">پالت</string>
     <string name="plugin_action_setup">راه‌اندازی</string>
-    <string name="clock_style_custom">ابزارک سفارشی</string>
-    <string name="clock_style_orbit">مدار</string>
-    <string name="clock_style_empty">بدون ساعت</string>
     <string name="item_visibility_hidden">هرگز</string>
     <string name="contact_info_home">خانه</string>
     <string name="contact_info_mobile">تلفن همراه</string>
@@ -369,12 +355,10 @@
     <string name="preference_screen_backup_summary">صادرات و واردات داده‌های راه‌انداز</string>
     <string name="preference_backup">پشتیبان‌گیری</string>
     <string name="preference_restore">بازیابی</string>
-    <string name="preference_clockwidget_alarm_part_summary">نمایش آلارم‌هایی که در ۸ ساعت آینده به صدا درمی‌آیند</string>
     <string name="preference_crash_reporter_summary">گزارش‌های خطا و خرابی</string>
     <string name="preference_logs">گزارش‌ها</string>
     <string name="preference_logs_summary">مشاهده و صدور گزارش‌های برنامه</string>
     <string name="preference_calendar_hide_completed">پنهان کردن وظیفه‌های انجام‌شده</string>
-    <string name="preference_search_bar_style_summary">سفارشی کردن ظاهر نوار جستجو</string>
     <string name="restore_meta">ساخته شده %1$s در %2$s با %3$s.</string>
     <string name="tag_name">نام برچسب</string>
     <string name="gesture_action_power_menu">نمایش گزینه‌های نیرو</string>
@@ -415,17 +399,11 @@
     <string name="plugin_state_error">این افزونه به‌درستی کار نمی‌کند</string>
     <string name="plugin_state_setup_required">در آغاز باید این افزونه را تنظیم کنید</string>
     <string name="unavailable_searchable">این مورد دیگر وجود ندارد.</string>
-    <string name="clock_style_digital1">برجسته</string>
-    <string name="clock_style_digital2">ساده</string>
     <string name="item_visibility_calendar_default">ابزارک و یافته‌های جستجوی تقویم</string>
     <string name="item_visibility_search_only">یافته‌های جستجو</string>
     <string name="customize_item_tags">برچسب‌ها</string>
     <string name="item_visibility_app_default">شبکه برنامه‌ها و نتایج جستجو</string>
     <string name="plugin_type_calendar">تقویم</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">در %1$s دقیقه کامل میشود</item>
-        <item quantity="other">در %1$s دقیقه کامل میشود</item>
-    </plurals>
     <string name="weather_widget_no_provider">هیچ ارائه‌دهنده آب‌وهوایی انتخاب نشده یا ارائه‌دهنده انتخاب‌شده در دسترس نیست</string>
     <string name="music_widget_previous_track">عنوان قبلی</string>
     <string name="weather_condition_hail">طوفان برف</string>
@@ -474,9 +452,6 @@
     <string name="preference_themed_icons_summary">رنگ‌آمیزی نمادها با طرح رنگی برنامه</string>
     <string name="preference_category_system_bars">نوارهای سامانه</string>
     <string name="preference_status_bar_icons">نمادهای نوار وضعیت</string>
-    <string name="preference_clockwidget_layout_horizontal">فشرده</string>
-    <string name="preference_clock_widget_show_seconds">نمایش ثانیه‌ها</string>
-    <string name="preference_clockwidget_date_part">تاریخ</string>
     <string name="preference_screen_search">جستجو</string>
     <string name="preference_screen_search_summary">جستجو، برچسب‌ها، موارد مخفی</string>
     <string name="preference_search_favorites">موارد دلخواه</string>
@@ -503,15 +478,6 @@
     <string name="preference_clock_widget_time_format_24h">24 ساعته</string>
     <string name="preference_clock_widget_time_format_12h">12 ساعته</string>
     <string name="widget_use_theme_colors">به‌کارگیری رنگ‌های پوسته</string>
-    <string name="preference_clock_widget_fill_height">پر کردن ارتفاع صفحه</string>
-    <string name="preference_clock_widget_alignment">تراز</string>
-    <string name="preference_clock_widget_alignment_top">بالا</string>
-    <string name="preference_clock_widget_alignment_center">میانه</string>
-    <string name="preference_clock_widget_alignment_bottom">پایین</string>
-    <string name="preference_clockwidget_dynamic_zone">ناجیه پویا</string>
-    <string name="preference_clockwidget_date_part_summary">نمایش تاریخ کنونی</string>
-    <string name="preference_clockwidget_favorites_part">نوار ابزار</string>
-    <string name="preference_clockwidget_favorites_part_summary">نمایش اولین ردیف موارد دلخواه</string>
     <string name="preference_restore_summary">وارد کردن یک پشتیبان ایجاد شده قبلی</string>
     <string name="preference_backup_summary">صادرات تنظیمات و داده‌های راه‌انداز</string>
     <string name="preference_search_currencyconverter_summary">به شیوه دوره‌ای نرخ ارزها را برای تبدیل واحد پولی دریافت کنید</string>
@@ -521,7 +487,6 @@
     <string name="preference_calendar_calendars">تقویم‌ها</string>
     <string name="preference_screen_buildinfo">درباره ساخت</string>
     <string name="preference_screen_buildinfo_summary">داده‌های بیشتر درباره این نگارش از برنامه</string>
-    <string name="preference_search_bar_style">سبک</string>
     <string name="preference_hidden_items_reveal_button">نمایش دکمه آشکارسازی</string>
     <string name="preference_hidden_items_reveal_button_summary">نمایش دکمه‌ای برای آشکار کردن یافته‌های جستجوی پنهان</string>
     <string name="preference_screen_tags">برچسب‌ها</string>
@@ -532,7 +497,6 @@
     <string name="preference_category_favorites_frequently_used">بیشتر به‌کار گرفته شده</string>
     <string name="preference_weather_integration">آب و هوا</string>
     <string name="preference_media_integration">هدایت رسانه</string>
-    <string name="battery_part_charging">در حال شارژ</string>
     <string name="favorites_empty_tag">هیچ موردی با این برچسب نیست</string>
     <string name="favorites_empty">موارد سنجاق شده و بیشتر استفاده شده اینجا نمایش داده خواهند شد</string>
     <string name="search_action_message">پیام</string>
@@ -552,7 +516,6 @@
     <string name="preference_default_filter">پالایش پیش‌گزیده</string>
     <string name="preference_filter_bar">نمایش نوار پالایش</string>
     <string name="preference_customize_filter_bar">سفارشی کردن نوار پالایش</string>
-    <string name="clock_variant_outlined">مشبک</string>
     <string name="menu_show_filters">نمایش پالایشها</string>
     <string name="menu_hide_filters">مخفی کردن پالایشها</string>
     <string name="search_filter_online">یافته‌های برخط</string>

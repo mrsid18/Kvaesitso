@@ -229,20 +229,6 @@
     <string name="preference_grid_labels_summary">Tampilkan nama aplikasi di bawah ikon</string>
     <string name="preference_screen_debug_summary">Alat penyelesaian masalah</string>
     <string name="preference_screen_weatherwidget">Cuaca</string>
-    <string name="preference_screen_clockwidget">Jam</string>
-    <string name="preference_clockwidget_layout_horizontal">Padat</string>
-    <string name="preference_screen_clockwidget_summary">Atur gaya jam dan bagian-bagiannya</string>
-    <string name="preference_clockwidget_layout_vertical">Default</string>
-    <string name="preference_clock_widget_fill_height">Isi ketinggian layar</string>
-    <string name="preference_clockwidget_date_part">Tanggal</string>
-    <string name="preference_clockwidget_favorites_part">Favorit</string>
-    <string name="preference_clockwidget_date_part_summary">Tampilkan tanggal saat ini</string>
-    <string name="preference_clockwidget_favorites_part_summary">Tampilkan baris pertama item yang tersemat</string>
-    <string name="preference_clockwidget_music_part">Media</string>
-    <string name="preference_clockwidget_battery_part">Baterai</string>
-    <string name="preference_clockwidget_alarm_part">Alarm</string>
-    <string name="preference_clockwidget_music_part_summary">Tampilkan kontrol media ketika ada sesi media yang aktif</string>
-    <string name="preference_clockwidget_alarm_part_summary">Tampilkan alarm yang akan berdering sekitar 15 menit mendatang</string>
     <string name="preference_screen_search">Pencarian</string>
     <string name="preference_search_favorites">Favorit</string>
     <string name="preference_search_files">Berkas</string>
@@ -261,8 +247,6 @@
     <string name="preference_search_localfiles">Berkas lokal</string>
     <string name="preference_calendar_calendars">Kalender</string>
     <string name="preference_screen_buildinfo">Informasi build</string>
-    <string name="preference_search_bar_style">Gaya</string>
-    <string name="preference_search_bar_style_summary">Atur</string>
     <string name="preference_search_bar_auto_focus">Buka keyboard</string>
     <string name="preference_search_bar_auto_focus_summary">Otomatis tampilkan keyboard ketika membuka pencarian</string>
     <string name="preference_search_bar_launch_on_enter">Enter untuk membuka</string>
@@ -343,7 +327,6 @@
     <string name="preference_suspended_badges">Aplikasi yang ditangguhkan</string>
     <string name="preference_about_license_summary">Dilisensikan di bawah Lisensi Publik Umum GNU 3.0</string>
     <string name="preference_screen_debug">DEBUG</string>
-    <string name="preference_clock_widget_show_seconds">Tampilkan detik</string>
     <string name="restore_complete">Cadangan telah dipulihkan.</string>
     <string name="restore_different_minor_version">Cadangan ini dibuat dengan versi %1$s yang berbeda. Beberapa data mungkin tidak dapat dipulihkan dengan benar.</string>
     <string name="restore_meta">Dibuat %1$s pada %2$s dengan %3$s.</string>

@@ -488,30 +488,10 @@
     <string name="preference_screen_debug_summary">Sorun giderme araçları</string>
     <string name="preference_category_widgets">Widgetlar</string>
     <string name="preference_screen_weatherwidget">Hava Durumu</string>
-    <string name="preference_screen_clockwidget">Saat</string>
-    <string name="preference_screen_clockwidget_summary">Saat stilini ve bileşenleri yapılandır</string>
-    <string name="preference_clockwidget_layout_vertical">Varsayılan</string>
-    <string name="preference_clockwidget_layout_horizontal">Kompakt</string>
-    <string name="preference_clock_widget_show_seconds">Saniyeleri göster</string>
     <string name="preference_clock_widget_time_format">Saat biçimi</string>
     <string name="preference_clock_widget_time_format_24h">24 saat</string>
     <string name="preference_clock_widget_time_format_12h">12 saat</string>
     <string name="widget_use_theme_colors">Tema rengini kullan</string>
-    <string name="preference_clock_widget_fill_height">Ekran yüksekliğini doldur</string>
-    <string name="preference_clock_widget_alignment">Hizalama</string>
-    <string name="preference_clock_widget_alignment_top">Üst</string>
-    <string name="preference_clock_widget_alignment_center">Orta</string>
-    <string name="preference_clock_widget_alignment_bottom">Alt</string>
-    <string name="preference_clockwidget_dynamic_zone">Dinamik bölge</string>
-    <string name="preference_clockwidget_date_part">Tarih</string>
-    <string name="preference_clockwidget_date_part_summary">Geçerli tarihi göster</string>
-    <string name="preference_clockwidget_favorites_part">Dok</string>
-    <string name="preference_clockwidget_favorites_part_summary">Sabitlenmiş öğelerin dokta göster</string>
-    <string name="preference_clockwidget_music_part">Medya</string>
-    <string name="preference_clockwidget_music_part_summary">Aktif bir medya oturumu olduğunda medya kontrollerini göster</string>
-    <string name="preference_clockwidget_battery_part">Pil</string>
-    <string name="preference_clockwidget_alarm_part">Alarmlar</string>
-    <string name="preference_clockwidget_alarm_part_summary">Sonraki 8 saat içinde çalacak alarmları göster</string>
     <string name="preference_screen_backup">Yedekle ve geri yükle</string>
     <string name="preference_screen_backup_summary">Başlatıcı verilerini dışa ve içe aktar</string>
     <string name="preference_backup">Yedekle</string>
@@ -552,8 +532,6 @@
     <string name="preference_calendar_hide_completed">Tamamlanan görevleri gizle</string>
     <string name="preference_screen_buildinfo">Yapı bilgisi</string>
     <string name="preference_screen_buildinfo_summary">Bu uygulamanın bu yapısı hakkında daha fazla bilgi</string>
-    <string name="preference_search_bar_style">Stil</string>
-    <string name="preference_search_bar_style_summary">Arama çubuğu görünümünü özelleştir</string>
     <string name="preference_search_bar_auto_focus">Klavyeyi aç</string>
     <string name="preference_search_bar_auto_focus_summary">Uygulama çekmecesini açarken klavyeyi otomatik olarak göster</string>
     <string name="preference_search_bar_launch_on_enter">Enter ile başlat</string>
@@ -572,10 +550,8 @@
     <string name="preference_compact_tags">Kompakt etiketler</string>
     <string name="preference_compact_tags_summary">Etiketlerin kapladığı alanı azaltmak için etiket etiketlerini veya simgelerini gizleyin</string>
     <string name="preference_widgets_edit_button_summary">Araç eklemek, kaldırmak ve yeniden düzenlemek için bir düğme göster</string>
-    <string name="preference_widgets_on_home_screen">Ana ekrandaki araçlar</string>
-    <string name="preference_widgets_on_home_screen_summary">Widget\'ları ayrı bir sayfa yerine ana ekranda göster</string>
     <string name="preference_screen_homescreen">Ana ekran</string>
-    <string name="preference_screen_homescreen_summary">Saat, arama çubuğu, duvar kağıdı, sistem çubukları</string>
+    <string name="preference_screen_homescreen_summary">Arama çubuğu, duvar kağıdı, sistem çubukları</string>
     <string name="preference_screen_icons">Izgara ve simgeler</string>
     <string name="preference_screen_icons_summary">Izgara boyutu, simgeler, rozetler</string>
     <string name="preference_weather_integration">Hava Durumu</string>
@@ -592,11 +568,6 @@
     <string name="preference_contacts_call_on_tap">Aramak için dokun</string>
     <string name="preference_contacts_call_on_tap_summary">Bir telefon numarasına dokunduğunuzda onay vermeden bir arama başlatın</string>
     <!-- Used in an info banner if a specific feature requires a Google account -->
-    <string name="battery_part_charging">Şarj oluyor</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">%1$s dakika içinde dolacak</item>
-        <item quantity="other">%1$s dakika içinde dolacak</item>
-    </plurals>
     <string name="backup_complete">Yedekleme tamamlandı.</string>
     <string name="restore_invalid_file">Seçilen dosya bir yedekleme dosyası gibi görünmüyor. Doğru dosyayı seçtiğinizden emin misiniz?</string>
     <!-- %1$s: app name -->
@@ -689,7 +660,6 @@
     <string name="widget_config_appwidget_borderless">Kenarlıksız</string>
     <string name="widget_config_appwidget_background">Arka plan kartı</string>
     <string name="widget_config_appwidget_configure">Aracı yapılandır</string>
-    <string name="widget_config_appwidget_resize">Yeniden boyutlandır</string>
     <string name="widget_config_weather_integration_settings">Hava durumu entegrasyonu ayarları</string>
     <string name="widget_config_calendar_no_calendars">Takvim bulunamadı</string>
     <string name="widget_pick_widget">Araç seç</string>
@@ -737,15 +707,6 @@
     <string name="plugin_weather_provider_enable">Hava durumu sağlayıcısı olarak ayarla</string>
     <string name="plugin_weather_provider_enabled">Şu anda hava durumu sağlayıcısı olarak ayarlı</string>
     <string name="unavailable_searchable">Bu öğe artık mevcut değil</string>
-    <string name="clock_style_digital1">Kalın</string>
-    <string name="clock_style_digital2">Basit</string>
-    <string name="clock_style_orbit">Yörünge</string>
-    <string name="clock_style_binary">İkili</string>
-    <string name="clock_style_analog">Akrep-Yelkovan</string>
-    <string name="clock_style_segment">7 segment</string>
-    <string name="clock_style_empty">Saat yok</string>
-    <string name="clock_style_custom">Özel araç</string>
-    <string name="clock_variant_outlined">Dış çizgili</string>
     <string name="menu_show_filters">Filtreleri göster</string>
     <string name="menu_hide_filters">Filtreleri gizle</string>
     <string name="search_filter_tools">Araçlar</string>
@@ -806,8 +767,6 @@
         <item quantity="one">%1$s liste seçildi</item>
         <item quantity="other">%1$s liste seçildi</item>
     </plurals>
-    <string name="bad_configuration_title">Tebrikler, kendinizi dışarıda kilitlediniz!</string>
-    <string name="bad_configuration_summary">Hem aramayı hem de ayarları erişilemez kılan bir ayar kombinasyonu buldunuz — bu da sizi başlatıcının dışında bırakıyor</string>
     <string name="theme_export_title">Temayı dışa aktar</string>
     <string name="theme_import_title">Temayı içe aktar</string>
     <string name="theme_bundle_name">Ad</string>
@@ -817,16 +776,10 @@
     <string name="font_name_device_headline">Varsayılan başlık yazı tipi</string>
     <string name="font_name_device_body">Cihaz metin yazı tipi</string>
     <string name="font_category_generic">Genel</string>
-    <string name="preference_search_bar_style_transparent">Şeffaf</string>
-    <string name="preference_search_bar_style_solid">Koyu</string>
-    <string name="preference_search_bar_style_hidden">Gizli</string>
-    <string name="clock_variant_analog_ticks">Çubuklar</string>
     <string name="music_widget_interactive_progress_bar">İnteraktif ilerleme barı</string>
     <string name="widget_name_apps">Uygulamalar</string>
     <string name="preference_category_enabled_plugins">Etkin</string>
     <string name="preference_category_installed_plugins">Yüklendi</string>
-    <string name="preference_clock_widget_monospaced">Eşaralıklı rakamlar</string>
-    <string name="preference_clockwidget_dock_rows">Dok satırları</string>
     <string name="preference_search_apps">Uygulamalar</string>
     <string name="preference_search_apps_summary">Arama kutusu boşken tüm uygulamaları göster</string>
     <string name="preference_feed_integration">Akış</string>

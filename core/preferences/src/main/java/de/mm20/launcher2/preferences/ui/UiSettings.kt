@@ -7,8 +7,6 @@ import de.mm20.launcher2.preferences.LauncherDataStore
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.preferences.ScreenOrientation
-import de.mm20.launcher2.preferences.SearchBarColors
-import de.mm20.launcher2.preferences.SearchBarStyle
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.preferences.WidgetScreenTarget
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -32,7 +30,7 @@ class UiSettings internal constructor(
     private val launcherDataStore: LauncherDataStore,
 ) {
     val favoritesEnabled
-        get() = launcherDataStore.data.map { it.favoritesEnabled || it.homeScreenDock }
+        get() = launcherDataStore.data.map { it.favoritesEnabled }
 
     val iconShape
         get() = launcherDataStore.data.map {
@@ -190,28 +188,6 @@ class UiSettings internal constructor(
         }
     }
 
-    val searchBarStyle
-        get() = launcherDataStore.data.map {
-            it.searchBarStyle
-        }.distinctUntilChanged()
-
-    fun setSearchBarStyle(searchBarStyle: SearchBarStyle) {
-        launcherDataStore.update {
-            it.copy(searchBarStyle = searchBarStyle)
-        }
-    }
-
-    val searchBarColor
-        get() = launcherDataStore.data.map {
-            it.searchBarColors
-        }.distinctUntilChanged()
-
-    fun setSearchBarColor(color: SearchBarColors) {
-        launcherDataStore.update {
-            it.copy(searchBarColors = color)
-        }
-    }
-
     val bottomSearchBar
         get() = launcherDataStore.data.map {
             it.searchBarBottom
@@ -310,50 +286,6 @@ class UiSettings internal constructor(
     fun setColorScheme(colorScheme: ColorScheme) {
         launcherDataStore.update {
             it.copy(uiColorScheme = colorScheme)
-        }
-    }
-
-    val dock
-        get() = launcherDataStore.data.map {
-            it.homeScreenDock
-        }.distinctUntilChanged()
-
-    fun setDock(dock: Boolean) {
-        launcherDataStore.update {
-            it.copy(homeScreenDock = dock)
-        }
-    }
-
-    val dockRows
-        get() = launcherDataStore.data.map {
-            it.homeScreenDockRows
-        }.distinctUntilChanged()
-
-    fun setDockRows(rows: Int) {
-        launcherDataStore.update {
-            it.copy(homeScreenDockRows = rows)
-        }
-    }
-
-    val homeScreenWidgets
-        get() = launcherDataStore.data.map {
-            it.homeScreenWidgets
-        }.distinctUntilChanged()
-
-    fun setHomeScreenWidgets(widgets: Boolean) {
-        launcherDataStore.update {
-            it.copy(homeScreenWidgets = widgets)
-        }
-    }
-
-    val homeScreenMinimal
-        get() = launcherDataStore.data.map {
-            it.homeScreenMinimal
-        }.distinctUntilChanged()
-
-    fun setHomeScreenMinimal(minimal: Boolean) {
-        launcherDataStore.update {
-            it.copy(homeScreenMinimal = minimal)
         }
     }
 

@@ -14,7 +14,6 @@ import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.search.UnitConverterSettings
 import de.mm20.launcher2.preferences.search.WebsiteSearchSettings
 import de.mm20.launcher2.preferences.ui.BadgeSettings
-import de.mm20.launcher2.preferences.ui.ClockWidgetSettings
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.IconSettings
 import de.mm20.launcher2.preferences.ui.LocaleSettings
@@ -46,7 +45,6 @@ val preferencesModule = module {
     factory { WeatherSettings(get()) }
     factory { GestureSettings(get()) }
     factory { CalculatorSearchSettings(get()) }
-    factory { ClockWidgetSettings(get()) }
     factory { SearchFilterSettings(get()) }
     factory { LocaleSettings(get()) }
     factory { FeedSettings(get()) }

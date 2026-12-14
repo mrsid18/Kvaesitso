@@ -191,15 +191,6 @@
     <string name="preference_screen_debug">Felsök</string>
     <string name="preference_category_widgets">Widgets</string>
     <string name="preference_screen_weatherwidget">Väder</string>
-    <string name="preference_screen_clockwidget">Klocka</string>
-    <string name="preference_clockwidget_layout_vertical">Vertikal</string>
-    <string name="preference_clockwidget_layout_horizontal">Horisontell</string>
-    <string name="preference_clockwidget_date_part">Datum</string>
-    <string name="preference_clockwidget_date_part_summary">Visa aktuellt datum</string>
-    <string name="preference_clockwidget_music_part">Media</string>
-    <string name="preference_clockwidget_battery_part">Batteri</string>
-    <string name="preference_clockwidget_alarm_part">Alarm</string>
-    <string name="preference_clockwidget_alarm_part_summary">Visa alarm som ringer inom de närmsta 15 minuterna</string>
     <string name="preference_crash_reporter">Kraschrapportering</string>
     <string name="preference_crash_reporter_summary">Error- och kraschrapporter</string>
     <string name="preference_screen_search">Sök</string>
@@ -221,15 +212,8 @@
     <string name="preference_calendar_calendars">Kalendrar</string>
     <string name="preference_screen_buildinfo">Build-information</string>
     <string name="preference_screen_buildinfo_summary">Mer information om denna build av appen</string>
-    <string name="preference_search_bar_style">Stil</string>
-    <string name="preference_search_bar_style_summary">Anpassa sökfältets utseende</string>
     <string name="preference_search_bar_auto_focus">Visa tangentbord</string>
     <string name="preference_search_bar_auto_focus_summary">Visa automatiskt tangentbordet när sökfältet öppnas</string>
-    <string name="battery_part_charging">Laddar</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">%1$s minut till fullt</item>
-        <item quantity="other">%1$s minuter till fullt</item>
-    </plurals>
     <string name="missing_permission_music_widget">Notifikationsåtkomst krävs för att styra uppspelning av media</string>
     <string name="menu_share">Dela</string>
     <string name="default_websearch_2_name">YouTube</string>
@@ -246,7 +230,6 @@
     <string name="widget_action_remove">Radera</string>
     <string name="weather_condition_snow">Snöfall</string>
     <string name="preference_screen_about_summary">App- och licensinformation</string>
-    <string name="preference_clockwidget_music_part_summary">Visa mediareglage vid aktiv uppspelning</string>
     <string name="menu_open_file">Öppna</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="preference_automatic_location_summary">Använd GPS- och platstjänster för att automatiskt ange plats</string>

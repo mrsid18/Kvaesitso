@@ -212,7 +212,6 @@
     <string name="preference_screen_colors">Колірна схема</string>
     <string name="missing_permission_files_search">Для пошуку локальних файлів потрібен доступ</string>
     <string name="missing_permission_appshortcuts_search">Встановіть %1$s як застосунок головного екрана, щоби шукати застосунки.</string>
-    <string name="preference_clockwidget_favorites_part">Док-панель</string>
     <string name="missing_permission_tasks_search_settings">Для пошуку завдань у Tasks потрібен дозвіл</string>
     <string name="missing_permission_calendar_widget">Для відображення майбутніх подій потрібен доступ до календаря</string>
     <string name="missing_permission_tasks_integration">Для інтеграції Tasks потрібен дозвіл</string>
@@ -221,7 +220,6 @@
     <string name="missing_permission_calendar_search">Для пошуку в календарі потрібен дозвіл</string>
     <string name="preference_category_favorites_frequently_used">Часто використовувані</string>
     <string name="preference_favorites_frequently_used_summary">Показувати часто використовувані значки в улюблених</string>
-    <string name="preference_clockwidget_favorites_part_summary">Показувати перший рядок закріплених значків</string>
     <string name="preference_edit_favorites_summary">Змінити порядок закріплених значків</string>
     <string name="missing_permission_calendar_search_settings">Для пошуку в календарі потрібен дозвіл</string>
     <string name="preference_search_favorites_summary">Показувати закріплені та часто використовувані значки над усіма застосунками</string>
@@ -278,15 +276,6 @@
     <string name="preference_grid_labels_summary">Показувати знизу назву застосунку</string>
     <string name="preference_category_widgets">Віджети</string>
     <string name="preference_screen_weatherwidget">Погода</string>
-    <string name="preference_clockwidget_layout_vertical">За замовчуванням</string>
-    <string name="preference_clockwidget_layout_horizontal">Компактний</string>
-    <string name="preference_clock_widget_show_seconds">Показувати секунди</string>
-    <string name="preference_clock_widget_alignment_top">Верх</string>
-    <string name="preference_clock_widget_alignment_center">Середина</string>
-    <string name="preference_clock_widget_alignment_bottom">Низ</string>
-    <string name="preference_clockwidget_dynamic_zone">Динамічна зона</string>
-    <string name="preference_clockwidget_music_part">Медія</string>
-    <string name="preference_clockwidget_battery_part_always_show">Завжди показувати</string>
     <string name="uv_index">UV %1$d</string>
     <string name="file_meta_date">Дата: %1$s</string>
     <string name="preference_create_colors">Нова кольорова схема</string>

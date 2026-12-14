@@ -2,11 +2,10 @@ package de.mm20.launcher2.preferences
 
 import android.content.Context
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import de.mm20.launcher2.preferences.migrations.Migration2
+import de.mm20.launcher2.preferences.migrations.Migration10
 import de.mm20.launcher2.preferences.migrations.Migration3
 import de.mm20.launcher2.preferences.migrations.Migration4
 import de.mm20.launcher2.preferences.migrations.Migration5
-import de.mm20.launcher2.preferences.migrations.Migration6
 import de.mm20.launcher2.preferences.migrations.Migration7
 import de.mm20.launcher2.preferences.migrations.Migration8
 import de.mm20.launcher2.preferences.migrations.Migration9
@@ -21,14 +20,13 @@ internal class LauncherDataStore(
     fileName = "settings.json",
     serializer = LauncherSettingsDataSerializer(context),
     migrations = listOf(
-        Migration2(),
         Migration3(),
         Migration4(),
         Migration5(),
-        Migration6(),
         Migration7(),
         Migration8(),
         Migration9(),
+        Migration10(),
     ),
     corruptionHandler = ReplaceFileCorruptionHandler { LauncherSettingsData() }
 ) {

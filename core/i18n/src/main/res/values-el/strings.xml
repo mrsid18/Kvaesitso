@@ -66,10 +66,6 @@
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="date_today">Σήμερα</string>
     <string name="calendar_widget_pinned_events">Επερχόμενα</string>
-    <plurals name="battery_part_remaining_charge_time">
-        <item quantity="one">Πλήρες σε %1$s λεπτό</item>
-        <item quantity="other">Πλήρες σε %1$s λεπτά</item>
-    </plurals>
     <string name="calendar_event_allday">Όλη ημέρα</string>
     <string name="music_widget_default_title">Το %1$s αναπαράγει πολυμέσα</string>
     <string name="music_widget_no_data">Δεν έχει αναπαραχθεί ακόμα κανένα μέσο</string>
@@ -166,15 +162,6 @@
     <string name="preference_screen_debug">Αποσφαλμάτωση</string>
     <string name="preference_screen_debug_summary">Εργαλεία αντιμετώπισης προβλημάτων</string>
     <string name="preference_category_widgets">Γραφικά στοιχεία</string>
-    <string name="preference_screen_clockwidget">Ρολόι</string>
-    <string name="preference_clockwidget_layout_vertical">Προεπιλογή</string>
-    <string name="preference_clockwidget_layout_horizontal">Συμπαγής</string>
-    <string name="preference_clockwidget_date_part">Ημερομηνία</string>
-    <string name="preference_clockwidget_favorites_part">Dock</string>
-    <string name="preference_clockwidget_favorites_part_summary">Εμφάνιση καρφιτσωμένων στοιχείων στο dock</string>
-    <string name="preference_clockwidget_music_part">Πολυμέσα</string>
-    <string name="preference_clockwidget_battery_part">Μπαταρία</string>
-    <string name="preference_clockwidget_alarm_part">Ξυπνητήρια</string>
     <string name="preference_screen_backup">Αντίγραφο ασφαλείας και επαναφορά</string>
     <string name="preference_backup">Αντίγραφα ασφαλείας</string>
     <string name="preference_backup_summary">Εξαγωγή προτιμήσεων και δεδομένων εφαρμογής εκκίνησης</string>
@@ -191,7 +178,6 @@
     <string name="preference_search_currencyconverter">Μετατροπέας νομίσματος</string>
     <string name="preference_search_websites">Ιστοσελίδες</string>
     <string name="preference_calendar_calendars">Ημερολόγια</string>
-    <string name="preference_search_bar_style">Στυλ</string>
     <string name="preference_screen_buildinfo">Πληροφορίες έκδοσης</string>
     <string name="preference_screen_buildinfo_summary">Περισσότερες πληροφορίες σχετικά με αυτή την έκδοση</string>
     <string name="preference_search_bar_auto_focus">Άνοιγμα πληκτρολογίου</string>
@@ -200,7 +186,6 @@
     <string name="preference_category_favorites_frequently_used">Συχνή χρήση</string>
     <string name="preference_edit_button">Πλήκτρο επεξεργασίας</string>
     <string name="preference_widgets_edit_button_summary">Εμφάνιση ενός πλήκτρου για προσθήκη, αφαίρεση και αναδιάταξη γραφικών στοιχείων</string>
-    <string name="battery_part_charging">Φορτίζει</string>
     <string name="restore_different_minor_version">Αυτό το αντίγραφο ασφαλείας έχει δημιουργηθεί με διαφορετική έκδοση του %1$s. Κάποια δεδομένα μπορεί να μην έχουν επαναφερθεί σωστά.</string>
     <string name="icon_picker_default_icon">Προεπιλογή</string>
     <string name="icon_picker_suggestions">Προτάσεις</string>
@@ -302,20 +287,16 @@
     <string name="preference_screen_weatherwidget">Καιρός</string>
     <string name="preference_screen_search_summary">Αναζήτηση, ετικέτες, εξαιρούμενα αποτελέσματα</string>
     <string name="preference_hide_status_bar">Απόκρυψη γραμμής κατάστασης</string>
-    <string name="preference_clock_widget_fill_height">Γέμισμα ύψους οθόνης</string>
     <string name="preference_search_favorites_summary">Εμφάνιση καρφιτσωμένων και συχνά χρησιμοποιούμενων στοιχείων πάνω από το πλέγμα εφαρμογών</string>
     <string name="restore_meta">Δημιουργήθηκε %1$s στις %2$s με το %3$s.</string>
     <string name="preference_search_files">Αρχεία</string>
     <string name="backup_complete">Το αντίγραφο ασφαλείας έχει ολοκληρωθεί.</string>
-    <string name="preference_clockwidget_date_part_summary">Εμφάνιση τωρινής ημερομηνίας</string>
     <string name="preference_search_files_summary">Αναζήτηση τοπικών αρχείων και αρχείων cloud</string>
     <string name="preference_blur_wallpaper_summary">Χρήση εφέ θαμπώματος στην ταπετσαρία</string>
-    <string name="preference_clockwidget_music_part_summary">Εμφάνιση ελέγχου πολυμέσων όταν υπάρχει ενεργή περίοδος λειτουργίας</string>
     <string name="preference_search_contacts">Επαφές</string>
     <string name="restore_complete">Έγινε επαναφορά του αντιγράφου ασφαλείας.</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="preference_wallpaper_summary">Επιλογή ταπετσαρίας</string>
-    <string name="preference_clockwidget_alarm_part_summary">Εμφάνιση ξυπνητηριών που θα χτυπήσουν μέσα στις επόμενες 8 ώρες</string>
     <string name="preference_search_contacts_summary">Αναζήτηση επαφών σε αυτή τη συσκευή</string>
     <string name="icon_picker_search_icon">Αναζήτηση σε πακέτα εικονιδίων</string>
     <string name="shortcut_summary">Από %1$s</string>
@@ -332,7 +313,6 @@
     <string name="preference_search_websites_summary">Εμφάνιση προεπισκόπησης του ιστότοπου εάν το ερώτημα αναζήτησης είναι διεύθυνση URL</string>
     <string name="preference_search_localfiles">Τοπικά αρχεία</string>
     <string name="preference_search_localfiles_summary">Αναζήτηση εγγράφων, φωτογραφιών και άλλων αρχείων που είναι αποθηκευμένα σε αυτήν τη συσκευή</string>
-    <string name="preference_search_bar_style_summary">Παραμετροποίηση εμφάνισης γραμμής αναζήτησης</string>
     <string name="action_next">Επόμενο</string>
     <string name="duplicate">Διπλότυπο</string>
     <string name="preference_logs">Αρχεία καταγραφής</string>
@@ -341,10 +321,6 @@
     <string name="skip">Παράλειψη</string>
     <string name="preference_hidden_items_reveal_button">Εμφάνιση κουμπιού αποκάλυψης</string>
     <string name="preference_debug_dump_heap_summary">Τραβήξτε ένα στιγμιότυπο για να αναλύσετε τη χρήση μνήμης. Η εφαρμογή θα μπει σε αδράνεια μέχρι να ολοκληρωθεί αυτή η διαδικασία.</string>
-    <string name="preference_clock_widget_alignment_top">Πάνω</string>
-    <string name="preference_clock_widget_alignment_center">Κέντρο</string>
-    <string name="preference_clock_widget_alignment_bottom">Κάτω</string>
-    <string name="preference_clock_widget_alignment">Ευθυγράμμιση</string>
     <string name="widget_name_notes">Ένα γραφικό στοιχείο που αποθηκεύει μία μόνο σημείωση</string>
     <string name="search_action_message">Μήνυμα</string>
     <string name="search_action_email">Email</string>
@@ -357,7 +333,6 @@
     <string name="preference_search_unitconverter_summary">Χρήση: 1,5 kg ή 4 cm &gt;&gt; σε</string>
     <string name="preference_screen_icons_summary">Μέγεθος πλέγματος, εικονίδια, σήματα</string>
     <string name="preference_screen_search_actions">Γρήγορες ενέργειες</string>
-    <string name="preference_screen_clockwidget_summary">Διαμορφώστε το στυλ και τα στοιχεία του ρολογιού</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Εκκαθαρίστε και δημιουργήστε ξανά την προσωρινή μνήμη του πακέτου εικονιδίων</string>
     <string name="preference_hidden_items_reveal_button_summary">Εμφάνιση κουμπιού για αποκάλυψη εξαιρουμένων αποτελεσμάτων αναζήτησης</string>
     <string name="preference_search_search_actions_summary">Διαμορφώστε τις γρήγορες ενέργειες και τις συντομεύσεις αναζήτησης</string>
@@ -375,7 +350,6 @@
     <string name="preference_screen_plugins_summary">Διαχείριση εγκατεστημένων επεκτάσεων</string>
     <string name="no_plugins_installed">Δεν έχουν εγκατασταθεί πρόσθετα</string>
     <string name="preference_blur_wallpaper_radius">Ακτίνα θολώματος</string>
-    <string name="preference_clockwidget_dynamic_zone">Μέρος του γραφικού στοιχείου ρολογιού που εμφανίζει δυναμικές πληροφορίες (ημερομηνία, αναπαραγωγήςμουσικής, μπαταρία,…)</string>
     <string name="preference_screen_integrations">Ενσωματώσεις</string>
     <string name="icon_picker_filter_all_packs">Όλα τα πακέτα εικονιδίων</string>
     <string name="search_action_event">Προγραμματισμός εκδήλωσης</string>
@@ -392,7 +366,7 @@
     <string name="preference_weather_integration">Καιρός</string>
     <string name="preference_custom_colors_corepalette">Παλέτα χρωμάτων</string>
     <string name="preference_screen_tags">Ετικέτες</string>
-    <string name="preference_screen_homescreen_summary">Ρολόι, γραμμή αναζήτησης, ταπετσαρία, γραμμές συστήματος</string>
+    <string name="preference_screen_homescreen_summary">Γραμμή αναζήτησης, ταπετσαρία, γραμμές συστήματος</string>
     <string name="preference_screen_icons">Πλέγμα και εικονίδια</string>
     <string name="preference_media_integration">Έλεγχος πολυμέσων</string>
     <string name="search_action_alarm">Βάζω ξυπνητήρι</string>
@@ -459,14 +433,10 @@
     <string name="preference_grid_list_icons">Εμφάνιση εικονιδίων εφαρμογών στη λίστα</string>
     <string name="preference_grid_list_style_summary">Εμφάνιση εφαρμογών σε λίστα αντί σε πλέγμα</string>
     <string name="preference_grid_list_icons_summary">Εμφάνιση εικονιδίων στην προβολή λίστας</string>
-    <string name="preference_clock_widget_show_seconds">Εμφάνιση δευτερολέπτων</string>
     <string name="preference_clock_widget_time_format">Μορφή ώρας</string>
     <string name="preference_clock_widget_time_format_24h">24ωρο</string>
     <string name="preference_clock_widget_time_format_12h">12ωρο</string>
     <string name="widget_use_theme_colors">Χρήση χρώματος θέματος</string>
-    <string name="preference_clockwidget_dock_rows">Σειρές dock</string>
-    <string name="preference_clockwidget_battery_part_always_show">Εμφάνιση πάντα</string>
-    <string name="preference_clockwidget_battery_part_hide">Ανενεργό</string>
     <string name="preference_search_apps">Εφαρμογές</string>
     <string name="preference_search_apps_summary">Εμφάνιση όλων των εφαρμογών όταν το πεδίο αναζήτησης είναι κενό</string>
     <string name="preference_search_apps_show_details">Εμφάνιση πληροφοριών εφαρμογής</string>
@@ -477,10 +447,6 @@
     <string name="preference_search_supportedunits">Υποστηριζόμενες μονάδες</string>
     <string name="preference_currency_settings">Ρυθμίσεις νομίσματος</string>
     <string name="preference_calendar_hide_completed">Απόκρυψη ολοκληρωμένων εργασιών</string>
-    <string name="preference_search_bar_style_transparent">Διαφανές</string>
-    <string name="preference_search_bar_style_hidden">Κρυφό</string>
-    <string name="preference_widgets_on_home_screen">Τα widget στην αρχική οθόνη</string>
-    <string name="preference_widgets_on_home_screen_summary">Εμφάνιση των widget στην αρχική οθόνη αντί σε ξεχωριστή σελίδα</string>
     <string name="preference_tasks_integration">Εργασίες</string>
     <string name="preference_launch_tasks_app">Άνοιγμα εφαρμογής Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
