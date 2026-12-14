@@ -45,11 +45,6 @@ fun CrashReportScreen(fileName: String) {
             IconButton(onClick = { crashReport?.let { viewModel.shareCrashReport(context, it) } }) {
                 Icon(painterResource(R.drawable.share_24px), contentDescription = null)
             }
-            if (crashReport?.type == CrashReportType.Crash) {
-                IconButton(onClick = { crashReport?.let { viewModel.createIssue(context, it) } }) {
-                    Icon(painterResource(R.drawable.bug_report_24px), contentDescription = null)
-                }
-            }
         }
     ) {
         item {
