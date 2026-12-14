@@ -18,8 +18,8 @@ import java.io.IOException
 
 abstract class BaseSettings<T>(
     internal val context: Context,
-    private val fileName: String,
-    private val serializer: Serializer<T>,
+    protected val fileName: String,
+    protected val serializer: Serializer<T>,
     migrations: List<DataMigration<T>>,
     corruptionHandler: ReplaceFileCorruptionHandler<T>? = null,
 ): Backupable {
@@ -49,8 +49,9 @@ abstract class BaseSettings<T>(
         }
     }
 
-    override suspend fun restore(fromDir: File) {
-        val file = File(fromDir, fileName)
+    override suspend fun restore(fromDir: File) = restoreFile(File(fromDir, fileName))
+
+    protected suspend fun restoreFile(file: File) {
         if (!file.exists()) {
             return
         }
