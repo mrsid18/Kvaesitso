@@ -26,6 +26,9 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
         uiSettings.setColorScheme(colorScheme)
     }
 
+    val layout = uiSettings.homeScreenLayout
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
     val minimalBackground = uiSettings.homeScreenMinimalBackground
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 

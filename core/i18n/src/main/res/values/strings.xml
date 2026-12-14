@@ -567,6 +567,9 @@
     <string name="preference_compact_tags">Compact tags</string>
     <string name="preference_compact_tags_summary">Hide tag labels or icons to reduce the space occupied by tags</string>
     <string name="preference_widgets_edit_button_summary">Show a button to add, remove and rearrange widgets</string>
+    <string name="preference_home_layout">Layout</string>
+    <string name="home_layout_minimal">Minimal</string>
+    <string name="home_layout_metro">Metro</string>
     <string name="preference_minimal_background">Minimal home background</string>
     <string name="minimal_background_plain">Plain</string>
     <string name="minimal_background_horizon">Horizon</string>

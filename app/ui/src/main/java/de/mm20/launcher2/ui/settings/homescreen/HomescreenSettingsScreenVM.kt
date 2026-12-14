@@ -12,7 +12,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
-import de.mm20.launcher2.preferences.GestureAction
+import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.preferences.ui.UiSettings
@@ -27,6 +27,13 @@ import org.koin.core.component.get
 class HomescreenSettingsScreenVM(
     private val uiSettings: UiSettings,
 ) : ViewModel() {
+
+    val layout = uiSettings.homeScreenLayout
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    fun setLayout(layout: HomeLayout) {
+        uiSettings.setHomeScreenLayout(layout)
+    }
 
     val dimWallpaper = uiSettings.dimWallpaper
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)

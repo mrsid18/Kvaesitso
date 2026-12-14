@@ -10,8 +10,10 @@ import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.preferences.ui.GestureSettings
+import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.searchable.SavableSearchableRepository
+import de.mm20.launcher2.ui.launcher.pages
 import de.mm20.launcher2.widgets.Widget
 import de.mm20.launcher2.widgets.WidgetRepository
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +28,7 @@ import org.koin.core.component.inject
 
 internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     private val gestureSettings: GestureSettings by inject()
+    private val uiSettings: UiSettings by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val iconService: IconService by inject()
@@ -33,6 +36,9 @@ internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
 
     val hasPermission = permissionsManager.hasPermission(PermissionGroup.Accessibility)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    /** Opens pages that only the layout in use has */
+    val layoutActions: Flow<Set<GestureAction>> = uiSettings.homeScreenLayout.map { it.pages.pages.keys }
 
     val swipeDown = gestureSettings.swipeDown
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)

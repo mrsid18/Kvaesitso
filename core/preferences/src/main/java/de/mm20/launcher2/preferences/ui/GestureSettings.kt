@@ -2,10 +2,13 @@ package de.mm20.launcher2.preferences.ui
 
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.LauncherDataStore
+import de.mm20.launcher2.preferences.gestures
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class GestureSettingsData(
     val swipeDown: GestureAction,
     val swipeLeft: GestureAction,
@@ -19,17 +22,7 @@ data class GestureSettingsData(
 class GestureSettings internal constructor(
     private val dataStore: LauncherDataStore,
 ): Flow<GestureSettingsData> by (
-    dataStore.data.map {
-        GestureSettingsData(
-            swipeDown = it.gesturesSwipeDown,
-            swipeLeft = it.gesturesSwipeLeft,
-            swipeRight = it.gesturesSwipeRight,
-            swipeUp = it.gesturesSwipeUp,
-            doubleTap = it.gesturesDoubleTap,
-            longPress = it.gesturesLongPress,
-            homeButton = it.gesturesHomeButton,
-        )
-    }.distinctUntilChanged()
+    dataStore.data.map { it.gestures }.distinctUntilChanged()
 ) {
     val swipeDown: Flow<GestureAction> = dataStore.data.map { it.gesturesSwipeDown }
         .distinctUntilChanged()

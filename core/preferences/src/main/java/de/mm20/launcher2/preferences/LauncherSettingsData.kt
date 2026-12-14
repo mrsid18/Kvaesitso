@@ -1,6 +1,7 @@
 package de.mm20.launcher2.preferences
 
 import android.content.Context
+import de.mm20.launcher2.preferences.ui.GestureSettingsData
 import de.mm20.launcher2.search.SearchFilters
 import de.mm20.launcher2.serialization.UUIDSerializer
 import kotlinx.serialization.SerialName
@@ -34,6 +35,10 @@ data class LauncherSettingsData internal constructor(
 
     val mediaAllowList: Set<String> = emptySet(),
     val mediaDenyList: Set<String> = emptySet(),
+
+    val homeScreenLayout: HomeLayout = HomeLayout.Minimal,
+    /** Gestures of the layouts that are not in use, see [withLayout] */
+    val homeScreenLayoutGestures: Map<HomeLayout, GestureSettingsData> = emptyMap(),
 
     @Deprecated("No longer in use, only used for migration")
     val homeScreenMinimal: Boolean = true,
@@ -312,7 +317,7 @@ sealed interface GestureAction {
     @SerialName("search")
     data object Search : GestureAction
 
-    /** The app list of the minimal home screen. TODO: not tried on a device yet */
+    /** The app list of the layout in use. TODO: not tried on a device yet */
     @Serializable
     @SerialName("all_apps")
     data object AllApps : GestureAction

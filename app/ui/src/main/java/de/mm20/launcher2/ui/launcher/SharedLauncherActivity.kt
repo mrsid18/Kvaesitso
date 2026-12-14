@@ -45,11 +45,6 @@ import de.mm20.launcher2.ui.base.BaseActivity
 import de.mm20.launcher2.ui.base.ProvideCompositionLocals
 import de.mm20.launcher2.ui.component.NavBarEffects
 import de.mm20.launcher2.ui.ktx.animateTo
-import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalPeopleComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalPlansComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalHomeComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalSearchComponent
 import de.mm20.launcher2.ui.launcher.scaffold.Gesture
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffold
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldAnimation
@@ -148,6 +143,7 @@ abstract class SharedLauncherActivity(
                         val fixedSearchBar by viewModel.fixedSearchBar.collectAsState()
                         val gestures by viewModel.gestureState.collectAsState()
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
+                        val layout by viewModel.layout.collectAsState()
                         val minimalLook by viewModel.minimalLook.collectAsState()
                         val wallpaperBlur by viewModel.wallpaperBlur.collectAsState()
                         val wallpaperBlurRadius by viewModel.wallpaperBlurRadius.collectAsState()
@@ -156,7 +152,7 @@ abstract class SharedLauncherActivity(
 
                         val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
 
-                        if (gestures == null || minimalLook == null) return@ProvideCompositionLocals
+                        if (gestures == null || layout == null || minimalLook == null) return@ProvideCompositionLocals
 
                         LaunchedEffect(fixedRotation) {
                             requestedOrientation = if (fixedRotation) {
@@ -223,6 +219,7 @@ abstract class SharedLauncherActivity(
 
                             val config = remember(
                                 mode,
+                                layout,
                                 reverseSearchResults,
                                 bottomSearchBar,
                                 fixedSearchBar,
@@ -261,7 +258,8 @@ abstract class SharedLauncherActivity(
                                         backgroundColor = backgroundColor,
                                     )
                                 } else {
-                                    val minimalSearch = MinimalSearchComponent(openKeyboard = searchBarAutofocus)
+                                    val pages = layout!!.pages
+                                    val search = pages.search(openKeyboard = searchBarAutofocus)
 
                                     fun getScaffoldGesture(
                                         action: GestureAction?,
@@ -270,7 +268,7 @@ abstract class SharedLauncherActivity(
                                     ): ScaffoldGesture? {
                                         return when (action) {
                                             is GestureAction.Search -> ScaffoldGesture(
-                                                component = minimalSearch,
+                                                component = search,
                                                 animation = when (gesture) {
                                                     Gesture.SwipeDown -> ScaffoldAnimation.Rubberband
                                                     Gesture.LongPress -> ScaffoldAnimation.ZoomIn
@@ -279,20 +277,13 @@ abstract class SharedLauncherActivity(
                                                 },
                                             )
 
-                                            is GestureAction.AllApps -> ScaffoldGesture(
-                                                component = MinimalAppsComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.People -> ScaffoldGesture(
-                                                component = MinimalPeopleComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.Plans -> ScaffoldGesture(
-                                                component = MinimalPlansComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
+                                            is GestureAction.AllApps, is GestureAction.People, is GestureAction.Plans ->
+                                                pages.pages[action]?.let {
+                                                    ScaffoldGesture(
+                                                        component = it,
+                                                        animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
+                                                    )
+                                                }
 
                                             is GestureAction.Widgets -> ScaffoldGesture(
                                                 component = WidgetsComponent.forTarget(action.target),
@@ -349,12 +340,11 @@ abstract class SharedLauncherActivity(
                                     val gestures = gestures!!
 
                                     ScaffoldConfiguration(
-                                        homeComponent = MinimalHomeComponent,
-                                        searchComponent = minimalSearch,
-                                        appsPage = ScaffoldGesture(
-                                            component = MinimalAppsComponent,
-                                            animation = ScaffoldAnimation.Push,
-                                        ),
+                                        homeComponent = pages.home,
+                                        searchComponent = search,
+                                        appsPage = pages.pages[GestureAction.AllApps]?.let {
+                                            ScaffoldGesture(component = it, animation = ScaffoldAnimation.Push)
+                                        },
                                         swipeUp = getScaffoldGesture(
                                             gestures.swipeUpAction,
                                             gestures.swipeUpApp,

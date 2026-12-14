@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.ColorScheme
+import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.ui.R
@@ -23,7 +24,6 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.launcher.minimal.MinimalLook
 import de.mm20.launcher2.ui.launcher.minimal.MinimalThemeSwatch
 import de.mm20.launcher2.ui.launcher.minimal.label
-import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.colorscheme.ColorSchemesSettingsRoute
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemesSettingsRoute
@@ -68,11 +68,12 @@ fun AppearanceSettingsScreen() {
                         viewModel.setColorScheme(newValue)
                     }
                 )
+                val layout by viewModel.layout.collectAsState()
                 val minimalBackground by viewModel.minimalBackground.collectAsState()
                 val minimalColors by viewModel.minimalColors.collectAsState()
                 val background = minimalBackground
                 val colors = minimalColors
-                if (background != null && colors != null) {
+                if (layout == HomeLayout.Minimal && background != null && colors != null) {
                     ListPreference(
                         title = stringResource(R.string.preference_minimal_background),
                         items = MinimalBackground.entries.map { stringResource(it.label) to it },

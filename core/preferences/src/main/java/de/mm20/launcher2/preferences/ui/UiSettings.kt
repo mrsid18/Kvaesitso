@@ -2,6 +2,7 @@ package de.mm20.launcher2.preferences.ui
 
 import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
+import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.LauncherDataStore
 import de.mm20.launcher2.preferences.MinimalBackground
@@ -9,6 +10,7 @@ import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.preferences.WidgetScreenTarget
+import de.mm20.launcher2.preferences.withLayout
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.util.UUID
@@ -286,6 +288,17 @@ class UiSettings internal constructor(
     fun setColorScheme(colorScheme: ColorScheme) {
         launcherDataStore.update {
             it.copy(uiColorScheme = colorScheme)
+        }
+    }
+
+    val homeScreenLayout
+        get() = launcherDataStore.data.map {
+            it.homeScreenLayout
+        }.distinctUntilChanged()
+
+    fun setHomeScreenLayout(layout: HomeLayout) {
+        launcherDataStore.update {
+            it.withLayout(layout)
         }
     }
 

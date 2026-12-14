@@ -67,6 +67,9 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         .map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
 
+    val layout = uiSettings.homeScreenLayout
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
     /** Null until [MinimalThemes] has the stored look, so the pages never start in another one */
     val minimalLook = combine(uiSettings.homeScreenMinimalBackground, uiSettings.homeScreenMinimalColors, ::MinimalLook)
         .onEach { MinimalThemes.current = it }

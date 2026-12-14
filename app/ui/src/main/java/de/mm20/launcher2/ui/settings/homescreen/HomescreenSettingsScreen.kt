@@ -19,6 +19,8 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
+import de.mm20.launcher2.ui.launcher.availableLayouts
+import de.mm20.launcher2.ui.launcher.label
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -31,6 +33,7 @@ fun HomescreenSettingsScreen() {
 
     val context = LocalContext.current
 
+    val layout by viewModel.layout.collectAsStateWithLifecycle(null)
     val fixedRotation by viewModel.fixedRotation.collectAsStateWithLifecycle(null)
     val editButton by viewModel.widgetEditButton.collectAsStateWithLifecycle(null)
     val bottomSearchBar by viewModel.bottomSearchBar.collectAsStateWithLifecycle(null)
@@ -47,6 +50,16 @@ fun HomescreenSettingsScreen() {
     PreferenceScreen(title = stringResource(id = R.string.preference_screen_homescreen)) {
         item {
             PreferenceCategory {
+                if (availableLayouts.size > 1) {
+                    ListPreference(
+                        title = stringResource(R.string.preference_home_layout),
+                        items = availableLayouts.map { stringResource(it.label) to it },
+                        value = layout,
+                        onValueChanged = {
+                            if (it != null) viewModel.setLayout(it)
+                        },
+                    )
+                }
                 SwitchPreference(
                     title = stringResource(R.string.preference_layout_fixed_rotation),
                     summary = stringResource(R.string.preference_layout_fixed_rotation_summary),
