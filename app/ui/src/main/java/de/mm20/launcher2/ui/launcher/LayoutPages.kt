@@ -1,21 +1,41 @@
 package de.mm20.launcher2.ui.launcher
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
-import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.minimal.MinimalPages
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
-import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
-/** What a [HomeLayout] puts on the screen. Shared code asks this instead of checking which layout is in use. */
+/**
+ * What a [HomeLayout] puts on the screen. Shared code asks this instead of checking which layout is in use.
+ *
+ * To add a layout: add it to [HomeLayout] with its default gestures, implement this in a package of its own,
+ * and list it in [layouts].
+ */
 internal interface LayoutPages {
+    @get:StringRes
+    val name: Int
+
     val home: ScaffoldComponent
 
-    fun search(openKeyboard: Boolean): SearchComponent
+    fun search(openKeyboard: Boolean): ScaffoldComponent
 
     /** The pages that only exist in this layout, by the gesture action that opens them. */
     val pages: Map<GestureAction, ScaffoldComponent>
+
+    /**
+     * Collected while the launcher is open. Nothing is shown before the first value, so a layout can load
+     * what it would otherwise start without, like its colors.
+     */
+    val ready: Flow<Unit> get() = flowOf(Unit)
+
+    /** The settings for how this layout looks, as preferences in the first category of the appearance screen. */
+    @Composable
+    fun AppearancePreferences() {
+    }
 }
 
 // Metro joins once its screens are here. Until then it can't be picked.
@@ -26,10 +46,3 @@ private val layouts: Map<HomeLayout, LayoutPages> = mapOf(
 internal val availableLayouts: Set<HomeLayout> get() = layouts.keys
 
 internal val HomeLayout.pages: LayoutPages get() = layouts[this] ?: MinimalPages
-
-@get:StringRes
-internal val HomeLayout.label: Int
-    get() = when (this) {
-        HomeLayout.Minimal -> R.string.home_layout_minimal
-        HomeLayout.Metro -> R.string.home_layout_metro
-    }

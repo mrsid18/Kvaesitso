@@ -144,7 +144,6 @@ abstract class SharedLauncherActivity(
                         val gestures by viewModel.gestureState.collectAsState()
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
                         val layout by viewModel.layout.collectAsState()
-                        val minimalLook by viewModel.minimalLook.collectAsState()
                         val wallpaperBlur by viewModel.wallpaperBlur.collectAsState()
                         val wallpaperBlurRadius by viewModel.wallpaperBlurRadius.collectAsState()
 
@@ -152,7 +151,7 @@ abstract class SharedLauncherActivity(
 
                         val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
 
-                        if (gestures == null || layout == null || minimalLook == null) return@ProvideCompositionLocals
+                        if (gestures == null || layout == null) return@ProvideCompositionLocals
 
                         LaunchedEffect(fixedRotation) {
                             requestedOrientation = if (fixedRotation) {
@@ -266,75 +265,27 @@ abstract class SharedLauncherActivity(
                                         searchable: SavableSearchable?,
                                         gesture: Gesture
                                     ): ScaffoldGesture? {
-                                        return when (action) {
-                                            is GestureAction.Search -> ScaffoldGesture(
-                                                component = search,
-                                                animation = when (gesture) {
-                                                    Gesture.SwipeDown -> ScaffoldAnimation.Rubberband
-                                                    Gesture.LongPress -> ScaffoldAnimation.ZoomIn
-                                                    Gesture.DoubleTap -> ScaffoldAnimation.ZoomIn
-                                                    else -> ScaffoldAnimation.Push
-                                                },
-                                            )
-
-                                            is GestureAction.AllApps, is GestureAction.People, is GestureAction.Plans ->
-                                                pages.pages[action]?.let {
-                                                    ScaffoldGesture(
-                                                        component = it,
-                                                        animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                                    )
-                                                }
-
-                                            is GestureAction.Widgets -> ScaffoldGesture(
-                                                component = WidgetsComponent.forTarget(action.target),
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.Notifications -> ScaffoldGesture(
-                                                component = NotificationsComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.QuickSettings -> ScaffoldGesture(
-                                                component = QuickSettingsComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.Recents -> ScaffoldGesture(
-                                                component = RecentsComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.PowerMenu -> ScaffoldGesture(
-                                                component = PowerMenuComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.ScreenLock -> ScaffoldGesture(
-                                                component = ScreenOffComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.Feed -> ScaffoldGesture(
-                                                component = FeedComponent,
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.Launch if (searchable != null) -> ScaffoldGesture(
-                                                component = LaunchComponent(
-                                                    this@SharedLauncherActivity,
-                                                    searchable
-                                                ),
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            is GestureAction.LauncherSettings -> ScaffoldGesture(
-                                                component = LauncherSettingsComponent(this@SharedLauncherActivity),
-                                                animation = if (gesture.orientation == null) ScaffoldAnimation.ZoomIn else ScaffoldAnimation.Push,
-                                            )
-
-                                            else -> null
-                                        }
+                                        val component = when (action) {
+                                            is GestureAction.Search -> search
+                                            is GestureAction.Widgets -> WidgetsComponent.forTarget(action.target)
+                                            is GestureAction.Notifications -> NotificationsComponent
+                                            is GestureAction.QuickSettings -> QuickSettingsComponent
+                                            is GestureAction.Recents -> RecentsComponent
+                                            is GestureAction.PowerMenu -> PowerMenuComponent
+                                            is GestureAction.ScreenLock -> ScreenOffComponent
+                                            is GestureAction.Feed -> FeedComponent
+                                            is GestureAction.Launch -> searchable?.let { LaunchComponent(this@SharedLauncherActivity, it) }
+                                            is GestureAction.LauncherSettings -> LauncherSettingsComponent(this@SharedLauncherActivity)
+                                            else -> pages.pages[action]
+                                        } ?: return null
+                                        return ScaffoldGesture(
+                                            component = component,
+                                            animation = when {
+                                                action is GestureAction.Search && gesture == Gesture.SwipeDown -> ScaffoldAnimation.Rubberband
+                                                gesture.orientation == null -> ScaffoldAnimation.ZoomIn
+                                                else -> ScaffoldAnimation.Push
+                                            },
+                                        )
                                     }
 
                                     val gestures = gestures!!

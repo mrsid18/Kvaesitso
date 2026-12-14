@@ -1,10 +1,22 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import androidx.compose.runtime.Composable
 import de.mm20.launcher2.preferences.GestureAction
+import de.mm20.launcher2.preferences.ui.UiSettings
+import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.LayoutPages
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-internal object MinimalPages : LayoutPages {
+internal object MinimalPages : LayoutPages, KoinComponent {
+    private val uiSettings: UiSettings by inject()
+
+    override val name = R.string.home_layout_minimal
+
     override val home = MinimalHomeComponent
 
     override fun search(openKeyboard: Boolean) = MinimalSearchComponent(openKeyboard)
@@ -14,4 +26,15 @@ internal object MinimalPages : LayoutPages {
         GestureAction.People to MinimalPeopleComponent,
         GestureAction.Plans to MinimalPlansComponent,
     )
+
+    /** Once [MinimalThemes] has the stored look, so the pages never start in another one */
+    override val ready: Flow<Unit>
+        get() = combine(
+            uiSettings.homeScreenMinimalBackground,
+            uiSettings.homeScreenMinimalColors,
+            ::MinimalLook,
+        ).map { MinimalThemes.current = it }
+
+    @Composable
+    override fun AppearancePreferences() = MinimalAppearancePreferences()
 }

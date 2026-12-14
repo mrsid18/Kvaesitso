@@ -10,15 +10,13 @@ import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
-import de.mm20.launcher2.ui.launcher.minimal.MinimalLook
-import de.mm20.launcher2.ui.launcher.minimal.MinimalThemes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -67,12 +65,9 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         .map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
 
+    /** The layout in use, null until it is [ready][LayoutPages.ready] to be shown */
     val layout = uiSettings.homeScreenLayout
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    /** Null until [MinimalThemes] has the stored look, so the pages never start in another one */
-    val minimalLook = combine(uiSettings.homeScreenMinimalBackground, uiSettings.homeScreenMinimalColors, ::MinimalLook)
-        .onEach { MinimalThemes.current = it }
+        .flatMapLatest { layout -> layout.pages.ready.map { layout } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     val autoFocusSearch = uiSettings.openKeyboardOnSearch

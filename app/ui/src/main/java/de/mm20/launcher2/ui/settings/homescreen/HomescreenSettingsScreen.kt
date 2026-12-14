@@ -20,7 +20,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.launcher.availableLayouts
-import de.mm20.launcher2.ui.launcher.label
+import de.mm20.launcher2.ui.launcher.pages
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -53,7 +53,7 @@ fun HomescreenSettingsScreen() {
                 if (availableLayouts.size > 1) {
                     ListPreference(
                         title = stringResource(R.string.preference_home_layout),
-                        items = availableLayouts.map { stringResource(it.label) to it },
+                        items = availableLayouts.map { stringResource(it.pages.name) to it },
                         value = layout,
                         onValueChanged = {
                             if (it != null) viewModel.setLayout(it)

@@ -130,7 +130,6 @@ import de.mm20.launcher2.ui.launcher.scaffold.animation.RubberbandScaffoldAnimat
 import de.mm20.launcher2.ui.launcher.scaffold.animation.ScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.animation.ZoomInScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
-import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.search.SearchVM
 import de.mm20.launcher2.ui.launcher.search.filters.KeyboardFilterBar
 import de.mm20.launcher2.ui.launcher.searchbar.LauncherSearchBar
@@ -174,7 +173,7 @@ internal data class ScaffoldConfiguration(
     /**
      * Search component that is activated when the search bar is tapped.
      */
-    val searchComponent: SearchComponent,
+    val searchComponent: ScaffoldComponent,
     val swipeUp: ScaffoldGesture? = null,
     val swipeDown: ScaffoldGesture? = null,
     val swipeLeft: ScaffoldGesture? = null,
@@ -339,7 +338,7 @@ internal class LauncherScaffoldState(
     private var homePageSearchBarOffset by mutableFloatStateOf(0f)
     private var secondaryPageSearchBarOffset by mutableFloatStateOf(0f)
 
-    var isSearchBarFocused by mutableStateOf(config.homeComponent is SearchComponent)
+    var isSearchBarFocused by mutableStateOf(config.homeComponent == config.searchComponent)
 
     /** The current page paints its own background and keeps its content clear of the system bars */
     private val paintsSystemBars by derivedStateOf {
@@ -716,7 +715,7 @@ internal class LauncherScaffoldState(
     }
 
     suspend fun onSearchBarTap() {
-        if (currentComponent is SearchComponent) return
+        if (currentComponent == config.searchComponent) return
         openSearch()
     }
 
@@ -853,7 +852,7 @@ internal class LauncherScaffoldState(
 
         if (component.hapticFeedback) onHapticFeedback(HapticFeedbackType.LongPress)
 
-        if (component is SearchComponent && gesture != Gesture.TapSearchBar) {
+        if (component == config.searchComponent && gesture != Gesture.TapSearchBar) {
             openSearch()
             return
         }
@@ -907,19 +906,19 @@ internal class LauncherScaffoldState(
     }
 
     private suspend fun openSearch() {
-        if (currentComponent != null && currentComponent !is SearchComponent) {
+        if (currentComponent != null && currentComponent != config.searchComponent) {
             navigateBack(fast = true)
         }
 
-        if (config.homeComponent is SearchComponent) {
+        if (config.homeComponent == config.searchComponent) {
             return
         }
 
-        // If there is any swipe gesture that is a SearchComponent, this takes precedence over the tap
+        // If there is any swipe gesture that opens the search, this takes precedence over the tap
         // This allows to close the search with a reversed swipe
         val gestures =
             listOf(Gesture.SwipeDown, Gesture.SwipeUp, Gesture.SwipeLeft, Gesture.SwipeRight)
-        val gesture = gestures.find { config[it]?.component is SearchComponent }
+        val gesture = gestures.find { config[it]?.component == config.searchComponent }
 
         if (gesture == null) {
             performTapGesture(Gesture.TapSearchBar)
@@ -1152,8 +1151,8 @@ internal fun LauncherScaffold(
         )
 
         val isFilterBarVisible =
-            (state.currentProgress == 1f && state.currentComponent is SearchComponent ||
-                    state.currentProgress == 0f && config.homeComponent is SearchComponent) &&
+            (state.currentProgress == 1f && state.currentComponent == config.searchComponent ||
+                    state.currentProgress == 0f && config.homeComponent == config.searchComponent) &&
                     filterBar && config.searchComponent.showSearchBar && WindowInsets.isImeVisible
 
 
@@ -1487,8 +1486,8 @@ internal fun LauncherScaffold(
                             { searchVM.launchBestMatchOrAction(activity) }
                         } else null,
                         highlightedAction = highlightedResult as? SearchAction,
-                        isSearchOpen = state.currentComponent is SearchComponent && state.isSettledOnSecondaryPage ||
-                                config.homeComponent is SearchComponent && !state.isSettledOnSecondaryPage,
+                        isSearchOpen = state.currentComponent == config.searchComponent && state.isSettledOnSecondaryPage ||
+                                config.homeComponent == config.searchComponent && !state.isSettledOnSecondaryPage,
                     )
                 }
             }
