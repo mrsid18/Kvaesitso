@@ -2,6 +2,7 @@ package de.mm20.launcher2.ui.launcher.minimal
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.time.LocalDateTime
 
 class MinimalSlotsTest {
     private val defaults = listOf("phone", "sms", "maps", "cal")
@@ -41,6 +42,38 @@ class MinimalSlotsTest {
     @Test
     fun moreThanFitIsCut() =
         assertEquals(listOf("a", "b", "c", "d"), arrange(pinned = listOf("a", "b", "c", "d", "phone")))
+
+    @Test
+    fun phoneComesAfterMuchUsedApps() = assertEquals(
+        listOf("a", "phone", "b"),
+        suggestApps(
+            ranked = listOf("a", "b", "c"),
+            weights = mapOf("a" to 0.1, "b" to 0.09, "c" to 0.05),
+            launches = mapOf("a" to 5, "b" to 3, "c" to 2),
+            phone = "phone",
+        ),
+    )
+
+    @Test
+    fun muchUsedPhoneIsListedOnce() = assertEquals(
+        listOf("phone", "a"),
+        suggestApps(listOf("phone", "a"), mapOf("phone" to 0.3, "a" to 0.2), emptyMap(), "phone"),
+    )
+
+    @Test
+    fun usedAppsComeBeforeOtherDefaults() = assertEquals(
+        listOf("a", "phone", "b", "sms"),
+        arrange(suggested = listOf("a", "phone", "b")),
+    )
+
+    @Test
+    fun suggestionsChangeAtSixNoonAndSix() {
+        fun at(day: Int, hour: Int, minute: Int = 0) = refreshPeriod(LocalDateTime.of(2026, 12, day, hour, minute))
+        assertEquals(at(14, 6), at(14, 11, 59))
+        assertEquals(at(14, 12), at(14, 17, 59))
+        assertEquals(at(14, 18), at(15, 5, 59))
+        assertEquals(4, setOf(at(14, 6), at(14, 12), at(14, 18), at(15, 6)).size)
+    }
 
     @Test
     fun timeOfDayBreaksTies() {

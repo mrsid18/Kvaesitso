@@ -1,5 +1,35 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import java.time.LocalDateTime
+
+/** Reached after a few launches. Apps above it come before the phone app. */
+private const val STRONG_WEIGHT = 0.1
+
+/** So that opening an app once or twice doesn't put it on home. */
+private const val MIN_LAUNCHES = 3
+
+/**
+ * The apps to suggest, best first: the much used ones, then [phone], then the others that were
+ * launched at least a few times.
+ *
+ * @param ranked apps by descending weight
+ */
+internal fun suggestApps(
+    ranked: List<String>,
+    weights: Map<String, Double>,
+    launches: Map<String, Int>,
+    phone: String?,
+): List<String> {
+    val (strong, others) = ranked.partition { (weights[it] ?: 0.0) >= STRONG_WEIGHT }
+    return (strong + listOfNotNull(phone) + others.filter { (launches[it] ?: 0) >= MIN_LAUNCHES }).distinct()
+}
+
+/** Suggestions change when this does: at 6:00, 12:00 and 18:00. The night belongs to the evening before. */
+internal fun refreshPeriod(now: LocalDateTime): String {
+    val sinceSix = now.minusHours(6)
+    return "${sinceSix.toLocalDate()}/${(sinceSix.hour / 6).coerceAtMost(2)}"
+}
+
 /**
  * Which apps are on home, and where. Pinned apps come first, in the user's order. The rest of the
  * [size] slots are filled with [suggested] apps, then [defaults]. An app that stays keeps its slot,

@@ -76,7 +76,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.Instant
-import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -127,41 +127,51 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     ).map { it.filterIsInstance<Application>() }
 
     /**
-     * Pinned apps, then the ones Kvaesitso ranks as frequently used, then the device defaults.
-     * Suggestions only change once a day, so that apps don't move around under the user's thumb.
+     * Pinned apps, then suggestions from usage and the phone app, then the other device defaults.
+     * Suggestions only change three times a day, so that apps don't move around under the user's thumb.
      */
     private val orderedApps: Flow<List<Application>> = combine(
         favorites(PinnedLevel.ManuallySorted, SLOTS),
         favorites(PinnedLevel.AutomaticallySorted, SLOTS),
-        favorites(PinnedLevel.FrequentlyUsed, SLOTS * 2),
+        favorites(PinnedLevel.FrequentlyUsed, SLOTS * 4),
         appRepository.findMany().filter { it.isNotEmpty() },
     ) { manual, automatic, frequent, installed ->
         val user = Process.myUserHandle()
         val apps = installed.filter { it.user == user && !it.isPrivate }.associateBy { it.key }
-        val weights = searchableRepository.getWeights(frequent.map { it.key }).first()
-        val suggested = frequent.map { it.key }.filter { (weights[it] ?: 0.0) >= MIN_SUGGESTION_WEIGHT }
-        val today = LocalDate.now().toString()
+        fun keyOf(pkg: String) = apps.values.firstOrNull { it.componentName.packageName == pkg }?.key
+        val ranked = frequent.map { it.key }
+        val phone = phonePackage?.let(::keyOf)
+        val suggested = suggestApps(
+            ranked = ranked,
+            weights = searchableRepository.getWeights(ranked).first(),
+            launches = searchableRepository.getLaunchCounts(ranked).first(),
+            phone = phone,
+        )
+        val period = refreshPeriod(LocalDateTime.now())
         val keys = arrangeSlots(
             previous = slots.getString("keys", null)?.split('\n').orEmpty(),
             // Sorted by label, because Kvaesitso's own order changes with usage
             pinned = (manual + automatic.sortedBy { (it.labelOverride ?: it.label).lowercase() }).map { it.key },
             suggested = suggested,
-            defaults = defaultPackages.mapNotNull { pkg ->
-                apps.values.firstOrNull { it.componentName.packageName == pkg }?.key
-            },
+            defaults = defaultPackages.mapNotNull(::keyOf),
             installed = apps.keys,
             size = SLOTS,
-            refresh = slots.getString("day", null) != today,
+            refresh = slots.getString("period", null) != period,
         )
         slots.edit {
             putString("keys", keys.joinToString("\n"))
-            // Without suggestions yet, e.g. before a backup is restored, the first ones needn't wait a day
-            if (suggested.isNotEmpty()) putString("day", today)
+            // Without suggestions yet, e.g. before a backup is restored, the first ones needn't wait
+            if (suggested.any { it != phone }) putString("period", period)
         }
         keys.mapNotNull { apps[it] }
     }.flowOn(Dispatchers.Default).distinctUntilChanged()
 
     private val slots by lazy { context.getSharedPreferences("minimal_slots", Context.MODE_PRIVATE) }
+
+    private val phonePackage: String? by lazy {
+        context.packageManager.resolveActivity(Intent(Intent.ACTION_DIAL), PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo?.packageName
+    }
 
     /** Device defaults in display order. Unresolved ones and the system chooser are skipped. */
     private val defaultPackages: List<String> by lazy {
@@ -171,7 +181,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
         fun main(category: String) = resolve(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, category), 0)
         listOf(
-            resolve(Intent(Intent.ACTION_DIAL)),
+            phonePackage,
             Telephony.Sms.getDefaultSmsPackage(context),
             resolve(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q="))),
             main(Intent.CATEGORY_APP_CALENDAR),
@@ -462,9 +472,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
         /** How long paused media stays on home. */
         const val PAUSED_MEDIA_MS = 60_000L
-
-        /** Reached after a few launches, so that opening an app once doesn't put it on home. */
-        const val MIN_SUGGESTION_WEIGHT = 0.1
 
         /** LauncherApp.Domain, which is internal to :data:applications. */
         const val APP_DOMAIN = "app"

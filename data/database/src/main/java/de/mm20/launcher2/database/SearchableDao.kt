@@ -166,9 +166,7 @@ interface SearchableDao {
 
     @Transaction
     suspend fun touch(item: SavedSearchableEntity, alpha: Double) {
-        incrementLaunchCount(item.key)
-        increaseWeightWhere(item.key, alpha)
-        reduceWeightExcept(item.key, alpha)
+        // First, so that the first launch counts too
         if (insert(item) == -1L) {
             update(
                 SavedSearchableUpdateContentEntity(
@@ -178,6 +176,9 @@ interface SearchableDao {
                 )
             )
         }
+        incrementLaunchCount(item.key)
+        increaseWeightWhere(item.key, alpha)
+        reduceWeightExcept(item.key, alpha)
     }
 
     @Query("UPDATE Searchable SET launchCount = launchCount + 1 WHERE `key` = :key")
@@ -203,6 +204,9 @@ interface SearchableDao {
 
     @Query("SELECT `key`, `weight` FROM Searchable WHERE `key` IN (:keys)")
     fun getWeights(keys: List<String>): Flow<Map<@MapColumn(columnName = "key") String, @MapColumn(columnName = "weight") Double>>
+
+    @Query("SELECT `key`, `launchCount` FROM Searchable WHERE `key` IN (:keys)")
+    fun getLaunchCounts(keys: List<String>): Flow<Map<@MapColumn(columnName = "key") String, @MapColumn(columnName = "launchCount") Int>>
 
     @Query("SELECT hidden FROM Searchable WHERE `key` = :key UNION SELECT 0 as hidden ORDER BY hidden DESC LIMIT 1")
     fun getVisibility(key: String): Flow<Int>
