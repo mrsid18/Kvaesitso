@@ -1,5 +1,6 @@
 package de.mm20.launcher2.icons
 
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -10,6 +11,7 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.graphics.drawable.InsetDrawable
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withScale
 import de.mm20.launcher2.ktx.drawWithColorFilter
@@ -118,13 +120,20 @@ data class StaticLauncherIcon(
             )
             is TintedIconLayer -> {
                 val color = if (layer.color == 0) themeColor else getTone(layer.color, tone)
+                // Insets are absolute sizes meant for a full-size 108 dp layer. On a smaller canvas they
+                // would shrink the icon to nothing, so lay it out at full size and scale that down.
+                val size = if (layer.icon is InsetDrawable) {
+                    maxOf(canvas.width, (108 * Resources.getSystem().displayMetrics.density).roundToInt())
+                } else canvas.width
+                val scale = layer.scale * canvas.width / size
+                val offset = (canvas.width - size) / 2
                 canvas.withScale(
-                    layer.scale,
-                    layer.scale,
+                    scale,
+                    scale,
                     canvas.width / 2f,
                     canvas.height / 2f,
                 ) {
-                    layer.icon.bounds = Rect(0, 0, canvas.width, canvas.height)
+                    layer.icon.bounds = Rect(offset, offset, offset + size, offset + size)
                     layer.icon.drawWithColorFilter(canvas,
                         PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN)
                     )

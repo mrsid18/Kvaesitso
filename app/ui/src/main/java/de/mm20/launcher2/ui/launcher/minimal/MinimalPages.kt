@@ -22,9 +22,9 @@ internal object MinimalPages : LayoutPages, KoinComponent {
     override fun search(openKeyboard: Boolean) = MinimalSearchComponent(openKeyboard)
 
     override val pages: Map<GestureAction, ScaffoldComponent> = mapOf(
-        GestureAction.AllApps to MinimalAppsComponent,
-        GestureAction.People to MinimalPeopleComponent,
-        GestureAction.Plans to MinimalPlansComponent,
+        GestureAction.AllApps to MinimalAppsComponent(),
+        GestureAction.People to MinimalPeopleComponent(),
+        GestureAction.Plans to MinimalPlansComponent(),
     )
 
     /** Once [MinimalThemes] has the stored look, so the pages never start in another one */

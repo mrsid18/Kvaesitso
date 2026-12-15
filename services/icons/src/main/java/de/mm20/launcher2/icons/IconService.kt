@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Color
+import android.os.Process
 import android.util.Log
 import android.util.LruCache
 import de.mm20.launcher2.data.customattrs.AdaptifiedLegacyIcon
@@ -81,6 +82,18 @@ class IconService internal constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val cache = LruCache<String, LauncherIcon>(200)
+    private val originalAppIconProviders = listOf<IconProvider>(object : IconProvider {
+        private val system = SystemIconProvider(context, themedIcons = true)
+        private val compat = CompatIconProvider(context, themed = true)
+
+        override suspend fun getIcon(searchable: SavableSearchable, size: Int): LauncherIcon? {
+            if (!isAtLeastApiLevel(33) && searchable is Application && searchable.user == Process.myUserHandle()) {
+                val icon = compat.getIcon(searchable, size) as? StaticLauncherIcon
+                if (icon?.foregroundLayer is TintedIconLayer) return icon
+            }
+            return system.getIcon(searchable, size)
+        }
+    })
 
     private val iconProviders: MutableStateFlow<List<IconProvider>> = MutableStateFlow(listOf())
 
@@ -197,6 +210,12 @@ class IconService internal constructor(
         return combine(customIcon, iconProviders, transformations) { ci, pr, tr ->
             resolveIcon(searchable, pr, tr, size, ci)
         }
+    }
+
+    /** Use the supplied monochrome layer, or the original full-colour icon, without icon-pack transformations. */
+    suspend fun getOriginalAppIcon(app: Application, size: Int): StaticLauncherIcon? {
+        if (app.isPrivate) return app.getPlaceholderIcon(context)
+        return resolveIcon(app, originalAppIconProviders, emptyList(), size, null) as? StaticLauncherIcon
     }
 
     fun resolveCustomIcon(

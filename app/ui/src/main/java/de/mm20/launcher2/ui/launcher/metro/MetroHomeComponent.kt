@@ -1,0 +1,260 @@
+package de.mm20.launcher2.ui.launcher.metro
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.minimal.MinimalApp
+import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsVM
+import de.mm20.launcher2.ui.launcher.minimal.MinimalHomeVM
+import de.mm20.launcher2.ui.launcher.minimal.MinimalLauncher
+import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
+import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import kotlinx.coroutines.launch
+
+private val Gap = 4.dp
+
+/** Rows a held tile unfolds over */
+private const val UnfoldRows = 4
+
+/**
+ * The home screen of the Metro layout: one sheet of flat tiles colored like the sky, row by row, with the
+ * clock across its middle, and the way to all apps under it. A hold unfolds an app over the sheet.
+ */
+internal object MetroHomeComponent : ScaffoldComponent() {
+
+    override val drawBackground: Boolean = false
+    override val showSearchBar: Boolean = false
+
+    override val isAtTop: MutableState<Boolean?> = mutableStateOf(true)
+    override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
+
+    override val darkSystemBarIcons: Boolean = false
+    override val backdrop: Modifier get() = MetroThemes.backdrop
+
+    @Composable
+    override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
+        FollowMetroSky()
+        val vm: MetroHomeVM = viewModel()
+        val minimalVm: MinimalHomeVM = viewModel() // for the shortcuts of a held app
+        viewModel<MinimalAppsVM>() // loads the app list before the finder opens
+        val context = LocalContext.current
+        val density = LocalDensity.current
+        val scope = rememberCoroutineScope()
+        val launcher = remember { MinimalLauncher() }
+
+        val apps by vm.apps.collectAsStateWithLifecycle()
+        val badges by vm.badges.collectAsStateWithLifecycle()
+
+        val sky = MetroThemes.sky
+        val steps = List(MetroSheetRows) { row ->
+            animateColorAsState(sky.row(row), tween(MetroSkyMs), label = "sky").value
+        }
+
+        val placements = remember { metroPack(MetroSheetSizes) }
+        val rows = metroRows(placements)
+
+        // The tile that is unfolded, or folding back
+        var held by remember { mutableStateOf<Int?>(null) }
+        val unfold = remember { Animatable(0f) }
+        val move = tween<Float>(MetroMoveMs, easing = MetroEasing)
+        fun open(i: Int) = scope.launch {
+            unfold.snapTo(0f)
+            held = i
+            unfold.animateTo(1f, move)
+        }
+        fun close() = scope.launch {
+            unfold.animateTo(0f, move)
+            held = null
+        }
+        var finding by remember { mutableStateOf(false) }
+        BackHandler(isActive && held != null) { close() }
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+            scope.launch { unfold.snapTo(0f) }
+            held = null
+        }
+
+        Box(modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(insets)
+                .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 12.dp)
+        ) {
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+                val sheetWidth = maxWidth
+                val unit = (sheetWidth - Gap * (MetroColumns - 1)) / MetroColumns
+                val pitch = metroRowPitch(maxHeight.value, rows, Gap.value).dp
+                val sheetHeight = pitch * rows - Gap
+                val numeral = with(density) { (80.dp * (pitch / 92.dp)).toSp() }
+                fun width(units: Int): Dp = unit * units + Gap * (units - 1)
+
+                val scroll = rememberScrollState()
+                LaunchedEffect(scroll) { snapshotFlow { !scroll.canScrollBackward }.collect { isAtTop.value = it } }
+                LaunchedEffect(scroll) { snapshotFlow { !scroll.canScrollForward }.collect { isAtBottom.value = it } }
+
+                Box(Modifier.fillMaxWidth().heightIn(max = maxHeight).verticalScroll(scroll, enabled = held == null)) {
+                    Box(Modifier.fillMaxWidth().height(sheetHeight)) {
+                        val openRow = held?.let { metroUnfoldRow(placements[it].y, UnfoldRows, rows) }
+                        placements.forEachIndexed { i, p ->
+                            val fill = steps[p.y.coerceAtMost(MetroSheetRows - 1)]
+                            val ink = metroInk(fill)
+                            val corners = p.sheetCorners(rows)
+                            val isHeld = held == i
+                            val progress = if (isHeld) unfold.value else 0f
+                            val covered = openRow != null && !isHeld &&
+                                p.y >= openRow && p.bottom <= openRow + UnfoldRows
+                            val fade by animateFloatAsState(if (covered) 0f else 1f, tween(200), label = "fade")
+
+                            fun radius(outer: Boolean) = lerp(if (outer) 28.dp else 6.dp, 28.dp, progress)
+                            val shape = RoundedCornerShape(
+                                topStart = radius(corners.topStart),
+                                topEnd = radius(corners.topEnd),
+                                bottomEnd = radius(corners.bottomEnd),
+                                bottomStart = radius(corners.bottomStart),
+                            )
+                            val x = lerp((unit + Gap) * p.x, 0.dp, progress)
+                            val y = lerp(pitch * p.y, pitch * (openRow ?: 0), progress)
+                            val w = lerp(width(p.size.width), sheetWidth, progress)
+                            val h = lerp(pitch * p.size.height - Gap, pitch * UnfoldRows - Gap, progress)
+                            val tileModifier = Modifier
+                                .zIndex(if (isHeld) 1f else 0f)
+                                .offset(x, y)
+                                .size(w, h)
+                                .graphicsLayer { alpha = fade }
+
+                            if (i == MetroClockSlot) {
+                                MetroTileSurface(
+                                    fill = fill,
+                                    shape = shape,
+                                    label = stringResource(R.string.metro_clock),
+                                    onClick = { if (held != null) close() else metroOpenClock(context) },
+                                    modifier = tileModifier,
+                                ) { MetroClockFace(ink, numeral) }
+                                return@forEachIndexed
+                            }
+                            val app = apps?.getOrNull(if (i < MetroClockSlot) i else i - 1)
+                            if (app == null) {
+                                // Keeps the sheet whole while there are fewer apps than tiles
+                                Box(tileModifier.background(fill, shape))
+                                return@forEachIndexed
+                            }
+                            key(app.app.key) {
+                                MetroTileSurface(
+                                    fill = fill,
+                                    shape = shape,
+                                    label = app.label,
+                                    onClick = {
+                                        when {
+                                            isHeld -> {}
+                                            held != null -> close()
+                                            else -> launcher.launch(context, app.app)
+                                        }
+                                    },
+                                    holdLabel = stringResource(R.string.minimal_show_shortcuts),
+                                    onHold = { if (held == null) open(i) },
+                                    modifier = tileModifier,
+                                ) {
+                                    if (progress < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - progress * 2f }) {
+                                        MetroAppFace(app, p.size, badges[app.app.key], ink, numeral)
+                                    }
+                                    if (isHeld) MetroUnfolded(
+                                        app = app,
+                                        fill = fill,
+                                        rows = (((pitch * UnfoldRows - Gap) - 140.dp) / 60.dp).toInt().coerceIn(0, 4),
+                                        loadShortcuts = { minimalVm.shortcuts(MinimalApp(app.app, app.label, FontWeight.W300)) },
+                                        onOpenShortcut = { close(); launcher.launch(context, it) },
+                                        onOpenInfo = { close(); app.app.openAppDetails(context) },
+                                        onOpen = { close(); launcher.launch(context, app.app) },
+                                        onClose = { close() },
+                                        modifier = Modifier
+                                            .size(sheetWidth, pitch * UnfoldRows - Gap)
+                                            .graphicsLayer { alpha = (progress * 2f - 1f).coerceIn(0f, 1f) },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            MetroBar(onFind = {
+                if (held != null) close()
+                finding = true
+            })
+        }
+        if (finding) MetroFinder(insets, onClose = { finding = false })
+        }
+    }
+}
+
+/** Under the sheet: the way to all apps. */
+@Composable
+private fun MetroBar(onFind: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .background(MetroControl, RoundedCornerShape(28.dp))
+            .clickable(role = Role.Button, onClick = onFind)
+            .padding(horizontal = 20.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            stringResource(R.string.metro_find_an_app),
+            color = Color.White,
+            style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W500, fontSize = 18.sp),
+            maxLines = 1,
+        )
+    }
+}

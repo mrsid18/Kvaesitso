@@ -124,7 +124,11 @@ private enum class Kind { Todo, Note }
  * Swipe left from home: the week with its events and to-dos, and what was jotted down today. The field at the
  * bottom takes both. To-dos are kept in Tasks.org, notes in the daily note of Obsidian.
  */
-internal object MinimalPlansComponent : ScaffoldComponent() {
+internal open class MinimalPlansComponent : ScaffoldComponent() {
+    /** The colors of the page. Open so that another layout can dress this page in its own. */
+    protected open val pageTone: MinimalTone
+        get() = MinimalThemes.tone
+
     override val drawBackground = false
     override val showSearchBar = false
     override val reservesSearchBar = false
@@ -133,7 +137,7 @@ internal object MinimalPlansComponent : ScaffoldComponent() {
     override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !MinimalThemes.tone.isDark
+        get() = !pageTone.isDark
 
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 
@@ -171,7 +175,7 @@ internal object MinimalPlansComponent : ScaffoldComponent() {
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
         val focusManager = LocalFocusManager.current
-        val tone = MinimalThemes.tone
+        val tone = pageTone
         val mutedState = rememberUpdatedState(tone.muted)
         val locale = Locale.getDefault()
 

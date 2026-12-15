@@ -150,13 +150,17 @@ private const val ActionSettleMs = 500L
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
  * Enter opens the best match; "All results" switches to the classic result list.
  */
-internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
+internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
     SearchComponent(openKeyboard = openKeyboard) {
     override val drawBackground = false
     override val showSearchBar = false
 
+    /** The colors of the page. Open so that another layout can dress this search in its own. */
+    protected open val searchTone: MinimalTone
+        get() = MinimalThemes.tone
+
     override val darkSystemBarIcons: Boolean?
-        get() = !MinimalThemes.tone.isDark
+        get() = !searchTone.isDark
 
     private val launcher = MinimalLauncher()
 
@@ -199,7 +203,7 @@ internal class MinimalSearchComponent(private val openKeyboard: Boolean) :
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val searchVM = viewModel<SearchVM>()
-        val tone = MinimalThemes.tone
+        val tone = searchTone
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val keyboard = LocalSoftwareKeyboardController.current

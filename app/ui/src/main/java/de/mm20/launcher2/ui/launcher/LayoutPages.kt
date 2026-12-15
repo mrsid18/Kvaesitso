@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
+import de.mm20.launcher2.ui.launcher.metro.MetroPages
 import de.mm20.launcher2.ui.launcher.minimal.MinimalPages
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
@@ -38,9 +39,9 @@ internal interface LayoutPages {
     }
 }
 
-// Metro joins once its screens are here. Until then it can't be picked.
 private val layouts: Map<HomeLayout, LayoutPages> = mapOf(
     HomeLayout.Minimal to MinimalPages,
+    HomeLayout.Metro to MetroPages,
 )
 
 internal val availableLayouts: Set<HomeLayout> get() = layouts.keys

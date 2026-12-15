@@ -1,0 +1,266 @@
+package de.mm20.launcher2.ui.launcher.metro
+
+import android.content.Intent
+import android.provider.AlarmClock
+import android.text.format.DateFormat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import de.mm20.launcher2.ktx.tryStartActivity
+import de.mm20.launcher2.search.AppShortcut
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.base.LocalTime
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/**
+ * The flat surface of a tile: its fill, its corners, and a slight give under the finger. What is on it is
+ * read out as [label] alone.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun MetroTileSurface(
+    fill: Color,
+    shape: Shape,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    holdLabel: String? = null,
+    onHold: (() -> Unit)? = null,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val press by animateFloatAsState(if (pressed) 0.975f else 1f, tween(MetroPressMs), label = "press")
+    Box(
+        modifier
+            .graphicsLayer { scaleX = press; scaleY = press }
+            .clip(shape)
+            .background(fill)
+            .semantics { contentDescription = label }
+            .combinedClickable(
+                interactionSource = source,
+                indication = null,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClickLabel = holdLabel,
+                onLongClick = onHold?.let {
+                    {
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        it()
+                    }
+                },
+            ),
+    ) {
+        Box(Modifier.fillMaxSize().clearAndSetSemantics { }, content = content)
+    }
+}
+
+/**
+ * An app on a tile. Small: its icon. Medium and wide: its name too, and with notifications their
+ * count as the big number, the icon moving to the corner.
+ */
+@Composable
+internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: Int?, ink: Color, numeral: TextUnit) {
+    val big = size != MetroTileSize.Small
+    if (big && badge != null) {
+        Text(
+            if (badge > 99) "99+" else badge.toString(),
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 8.dp),
+            color = ink,
+            style = metroNumeralStyle(numeral),
+            maxLines = 1,
+        )
+        MetroAppIcon(app.app, 24.dp, ink, Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 14.dp))
+    } else {
+        MetroAppIcon(app.app, 34.dp, ink, Modifier.align(Alignment.Center))
+    }
+    if (big) MetroTileLine(app.label, ink)
+    if (!big && badge != null) Text(
+        if (badge > 99) "99+" else badge.toString(),
+        modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 8.dp),
+        color = ink,
+        style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 13.sp),
+    )
+}
+
+/** The clock across the sheet: the time as the big number, the date under it. */
+@Composable
+internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
+    val context = LocalContext.current
+    val now = Instant.ofEpochMilli(LocalTime.current).atZone(ZoneId.systemDefault())
+    val locale = Locale.getDefault()
+    val is24Hour = DateFormat.is24HourFormat(context)
+    // Without am and pm, which the big number has no room for
+    val time = remember(is24Hour) { DateTimeFormatter.ofPattern(if (is24Hour) "H:mm" else "h:mm", locale) }
+    val date = remember(locale) {
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+    }
+    Text(
+        time.format(now),
+        modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 8.dp),
+        color = ink,
+        style = metroNumeralStyle(numeral),
+        maxLines = 1,
+    )
+    Icon(
+        painterResource(R.drawable.schedule_24px),
+        contentDescription = null,
+        modifier = Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 14.dp).size(24.dp),
+        tint = ink,
+    )
+    MetroTileLine(date.format(now), ink)
+}
+
+/** What a tap on the clock does: the alarms of the clock app */
+internal fun metroOpenClock(context: android.content.Context) {
+    context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+}
+
+@Composable
+private fun BoxScope.MetroTileLine(text: String, ink: Color) {
+    Text(
+        text,
+        modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 12.dp, bottom = 12.dp),
+        color = ink,
+        style = MetroLineStyle,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/**
+ * A held app, unfolded over the top of the sheet: its shortcuts, as many as fit in [rows], and buttons
+ * for App info and to open it.
+ */
+@Composable
+internal fun MetroUnfolded(
+    app: MetroApp,
+    fill: Color,
+    rows: Int,
+    loadShortcuts: suspend () -> List<AppShortcut>,
+    onOpenShortcut: (AppShortcut) -> Unit,
+    onOpenInfo: () -> Unit,
+    onOpen: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val ink = metroInk(fill)
+    var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>>(emptyList()) }
+    LaunchedEffect(app) { shortcuts = loadShortcuts() }
+    Column(modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 18.dp)) {
+        Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                app.label,
+                modifier = Modifier.weight(1f),
+                color = ink,
+                style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 26.sp, letterSpacing = (-0.02).em),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            val fold = stringResource(R.string.metro_fold_back)
+            Box(
+                Modifier
+                    .offset(x = 10.dp)
+                    .size(44.dp)
+                    .clickable(role = Role.Button, onClickLabel = fold, onClick = onClose)
+                    .semantics { contentDescription = fold },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(painterResource(R.drawable.close_24px), null, Modifier.size(22.dp), tint = ink)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        for (shortcut in shortcuts.take(rows)) {
+            Box(
+                Modifier.fillMaxWidth().height(60.dp).clickable(role = Role.Button) { onOpenShortcut(shortcut) },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    shortcut.label,
+                    color = ink,
+                    style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 18.sp, lineHeight = 24.sp),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            MetroPanelButton(stringResource(R.string.menu_app_info), ink, fill, onOpenInfo, Modifier.weight(1f))
+            MetroPanelButton(stringResource(R.string.metro_open), ink, fill, onOpen, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun MetroPanelButton(text: String, ink: Color, fill: Color, onClick: () -> Unit, modifier: Modifier) {
+    Box(
+        modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .background(ink)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            color = fill,
+            style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp, textAlign = TextAlign.Center),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}

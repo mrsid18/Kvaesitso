@@ -111,7 +111,11 @@ private class PeopleHold {
  * Swipe right from home: who is waiting for you, and who called. Tapping or holding a name shows what can be
  * done, a tap alone never calls. The rows are where home has its apps, and nothing scrolls.
  */
-internal object MinimalPeopleComponent : ScaffoldComponent() {
+internal open class MinimalPeopleComponent : ScaffoldComponent() {
+    /** The colors of the page. Open so that another layout can dress this page in its own. */
+    protected open val pageTone: MinimalTone
+        get() = MinimalThemes.tone
+
     override val drawBackground = false
     override val showSearchBar = false
     override val reservesSearchBar = false // the same room as home, so that names and apps line up
@@ -119,7 +123,7 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
     override val isAtBottom: androidx.compose.runtime.MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !MinimalThemes.tone.isDark
+        get() = !pageTone.isDark
 
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 
@@ -137,7 +141,7 @@ internal object MinimalPeopleComponent : ScaffoldComponent() {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
-        val tone = MinimalThemes.tone
+        val tone = pageTone
         val mutedState = rememberUpdatedState(tone.muted)
 
         val people by vm.people.collectAsStateWithLifecycle()
