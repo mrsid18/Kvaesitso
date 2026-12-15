@@ -36,8 +36,5 @@ internal fun metroInk(fill: Color): Color = if (fill.luminance() > 0.2f) MetroIn
 /** Secondary text, and keys that can't be used, on the ground */
 internal val MetroMuted = Color(0xFF8496AB)
 
-/** Controls on the ground: the bar under the sheet, and the keys that aren't letters */
+/** Controls on the ground: the bar under the sheet */
 internal val MetroControl = Color(0x1FFFFFFF)
-
-/** Letter keys that no app continues with */
-internal val MetroDisabled = Color(0x12FFFFFF)

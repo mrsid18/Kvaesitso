@@ -117,7 +117,6 @@ internal object MetroHomeComponent : ScaffoldComponent() {
             unfold.animateTo(0f, move)
             held = null
         }
-        var finding by remember { mutableStateOf(false) }
         BackHandler(isActive && held != null) { close() }
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
             scope.launch { unfold.snapTo(0f) }
@@ -230,15 +229,14 @@ internal object MetroHomeComponent : ScaffoldComponent() {
             Spacer(Modifier.height(8.dp))
             MetroBar(onFind = {
                 if (held != null) close()
-                finding = true
+                scope.launch { state.openApps() }
             })
         }
-        if (finding) MetroFinder(insets, onClose = { finding = false })
         }
     }
 }
 
-/** Under the sheet: the way to all apps. */
+/** Under the sheet: the way to all apps, the same list a swipe up opens. */
 @Composable
 private fun MetroBar(onFind: () -> Unit) {
     Box(

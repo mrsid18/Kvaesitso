@@ -571,17 +571,6 @@
     <string name="home_layout_minimal">Minimal</string>
     <string name="home_layout_metro">Metro</string>
     <string name="metro_find_an_app">Find an app</string>
-    <string name="metro_all_apps">All apps</string>
-    <string name="metro_only_match">Only match, tap to open</string>
-    <plurals name="metro_apps_found">
-        <item quantity="one">%1$d app</item>
-        <item quantity="other">%1$d apps</item>
-    </plurals>
-    <string name="metro_start">Start</string>
-    <string name="metro_key_back">Back</string>
-    <string name="metro_key_back_label">Delete last letter</string>
-    <string name="metro_key_all">All</string>
-    <string name="metro_key_all_label">Show all apps</string>
     <string name="metro_clock">Clock</string>
     <string name="metro_open">Open</string>
     <string name="metro_fold_back">Fold back</string>

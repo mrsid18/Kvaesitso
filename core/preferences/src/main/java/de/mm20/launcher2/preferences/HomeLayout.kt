@@ -13,7 +13,7 @@ enum class HomeLayout {
 internal val HomeLayout.defaultGestures: GestureSettingsData
     get() = when (this) {
         HomeLayout.Minimal -> LauncherSettingsData().gestures
-        // Minimal's pages, in Metro's colors; the finder is on the home screen itself
+        // Minimal's pages, in Metro's colors
         HomeLayout.Metro -> LauncherSettingsData().gestures.copy(
             swipeUp = GestureAction.AllApps,
         )
