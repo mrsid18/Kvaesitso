@@ -60,4 +60,6 @@ dependencies {
     implementation(project(":core:permissions"))
     implementation(project(":core:crashreporter"))
     implementation(project(":core:preferences"))
+
+    testImplementation(libs.junit)
 }

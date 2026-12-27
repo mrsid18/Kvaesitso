@@ -125,8 +125,8 @@ internal fun searchNote(
 
 /**
  * Indices of the matches worth showing. Once a name has a word that starts with [query], or contains
- * it if it is long enough not to be chance, only names that contain it or that it abbreviates are
- * left; the engine also finds its letters scattered over
+ * it if it is long enough not to be chance, only names that contain it (or each of its words, in any
+ * order) or that it abbreviates are left; the engine also finds its letters scattered over
  * long titles, and scores those just as high.
  */
 internal fun withoutWeakMatches(query: String, labels: List<String>): List<Int> {
@@ -137,7 +137,14 @@ internal fun withoutWeakMatches(query: String, labels: List<String>): List<Int> 
                 (q.length >= 3 && labels[i].contains(q, ignoreCase = true))
     }
     if (!exact) return labels.indices.toList()
-    return labels.indices.filter { labels[it].contains(q, ignoreCase = true) || abbreviates(q, words[it]) }
+    val typed = q.split(Regex("\\s+"))
+    fun hasEveryWord(i: Int) = typed.all { word ->
+        words[i].any { it.startsWith(word, ignoreCase = true) } ||
+                (word.length >= 3 && labels[i].contains(word, ignoreCase = true))
+    }
+    return labels.indices.filter {
+        labels[it].contains(q, ignoreCase = true) || hasEveryWord(it) || abbreviates(q, words[it])
+    }
 }
 
 private val NonWord = Regex("[^\\p{L}\\p{N}]+")

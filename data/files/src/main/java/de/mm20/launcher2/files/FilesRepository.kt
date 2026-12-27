@@ -8,6 +8,7 @@ import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.search.FileSearchSettings
 import de.mm20.launcher2.search.File
 import de.mm20.launcher2.search.SearchableRepository
+import de.mm20.launcher2.search.StringNormalizer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -24,6 +25,7 @@ internal class FileRepository(
     private val context: Context,
     private val permissionsManager: PermissionsManager,
     private val settings: FileSearchSettings,
+    private val stringNormalizer: StringNormalizer,
 ) : SearchableRepository<File> {
 
     override fun search(
@@ -46,7 +48,8 @@ internal class FileRepository(
                 when (it) {
                     "local" -> if (permission) LocalFileProvider(
                         context,
-                        permissionsManager
+                        permissionsManager,
+                        stringNormalizer,
                     ) else null
 
                     else -> PluginFileProvider(context, it)

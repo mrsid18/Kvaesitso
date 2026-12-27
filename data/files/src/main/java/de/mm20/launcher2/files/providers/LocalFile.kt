@@ -26,6 +26,7 @@ import de.mm20.launcher2.ktx.formatToString
 import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.media.ThumbnailUtilsCompat
 import de.mm20.launcher2.search.File
+import de.mm20.launcher2.search.ResultScore
 import de.mm20.launcher2.search.SearchableSerializer
 import de.mm20.launcher2.search.file.FileMetadata
 import kotlinx.coroutines.Dispatchers
@@ -50,7 +51,8 @@ internal data class LocalFile(
     override val size: Long,
     override val isDirectory: Boolean,
     override val metaData: FileMetadata,
-    override val labelOverride: String? = null
+    override val labelOverride: String? = null,
+    override val score: ResultScore = ResultScore.Unspecified,
 ) : File {
 
     override val label = path.substringAfterLast('/')

@@ -166,4 +166,17 @@ class SearchRulesTest {
         // Without an exact match the guesses stay
         assertEquals(listOf("Google"), names("goli", "Google"))
     }
+
+    @Test
+    fun keepsNamesWithEveryWordInAnotherOrder() {
+        fun names(query: String, vararg labels: String) =
+            withoutWeakMatches(query, labels.toList()).map { labels[it] }
+        assertEquals(listOf("Signed_lease-2025.pdf"), names("lease pdf", "Signed_lease-2025.pdf"))
+        assertEquals(
+            listOf("lease pdf notes.txt", "Signed_lease-2025.pdf", "pdf of the release.png"),
+            names("lease pdf", "lease pdf notes.txt", "Signed_lease-2025.pdf", "pdf of the release.png", "lease.txt"),
+        )
+        // A letter or two in the middle of a word is chance
+        assertEquals(listOf("my files"), names("my f", "my files", "army of one"))
+    }
 }

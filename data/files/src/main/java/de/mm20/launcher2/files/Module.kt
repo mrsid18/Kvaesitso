@@ -14,6 +14,7 @@ val filesModule = module {
         FileRepository(
             androidContext(),
             get(),
+            get(),
             get()
         )
     }
