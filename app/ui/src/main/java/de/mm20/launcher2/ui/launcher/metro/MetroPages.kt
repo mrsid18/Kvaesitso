@@ -43,6 +43,9 @@ internal object MetroPages : LayoutPages, KoinComponent {
 
     @Composable
     override fun AppearancePreferences() = MetroAppearancePreferences()
+
+    @Composable
+    override fun Preview(modifier: Modifier) = MetroPreview(modifier)
 }
 
 /** Minimal's pages in Metro's colors: white on its ground. */
