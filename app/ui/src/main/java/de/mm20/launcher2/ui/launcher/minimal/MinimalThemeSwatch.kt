@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

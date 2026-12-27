@@ -1,33 +1,25 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.openOptions
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Bundle
 import android.telecom.TelecomManager
 import android.telecom.VideoProfile
 import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
 import androidx.compose.ui.unit.IntRect
-import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
-import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.services.favorites.FavoritesService
-import de.mm20.launcher2.ui.R
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.LocalTime
 import java.util.Locale
-
-/** How everything opens from the Minimal screens. */
-private fun openOptions(context: Context): Bundle? =
-    ActivityOptionsCompat.makeCustomAnimation(context, R.anim.minimal_open_enter, R.anim.minimal_open_exit).toBundle()
-
-/** Starts [intent] with the animation of the Minimal screens. False if nothing can open it. */
-internal fun Context.open(intent: Intent): Boolean = tryStartActivity(intent, openOptions(this))
 
 /** Launches things from the Minimal screens and remembers at which time of day they were used. */
 class MinimalLauncher : KoinComponent {

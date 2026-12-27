@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.today
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -7,7 +7,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-class MinimalBriefRulesTest {
+class BriefRulesTest {
     private val day = LocalDate.of(2026, 12, 11)
 
     private fun t(h: Int, m: Int = 0, plusDays: Long = 0) = day.plusDays(plusDays).atTime(h, m)

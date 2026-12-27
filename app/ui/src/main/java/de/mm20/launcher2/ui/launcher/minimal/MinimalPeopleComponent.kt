@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.today.BriefPart
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes

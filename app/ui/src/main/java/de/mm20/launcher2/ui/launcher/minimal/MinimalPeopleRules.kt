@@ -1,5 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.today.BriefArg
+import de.mm20.launcher2.ui.launcher.today.fill
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.font.FontWeight
 import java.time.Instant

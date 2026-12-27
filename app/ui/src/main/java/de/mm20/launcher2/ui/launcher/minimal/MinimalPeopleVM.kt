@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.open
 import android.app.PendingIntent
 import android.app.Person
 import android.content.Context

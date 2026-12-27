@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.today.trimTitle
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime

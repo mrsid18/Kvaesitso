@@ -1,5 +1,10 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.today.BriefPart
+import de.mm20.launcher2.ui.launcher.today.BriefStyle
+import de.mm20.launcher2.ui.launcher.today.BriefText
+import de.mm20.launcher2.ui.launcher.today.DayPart
+import de.mm20.launcher2.ui.launcher.today.rememberBrief
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -24,20 +29,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,10 +50,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -75,23 +73,14 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.Placeholder
-import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
-import de.mm20.launcher2.ui.component.weather.WeatherIcon
-import de.mm20.launcher2.ui.component.weather.WeatherIconColors
-import de.mm20.launcher2.ui.launcher.widgets.weather.weatherIconById
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -154,7 +143,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         val haptics = LocalHapticFeedback.current
         val launcher = remember { MinimalLauncher() }
 
-        val brief by vm.brief.collectAsStateWithLifecycle()
+        val brief = rememberBrief()
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
         val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
@@ -573,92 +562,24 @@ internal fun HomeRow(
     }
 }
 
-/** Kvaesitso's weather icon in the colors of [tone], as large as its place in the text. */
-@Composable
-private fun BriefWeatherIcon(icon: BriefIcon, tone: MinimalTone) {
-    val colors = remember(tone) {
-        fun cloud(fade: Float) = lerp(tone.muted, tone.background, fade)
-        WeatherIconColors(
-            sun = tone.ink, moon = tone.ink,
-            cloud1 = cloud(0f), cloud2 = cloud(0.15f), cloud3 = cloud(0.3f), cloud4 = cloud(0.4f), cloud5 = cloud(0.55f),
-            rain = tone.ink, snow = tone.ink, hail = tone.ink, fog = tone.muted, wind = tone.muted,
-            lightningBolt = tone.ink, hot = tone.ink, cold = tone.ink,
-        )
-    }
-    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        WeatherIcon(
-            weatherIconById(icon.id),
-            // Always draws at 24 dp
-            Modifier.requiredSize(24.dp).scale(maxWidth / 24.dp),
-            night = icon.night,
-            colors = colors,
-        )
-    }
-}
-
-/** [muted] is read in the draw phase only, so the tone tween never rebuilds the text. */
+/** [BriefText] in the look of Minimal. */
 @Composable
 internal fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State<Color>) {
-    val context = LocalContext.current
-    val linkInk = tone.ink
-    val icons = remember(brief, tone) {
-        brief.filter { it.icon != null }.associate { part ->
-            val icon = part.icon!!
-            val tap = part.onTap
-            icon.toString() to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        // The text link beside it is the screen reader's stop, so not a second one
-                        .clearAndSetSemantics { }
-                        .then(
-                            if (tap == null) Modifier else Modifier.clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                            ) { tap(context) }
-                        )
-                ) { BriefWeatherIcon(icon, tone) }
-            }
-        }
+    val style = remember(tone) {
+        BriefStyle(
+            ink = tone.ink,
+            background = tone.background,
+            muted = tone.muted,
+            fontFamily = MinimalFontFamily,
+            fontWeight = FontWeight.W300,
+            boldWeight = FontWeight.W600,
+            letterSpacing = (-0.015).em,
+            lineHeight = (40 / 31f).em,
+            minSize = 20.sp,
+            maxSize = 31.sp,
+        )
     }
-    val text = remember(brief, linkInk) {
-        buildAnnotatedString {
-            for (part in brief) {
-                val tap = part.onTap
-                if (part.icon != null) {
-                    appendInlineContent(part.icon.toString(), " ")
-                    append(Typography.nbsp) // keeps the icon on the line of the words it belongs to
-                    continue
-                }
-                if (tap == null) append(part.text) else withLink(
-                    LinkAnnotation.Clickable(
-                        tag = part.text,
-                        styles = TextLinkStyles(
-                            SpanStyle(fontWeight = FontWeight.W600, color = linkInk, textDecoration = TextDecoration.None)
-                        ),
-                    ) { tap(context) }
-                ) { append(part.text) }
-            }
-        }
-    }
-    BoxWithConstraints {
-        // Auto size shrinks the text when there is less room, but doesn't grow it back when there is more
-        key(constraints) {
-            BasicText(
-                text,
-                style = TextStyle(
-                    fontFamily = MinimalFontFamily,
-                    fontWeight = FontWeight.W300,
-                    lineHeight = (40 / 31f).em,
-                    letterSpacing = (-0.015).em,
-                ),
-                color = { muted.value },
-                overflow = TextOverflow.Clip,
-                inlineContent = icons,
-                autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 31.sp, stepSize = 1.sp),
-            )
-        }
-    }
+    BriefText(brief, style, muted)
 }
 
 /** [MediaRow] that takes no room when [music] is null. */

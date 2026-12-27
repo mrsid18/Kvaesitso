@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.open
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
