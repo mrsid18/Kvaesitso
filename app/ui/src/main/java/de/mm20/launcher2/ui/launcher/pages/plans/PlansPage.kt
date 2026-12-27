@@ -188,13 +188,14 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
         // Loads once ahead of time, so that the page never opens empty
         val shown = state.currentComponent === this || vm.week.value == null
         val now = vm.now.pageValue(shown)
-        val week = vm.week.pageValue(shown)
+        val today = now.toLocalDate()
+        // The last read can be from yesterday
+        val week = vm.week.pageValue(shown)?.dropWhile { it.date < today }
         val notes = vm.notes.pageValue(shown)
         val hasVault = vm.hasVault.pageValue(shown)
         val missing = vm.missingPermission.pageValue(shown)
         val tasksAccess = vm.tasksAccess.pageValue(shown)
         val strings = remember(now, locale) { vm.strings() }
-        val today = now.toLocalDate()
         val onWeek = tab == 0
 
         val said = remember { Said(scope, SaidMillis) }

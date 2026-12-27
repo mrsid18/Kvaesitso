@@ -20,15 +20,18 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.combineTransform
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.seconds
 
 interface CalendarRepository : SearchableRepository<CalendarEvent> {
     fun findMany(
@@ -121,11 +124,13 @@ internal class CalendarRepositoryImpl(
                     excludeCalendars = excludeCalendars,
                     providers = providers,
                     allowNetwork = false,
-                ).debounce(500)
+                    settle = 2.seconds,
+                )
             )
         }
     }
 
+    /** Emits as results come in. With [settle], waits that long at most for all of [providers] first. */
     private fun queryCalendarEvents(
         query: String?,
         intervalStart: Long,
@@ -134,11 +139,12 @@ internal class CalendarRepositoryImpl(
         excludeCalendars: List<String> = emptyList(),
         allowNetwork: Boolean = false,
         providers: List<CalendarProvider>,
+        settle: Duration? = null,
     ): Flow<ImmutableList<CalendarEvent>> = flow {
         supervisorScope {
             val result = MutableStateFlow(persistentListOf<CalendarEvent>())
 
-            for (provider in providers) {
+            val searches = providers.map { provider ->
                 launch {
                     val r = provider.search(
                         query,
@@ -158,6 +164,7 @@ internal class CalendarRepositoryImpl(
                     }
                 }
             }
+            if (settle != null) withTimeoutOrNull(settle) { searches.joinAll() }
             emitAll(result)
         }
     }
