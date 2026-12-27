@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
@@ -58,11 +59,10 @@ class AppsVM : ViewModel(), KoinComponent {
         searchableRepository.getKeys(
             includeTypes = listOf("app"),
             maxVisibility = VisibilityLevel.SearchOnly,
-        ),
+        ).map { it.toSet() }.distinctUntilChanged(),
         profileManager.profiles,
-    ) { apps, hiddenKeys, profiles ->
+    ) { apps, hidden, profiles ->
         withContext(Dispatchers.Default) {
-            val hidden = hiddenKeys.toHashSet()
             val work = profiles.find { it.type == Profile.Type.Work }?.userHandle
             group(
                 apps.filter { !it.isPrivate && it.key !in hidden }
