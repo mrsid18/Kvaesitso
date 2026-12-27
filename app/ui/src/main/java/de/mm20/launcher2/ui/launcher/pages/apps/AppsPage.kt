@@ -73,6 +73,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -131,12 +132,13 @@ private val RowPadding = PaddingValues(start = EdgePadding, end = ListEndPadding
 private val ActiveCell = 60.dp
 private val MinCell = 26.dp
 private val RowHeight = HoldRowHeight
+private const val TitleShare = 0.45f // of the list, so that the first apps are within reach
 private val EdgeZone = 64.dp // near the top and bottom, where a sliding finger pulls the list along
 private val EdgeSpeed = 1100.dp // per second, at the very edge
 private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp vertically
 
 /**
- * All apps in one scrolling list. The letters on the right follow the list. One finger can also pick
+ * All apps in one scrolling list. It starts halfway down under a title, which scrolls away. The letters on the right follow the list. One finger can also pick
  * a letter there to jump to it, slide left over the apps and lift to open the one under it.
  */
 internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
@@ -230,7 +232,7 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                 Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val hint = data?.let { pluralStringResource(R.plurals.minimal_apps_search, it.count, it.count) } ?: ""
+                val hint = stringResource(R.string.search_bar_placeholder)
                 BasicTextField(
                     state = fieldState,
                     modifier = Modifier
@@ -379,7 +381,13 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
         }
         val rowPx = with(density) { RowHeight.roundToPx() }
         val list = rememberLazyListState()
-        fun scrolled() = list.firstVisibleItemIndex * rowPx + list.firstVisibleItemScrollOffset
+        val titlePx = (height * TitleShare).roundToInt()
+        val latestTitlePx by rememberUpdatedState(titlePx)
+        /** How far the apps are scrolled, less than 0 while the title above them shows */
+        fun scrolled(): Int {
+            val row = list.firstVisibleItemIndex - 1
+            return list.firstVisibleItemScrollOffset + if (row < 0) -latestTitlePx else row * rowPx
+        }
 
         // The lens centre as a fractional letter index. Only visuals follow it, the finger mapping
         // and haptics use the integer letter.
@@ -400,8 +408,8 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
         // The letter follows the list while that is dragged or flung. Jumps from the strip don't
         // count as a scroll in progress, so they keep the letter that was picked.
         LaunchedEffect(list, rowPx) {
-            snapshotFlow { if (list.isScrollInProgress) scrolled() else -1 }.collect {
-                if (it < 0) return@collect
+            snapshotFlow { if (list.isScrollInProgress) scrolled() else null }.collect {
+                if (it == null) return@collect
                 val (d, all, s) = latest.value
                 val row = anchorRow(it.toFloat(), height.toFloat(), rowPx.toFloat(), all.size)
                 d.letters.getOrNull(groupAt(s, row))?.let { l -> activeLetter = l }
@@ -450,7 +458,7 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
             val top = listTop(d.groups[letter].size, rowPx.toFloat(), center, height.toFloat())
             val max = (all.size * rowPx - height).coerceAtLeast(0)
             val target = (s[letter] * rowPx - top.roundToInt()).coerceIn(0, max)
-            list.requestScrollToItem(target / rowPx, target % rowPx)
+            list.requestScrollToItem(target / rowPx + 1, target % rowPx) // the title is item 0
             activeLetter = d.letters[letter]
         }
 
@@ -468,6 +476,24 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
             }
         ) {
             LazyColumn(Modifier.fillMaxSize(), state = list) {
+                item {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(with(density) { titlePx.toDp() })
+                            // Gone before it reaches the top
+                            .graphicsLayer { alpha = (-2f * scrolled() / size.height - 1f).coerceIn(0f, 1f) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            pluralStringResource(R.plurals.minimal_apps_count, data.count, data.count),
+                            modifier = Modifier.semantics { heading() },
+                            color = tone.ink,
+                            style = style(44.sp, FontWeight.W300).copy(letterSpacing = (-0.02).em),
+                            maxLines = 1,
+                        )
+                    }
+                }
                 itemsIndexed(entries) { i, entry ->
                     AppRow(
                         entry = entry,
