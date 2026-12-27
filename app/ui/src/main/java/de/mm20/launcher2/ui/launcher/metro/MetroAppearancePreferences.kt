@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,7 +28,6 @@ import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.ListPreference
-import de.mm20.launcher2.ui.launcher.minimal.WallpaperStandIn
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import org.koin.core.component.KoinComponent

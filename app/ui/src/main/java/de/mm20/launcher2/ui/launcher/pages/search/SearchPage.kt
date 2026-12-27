@@ -1,7 +1,18 @@
 @file:OptIn(ExperimentalLayoutApi::class)
 
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.search
 
+import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.apps.AppEntry
+import de.mm20.launcher2.ui.launcher.pages.apps.AppHold
+import de.mm20.launcher2.ui.launcher.pages.apps.HiddenRow
+import de.mm20.launcher2.ui.launcher.pages.apps.HoldArea
+import de.mm20.launcher2.ui.launcher.pages.apps.appHold
+import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
@@ -152,18 +163,18 @@ private const val ActionSettleMs = 500L
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
  * Enter opens the best match; "All results" switches to the classic result list.
  */
-internal abstract class MinimalSearchComponent(private val openKeyboard: Boolean) :
+internal abstract class SearchPage(private val openKeyboard: Boolean) :
     SearchComponent(openKeyboard = openKeyboard) {
     override val drawBackground = false
     override val showSearchBar = false
 
     /** The layout supplies the colors of the page. */
-    protected abstract val searchTone: MinimalTone
+    protected abstract val searchTone: PageTone
 
     override val darkSystemBarIcons: Boolean?
         get() = !searchTone.isDark
 
-    private val launcher = MinimalLauncher()
+    private val launcher = PageLauncher()
 
     private var showAll by mutableStateOf(false)
 
@@ -309,7 +320,7 @@ internal abstract class MinimalSearchComponent(private val openKeyboard: Boolean
             value = emptyList()
             if (!isActive || prefix?.category != SearchCategory.Contacts) return@produceState
             // Some may be hidden or deleted by now
-            val keys = MinimalUsage.mostUsed(context, prefix, MaxMatches * 2)
+            val keys = LaunchUsage.mostUsed(context, prefix, MaxMatches * 2)
             if (keys.isEmpty()) return@produceState
             searchableRepository.getByKeys(keys)
                 .combine(searchableRepository.getKeys(maxVisibility = VisibilityLevel.Hidden)) { found, hidden ->
@@ -525,7 +536,7 @@ internal abstract class MinimalSearchComponent(private val openKeyboard: Boolean
 
             val fieldLabel = stringResource(R.string.minimal_search_field)
             val fieldStyle = TextStyle(
-                fontFamily = MinimalFontFamily,
+                fontFamily = PageFontFamily,
                 fontSize = size.sp,
                 fontWeight = FontWeight.W700,
                 color = tone.ink,
@@ -744,7 +755,7 @@ private fun kindIcon(kind: Int) = when (kind) {
 private class ResultLine(val display: String, val copyText: String)
 
 private fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
-    fontFamily = MinimalFontFamily,
+    fontFamily = PageFontFamily,
     fontSize = size,
     fontWeight = weight,
 )
@@ -752,7 +763,7 @@ private fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
 @Composable
 private fun TextButton(
     text: String,
-    tone: MinimalTone,
+    tone: PageTone,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
@@ -767,7 +778,7 @@ private fun TextButton(
 }
 
 @Composable
-private fun ActionChip(label: String, tone: MinimalTone, icon: @Composable () -> Unit, onClick: () -> Unit) {
+private fun ActionChip(label: String, tone: PageTone, icon: @Composable () -> Unit, onClick: () -> Unit) {
     Row(
         Modifier
             .height(48.dp)
@@ -786,7 +797,7 @@ private fun ActionChip(label: String, tone: MinimalTone, icon: @Composable () ->
 @Composable
 private fun MatchText(
     match: Match,
-    tone: MinimalTone,
+    tone: PageTone,
     hold: AppHold,
     modifier: Modifier = Modifier,
     onClick: (IntRect?) -> Unit,
@@ -796,7 +807,7 @@ private fun MatchText(
     val kindDescription = match.kind?.let { stringResource(it) }
     val app = match.rememberEntry()
     var pressed by remember { mutableStateOf(false) }
-    val press by animateFloatAsState(if (pressed) MinimalMotion.PressScale else 1f, MinimalMotion.Snappy, label = "press")
+    val press by animateFloatAsState(if (pressed) PageMotion.PressScale else 1f, PageMotion.Snappy, label = "press")
     Row(
         modifier
             .heightIn(min = 48.dp)

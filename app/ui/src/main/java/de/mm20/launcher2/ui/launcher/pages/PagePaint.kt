@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.Composable
@@ -26,12 +26,12 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
- * What a Minimal page is painted with. [colors] starts with the main one, their meaning depends on
+ * What a page is painted with. [colors] starts with the main one, their meaning depends on
  * [kind]. [x] and [y] place the sun or the window, as fractions of the page. [rim] is a thin line around
  * the sun and on top of the dunes.
  */
 @Immutable
-data class MinimalPaint(
+data class PagePaint(
     val kind: Kind,
     val colors: List<Color>,
     val x: Float = 0f,
@@ -50,9 +50,9 @@ data class MinimalPaint(
 }
 
 /** Paints of another kind have nothing to blend, so those switch at once. */
-internal fun lerpPaint(from: MinimalPaint, to: MinimalPaint, fraction: Float): MinimalPaint =
+internal fun lerpPaint(from: PagePaint, to: PagePaint, fraction: Float): PagePaint =
     if (from.kind != to.kind || fraction >= 1f) to
-    else MinimalPaint(
+    else PagePaint(
         to.kind,
         from.colors.zip(to.colors) { a, b -> lerp(a, b, fraction) },
         lerp(from.x, to.x, fraction),
@@ -62,7 +62,7 @@ internal fun lerpPaint(from: MinimalPaint, to: MinimalPaint, fraction: Float): M
 
 /** [target], blended in over [ms] from whatever is shown when it changes. */
 @Composable
-internal fun animatePaintAsState(target: MinimalPaint, ms: Int): State<MinimalPaint> {
+internal fun animatePaintAsState(target: PagePaint, ms: Int): State<PagePaint> {
     val progress = remember { Animatable(1f) }
     var from by remember { mutableStateOf(target) }
     var to by remember { mutableStateOf(target) }
@@ -72,29 +72,29 @@ internal fun animatePaintAsState(target: MinimalPaint, ms: Int): State<MinimalPa
         from = shown.value
         progress.snapTo(0f)
         to = target
-        progress.animateTo(1f, MinimalMotion.out(ms))
+        progress.animateTo(1f, PageMotion.out(ms))
     }
     return shown
 }
 
-internal fun Modifier.minimalBackground(tone: MinimalTone): Modifier = minimalBackground { tone.paint }
+internal fun Modifier.pageBackground(tone: PageTone): Modifier = pageBackground { tone.paint }
 
 /** [paint] is read while drawing only, so animating it doesn't recompose. */
-internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = drawWithCache {
+internal fun Modifier.pageBackground(paint: () -> PagePaint): Modifier = drawWithCache {
     val p = paint()
     val colors = p.colors
     if (size.isEmpty()) return@drawWithCache onDrawBehind { }
     // Circles keep their share of the page on any shape of screen
     val unit = sqrt(size.width * size.height / (DesignWidth * DesignHeight))
     when (p.kind) {
-        MinimalPaint.Kind.Flat -> onDrawBehind { drawRect(colors[0]) }
+        PagePaint.Kind.Flat -> onDrawBehind { drawRect(colors[0]) }
 
-        MinimalPaint.Kind.Horizon -> {
+        PagePaint.Kind.Horizon -> {
             val brush = Brush.verticalGradient(0f to colors[0], 0.52f to colors[1], 1f to colors[2])
             onDrawBehind { drawRect(brush) }
         }
 
-        MinimalPaint.Kind.Bands -> onDrawBehind {
+        PagePaint.Kind.Bands -> onDrawBehind {
             // Whole pixels, so no seams show between the bands
             fun edge(i: Int) = (size.height * i / BandCount).roundToInt().toFloat()
             for (i in 0 until BandCount) drawRect(
@@ -104,7 +104,7 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
             )
         }
 
-        MinimalPaint.Kind.Sun -> {
+        PagePaint.Kind.Sun -> {
             val center = Offset(size.width * p.x, size.height * p.y)
             // With a rim it is an eclipse, whose glow stays closer
             val reach = lerp(440f, 320f, p.rim.alpha)
@@ -126,7 +126,7 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
             }
         }
 
-        MinimalPaint.Kind.Bloom -> {
+        PagePaint.Kind.Bloom -> {
             val blooms = BloomCenters.mapIndexed { i, center ->
                 val color = colors[i + 1]
                 Brush.radialGradient(
@@ -141,7 +141,7 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
             }
         }
 
-        MinimalPaint.Kind.Dunes -> {
+        PagePaint.Kind.Dunes -> {
             val scale = Matrix().apply { scale(size.width / DesignWidth, size.height / DesignHeight) }
             val dunes = DunePaths.map { Path().apply { addPath(it); transform(scale) } }
             val ridges = RidgePaths.map { Path().apply { addPath(it); transform(scale) } }
@@ -156,7 +156,7 @@ internal fun Modifier.minimalBackground(paint: () -> MinimalPaint): Modifier = d
             }
         }
 
-        MinimalPaint.Kind.Window -> {
+        PagePaint.Kind.Window -> {
             val center = Offset(size.width * p.x, size.height * p.y)
             val half = WindowHeight / 2 * unit
             val brush = Brush.verticalGradient(

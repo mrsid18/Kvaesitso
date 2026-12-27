@@ -1,5 +1,8 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.plans
 
+import de.mm20.launcher2.ui.launcher.pages.people.SentenceArg
+import de.mm20.launcher2.ui.launcher.pages.people.SentencePart
+import de.mm20.launcher2.ui.launcher.pages.people.sentence
 import de.mm20.launcher2.ui.launcher.today.trimTitle
 import java.time.DayOfWeek
 import java.time.LocalDate

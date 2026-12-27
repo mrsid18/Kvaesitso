@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.people
 
 import de.mm20.launcher2.ui.launcher.today.BriefArg
 import de.mm20.launcher2.ui.launcher.today.fill
@@ -18,7 +18,7 @@ enum class PersonIcon { Message, Missed, Incoming, Outgoing }
  * notification knows the person. [due] means they wait for the user: unread messages or a call not returned.
  */
 @Immutable
-data class MinimalPerson(
+data class PersonEntry(
     val key: String,
     val name: String,
     val first: String,
@@ -191,10 +191,10 @@ internal fun splitName(name: String): Pair<String, String> {
 }
 
 /** A caller as a row: a contact's name, else the formatted number. [times] is how often they called that day. */
-internal fun callPerson(call: CallEntry, times: Int, now: ZonedDateTime, strings: PeopleStrings): MinimalPerson {
+internal fun callPerson(call: CallEntry, times: Int, now: ZonedDateTime, strings: PeopleStrings): PersonEntry {
     val saved = call.name?.takeIf { isPersonName(it) }?.trim()
     val (first, rest) = saved?.let { splitName(it) } ?: (strings.number(call.number) to strings.notSaved)
-    return MinimalPerson(
+    return PersonEntry(
         key = callerKey(call),
         name = saved ?: first,
         first = first,
@@ -208,7 +208,7 @@ internal fun callPerson(call: CallEntry, times: Int, now: ZonedDateTime, strings
 }
 
 /** The last callers. Missed ones are due until there is a later call, however old they are. */
-internal fun callsList(calls: List<CallEntry>, now: ZonedDateTime, strings: PeopleStrings): List<MinimalPerson> =
+internal fun callsList(calls: List<CallEntry>, now: ZonedDateTime, strings: PeopleStrings): List<PersonEntry> =
     recentCallers(calls).map { latest ->
         val key = callerKey(latest)
         val day = dateOf(latest.at, now).toLocalDate()
@@ -227,7 +227,7 @@ internal fun peopleList(
     chats: List<Conversation>,
     now: ZonedDateTime,
     strings: PeopleStrings,
-): List<MinimalPerson> {
+): List<PersonEntry> {
     val merged = LinkedHashMap<String, Merged>()
     for (call in calls.sortedByDescending { it.at }) {
         val name = call.name?.takeIf { isPersonName(it) } ?: continue
@@ -248,7 +248,7 @@ internal fun peopleList(
         .mapIndexed { rank, (key, p) ->
             val (first, rest) = splitName(p.name)
             val missed = p.lastCall?.takeIf { isWaiting(it, now) }
-            MinimalPerson(
+            PersonEntry(
                 key = "name:$key",
                 name = p.name,
                 first = first,
@@ -285,17 +285,17 @@ internal fun sentence(template: String, args: List<SentenceArg>): List<SentenceP
 }
 
 /** A sentence and the people its names stand for. */
-internal class PeopleBrief(val parts: List<SentencePart>, val people: List<MinimalPerson>) {
+internal class PeopleBrief(val parts: List<SentencePart>, val people: List<PersonEntry>) {
     /** Whether it reads the same and is about the same people. Notes of people change every minute. */
     fun sameAs(other: PeopleBrief) = parts == other.parts && people.map { it.key } == other.people.map { it.key }
 }
 
-private fun MutableList<MinimalPerson>.name(person: MinimalPerson): SentenceArg {
+private fun MutableList<PersonEntry>.name(person: PersonEntry): SentenceArg {
     add(person)
     return SentenceArg(person.name, lastIndex)
 }
 
-private fun MutableList<MinimalPerson>.caller(call: CallEntry, now: ZonedDateTime, strings: PeopleStrings) =
+private fun MutableList<PersonEntry>.caller(call: CallEntry, now: ZonedDateTime, strings: PeopleStrings) =
     listOf(name(callPerson(call, 1, now, strings)), SentenceArg(calledLabel(call.at, now, strings)))
 
 /** Who is waiting for a reply, and whose call was missed and not returned. Also names those without a place. */
@@ -308,11 +308,11 @@ internal fun peopleBrief(
     val chat = chats.maxByOrNull { it.at }
     val call = missed.firstOrNull()
     if (chat == null && call == null) return PeopleBrief(listOf(SentencePart(strings.quietPeople)), emptyList())
-    val taps = mutableListOf<MinimalPerson>()
+    val taps = mutableListOf<PersonEntry>()
     val parts = mutableListOf<SentencePart>()
     if (chat != null) {
         val (first, rest) = splitName(chat.sender)
-        val sender = MinimalPerson(
+        val sender = PersonEntry(
             nameKey(chat.sender), chat.sender, first, rest, chat.number, strings.unread(chat.unread), PersonIcon.Message, due = true,
         )
         parts += sentence(strings.waiting, listOf(taps.name(sender)))
@@ -327,7 +327,7 @@ internal fun peopleBrief(
 /** The newest two of the calls that were missed and not returned. */
 internal fun callsBrief(missed: List<CallEntry>, now: ZonedDateTime, strings: PeopleStrings): PeopleBrief {
     if (missed.isEmpty()) return PeopleBrief(listOf(SentencePart(strings.quietCalls)), emptyList())
-    val taps = mutableListOf<MinimalPerson>()
+    val taps = mutableListOf<PersonEntry>()
     val args = missed.take(2).flatMap { taps.caller(it, now, strings) }
     return PeopleBrief(sentence(if (missed.size > 1) strings.calledTwo else strings.calledOne, args), taps)
 }

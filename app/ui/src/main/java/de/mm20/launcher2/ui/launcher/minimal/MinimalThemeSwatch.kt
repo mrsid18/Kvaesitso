@@ -1,5 +1,8 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -44,10 +47,10 @@ internal fun MinimalThemeSwatch(look: MinimalLook, modifier: Modifier = Modifier
         for ((part, text) in parts) {
             val tone = look.tone(part)
             Box(
-                Modifier.weight(1f).fillMaxHeight().clipToBounds().then(photo).minimalBackground(tone),
+                Modifier.weight(1f).fillMaxHeight().clipToBounds().then(photo).pageBackground(tone),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(text, color = tone.ink, fontFamily = MinimalFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp)
+                Text(text, color = tone.ink, fontFamily = PageFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp)
             }
         }
     }

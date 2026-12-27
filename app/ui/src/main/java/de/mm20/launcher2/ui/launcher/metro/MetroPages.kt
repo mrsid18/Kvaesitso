@@ -1,5 +1,10 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import de.mm20.launcher2.ui.launcher.pages.PagePaint
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
+import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
+import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -7,11 +12,6 @@ import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.LayoutPages
-import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalPaint
-import de.mm20.launcher2.ui.launcher.minimal.MinimalPeopleComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalPlansComponent
-import de.mm20.launcher2.ui.launcher.minimal.MinimalTone
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -19,7 +19,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 /**
- * Metro brings its own home and finder. All apps, People, Plans and search are Minimal's pages, one set
+ * Metro brings its own home and finder. All apps, People, Plans and search are shared pages, one set
  * to keep working, in the colors of Metro's look. The sky follows the day.
  */
 internal object MetroPages : LayoutPages, KoinComponent {
@@ -48,26 +48,26 @@ internal object MetroPages : LayoutPages, KoinComponent {
     override fun Preview(modifier: Modifier) = MetroPreview(modifier)
 }
 
-/** Minimal's pages in Metro's colors: white on its ground. */
-internal val MetroPalette.tone: MinimalTone
-    get() = MinimalTone(
-        paint = MinimalPaint(MinimalPaint.Kind.Flat, listOf(ground)),
+/** Shared pages in Metro's colors: white on its ground. */
+internal val MetroPalette.tone: PageTone
+    get() = PageTone(
+        paint = PagePaint(PagePaint.Kind.Flat, listOf(ground)),
         ink = Color.White,
         muted = muted,
         soft = Color.White.copy(alpha = 0.1f),
     )
 
-private object MetroAppsPage : MinimalAppsComponent() {
+private object MetroAppsPage : AppsPage() {
     override val pageTone get() = MetroThemes.palette.tone
     override val backdrop: Modifier get() = MetroThemes.backdrop
 }
 
-private object MetroPeoplePage : MinimalPeopleComponent() {
+private object MetroPeoplePage : PeoplePage() {
     override val pageTone get() = MetroThemes.palette.tone
     override val backdrop: Modifier get() = MetroThemes.backdrop
 }
 
-private object MetroPlansPage : MinimalPlansComponent() {
+private object MetroPlansPage : PlansPage() {
     override val pageTone get() = MetroThemes.palette.tone
     override val backdrop: Modifier get() = MetroThemes.backdrop
 }

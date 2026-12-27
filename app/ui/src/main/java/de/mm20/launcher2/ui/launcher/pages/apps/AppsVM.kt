@@ -1,5 +1,6 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.apps
 
+import de.mm20.launcher2.ui.launcher.pages.search.filterLabels
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -39,7 +40,7 @@ class AppGroups(
     val count: Int,
 )
 
-class MinimalAppsVM : ViewModel(), KoinComponent {
+class AppsVM : ViewModel(), KoinComponent {
     private val appRepository: AppRepository by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val profileManager: ProfileManager by inject()

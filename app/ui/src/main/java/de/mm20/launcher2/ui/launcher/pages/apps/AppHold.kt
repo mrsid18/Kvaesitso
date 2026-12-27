@@ -1,5 +1,9 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.apps
 
+import de.mm20.launcher2.ui.launcher.pages.PageBadge
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -81,7 +85,7 @@ internal val HoldRowHeight = 46.dp
 
 /** The hold menu of apps, for one page. Hiding an app can be undone for a while, see [HiddenRow]. */
 @Composable
-internal fun rememberAppHold(launcher: MinimalLauncher, isActive: Boolean): AppHold {
+internal fun rememberAppHold(launcher: PageLauncher, isActive: Boolean): AppHold {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val favorites: FavoritesService = koinInject()
@@ -126,7 +130,7 @@ internal fun rememberAppHold(launcher: MinimalLauncher, isActive: Boolean): AppH
 @Composable
 internal fun HoldArea(
     hold: AppHold,
-    tone: MinimalTone,
+    tone: PageTone,
     modifier: Modifier = Modifier,
     rowPadding: PaddingValues = PaddingValues(),
     contentAlignment: Alignment = Alignment.TopStart,
@@ -136,7 +140,7 @@ internal fun HoldArea(
         // The names fade out under the menu, at once back in when it closes
         val names = remember(hold.entry) { Animatable(1f) }
         LaunchedEffect(hold.entry) {
-            if (hold.active) names.animateTo(0f, MinimalMotion.out(MinimalMotion.NamesOutMs))
+            if (hold.active) names.animateTo(0f, PageMotion.out(PageMotion.NamesOutMs))
         }
         // Hidden from screen readers while the menu covers it
         Box(
@@ -152,7 +156,7 @@ internal fun HoldArea(
 
 /** Says which app was hidden and offers to undo it. Nothing when there is none. */
 @Composable
-internal fun HiddenRow(hold: AppHold, tone: MinimalTone, padding: PaddingValues = PaddingValues()) {
+internal fun HiddenRow(hold: AppHold, tone: PageTone, padding: PaddingValues = PaddingValues()) {
     val item = hold.hidden ?: return
     val style = nameStyle(FontWeight.W400).copy(fontSize = 18.sp, lineHeight = 18.sp, letterSpacing = 0.em)
     Row(
@@ -392,7 +396,7 @@ private suspend fun AwaitPointerEventScope.trackHold(
 }
 
 @Composable
-private fun HoldOverlay(hold: AppHold, tone: MinimalTone, padding: PaddingValues) {
+private fun HoldOverlay(hold: AppHold, tone: PageTone, padding: PaddingValues) {
     val entry = hold.entry ?: return
     val density = LocalDensity.current
     val haptic = LocalHapticFeedback.current
@@ -436,7 +440,7 @@ private fun HoldOverlay(hold: AppHold, tone: MinimalTone, padding: PaddingValues
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            hold.badge?.let { MinimalBadge(it, tone.ink) }
+            hold.badge?.let { PageBadge(it, tone.ink) }
         }
         val menu = hold.menu
         if (menu != null) layout.tops.forEachIndexed { k, top ->
@@ -459,18 +463,18 @@ private fun HoldItem(
     below: Boolean,
     lit: Boolean,
     action: Boolean,
-    tone: MinimalTone,
+    tone: PageTone,
     padding: PaddingValues,
     onPick: () -> Unit,
 ) {
     val density = LocalDensity.current
     val alpha = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        val delay = ((index + 1) * MinimalMotion.StaggerMs).coerceAtMost(MinimalMotion.MaxStaggerMs)
-        alpha.animateTo(1f, MinimalMotion.out(MinimalMotion.ShortcutsInMs, delay))
+        val delay = ((index + 1) * PageMotion.StaggerMs).coerceAtMost(PageMotion.MaxStaggerMs)
+        alpha.animateTo(1f, PageMotion.out(PageMotion.ShortcutsInMs, delay))
     }
-    val nudge by MinimalMotion.nudge(lit, with(density) { MinimalMotion.NudgeDistance.toPx() })
-    val slide = with(density) { MinimalMotion.ShortcutSlide.toPx() } * if (below) -1 else 1
+    val nudge by PageMotion.nudge(lit, with(density) { PageMotion.NudgeDistance.toPx() })
+    val slide = with(density) { PageMotion.ShortcutSlide.toPx() } * if (below) -1 else 1
     Box(
         Modifier
             .offset { IntOffset(0, top.roundToInt()) }

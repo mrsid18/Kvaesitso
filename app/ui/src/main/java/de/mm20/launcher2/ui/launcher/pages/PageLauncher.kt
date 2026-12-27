@@ -1,5 +1,7 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
+import de.mm20.launcher2.ui.launcher.pages.search.mostUsedKeys
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -27,8 +29,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-/** Launches things from the Minimal screens and remembers at which time of day they were used. */
-class MinimalLauncher : KoinComponent {
+/** Launches things from the launcher screens and remembers at which time of day they were used. */
+class PageLauncher : KoinComponent {
     private val favoritesService: FavoritesService by inject()
     private val appShortcutRepository: AppShortcutRepository by inject()
 
@@ -92,13 +94,13 @@ class MinimalLauncher : KoinComponent {
 
     private fun reportLaunch(context: Context, searchable: SavableSearchable, reachedBy: SearchPrefix?) {
         favoritesService.reportLaunch(searchable)
-        MinimalUsage.record(context, searchable.key, DayPart.at(LocalTime.now()))
-        if (reachedBy != null) MinimalUsage.record(context, searchable.key, reachedBy)
+        LaunchUsage.record(context, searchable.key, DayPart.at(LocalTime.now()))
+        if (reachedBy != null) LaunchUsage.record(context, searchable.key, reachedBy)
     }
 }
 
 /** Launch counts per app and [DayPart], and per contact and the [SearchPrefix] for it. Stays on the device. */
-internal object MinimalUsage {
+internal object LaunchUsage {
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences("minimal_usage", Context.MODE_PRIVATE)
 

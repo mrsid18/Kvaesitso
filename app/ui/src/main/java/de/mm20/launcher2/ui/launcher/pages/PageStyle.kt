@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Brush
@@ -7,8 +7,8 @@ import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 
 @Immutable
-data class MinimalTone(
-    val paint: MinimalPaint,
+data class PageTone(
+    val paint: PagePaint,
     val ink: Color,
     val muted: Color,
     val soft: Color,
@@ -22,4 +22,4 @@ data class MinimalTone(
 internal val WallpaperStandIn = Brush.linearGradient(listOf(Color(0xFF2F6FB0), Color(0xFFE08A5B), Color(0xFF4B3A6B)))
 
 /** Variable font, FontWeight 100..900 in steps of 100. */
-val MinimalFontFamily = GoogleSansFlex(emptyMap())
+val PageFontFamily = GoogleSansFlex(emptyMap())

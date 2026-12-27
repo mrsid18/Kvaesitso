@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.plans
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,7 +10,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.Locale
 
-class MinimalPlansRulesTest {
+class PlansRulesTest {
     private val friday = LocalDate.of(2026, 12, 11)
 
     private object Strings : PlansStrings {

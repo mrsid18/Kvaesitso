@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.people
 
 import java.time.LocalDate
 import java.time.LocalTime
@@ -8,7 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-class MinimalPeopleRulesTest {
+class PeopleRulesTest {
     private val zone = ZoneId.of("UTC")
     private val now = ZonedDateTime.of(2026, 12, 13, 15, 0, 0, 0, zone)
 
@@ -199,7 +199,7 @@ class MinimalPeopleRulesTest {
         assertEquals("quiet people", peopleBrief(emptyList(), emptyList(), now, Strings).parts.single().text)
         val calls = callsBrief(emptyList(), now, Strings)
         assertEquals("quiet calls", calls.parts.single().text)
-        assertEquals(emptyList<MinimalPerson>(), calls.people)
+        assertEquals(emptyList<PersonEntry>(), calls.people)
     }
 
     @Test

@@ -1,5 +1,6 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.plans
 
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.open
 import android.content.ContentUris
 import android.content.Context
@@ -65,12 +66,12 @@ import kotlin.time.Duration.Companion.minutes
 
 /** Data for the page with the week and the notes of today. */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-internal class MinimalPlansVM : ViewModel(), KoinComponent {
+internal class PlansVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
     private val calendarRepository: CalendarRepository by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val tasksEditor: TasksEditor by inject()
-    private val launcher = MinimalLauncher()
+    private val launcher = PageLauncher()
     private val dailyNotes = DailyNotes(context)
 
     /** Counts up to read the calendar and tasks again. */

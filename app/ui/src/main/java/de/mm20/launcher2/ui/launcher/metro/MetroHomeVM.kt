@@ -1,5 +1,10 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import de.mm20.launcher2.ui.launcher.pages.arrangeSlots
+import de.mm20.launcher2.ui.launcher.pages.canSkipSuggestions
+import de.mm20.launcher2.ui.launcher.pages.refreshPeriod
+import de.mm20.launcher2.ui.launcher.pages.shareHomeOrdering
+import de.mm20.launcher2.ui.launcher.pages.suggestApps
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,11 +20,6 @@ import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
-import de.mm20.launcher2.ui.launcher.minimal.arrangeSlots
-import de.mm20.launcher2.ui.launcher.minimal.canSkipSuggestions
-import de.mm20.launcher2.ui.launcher.minimal.refreshPeriod
-import de.mm20.launcher2.ui.launcher.minimal.shareHomeOrdering
-import de.mm20.launcher2.ui.launcher.minimal.suggestApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -62,7 +62,7 @@ class MetroHomeVM : ViewModel(), KoinComponent {
     /**
      * Pinned apps, then suggestions from usage, then every other app by name, so that the tiles are
      * always filled. Suggestions only change three times a day, so that tiles don't move under the
-     * user's thumb. This is Minimal's ordering, with slots of its own.
+     * user's thumb. Metro uses the shared ordering with its own slots.
      */
     private val orderedApps: Flow<List<Application>> = combine(
         favorites(PinnedLevel.ManuallySorted, TILES),

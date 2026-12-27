@@ -1,11 +1,11 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.search
 
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-class MinimalSearchRulesTest {
+class SearchRulesTest {
     private val labels = listOf("Camera Pro", "Maps", "Mail", "Hail Maps")
     private val scores = listOf(0.9f, 0.96f, 0.97f, 0.98f)
 

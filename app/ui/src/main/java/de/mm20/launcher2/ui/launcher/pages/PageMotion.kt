@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
@@ -11,10 +11,10 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.unit.dp
 
 /*
- * Motion of the Minimal screens, all specs in one place. Only transform and alpha animate, so
+ * Motion of the launcher screens, all specs in one place. Only transform and alpha animate, so
  * nothing here relayouts. Springs for what a finger drives, short ease-out tweens for the rest.
  */
-internal object MinimalMotion {
+internal object PageMotion {
     val EaseOut = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
 
     /** Press in and out, thumb, lens. Critically damped: no overshoot, keeps velocity when retargeted. */

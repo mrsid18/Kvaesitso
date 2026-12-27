@@ -1,5 +1,9 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.pages.PagePaint
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.animatePaintAsState
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -24,16 +28,16 @@ internal object MinimalThemes {
     /** Follows the home page, also while its slider looks ahead. The pages share one background. */
     var part by mutableStateOf(DayPart.at(LocalTime.now()))
 
-    val tone: MinimalTone get() = current.tone(part)
+    val tone: PageTone get() = current.tone(part)
 
     /** The shared background. Blends when the tone changes. */
     val backdrop: Modifier = Modifier.composed {
         val paint = animatePaintAsState(tone.paint, 300)
-        minimalBackground { paint.value }
+        pageBackground { paint.value }
     }
 }
 
-internal fun MinimalLook.tone(part: DayPart): MinimalTone {
+internal fun MinimalLook.tone(part: DayPart): PageTone {
     val shown = when {
         colors != MinimalColors.Auto -> colors
         part == DayPart.Night -> MinimalColors.Black
@@ -54,42 +58,42 @@ internal fun MinimalLook.tone(part: DayPart): MinimalTone {
 /** How much the color covers the wallpaper: enough to read large text on any wallpaper. */
 internal const val WallpaperWash = 0.55f
 
-private fun tone(ink: Long, muted: Long, paint: MinimalPaint, soft: Color = Color(ink).copy(alpha = 0.1f)) =
-    MinimalTone(paint, Color(ink), Color(muted), soft)
+private fun tone(ink: Long, muted: Long, paint: PagePaint, soft: Color = Color(ink).copy(alpha = 0.1f)) =
+    PageTone(paint, Color(ink), Color(muted), soft)
 
 private fun flat(ink: Long, muted: Long, background: Long) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Flat, background))
+    tone(ink, muted, paint(PagePaint.Kind.Flat, background))
 
 private fun daylight(ink: Long, muted: Long, background: Long, soft: Long) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Flat, background), Color(soft))
+    tone(ink, muted, paint(PagePaint.Kind.Flat, background), Color(soft))
 
 private fun horizon(ink: Long, muted: Long, top: Long, middle: Long, bottom: Long) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Horizon, top, middle, bottom))
+    tone(ink, muted, paint(PagePaint.Kind.Horizon, top, middle, bottom))
 
 private fun bands(ink: Long, muted: Long, top: Long, bottom: Long) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Bands, top, bottom))
+    tone(ink, muted, paint(PagePaint.Kind.Bands, top, bottom))
 
 private fun sun(ink: Long, muted: Long, disc: Long, glow: Long, sky: Long, x: Float, y: Float, rim: Long = 0) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Sun, sky, glow, disc, x = x, y = y, rim = rim))
+    tone(ink, muted, paint(PagePaint.Kind.Sun, sky, glow, disc, x = x, y = y, rim = rim))
 
 private fun bloom(ink: Long, muted: Long, base: Long, top: Long, middle: Long, bottom: Long) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Bloom, base, top, middle, bottom))
+    tone(ink, muted, paint(PagePaint.Kind.Bloom, base, top, middle, bottom))
 
 private fun dunes(ink: Long, muted: Long, sky: Long, far: Long, mid: Long, near: Long, front: Long, rim: Long = 0) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Dunes, sky, far, mid, near, front, rim = rim))
+    tone(ink, muted, paint(PagePaint.Kind.Dunes, sky, far, mid, near, front, rim = rim))
 
 private fun window(ink: Long, muted: Long, wall: Long, light: Long, x: Float, y: Float) =
-    tone(ink, muted, paint(MinimalPaint.Kind.Window, wall, light, x = x, y = y))
+    tone(ink, muted, paint(PagePaint.Kind.Window, wall, light, x = x, y = y))
 
-private fun paint(kind: MinimalPaint.Kind, vararg colors: Long, x: Float = 0f, y: Float = 0f, rim: Long = 0) =
-    MinimalPaint(kind, colors.map { Color(it) }, x, y, Color(rim))
+private fun paint(kind: PagePaint.Kind, vararg colors: Long, x: Float = 0f, y: Float = 0f, rim: Long = 0) =
+    PagePaint(kind, colors.map { Color(it) }, x, y, Color(rim))
 
 /** One tone per [DayPart], in their order. */
-private fun byDay(vararg tones: MinimalTone): List<MinimalTone> = tones.asList()
-private fun allDay(tone: MinimalTone): List<MinimalTone> = DayPart.entries.map { tone }
+private fun byDay(vararg tones: PageTone): List<PageTone> = tones.asList()
+private fun allDay(tone: PageTone): List<PageTone> = DayPart.entries.map { tone }
 
 // Ink and muted come first. Muted keeps 4.5:1 to every color of its background. A rim only has to keep 3:1 to ink.
-private val Tones: Map<MinimalColors, Map<MinimalBackground, List<MinimalTone>>> = mapOf(
+private val Tones: Map<MinimalColors, Map<MinimalBackground, List<PageTone>>> = mapOf(
     MinimalColors.Light to mapOf(
         MinimalBackground.Plain to byDay(
             daylight(0xFF10242E, 0xFF3F5867, 0xFFC9DCE6, 0xFFB4CCD8),

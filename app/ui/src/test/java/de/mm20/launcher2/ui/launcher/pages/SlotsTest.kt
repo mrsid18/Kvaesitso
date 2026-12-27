@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 
-class MinimalSlotsTest {
+class SlotsTest {
     private val defaults = listOf("phone", "sms", "maps", "cal")
     private val all = (defaults + listOf("a", "b", "c", "d")).toSet()
 

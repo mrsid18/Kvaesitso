@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,13 +21,13 @@ import de.mm20.launcher2.ui.R
 
 /** Notification badge behind an app name: the count, or a dot for apps that don't give one. */
 @Composable
-internal fun MinimalBadge(number: Int, color: Color, modifier: Modifier = Modifier) {
+internal fun PageBadge(number: Int, color: Color, modifier: Modifier = Modifier) {
     val description = if (number > 0) pluralStringResource(R.plurals.minimal_badge_count, number, number)
     else stringResource(R.string.minimal_badge_new)
     Box(modifier.padding(start = 8.dp).clearAndSetSemantics { contentDescription = description }) {
         if (number > 0) BasicText(
             if (number > 99) "99+" else number.toString(),
-            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 16.sp, fontWeight = FontWeight.W600, color = color),
+            style = TextStyle(fontFamily = PageFontFamily, fontSize = 16.sp, fontWeight = FontWeight.W600, color = color),
             maxLines = 1,
             softWrap = false,
         ) else Box(Modifier.padding(top = 6.dp).size(8.dp).background(color, CircleShape))

@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow

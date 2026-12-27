@@ -1,5 +1,7 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -55,8 +57,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsVM
-import de.mm20.launcher2.ui.launcher.minimal.MinimalLauncher
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.rememberBrief
@@ -88,11 +88,11 @@ internal object MetroHomeComponent : ScaffoldComponent() {
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         FollowMetroSky()
         val vm: MetroHomeVM = viewModel()
-        viewModel<MinimalAppsVM>() // loads the app list before All apps opens
+        viewModel<AppsVM>() // loads the app list before All apps opens
         val context = LocalContext.current
         val density = LocalDensity.current
         val scope = rememberCoroutineScope()
-        val launcher = remember { MinimalLauncher() }
+        val launcher = remember { PageLauncher() }
 
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()

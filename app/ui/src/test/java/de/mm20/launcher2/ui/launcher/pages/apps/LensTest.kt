@@ -1,10 +1,10 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.apps
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class MinimalLensTest {
+class LensTest {
     private fun tops(count: Int, active: Int, height: Float = 700f) =
         lensTops(count, active, height, activeCell = 60f, minCell = 26f)
 

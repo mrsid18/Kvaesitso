@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
@@ -37,7 +37,7 @@ internal val IconBarHeight = 48.dp
 internal val StripHeight = 72.dp
 
 /** Line icons on a 24 x 24 grid. Drawn here rather than as resources, as their weight varies. */
-internal object MinimalIcons {
+internal object PageIcons {
     const val Search = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5"
     const val AllApps = "M4 6h16 M4 12h16 M4 18h10"
     const val Keypad = "M5 5v.1 M12 5v.1 M19 5v.1 M5 12v.1 M12 12v.1 M19 12v.1 M5 19v.1 M12 19v.1 M19 19v.1"
@@ -62,7 +62,7 @@ internal class BarItem(
  * they are easy to hit. The outer ones hang out by their padding, which lines them up with the text above.
  */
 @Composable
-internal fun MinimalIconBar(items: List<BarItem>, tone: MinimalTone, modifier: Modifier = Modifier) {
+internal fun PageIconBar(items: List<BarItem>, tone: PageTone, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier.fillMaxWidth().height(IconBarHeight)) {
         val width = maxWidth + 24.dp
         val gap = (width - 48.dp) / (items.size - 1).coerceAtLeast(1)
@@ -94,7 +94,7 @@ internal fun MinimalIconBar(items: List<BarItem>, tone: MinimalTone, modifier: M
     }
 }
 
-/** One of [MinimalIcons], 24 dp large. */
+/** One of [PageIcons], 24 dp large. */
 @Composable
 internal fun LineIcon(path: String, color: Color, weight: Float, modifier: Modifier = Modifier) {
     val shape = remember(path) { PathParser().parsePathString(path).toPath() }

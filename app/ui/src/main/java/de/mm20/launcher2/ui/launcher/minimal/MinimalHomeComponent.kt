@@ -1,8 +1,19 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.today.BriefPart
-import de.mm20.launcher2.ui.launcher.today.BriefStyle
-import de.mm20.launcher2.ui.launcher.today.BriefText
+import de.mm20.launcher2.ui.launcher.pages.HomeRow
+import de.mm20.launcher2.ui.launcher.pages.HomeRowHeight
+import de.mm20.launcher2.ui.launcher.pages.SentenceText
+import de.mm20.launcher2.ui.launcher.pages.BarItem
+import de.mm20.launcher2.ui.launcher.pages.HoldMillis
+import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
+import de.mm20.launcher2.ui.launcher.pages.LineIcon
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageIconBar
+import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.StripHeight
+import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import de.mm20.launcher2.ui.launcher.today.rememberBrief
 import androidx.activity.compose.BackHandler
@@ -10,8 +21,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -23,7 +32,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,7 +39,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,9 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -79,8 +84,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -95,7 +98,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.SavableSearchable
-import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -110,8 +113,6 @@ import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 import kotlin.math.sign
-
-private val RowHeight = 54.dp
 
 /** First appearance only, kept for the process so coming back from an app never replays it. */
 internal var minimalIntroPlayed = false
@@ -139,11 +140,11 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val vm: MinimalHomeVM = viewModel()
-        viewModel<MinimalAppsVM>() // loads the app list before the first swipe
+        viewModel<AppsVM>() // loads the app list before the first swipe
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
-        val launcher = remember { MinimalLauncher() }
+        val launcher = remember { PageLauncher() }
 
         val brief = rememberBrief()
         val apps by vm.apps.collectAsStateWithLifecycle()
@@ -178,7 +179,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             if (reveal.value < 1f) {
                 withTimeoutOrNull(500) { snapshotFlow { appsNow != null }.first { it } }
                 minimalIntroPlayed = true
-                reveal.animateTo(1f, out(MinimalMotion.RevealMs))
+                reveal.animateTo(1f, out(PageMotion.RevealMs))
             }
         }
 
@@ -239,14 +240,14 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                 }
         ) {
             BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = reveal.value }) {
-                val listHeight = RowHeight * appList.size
+                val listHeight = HomeRowHeight * appList.size
                 // The strip counts whether or not it shows something, so that the apps never move
                 val showStrip = maxHeight >= listHeight + StripHeight + IconBarHeight + ReadableSentence
                 Column(Modifier.fillMaxSize()) {
                     // Sentence
                     val sentenceBox = Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)
                     Box(sentenceBox) {
-                        Crossfade(brief, animationSpec = out(MinimalMotion.SentenceMs), label = "brief") {
+                        Crossfade(brief, animationSpec = out(PageMotion.SentenceMs), label = "brief") {
                             SentenceText(it, tone, mutedState)
                         }
                     }
@@ -261,7 +262,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     if (!showStrip) FadingMediaRow(music, note, vm.progress, ink, muted, openPlayer, togglePause, skipToNext)
 
                     // App list
-                    val rowPx = with(LocalDensity.current) { RowHeight.toPx() }
+                    val rowPx = with(LocalDensity.current) { HomeRowHeight.toPx() }
                     var origin by remember { mutableStateOf(Offset.Zero) }
                     val currentApps by rememberUpdatedState(appList)
                     val currentSlots by rememberUpdatedState(slots)
@@ -384,7 +385,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         }
                     }
 
-                    val hintStyle = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, color = muted)
+                    val hintStyle = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, color = muted)
                     if (showStrip) {
                         var lastMedia by remember { mutableStateOf(music) } // kept for the fade out
                         if (music != null) lastMedia = music
@@ -396,7 +397,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                 .height(StripHeight)
                                 .padding(top = 8.dp)
                                 .semantics { liveRegion = LiveRegionMode.Polite },
-                            animationSpec = out(MinimalMotion.LabelMs),
+                            animationSpec = out(PageMotion.LabelMs),
                             label = "strip",
                         ) { shown ->
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
@@ -410,18 +411,18 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     Crossfade(
                         if (showStrip) null else hint,
                         Modifier.fillMaxWidth().height(IconBarHeight),
-                        animationSpec = out(MinimalMotion.LabelMs),
+                        animationSpec = out(PageMotion.LabelMs),
                         label = "bar",
                     ) { text ->
                         if (text != null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
                             BasicText(text, style = hintStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        } else MinimalIconBar(
+                        } else PageIconBar(
                             listOf(
-                                BarItem(stringResource(R.string.minimal_search), MinimalIcons.Search) {
+                                BarItem(stringResource(R.string.minimal_search), PageIcons.Search) {
                                     close()
                                     scope.launch { state.onSearchBarTap() }
                                 },
-                                BarItem(stringResource(R.string.minimal_all_apps), MinimalIcons.AllApps) {
+                                BarItem(stringResource(R.string.minimal_all_apps), PageIcons.AllApps) {
                                     close()
                                     scope.launch { state.openApps() }
                                 },
@@ -433,155 +434,6 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             }
         }
     }
-}
-
-private class RowMemo(var shortcut: String? = null, var from: Float = 0f)
-
-/**
- * One row. The name and the choice that takes its place in hold mode ([slot]) are separate layers,
- * so each can fade on its own. Everything animated is read in graphicsLayer only. With [trailing],
- * the name takes the rest of the row, so that [trailing] ends at the edge and is never pushed off.
- * With [rest], which is drawn small after [label], a long [label] shrinks before it is cut off.
- */
-@Composable
-internal fun HomeRow(
-    modifier: Modifier,
-    label: String,
-    fontWeight: FontWeight,
-    badge: Int?,
-    slot: String?,
-    holding: Boolean,
-    isHeld: Boolean,
-    toward: Int,
-    distance: Int,
-    pressed: Boolean,
-    lit: Boolean,
-    ink: Color,
-    fontSize: TextUnit = 36.sp,
-    height: Dp = RowHeight,
-    rest: String? = null,
-    restColor: Color = ink,
-    trailing: (@Composable RowScope.() -> Unit)? = null,
-) {
-    val density = LocalDensity.current
-    val memo = remember { RowMemo() }
-    slot?.let { memo.shortcut = it }
-    if (toward != 0) memo.from = toward * with(density) { MinimalMotion.ShortcutSlide.toPx() }
-    val nameHidden = holding && !isHeld
-    val showShortcut = slot != null
-    val delay = (distance * MinimalMotion.StaggerMs).coerceAtMost(MinimalMotion.MaxStaggerMs)
-
-    val name = remember { Animatable(if (nameHidden) 0f else 1f) }
-    val shortcut = remember { Animatable(if (showShortcut) 1f else 0f) }
-    val press = remember { Animatable(1f) }
-    val nudge by MinimalMotion.nudge(lit, with(density) { MinimalMotion.NudgeDistance.toPx() })
-
-    LaunchedEffect(nameHidden) {
-        name.animateTo(if (nameHidden) 0f else 1f, out(if (nameHidden) MinimalMotion.NamesOutMs else MinimalMotion.NamesInMs))
-    }
-    LaunchedEffect(showShortcut) {
-        if (showShortcut) shortcut.animateTo(1f, out(MinimalMotion.ShortcutsInMs, delay))
-        else shortcut.animateTo(0f, out(MinimalMotion.ShortcutsOutMs))
-    }
-    // Presses in at once and keeps building slowly, so the hold feels like it charges.
-    LaunchedEffect(pressed) {
-        if (pressed) {
-            press.animateTo(MinimalMotion.PressScale, MinimalMotion.Snappy)
-            press.animateTo(MinimalMotion.HoldScale, tween(HoldMillis.toInt(), easing = LinearEasing))
-        } else press.animateTo(1f, MinimalMotion.Snappy)
-    }
-
-    Box(modifier.fillMaxWidth().height(height), contentAlignment = Alignment.CenterStart) {
-        Row(
-            Modifier
-                .graphicsLayer {
-                    alpha = name.value
-                    scaleX = press.value
-                    scaleY = press.value
-                    transformOrigin = TransformOrigin(0f, 0.5f)
-                }
-                .then(if (nameHidden) Modifier.clearAndSetSemantics { } else Modifier),
-        ) {
-            Row(Modifier.weight(1f, fill = trailing != null)) {
-                val weight = if (isHeld) FontWeight.W800 else fontWeight
-                BasicText(
-                    label,
-                    modifier = Modifier.alignByBaseline(),
-                    style = TextStyle(
-                        fontFamily = MinimalFontFamily,
-                        fontWeight = weight,
-                        color = ink,
-                        fontSize = fontSize,
-                        letterSpacing = (-0.02).em,
-                    ),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                    autoSize = if (rest == null) null
-                    else TextAutoSize.StepBased(minFontSize = fontSize * 0.6f, maxFontSize = fontSize, stepSize = 1.sp),
-                )
-                var cut by remember { mutableStateOf(false) }
-                if (!rest.isNullOrEmpty()) BasicText(
-                    rest,
-                    onTextLayout = { cut = it.isLineEllipsized(0) },
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .alignByBaseline()
-                        // A letter or two and an ellipsis say nothing
-                        .drawWithContent { if (!cut || size.width >= 48.dp.toPx()) drawContent() }
-                        .padding(start = 8.dp),
-                    style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 20.sp, color = restColor),
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            badge?.let { MinimalBadge(it, ink) }
-            trailing?.invoke(this)
-        }
-        memo.shortcut?.let { choice ->
-            BasicText(
-                choice,
-                modifier = Modifier
-                    .graphicsLayer {
-                        alpha = shortcut.value
-                        translationY = (1f - shortcut.value) * memo.from
-                        translationX = nudge
-                    }
-                    .then(if (showShortcut) Modifier else Modifier.clearAndSetSemantics { }),
-                style = TextStyle(
-                    fontFamily = MinimalFontFamily,
-                    fontWeight = if (lit) FontWeight.W700 else FontWeight.W300,
-                    color = ink,
-                    fontSize = 26.sp,
-                    letterSpacing = (-0.02).em,
-                ),
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-/** [BriefText] in the look of Minimal. */
-@Composable
-internal fun SentenceText(brief: List<BriefPart>, tone: MinimalTone, muted: State<Color>) {
-    val style = remember(tone) {
-        BriefStyle(
-            ink = tone.ink,
-            background = tone.background,
-            muted = tone.muted,
-            fontFamily = MinimalFontFamily,
-            fontWeight = FontWeight.W300,
-            boldWeight = FontWeight.W600,
-            letterSpacing = (-0.015).em,
-            lineHeight = (40 / 31f).em,
-            minSize = 20.sp,
-            maxSize = 31.sp,
-        )
-    }
-    BriefText(brief, style, muted)
 }
 
 /** [MediaRow] that takes no room when [music] is null. */
@@ -601,8 +453,8 @@ private fun FadingMediaRow(
     if (music != null) last = music
     AnimatedVisibility(
         music != null,
-        enter = fadeIn(out(MinimalMotion.LabelMs)),
-        exit = fadeOut(out(MinimalMotion.LabelMs)),
+        enter = fadeIn(out(PageMotion.LabelMs)),
+        exit = fadeOut(out(PageMotion.LabelMs)),
     ) {
         last?.let { MediaRow(it, note, progress, ink, muted, onOpen, onTogglePause, onNext) }
     }
@@ -643,7 +495,7 @@ private fun MediaRow(
                     withStyle(SpanStyle(color = ink, fontWeight = FontWeight.W600)) { append(music.title) }
                     if (note != null) append("  " + note)
                 },
-                style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 20.sp, letterSpacing = (-0.01).em, color = muted),
+                style = TextStyle(fontFamily = PageFontFamily, fontSize = 20.sp, letterSpacing = (-0.01).em, color = muted),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -652,11 +504,11 @@ private fun MediaRow(
         Row(Modifier.offset(x = 12.dp)) {
             val label = stringResource(if (music.playing) R.string.music_widget_pause else R.string.music_widget_play)
             IconButton(onClick = onTogglePause, Modifier.semantics { contentDescription = label }) {
-                LineIcon(if (music.playing) MinimalIcons.Pause else MinimalIcons.Play, ink, 2f)
+                LineIcon(if (music.playing) PageIcons.Pause else PageIcons.Play, ink, 2f)
             }
             val next = stringResource(R.string.music_widget_next_track)
             if (music.canSkip) IconButton(onClick = onNext, Modifier.semantics { contentDescription = next }) {
-                LineIcon(MinimalIcons.Next, ink, 2f)
+                LineIcon(PageIcons.Next, ink, 2f)
             }
         }
     }

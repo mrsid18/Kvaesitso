@@ -1,5 +1,6 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.people
 
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.open
 import android.app.PendingIntent
 import android.app.Person
@@ -63,11 +64,11 @@ import kotlin.time.Duration.Companion.minutes
  * Names and numbers are never logged.
  */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-class MinimalPeopleVM : ViewModel(), KoinComponent {
+class PeopleVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val notificationRepository: NotificationRepository by inject()
-    private val launcher = MinimalLauncher()
+    private val launcher = PageLauncher()
 
     private val prefs by lazy { context.getSharedPreferences("minimal_people", Context.MODE_PRIVATE) }
 
@@ -208,8 +209,8 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     // ---- Lists and sentences ----
 
     private class Snapshot(
-        val people: List<MinimalPerson>,
-        val calls: List<MinimalPerson>,
+        val people: List<PersonEntry>,
+        val calls: List<PersonEntry>,
         val peopleBrief: PeopleBrief,
         val callsBrief: PeopleBrief,
     )
@@ -236,11 +237,11 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     }.flowOn(Dispatchers.Default).shareIn(viewModelScope, SharingStarted.WhileSubscribed(5000), replay = 1)
 
     /** Up to six people, null while loading. */
-    val people: StateFlow<List<MinimalPerson>?> = snapshot.map { it.people }
+    val people: StateFlow<List<PersonEntry>?> = snapshot.map { it.people }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     /** The last six callers, null while loading. */
-    val calls: StateFlow<List<MinimalPerson>?> = snapshot.map { it.calls }
+    val calls: StateFlow<List<PersonEntry>?> = snapshot.map { it.calls }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     internal val peopleBrief: StateFlow<PeopleBrief?> = snapshot.map { it.peopleBrief }
@@ -281,7 +282,7 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
         false
     }
 
-    private fun dial(context: Context, person: MinimalPerson, video: Boolean) {
+    private fun dial(context: Context, person: PersonEntry, video: Boolean) {
         val number = person.number ?: run {
             openChat(context, person)
             return
@@ -299,12 +300,12 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     }
 
     /** Calls right away if permitted, else opens the dialer. Without a number, opens the conversation. */
-    fun call(context: Context, person: MinimalPerson) = dial(context, person, video = false)
+    fun call(context: Context, person: PersonEntry) = dial(context, person, video = false)
 
-    fun videoCall(context: Context, person: MinimalPerson) = dial(context, person, video = true)
+    fun videoCall(context: Context, person: PersonEntry) = dial(context, person, video = true)
 
     /** The conversation the notification belongs to; false if there is none to open. */
-    private fun openChat(context: Context, person: MinimalPerson): Boolean {
+    private fun openChat(context: Context, person: PersonEntry): Boolean {
         val intent = chatNotifications[normalizeName(person.name)]?.contentIntent ?: return false
         return try {
             intent.sendWithBackgroundPermission(context)
@@ -315,14 +316,14 @@ class MinimalPeopleVM : ViewModel(), KoinComponent {
     }
 
     /** The app's own conversation if its notification is still there, else the SMS app. */
-    fun message(context: Context, person: MinimalPerson) {
+    fun message(context: Context, person: PersonEntry) {
         if (openChat(context, person)) return
         val number = person.number ?: return
         context.open(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)))
     }
 
     /** For someone in the sentence without a row to choose from: their conversation, else the dialer. Never calls. */
-    fun answer(context: Context, person: MinimalPerson) {
+    fun answer(context: Context, person: PersonEntry) {
         if (person.icon == PersonIcon.Message && openChat(context, person)) return
         person.number?.let { launcher.call(context, it, direct = false) }
     }

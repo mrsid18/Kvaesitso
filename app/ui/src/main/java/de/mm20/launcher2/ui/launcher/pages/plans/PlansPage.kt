@@ -1,5 +1,14 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.plans
 
+import de.mm20.launcher2.ui.launcher.pages.SentenceText
+import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
+import de.mm20.launcher2.ui.launcher.pages.LineIcon
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.people.PageLine
+import de.mm20.launcher2.ui.launcher.pages.people.tabSwipe
 import de.mm20.launcher2.ui.launcher.today.BriefPart
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -94,7 +103,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.calendar.TasksAccess
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
@@ -126,9 +135,9 @@ private enum class Kind { Todo, Note }
  * Swipe left from home: the week with its events and to-dos, and what was jotted down today. The field at the
  * bottom takes both. To-dos are kept in Tasks.org, notes in the daily note of Obsidian.
  */
-internal abstract class MinimalPlansComponent : ScaffoldComponent() {
+internal abstract class PlansPage : ScaffoldComponent() {
     /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: MinimalTone
+    protected abstract val pageTone: PageTone
 
     override val drawBackground = false
     override val showSearchBar = false
@@ -171,7 +180,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
-        val vm = viewModel<MinimalPlansVM>()
+        val vm = viewModel<PlansVM>()
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
@@ -213,7 +222,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
             tab = to
             scope.launch {
                 slide.snapTo(from)
-                slide.animateTo(0f, out(MinimalMotion.SentenceMs))
+                slide.animateTo(0f, out(PageMotion.SentenceMs))
             }
         }
         // As between People and Calls: swiping right on the first tab still goes home
@@ -222,7 +231,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
             onDrag = { dx -> scope.launch { slide.snapTo((dx * 0.4f).coerceIn(-slidePx, slidePx)) } },
             onEnd = { switch ->
                 if (switch) switchTab(1 - tab)
-                else scope.launch { slide.animateTo(0f, MinimalMotion.Snappy) }
+                else scope.launch { slide.animateTo(0f, PageMotion.Snappy) }
             },
         )
 
@@ -350,7 +359,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
 
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)) {
-                    Crossfade(sentence, animationSpec = out(MinimalMotion.SentenceMs), label = "brief") {
+                    Crossfade(sentence, animationSpec = out(PageMotion.SentenceMs), label = "brief") {
                         SentenceText(it, tone, mutedState)
                     }
                 }
@@ -368,7 +377,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
                             BasicText(
                                 stringResource(name),
                                 style = TextStyle(
-                                    fontFamily = MinimalFontFamily,
+                                    fontFamily = PageFontFamily,
                                     fontSize = 18.sp,
                                     fontWeight = if (selected) FontWeight.W700 else FontWeight.W400,
                                     color = if (selected) tone.ink else tone.muted,
@@ -426,7 +435,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
                                     }
                                 },
                                 done = todo.done,
-                                lead = { LineIcon(if (todo.done) MinimalIcons.Ticked else MinimalIcons.Box, tone.muted, 2f) },
+                                lead = { LineIcon(if (todo.done) PageIcons.Ticked else PageIcons.Box, tone.muted, 2f) },
                             )
                         }
                     } else {
@@ -468,7 +477,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
                     ) {
                         BasicText(
                             stringResource(R.string.minimal_home),
-                            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W500, color = tone.ink),
+                            style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W500, color = tone.ink),
                         )
                     }
                     val hint = said ?: when {
@@ -486,7 +495,7 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
                     Crossfade(
                         hint,
                         Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-                        animationSpec = out(MinimalMotion.LabelMs),
+                        animationSpec = out(PageMotion.LabelMs),
                         label = "hint",
                     ) { text ->
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { SmallText(text, tone, 16) }
@@ -498,11 +507,11 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
 
     /** One line to write in, with a button for what it is saved as. */
     @Composable
-    private fun DraftField(placeholder: String, asTodo: Boolean, tone: MinimalTone, onFlip: () -> Unit, onDone: () -> Unit) {
+    private fun DraftField(placeholder: String, asTodo: Boolean, tone: PageTone, onFlip: () -> Unit, onDone: () -> Unit) {
         val label = stringResource(R.string.minimal_plans_field)
         val flip = stringResource(if (asTodo) R.string.minimal_plans_to_note else R.string.minimal_plans_to_todo)
         val style = TextStyle(
-            fontFamily = MinimalFontFamily,
+            fontFamily = PageFontFamily,
             fontSize = 25.sp,
             fontWeight = FontWeight.W500,
             letterSpacing = (-0.015).em,
@@ -540,17 +549,17 @@ internal abstract class MinimalPlansComponent : ScaffoldComponent() {
             )
             // Hangs out by its padding, so that the icon lines up with the edge
             IconButton(onFlip, Modifier.offset(x = 12.dp).semantics { contentDescription = flip }) {
-                LineIcon(if (asTodo) MinimalIcons.Ticked else MinimalIcons.Note, tone.ink, 2f)
+                LineIcon(if (asTodo) PageIcons.Ticked else PageIcons.Note, tone.ink, 2f)
             }
         }
     }
 }
 
 @Composable
-private fun SmallText(text: String, tone: MinimalTone, size: Int) {
+private fun SmallText(text: String, tone: PageTone, size: Int) {
     BasicText(
         text,
-        style = TextStyle(fontFamily = MinimalFontFamily, fontSize = size.sp, color = tone.muted, fontFeatureSettings = "tnum"),
+        style = TextStyle(fontFamily = PageFontFamily, fontSize = size.sp, color = tone.muted, fontFeatureSettings = "tnum"),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -561,7 +570,7 @@ private fun SmallText(text: String, tone: MinimalTone, size: Int) {
 private fun PlanRow(
     title: String,
     weight: FontWeight,
-    tone: MinimalTone,
+    tone: PageTone,
     modifier: Modifier,
     done: Boolean = false,
     note: String? = null,
@@ -576,7 +585,7 @@ private fun PlanRow(
             title,
             Modifier.weight(1f),
             style = TextStyle(
-                fontFamily = MinimalFontFamily,
+                fontFamily = PageFontFamily,
                 fontSize = 24.sp,
                 fontWeight = weight,
                 letterSpacing = (-0.015).em,
@@ -596,7 +605,7 @@ private fun WeekSlider(
     week: List<PlanDay>?,
     today: LocalDate,
     day: Int,
-    tone: MinimalTone,
+    tone: PageTone,
     locale: Locale,
     onDay: (Int) -> Unit,
 ) {
@@ -612,7 +621,7 @@ private fun WeekSlider(
     ) {
         BasicText(
             dateText,
-            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W600, color = tone.ink),
+            style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W600, color = tone.ink),
         )
         SmallText(
             when (day) {
@@ -627,7 +636,7 @@ private fun WeekSlider(
     val select by rememberUpdatedState(onDay)
     val label = stringResource(R.string.minimal_plans_day)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val thumb by animateFloatAsState(day.toFloat(), MinimalMotion.Snappy, label = "day")
+    val thumb by animateFloatAsState(day.toFloat(), PageMotion.Snappy, label = "day")
     Box(
         Modifier
             .fillMaxWidth()
@@ -680,7 +689,7 @@ private fun WeekSlider(
                         today.plusDays(i.toLong()).dayOfWeek.getDisplayName(NameStyle.NARROW_STANDALONE, locale),
                         Modifier.padding(top = 8.dp),
                         style = TextStyle(
-                            fontFamily = MinimalFontFamily,
+                            fontFamily = PageFontFamily,
                             fontSize = 17.sp,
                             lineHeight = 24.sp,
                             fontWeight = if (selected) FontWeight.W800 else FontWeight.W400,

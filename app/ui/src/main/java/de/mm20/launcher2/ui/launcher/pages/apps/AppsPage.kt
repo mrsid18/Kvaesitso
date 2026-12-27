@@ -1,7 +1,13 @@
 @file:OptIn(ExperimentalFoundationApi::class)
 
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.apps
 
+import de.mm20.launcher2.ui.launcher.pages.PageBadge
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -118,7 +124,7 @@ import kotlin.math.roundToInt
 
 private val StripWidth = 56.dp
 private val LettersHeight = 440.dp // at the bottom, so a thumb reaches every letter
-private val ListEndPadding = StripWidth + MinimalMotion.NudgeDistance
+private val ListEndPadding = StripWidth + PageMotion.NudgeDistance
 private val EdgePadding = 28.dp
 private val RowPadding = PaddingValues(start = EdgePadding, end = ListEndPadding)
 private val ActiveCell = 60.dp
@@ -132,9 +138,9 @@ private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp 
  * All apps in one scrolling list. The letters on the right follow the list. One finger can also pick
  * a letter there to jump to it, slide left over the apps and lift to open the one under it.
  */
-internal abstract class MinimalAppsComponent : ScaffoldComponent() {
+internal abstract class AppsPage : ScaffoldComponent() {
     /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: MinimalTone
+    protected abstract val pageTone: PageTone
 
     override val drawBackground = false
     override val showSearchBar = false
@@ -146,7 +152,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
 
     abstract override val backdrop: Modifier
 
-    private val launcher = MinimalLauncher()
+    private val launcher = PageLauncher()
 
     private val fieldState = TextFieldState()
     private var blurTick by mutableIntStateOf(0)
@@ -163,7 +169,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
-        val vm = viewModel<MinimalAppsVM>()
+        val vm = viewModel<AppsVM>()
         val data by vm.groups.collectAsStateWithLifecycle()
         val tone = pageTone
         val scope = rememberCoroutineScope()
@@ -180,7 +186,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
         val navigationScope = LocalLifecycleOwner.current.lifecycleScope
 
         fun searchEverything(text: String) {
-            MinimalSearchComponent.startText = text
+            SearchPage.startText = text
             // Opening search dismisses this page first.
             navigationScope.launch { state.onSearchBarTap() }
         }
@@ -297,8 +303,8 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
         results: List<AppEntry>,
         query: String,
         launchOnEnter: Boolean,
-        tone: MinimalTone,
-        vm: MinimalAppsVM,
+        tone: PageTone,
+        vm: AppsVM,
         hold: AppHold,
         searchEverything: (String) -> Unit,
     ) {
@@ -347,7 +353,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
     }
 
     @Composable
-    private fun Content(data: AppGroups, tone: MinimalTone, vm: MinimalAppsVM, hold: AppHold, showLetters: Boolean) {
+    private fun Content(data: AppGroups, tone: PageTone, vm: AppsVM, hold: AppHold, showLetters: Boolean) {
         val density = LocalDensity.current
         val context = LocalContext.current
         val haptic = LocalHapticFeedback.current
@@ -380,7 +386,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
         // The lens centre as a fractional letter index. Only visuals follow it, the finger mapping
         // and haptics use the integer letter.
         val lens = remember { Animatable(active.toFloat()) }
-        LaunchedEffect(active) { lens.animateTo(active.toFloat(), MinimalMotion.Snappy) }
+        LaunchedEffect(active) { lens.animateTo(active.toFloat(), PageMotion.Snappy) }
 
         val latest = rememberUpdatedState(Triple(data, entries, starts))
         val latestTops = rememberUpdatedState(shapes)
@@ -545,7 +551,7 @@ internal abstract class MinimalAppsComponent : ScaffoldComponent() {
 }
 
 private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
-    fontFamily = MinimalFontFamily,
+    fontFamily = PageFontFamily,
     fontSize = size,
     fontWeight = weight,
     lineHeight = size,
@@ -555,7 +561,7 @@ private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
 internal fun nameStyle(weight: FontWeight) = style(30.sp, weight).copy(letterSpacing = (-0.02).em)
 
 @Composable
-internal fun rowText(entry: AppEntry, tone: MinimalTone): AnnotatedString {
+internal fun rowText(entry: AppEntry, tone: PageTone): AnnotatedString {
     val workSuffix = stringResource(R.string.minimal_work_suffix)
     return remember(entry, tone, workSuffix) {
         buildAnnotatedString {
@@ -579,13 +585,13 @@ private fun AppRow(
     badge: Int?,
     height: Dp,
     selected: Boolean,
-    tone: MinimalTone,
+    tone: PageTone,
     hold: AppHold,
     onOpen: (IntRect?) -> Unit,
 ) {
     var pressed by remember { mutableStateOf(false) }
-    val press by animateFloatAsState(if (pressed) MinimalMotion.PressScale else 1f, MinimalMotion.Snappy, label = "press")
-    val nudge by MinimalMotion.nudge(selected, with(LocalDensity.current) { MinimalMotion.NudgeDistance.toPx() })
+    val press by animateFloatAsState(if (pressed) PageMotion.PressScale else 1f, PageMotion.Snappy, label = "press")
+    val nudge by PageMotion.nudge(selected, with(LocalDensity.current) { PageMotion.NudgeDistance.toPx() })
     val text = rowText(entry, tone)
     Box(
         Modifier
@@ -613,7 +619,7 @@ private fun AppRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            badge?.let { MinimalBadge(it, tone.ink) }
+            badge?.let { PageBadge(it, tone.ink) }
         }
     }
 }
@@ -629,7 +635,7 @@ private fun Letters(
     shapes: Array<FloatArray>,
     lens: Animatable<Float, *>,
     height: Float,
-    tone: MinimalTone,
+    tone: PageTone,
     onSelect: (Int) -> Unit,
 ) {
     val density = LocalDensity.current

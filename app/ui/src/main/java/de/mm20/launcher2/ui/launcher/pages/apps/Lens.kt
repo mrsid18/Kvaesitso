@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.apps
 
 import kotlin.math.abs
 import kotlin.math.exp
@@ -7,7 +7,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /*
- * Pure layout maths of the Minimal all apps screen. Everything is unit-agnostic: pass px or dp,
+ * Pure layout maths of the all apps screen. Everything is unit-agnostic: pass px or dp,
  * as long as it is the same for all arguments of one call.
  */
 

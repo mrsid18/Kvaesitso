@@ -1,5 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -32,7 +34,7 @@ internal fun MinimalPreview(modifier: Modifier) {
     val tone = shown.tone(DayPart.at(time))
     val photo = if (shown.background != MinimalBackground.Wallpaper) Modifier else Modifier.background(WallpaperStandIn)
 
-    Canvas(modifier.then(photo).minimalBackground(tone)) {
+    Canvas(modifier.then(photo).pageBackground(tone)) {
         fun bar(top: Float, width: Float, height: Float, color: Color) = drawRoundRect(
             color,
             topLeft = Offset(size.width * 0.12f, size.height * top),

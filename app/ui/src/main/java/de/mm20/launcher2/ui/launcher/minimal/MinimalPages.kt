@@ -1,5 +1,9 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
+import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
+import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import de.mm20.launcher2.preferences.GestureAction
@@ -43,22 +47,22 @@ internal object MinimalPages : LayoutPages, KoinComponent {
     override fun Preview(modifier: Modifier) = MinimalPreview(modifier)
 }
 
-private object MinimalAppsPage : MinimalAppsComponent() {
+private object MinimalAppsPage : AppsPage() {
     override val pageTone get() = MinimalThemes.tone
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 }
 
-private object MinimalPeoplePage : MinimalPeopleComponent() {
+private object MinimalPeoplePage : PeoplePage() {
     override val pageTone get() = MinimalThemes.tone
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 }
 
-private object MinimalPlansPage : MinimalPlansComponent() {
+private object MinimalPlansPage : PlansPage() {
     override val pageTone get() = MinimalThemes.tone
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 }
 
-private class MinimalSearchPage(openKeyboard: Boolean) : MinimalSearchComponent(openKeyboard) {
+private class MinimalSearchPage(openKeyboard: Boolean) : SearchPage(openKeyboard) {
     override val searchTone get() = MinimalThemes.tone
     override val backdrop: Modifier get() = MinimalThemes.backdrop
 }

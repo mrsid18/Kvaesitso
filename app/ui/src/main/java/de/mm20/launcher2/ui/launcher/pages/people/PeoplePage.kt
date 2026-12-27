@@ -1,5 +1,18 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.pages.people
 
+import de.mm20.launcher2.ui.launcher.pages.HomeRow
+import de.mm20.launcher2.ui.launcher.pages.SentenceText
+import de.mm20.launcher2.ui.launcher.pages.BarItem
+import de.mm20.launcher2.ui.launcher.pages.HoldMillis
+import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageIconBar
+import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.StripHeight
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.today.BriefPart
 import android.content.Context
 import androidx.activity.compose.BackHandler
@@ -67,7 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
@@ -113,9 +126,9 @@ private class PeopleHold {
  * Swipe right from home: who is waiting for you, and who called. Tapping or holding a name shows what can be
  * done, a tap alone never calls. The rows are where home has its apps, and nothing scrolls.
  */
-internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
+internal abstract class PeoplePage : ScaffoldComponent() {
     /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: MinimalTone
+    protected abstract val pageTone: PageTone
 
     override val drawBackground = false
     override val showSearchBar = false
@@ -138,7 +151,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
-        val vm = viewModel<MinimalPeopleVM>()
+        val vm = viewModel<PeopleVM>()
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
@@ -171,7 +184,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
             saidId++
         }
 
-        fun perform(action: PersonAction, person: MinimalPerson) {
+        fun perform(action: PersonAction, person: PersonEntry) {
             when (action) {
                 PersonAction.Message -> vm.message(context, person)
                 PersonAction.Call -> vm.call(context, person)
@@ -192,7 +205,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
             tab = to
             scope.launch {
                 slide.snapTo(from)
-                slide.animateTo(0f, out(MinimalMotion.SentenceMs))
+                slide.animateTo(0f, out(PageMotion.SentenceMs))
             }
         }
         val tabSwipe = Modifier.tabSwipe(
@@ -200,7 +213,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
             onDrag = { dx -> scope.launch { slide.snapTo((dx * 0.4f).coerceIn(-slidePx, slidePx)) } },
             onEnd = { switch ->
                 if (switch) switchTab(1 - tab)
-                else scope.launch { slide.animateTo(0f, MinimalMotion.Snappy) }
+                else scope.launch { slide.animateTo(0f, PageMotion.Snappy) }
             },
         )
 
@@ -216,7 +229,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
 
         val rows by rememberUpdatedState(loaded.orEmpty())
         /** Shows the choices for someone named in the sentence. */
-        fun choose(person: MinimalPerson) {
+        fun choose(person: PersonEntry) {
             val row = rows.indexOfFirst { it.key == person.key }
             if (row < 0) vm.answer(context, person)
             else {
@@ -286,7 +299,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
                 Column(Modifier.fillMaxSize()) {
                     // Sentence
                     Box(Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)) {
-                        Crossfade(sentence, animationSpec = out(MinimalMotion.SentenceMs), label = "brief") {
+                        Crossfade(sentence, animationSpec = out(PageMotion.SentenceMs), label = "brief") {
                             SentenceText(it, tone, mutedState)
                         }
                     }
@@ -305,7 +318,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
                                 BasicText(
                                     stringResource(name),
                                     style = TextStyle(
-                                        fontFamily = MinimalFontFamily,
+                                        fontFamily = PageFontFamily,
                                         fontSize = 18.sp,
                                         fontWeight = if (selected) FontWeight.W700 else FontWeight.W400,
                                         color = if (selected) tone.ink else tone.muted,
@@ -417,7 +430,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
                                 BasicText(
                                     stringResource(if (onPeople) R.string.minimal_people_empty else R.string.minimal_calls_empty),
                                     style = TextStyle(
-                                        fontFamily = MinimalFontFamily,
+                                        fontFamily = PageFontFamily,
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.W400,
                                         color = tone.muted,
@@ -479,25 +492,25 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
                             .height(StripHeight)
                             .padding(top = 8.dp)
                             .semantics { liveRegion = LiveRegionMode.Polite },
-                        animationSpec = out(MinimalMotion.LabelMs),
+                        animationSpec = out(PageMotion.LabelMs),
                         label = "strip",
                     ) { text -> PageLine(text, tone, Modifier.fillMaxSize(), askAccess.takeIf { text == allow }) }
 
                     Crossfade(
                         if (showStrip) null else hint,
                         Modifier.fillMaxWidth().height(IconBarHeight),
-                        animationSpec = out(MinimalMotion.LabelMs),
+                        animationSpec = out(PageMotion.LabelMs),
                         label = "bar",
                     ) { text ->
                         if (text != null) PageLine(text, tone, Modifier.fillMaxSize(), null)
-                        else MinimalIconBar(
+                        else PageIconBar(
                             listOf(
-                                BarItem(stringResource(R.string.minimal_search_contacts), MinimalIcons.Search) {
+                                BarItem(stringResource(R.string.minimal_search_contacts), PageIcons.Search) {
                                     hold.close()
-                                    MinimalSearchComponent.startWith = SearchPrefix.Contact
+                                    SearchPage.startWith = SearchPrefix.Contact
                                     scope.launch { state.onSearchBarTap() }
                                 },
-                                BarItem(stringResource(R.string.minimal_keypad), MinimalIcons.Keypad, weight = 3f) {
+                                BarItem(stringResource(R.string.minimal_keypad), PageIcons.Keypad, weight = 3f) {
                                     hold.close()
                                     vm.openKeypad(context)
                                 },
@@ -513,7 +526,7 @@ internal abstract class MinimalPeopleComponent : ScaffoldComponent() {
 
 /** A line of small text on the page, a button if there is an [onClick]. */
 @Composable
-internal fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onClick: (() -> Unit)?) {
+internal fun PageLine(text: String, tone: PageTone, modifier: Modifier, onClick: (() -> Unit)?) {
     Box(
         modifier
             .fillMaxWidth()
@@ -523,7 +536,7 @@ internal fun PageLine(text: String, tone: MinimalTone, modifier: Modifier, onCli
         BasicText(
             text,
             style = TextStyle(
-                fontFamily = MinimalFontFamily,
+                fontFamily = PageFontFamily,
                 fontSize = 17.sp,
                 fontWeight = if (onClick != null) FontWeight.W500 else FontWeight.W400,
                 color = if (onClick != null) tone.ink else tone.muted,
@@ -584,7 +597,7 @@ internal fun Modifier.tabSwipe(
 }
 
 /** The note and icon at the right end of a row, bolder when they wait for the user. */
-private fun personNote(person: MinimalPerson, tone: MinimalTone): @Composable RowScope.() -> Unit = {
+private fun personNote(person: PersonEntry, tone: PageTone): @Composable RowScope.() -> Unit = {
     val color = if (person.due) tone.ink else tone.muted
     Row(
         Modifier.align(Alignment.CenterVertically).padding(start = 12.dp),
@@ -592,7 +605,7 @@ private fun personNote(person: MinimalPerson, tone: MinimalTone): @Composable Ro
     ) {
         BasicText(
             person.note,
-            style = TextStyle(fontFamily = MinimalFontFamily, fontSize = 17.sp, fontWeight = if (person.due) FontWeight.W600 else FontWeight.W400, color = color),
+            style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = if (person.due) FontWeight.W600 else FontWeight.W400, color = color),
             maxLines = 1,
             softWrap = false,
         )

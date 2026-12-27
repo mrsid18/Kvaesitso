@@ -1,5 +1,12 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
+import de.mm20.launcher2.ui.launcher.pages.arrangeSlots
+import de.mm20.launcher2.ui.launcher.pages.canSkipSuggestions
+import de.mm20.launcher2.ui.launcher.pages.likelihood
+import de.mm20.launcher2.ui.launcher.pages.refreshPeriod
+import de.mm20.launcher2.ui.launcher.pages.shareHomeOrdering
+import de.mm20.launcher2.ui.launcher.pages.suggestApps
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import android.app.PendingIntent
 import android.content.Context
@@ -172,7 +179,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         val part = DayPart.at(time.toLocalTime())
         val scores = likelihood(
             weights = list.map { usage[it.key] ?: 0.0 },
-            counts = list.map { MinimalUsage.count(context, it.key, part) },
+            counts = list.map { LaunchUsage.count(context, it.key, part) },
         )
         val weights = MutableList(list.size) { if (scores.all { it == 0.0 }) FontWeight.W400 else FontWeight.W300 }
         list.indices.filter { scores[it] > 0.0 }.sortedByDescending { scores[it] }

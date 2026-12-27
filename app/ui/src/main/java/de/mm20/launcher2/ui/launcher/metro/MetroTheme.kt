@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
@@ -16,7 +17,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.base.LocalTime
-import de.mm20.launcher2.ui.launcher.minimal.MinimalFontFamily
 import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 import java.time.Instant
 import java.time.ZoneId
@@ -41,7 +41,7 @@ internal fun FollowMetroSky() {
 }
 
 /** One font for all of Metro, so that it can change without touching the screens. */
-internal val MetroFontFamily = MinimalFontFamily
+internal val MetroFontFamily = PageFontFamily
 
 /** The same font, narrowed, for the big numerals on the tiles */
 internal val MetroNumeralFamily = GoogleSansFlex(mapOf("wdth" to 75f))
