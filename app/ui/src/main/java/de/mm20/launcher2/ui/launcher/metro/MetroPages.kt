@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import de.mm20.launcher2.preferences.GestureAction
@@ -28,6 +29,9 @@ internal object MetroPages : LayoutPages {
         GestureAction.People to MetroPeoplePage,
         GestureAction.Plans to MetroPlansPage,
     )
+
+    @Composable
+    override fun Preview(modifier: Modifier) = MetroPreview(modifier)
 }
 
 /** Minimal's pages in Metro's colors: white on the ground of the sky. */

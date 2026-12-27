@@ -2,15 +2,36 @@ package de.mm20.launcher2.ui.settings.homescreen
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
+import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.ListPreference
@@ -49,14 +70,7 @@ fun HomescreenSettingsScreen() {
         item {
             PreferenceCategory {
                 if (availableLayouts.size > 1) {
-                    ListPreference(
-                        title = stringResource(R.string.preference_home_layout),
-                        items = availableLayouts.map { stringResource(it.pages.name) to it },
-                        value = layout,
-                        onValueChanged = {
-                            if (it != null) viewModel.setLayout(it)
-                        },
-                    )
+                    LayoutPicker(layout, onSelect = { viewModel.setLayout(it) })
                 }
                 layout?.pages?.AppearancePreferences()
                 SwitchPreference(
@@ -180,6 +194,60 @@ fun HomescreenSettingsScreen() {
                         viewModel.setHideNavBar(it)
                     }
                 )
+            }
+        }
+    }
+}
+
+/** A card for each layout, with a drawing of its home. Together they are one radio group. */
+@Composable
+private fun LayoutPicker(selected: HomeLayout?, onSelect: (HomeLayout) -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.extraSmall)
+            .background(MaterialTheme.colorScheme.surfaceBright)
+            .padding(16.dp),
+    ) {
+        Text(stringResource(R.string.preference_home_layout), style = MaterialTheme.typography.titleMedium)
+        Row(
+            Modifier.padding(top = 12.dp).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            for (layout in availableLayouts) {
+                val isSelected = layout == selected
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .clip(MaterialTheme.shapes.medium)
+                        .selectable(isSelected, role = Role.RadioButton) { onSelect(layout) }
+                        .border(
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = if (isSelected) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.outlineVariant,
+                            shape = MaterialTheme.shapes.medium,
+                        )
+                        .padding(8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    val phone = RoundedCornerShape(16.dp)
+                    layout.pages.Preview(
+                        Modifier
+                            .widthIn(max = 120.dp)
+                            .fillMaxWidth()
+                            .aspectRatio(0.5f)
+                            .clip(phone)
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, phone)
+                            // The card is read by its name alone
+                            .clearAndSetSemantics { },
+                    )
+                    Text(
+                        stringResource(layout.pages.name),
+                        modifier = Modifier.padding(top = 8.dp),
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }

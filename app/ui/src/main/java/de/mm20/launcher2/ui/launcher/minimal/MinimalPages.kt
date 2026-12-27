@@ -1,6 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
@@ -37,4 +38,7 @@ internal object MinimalPages : LayoutPages, KoinComponent {
 
     @Composable
     override fun AppearancePreferences() = MinimalAppearancePreferences()
+
+    @Composable
+    override fun Preview(modifier: Modifier) = MinimalPreview(modifier)
 }
