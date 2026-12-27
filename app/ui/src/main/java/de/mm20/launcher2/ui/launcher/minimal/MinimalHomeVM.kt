@@ -34,17 +34,15 @@ import de.mm20.launcher2.ui.launcher.pages.suggestApps
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flatMapLatest
@@ -68,7 +66,7 @@ data class NowPlaying(val title: String, val artist: String?, val playing: Boole
 @Immutable
 data class MinimalApp(val app: Application, val label: String, val weight: FontWeight)
 
-@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class MinimalHomeVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
     private val appRepository: AppRepository by inject()
@@ -77,12 +75,8 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     private val musicService: MusicService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
 
-    /** Every call counts, even with an equal time: usage may have changed. */
-    private val timeRequests = MutableSharedFlow<ZonedDateTime>(
-        replay = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST,
-    )
-    private val time: Flow<ZonedDateTime> = timeRequests.debounce(50.milliseconds)
+    /** The minute home shows. Each new one also counts the launches again. */
+    private val time = MutableStateFlow<ZonedDateTime?>(null)
 
     // ---- Apps ----
 
@@ -174,7 +168,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         orderedApps.flatMapLatest { list ->
             searchableRepository.getWeights(list.map { it.key }).map { list to it }
         },
-        time,
+        time.filterNotNull(),
     ) { (list, usage), time ->
         val part = DayPart.at(time.toLocalTime())
         val scores = likelihood(
@@ -259,9 +253,8 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         }
     }
 
-    /** Shows the weights as of [time]: the current time, or one the user looks ahead to. */
     fun setTime(time: ZonedDateTime) {
-        timeRequests.tryEmit(time)
+        this.time.value = time
     }
 
     private companion object {

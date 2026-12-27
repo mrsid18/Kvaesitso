@@ -20,7 +20,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 /**
- * Metro brings its own home and finder. All apps, People, Plans and search are shared pages, one set
+ * Metro brings its own home. All apps, People, Plans and search are shared pages, one set
  * to keep working, in the colors of Metro's look. The sky follows the day.
  */
 internal object MetroPages : LayoutPages, KoinComponent {

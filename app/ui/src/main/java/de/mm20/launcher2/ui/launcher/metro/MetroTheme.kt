@@ -60,7 +60,7 @@ internal const val MetroSkyMs = 400
 /** A press on a tile or key */
 internal const val MetroPressMs = 100
 
-/** Supporting text on a tile and in the finder's rows */
+/** Supporting text on a tile */
 internal val MetroLineStyle = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W500, fontSize = 16.sp, lineHeight = 21.sp)
 
 /** The big number on a tile. Give [size] in dp turned to sp, so that it doesn't grow with the font scale. */

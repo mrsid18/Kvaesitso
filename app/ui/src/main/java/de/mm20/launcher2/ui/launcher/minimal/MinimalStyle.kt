@@ -26,7 +26,7 @@ data class MinimalLook(val background: MinimalBackground, val colors: MinimalCol
 internal object MinimalThemes : PageLook {
     var current by mutableStateOf(MinimalLook(MinimalBackground.Plain, MinimalColors.Light))
 
-    /** Follows the home page, also while its slider looks ahead. The pages share one background. */
+    /** Follows the home page. The pages share one background. */
     var part by mutableStateOf(DayPart.at(LocalTime.now()))
 
     override val tone: PageTone get() = current.tone(part)
