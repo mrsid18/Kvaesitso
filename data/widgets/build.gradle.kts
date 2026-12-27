@@ -57,4 +57,5 @@ dependencies {
     implementation(project(":data:database"))
     implementation(project(":core:crashreporter"))
 
+    testImplementation(libs.junit)
 }

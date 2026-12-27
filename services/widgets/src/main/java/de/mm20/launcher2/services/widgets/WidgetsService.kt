@@ -10,6 +10,7 @@ import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
 import de.mm20.launcher2.widgets.WidgetRepository
@@ -50,6 +51,10 @@ class WidgetsService(
 
     fun getBuiltInWidgets(): List<BuiltInWidgetInfo> {
         return listOf(
+            BuiltInWidgetInfo(
+                type = TodayWidget.Type,
+                label = context.getString(R.string.widget_name_today),
+            ),
             BuiltInWidgetInfo(
                 type = WeatherWidget.Type,
                 label = context.getString(R.string.widget_name_weather),
