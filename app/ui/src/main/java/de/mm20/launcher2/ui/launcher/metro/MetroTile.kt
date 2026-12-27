@@ -152,7 +152,7 @@ internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
     // Without am and pm, which the big number has no room for
     val time = remember(is24Hour) { DateTimeFormatter.ofPattern(if (is24Hour) "H:mm" else "h:mm", locale) }
     val date = remember(locale) {
-        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEMMMd"), locale)
     }
     Column(Modifier.fillMaxSize().padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
         BasicText(
