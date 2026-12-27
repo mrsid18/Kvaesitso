@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
@@ -42,10 +43,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.widgets.WidgetColumn
+import de.mm20.launcher2.ui.launcher.widgets.notes.LocalOnAsk
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 internal class WidgetsComponent(
@@ -83,6 +88,10 @@ internal class WidgetsComponent(
     // In note widget
     override val hasIme: Boolean = true
 
+    /** The user is away to choose the vault, and comes back to this page. */
+    private var asking = false
+    override val survivesPause: Boolean get() = asking
+
     @Composable
     override fun Component(
         modifier: Modifier,
@@ -93,6 +102,13 @@ internal class WidgetsComponent(
 
         val scope = rememberCoroutineScope()
         val topPadding by animateDpAsState(if (editMode) 64.dp else 0.dp)
+
+        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+            if (asking) scope.launch {
+                delay(500) // the scaffold asks whether to stay after this
+                asking = false
+            }
+        }
 
         val scrollConnection = remember(state) {
             object: NestedScrollConnection {
@@ -119,15 +135,17 @@ internal class WidgetsComponent(
                 .padding(insets),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            WidgetColumn(
-                modifier = Modifier.widthIn(max = 900.dp).fillMaxHeight(),
-                editMode = editMode,
-                onEditModeChange = {
-                    scope.launch { state.lock(hideSearchBar = true) }
-                    editMode = it
-                },
-                parentId = target.id.toString(),
-            )
+            CompositionLocalProvider(LocalOnAsk provides { asking = true }) {
+                WidgetColumn(
+                    modifier = Modifier.widthIn(max = 900.dp).fillMaxHeight(),
+                    editMode = editMode,
+                    onEditModeChange = {
+                        scope.launch { state.lock(hideSearchBar = true) }
+                        editMode = it
+                    },
+                    parentId = target.id.toString(),
+                )
+            }
         }
         if (editMode) {
             BackHandler {

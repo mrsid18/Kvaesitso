@@ -45,9 +45,10 @@ class NotesWidgetVM(
     fun updateWidget(context: Context, widget: NotesWidget) {
         val oldId = this.widget.value?.id
         val oldFileUri = this.widget.value?.config?.linkedFile
+        val oldDailyNote = this.widget.value?.config?.dailyNote
         this.widget.value = widget
-        if (widget.id != oldId || oldFileUri != widget.config.linkedFile) {
-            val file = widget.config.linkedFile
+        if (widget.id != oldId || oldFileUri != widget.config.linkedFile || oldDailyNote != widget.config.dailyNote) {
+            val file = widget.config.linkedFile.takeUnless { widget.config.dailyNote }
             linkedFileConflict.value = false
             linkedFileReadError.value = false
             linkedFileSavingState.value = LinkedFileSavingState.Saved
@@ -61,7 +62,7 @@ class NotesWidgetVM(
 
     fun onResume(context: Context) {
         val widget = widget.value ?: return
-        if (widget.config.linkedFile != null) {
+        if (widget.config.linkedFile != null && !widget.config.dailyNote) {
             reloadLinkedFile(context)
         }
     }
@@ -121,10 +122,13 @@ class NotesWidgetVM(
         val widget = widget.value ?: return
         updateJob = viewModelScope.launch {
             delay(1000)
-            val success = if (widget.config.linkedFile != null) {
+            val dailyNote = this@NotesWidgetVM.widget.value?.config?.dailyNote == true
+            val success = if (widget.config.linkedFile != null && !dailyNote) {
                 writeContentToFile(context, Uri.parse(widget.config.linkedFile), text.text)
             } else false
-            widgetsService.updateWidget(widget.copy(config = widget.config.copy(storedText = text.text, lastSyncSuccessful = success)))
+            // Of the widget as it is now, so that what was changed meanwhile isn't undone
+            val current = this@NotesWidgetVM.widget.value ?: return@launch
+            widgetsService.updateWidget(current.copy(config = current.config.copy(storedText = text.text, lastSyncSuccessful = success)))
         }
     }
 
