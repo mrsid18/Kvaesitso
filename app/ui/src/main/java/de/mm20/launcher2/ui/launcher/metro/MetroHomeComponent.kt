@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -60,15 +61,19 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MetroLook
+import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.pages.LineIcon
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.badgeDescription
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.rememberBrief
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 private val Gap = 4.dp
 
@@ -97,6 +102,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
         FollowMetroSky()
         val vm: MetroHomeVM = viewModel()
         viewModel<AppsVM>() // loads the app list before All apps opens
+        val favorites: FavoritesService = koinInject()
         val context = LocalContext.current
         val density = LocalDensity.current
         val scope = rememberCoroutineScope()
@@ -179,19 +185,22 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                             val w = lerp(width(p.size.width), sheetWidth, progress)
                             val h = lerp(pitch * p.size.height - Gap, pitch * UnfoldRows - Gap, progress)
                             val tileModifier = Modifier
+                                // Screen readers pass over the tiles under a held one
+                                .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
                                 .zIndex(if (isHeld) 1f else 0f)
                                 .offset(x, y)
                                 .size(w, h)
                                 .graphicsLayer { alpha = fade }
 
                             if (i == MetroClockSlot) {
-                                MetroTileSurface(
+                                MetroClockTile(
                                     fill = fill,
                                     shape = shape,
-                                    label = stringResource(R.string.metro_clock),
+                                    ink = ink,
+                                    numeral = numeral,
                                     onClick = { if (held != null) close() else metroOpenClock(context) },
                                     modifier = tileModifier,
-                                ) { MetroClockFace(ink, numeral) }
+                                )
                                 return@forEachIndexed
                             }
                             if (i == MetroTodaySlot) {
@@ -213,10 +222,11 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                 return@forEachIndexed
                             }
                             key(app.app.key) {
+                                val badge = badges[app.app.key]
                                 MetroTileSurface(
                                     fill = fill,
                                     shape = shape,
-                                    label = app.label,
+                                    label = if (badge == null) app.label else "${app.label}, ${badgeDescription(badge)}",
                                     onClick = {
                                         when {
                                             isHeld -> {}
@@ -227,23 +237,34 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                     holdLabel = stringResource(R.string.minimal_show_shortcuts),
                                     onHold = { if (held == null) open(i) },
                                     modifier = tileModifier,
+                                    panel = if (!isHeld) null else { ->
+                                        MetroUnfolded(
+                                            app = app,
+                                            fill = fill,
+                                            rows = (((pitch * UnfoldRows - Gap) - 140.dp) / 60.dp).toInt().coerceIn(0, 4),
+                                            loadShortcuts = { launcher.shortcuts(app.app) },
+                                            loadPinned = { favorites.isPinned(app.app).first() },
+                                            onOpenShortcut = { close(); launcher.launch(context, it) },
+                                            onOpenInfo = { close(); app.app.openAppDetails(context) },
+                                            onTogglePin = { pinned ->
+                                                // Pinned apps move to the front, so only once folded
+                                                // back, or the panel would change to another app
+                                                scope.launch {
+                                                    close().join()
+                                                    if (pinned) favorites.unpinItem(app.app)
+                                                    else favorites.pinItem(app.app)
+                                                }
+                                            },
+                                            onClose = { close() },
+                                            modifier = Modifier
+                                                .size(sheetWidth, pitch * UnfoldRows - Gap)
+                                                .graphicsLayer { alpha = (progress * 2f - 1f).coerceIn(0f, 1f) },
+                                        )
+                                    },
                                 ) {
                                     if (progress < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - progress * 2f }) {
-                                        MetroAppFace(app, p.size, badges[app.app.key], ink, numeral)
+                                        MetroAppFace(app, p.size, badge, ink, numeral)
                                     }
-                                    if (isHeld) MetroUnfolded(
-                                        app = app,
-                                        fill = fill,
-                                        rows = (((pitch * UnfoldRows - Gap) - 140.dp) / 60.dp).toInt().coerceIn(0, 4),
-                                        loadShortcuts = { launcher.shortcuts(app.app) },
-                                        onOpenShortcut = { close(); launcher.launch(context, it) },
-                                        onOpenInfo = { close(); app.app.openAppDetails(context) },
-                                        onOpen = { close(); launcher.launch(context, app.app) },
-                                        onClose = { close() },
-                                        modifier = Modifier
-                                            .size(sheetWidth, pitch * UnfoldRows - Gap)
-                                            .graphicsLayer { alpha = (progress * 2f - 1f).coerceIn(0f, 1f) },
-                                    )
                                 }
                             }
                         }

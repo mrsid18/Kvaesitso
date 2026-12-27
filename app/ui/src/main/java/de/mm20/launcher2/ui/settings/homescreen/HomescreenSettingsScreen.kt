@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,6 +43,7 @@ import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.launcher.availableLayouts
 import de.mm20.launcher2.ui.launcher.pages
+import de.mm20.launcher2.ui.launcher.sheets.EditFavoritesSheet
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -65,6 +67,7 @@ fun HomescreenSettingsScreen() {
     val hideStatusBar by viewModel.hideStatusBar.collectAsStateWithLifecycle(null)
     val hideNavBar by viewModel.hideNavBar.collectAsStateWithLifecycle(null)
     val chargingAnimation by viewModel.chargingAnimation.collectAsStateWithLifecycle(null)
+    var showHomeApps by remember { mutableStateOf(false) }
 
     PreferenceScreen(title = stringResource(id = R.string.preference_screen_homescreen)) {
         item {
@@ -73,6 +76,11 @@ fun HomescreenSettingsScreen() {
                     LayoutPicker(layout, onSelect = { viewModel.setLayout(it) })
                 }
                 layout?.pages?.AppearancePreferences()
+                Preference(
+                    title = stringResource(R.string.preference_home_apps),
+                    summary = stringResource(R.string.preference_home_apps_summary),
+                    onClick = { showHomeApps = true },
+                )
                 SwitchPreference(
                     title = stringResource(R.string.preference_layout_fixed_rotation),
                     summary = stringResource(R.string.preference_layout_fixed_rotation_summary),
@@ -197,6 +205,11 @@ fun HomescreenSettingsScreen() {
             }
         }
     }
+
+    EditFavoritesSheet(
+        expanded = showHomeApps,
+        onDismiss = { showHomeApps = false }
+    )
 }
 
 /** A card for each layout, with a drawing of its home. Together they are one radio group. */

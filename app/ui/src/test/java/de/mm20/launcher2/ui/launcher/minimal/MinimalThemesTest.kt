@@ -36,14 +36,14 @@ class MinimalThemesTest {
     }
 
     @Test
-    fun `large text is readable on any wallpaper`() {
+    fun `text is readable on any wallpaper`() {
         for (colors in MinimalColors.entries) for (part in DayPart.entries) {
             val tone = MinimalLook(MinimalBackground.Wallpaper, colors).tone(part)
             for (wallpaper in listOf(Color.Black, Color.White)) {
                 val behind = tone.paint.colors.single().compositeOver(wallpaper)
                 val ink = contrast(tone.ink, behind)
                 val muted = contrast(tone.muted, behind)
-                assertTrue("$colors $part on $wallpaper: $ink $muted", ink >= 3f && muted >= 2.5f)
+                assertTrue("$colors $part on $wallpaper: $ink $muted", ink >= 4.5f && muted >= 2.5f)
             }
         }
     }

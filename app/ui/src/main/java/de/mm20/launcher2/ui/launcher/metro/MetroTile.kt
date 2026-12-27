@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.metro
 import android.content.Intent
 import android.provider.AlarmClock
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -72,7 +74,7 @@ import java.util.Locale
 
 /**
  * The flat surface of a tile: its fill, its corners, and a slight give under the finger. What is on it is
- * read out as [label] alone.
+ * read out as [label] alone. A [panel] lies over the tile and is read out in its place.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -84,6 +86,7 @@ internal fun MetroTileSurface(
     modifier: Modifier = Modifier,
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
+    panel: (@Composable () -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -94,36 +97,48 @@ internal fun MetroTileSurface(
         modifier
             .graphicsLayer { scaleX = press; scaleY = press }
             .clip(shape)
-            .background(fill)
-            .semantics { contentDescription = label }
-            .combinedClickable(
-                interactionSource = source,
-                indication = null,
-                role = Role.Button,
-                onClick = onClick,
-                onLongClickLabel = holdLabel,
-                onLongClick = onHold?.let {
-                    {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        it()
-                    }
-                },
-            ),
+            .background(fill),
     ) {
-        Box(Modifier.fillMaxSize().clearAndSetSemantics { }, content = content)
+        Box(
+            Modifier
+                .fillMaxSize()
+                // Under a panel the tile still takes touches, but screen readers pass over it
+                .then(
+                    if (panel == null) Modifier.semantics { contentDescription = label }
+                    else Modifier.clearAndSetSemantics { }
+                )
+                .combinedClickable(
+                    interactionSource = source,
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClickLabel = holdLabel,
+                    onLongClick = onHold?.let {
+                        {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            it()
+                        }
+                    },
+                ),
+        ) {
+            Box(Modifier.fillMaxSize().clearAndSetSemantics { }, content = content)
+        }
+        panel?.invoke()
     }
 }
 
 /**
  * An app on a tile. Small: its icon. Medium and wide: its name too, and with notifications their
- * count as the big number, the icon moving to the corner.
+ * count as the big number, the icon moving to the corner. Notifications without a count are a dot.
  */
 @Composable
 internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: Int?, ink: Color, numeral: TextUnit) {
     val big = size != MetroTileSize.Small
-    if (big && badge != null) {
+    // 0 stands for notifications without a count
+    val count = badge?.takeIf { it > 0 }
+    if (big && count != null) {
         Text(
-            if (badge > 99) "99+" else badge.toString(),
+            if (count > 99) "99+" else count.toString(),
             modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 8.dp),
             color = ink,
             style = metroNumeralStyle(numeral),
@@ -134,17 +149,38 @@ internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: In
         MetroAppIcon(app.app, 34.dp, ink, Modifier.align(Alignment.Center))
     }
     if (big) MetroTileLine(app.label, ink)
-    if (!big && badge != null) Text(
-        if (badge > 99) "99+" else badge.toString(),
+    if (!big && count != null) Text(
+        if (count > 99) "99+" else count.toString(),
         modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 8.dp),
         color = ink,
         style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 13.sp),
     )
+    if (badge == 0) Box(Modifier.align(Alignment.TopEnd).padding(14.dp).size(8.dp).background(ink, CircleShape))
+}
+
+/** The clock tile. On its own, so that only it follows the seconds of the time it reads out. */
+@Composable
+internal fun MetroClockTile(
+    fill: Color,
+    shape: Shape,
+    ink: Color,
+    numeral: TextUnit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val now = DateUtils.formatDateTime(
+        LocalContext.current,
+        LocalTime.current,
+        DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE,
+    )
+    MetroTileSurface(fill, shape, "${stringResource(R.string.metro_clock)}. $now", onClick, modifier) {
+        MetroClockFace(ink, numeral)
+    }
 }
 
 /** The clock: the time as the big number, as large as its tile takes, the date under it. */
 @Composable
-internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
+private fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
     val context = LocalContext.current
     val now = Instant.ofEpochMilli(LocalTime.current).atZone(ZoneId.systemDefault())
     val locale = Locale.getDefault()
@@ -191,7 +227,7 @@ internal fun BoxScope.MetroTodayFace(brief: List<BriefPart>, fill: Color, ink: C
         letterSpacing = 0.em,
         lineHeight = 1.3.em,
         minSize = 13.sp,
-        maxSize = 18.sp,
+        maxSize = 22.sp,
     )
     Box(Modifier.fillMaxSize().padding(14.dp)) {
         BriefText(brief, style, rememberUpdatedState(muted), interactive = false)
@@ -217,7 +253,7 @@ private fun BoxScope.MetroTileLine(text: String, ink: Color) {
 
 /**
  * A held app, unfolded over the top of the sheet: its shortcuts, as many as fit in [rows], and buttons
- * for App info and to open it.
+ * for App info and to pin it to home or unpin it.
  */
 @Composable
 internal fun MetroUnfolded(
@@ -225,15 +261,20 @@ internal fun MetroUnfolded(
     fill: Color,
     rows: Int,
     loadShortcuts: suspend () -> List<AppShortcut>,
+    loadPinned: suspend () -> Boolean,
     onOpenShortcut: (AppShortcut) -> Unit,
     onOpenInfo: () -> Unit,
-    onOpen: () -> Unit,
+    onTogglePin: (pinned: Boolean) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ink = metroInk(fill)
-    var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>>(emptyList()) }
-    LaunchedEffect(app) { shortcuts = loadShortcuts() }
+    var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>?>(null) } // null while loading
+    var pinned by remember(app) { mutableStateOf<Boolean?>(null) } // null while loading
+    LaunchedEffect(app) {
+        pinned = loadPinned()
+        shortcuts = loadShortcuts()
+    }
     Column(modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 18.dp)) {
         Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -257,7 +298,19 @@ internal fun MetroUnfolded(
             }
         }
         Spacer(Modifier.height(8.dp))
-        for (shortcut in shortcuts.take(rows)) {
+        val shortcutStyle = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 18.sp, lineHeight = 24.sp)
+        if (shortcuts?.isEmpty() == true) {
+            Box(Modifier.fillMaxWidth().height(60.dp), contentAlignment = Alignment.CenterStart) {
+                Text(
+                    stringResource(R.string.minimal_no_shortcuts, app.label),
+                    color = metroMutedInk(fill),
+                    style = shortcutStyle,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        for (shortcut in shortcuts.orEmpty().take(rows)) {
             Box(
                 Modifier.fillMaxWidth().height(60.dp).clickable(role = Role.Button) { onOpenShortcut(shortcut) },
                 contentAlignment = Alignment.CenterStart,
@@ -265,7 +318,7 @@ internal fun MetroUnfolded(
                 Text(
                     shortcut.label,
                     color = ink,
-                    style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 18.sp, lineHeight = 24.sp),
+                    style = shortcutStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -274,7 +327,10 @@ internal fun MetroUnfolded(
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             MetroPanelButton(stringResource(R.string.menu_app_info), ink, fill, onOpenInfo, Modifier.weight(1f))
-            MetroPanelButton(stringResource(R.string.metro_open), ink, fill, onOpen, Modifier.weight(1f))
+            MetroPanelButton(
+                pinned?.let { stringResource(if (it) R.string.minimal_apps_unpin else R.string.minimal_apps_pin) }.orEmpty(),
+                ink, fill, { pinned?.let(onTogglePin) }, Modifier.weight(1f),
+            )
         }
     }
 }
@@ -293,6 +349,7 @@ private fun MetroPanelButton(text: String, ink: Color, fill: Color, onClick: () 
             text,
             color = fill,
             style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp, textAlign = TextAlign.Center),
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 17.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
