@@ -1,6 +1,5 @@
 package de.mm20.launcher2.ui.launcher.metro
 
-import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.base.LocalTime
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
 import org.koin.compose.koinInject
 import java.time.Instant
 import java.time.ZoneId

@@ -1,7 +1,5 @@
 package de.mm20.launcher2.ui.launcher.pages.plans
 
-import de.mm20.launcher2.ui.launcher.pages.PageLauncher
-import de.mm20.launcher2.ui.launcher.open
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
@@ -25,6 +23,8 @@ import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.notes.DailyNotes
 import de.mm20.launcher2.ui.launcher.notes.Jot
+import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

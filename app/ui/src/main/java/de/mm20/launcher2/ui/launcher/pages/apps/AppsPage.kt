@@ -2,12 +2,6 @@
 
 package de.mm20.launcher2.ui.launcher.pages.apps
 
-import de.mm20.launcher2.ui.launcher.pages.PageBadge
-import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
-import de.mm20.launcher2.ui.launcher.pages.PageLauncher
-import de.mm20.launcher2.ui.launcher.pages.PageMotion
-import de.mm20.launcher2.ui.launcher.pages.PageTone
-import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -113,6 +107,12 @@ import androidx.compose.material3.Text
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.isLocking
+import de.mm20.launcher2.ui.launcher.pages.PageBadge
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.first

@@ -1,10 +1,5 @@
 package de.mm20.launcher2.ui.launcher.metro
 
-import de.mm20.launcher2.ui.launcher.pages.PagePaint
-import de.mm20.launcher2.ui.launcher.pages.PageTone
-import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
-import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
-import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -12,6 +7,11 @@ import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.LayoutPages
+import de.mm20.launcher2.ui.launcher.pages.PagePaint
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
+import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
+import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

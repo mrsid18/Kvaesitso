@@ -1,7 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
-import de.mm20.launcher2.ui.launcher.pages.pageBackground
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -16,6 +14,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.ui.base.LocalTime
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import java.time.Instant
 import java.time.ZoneId

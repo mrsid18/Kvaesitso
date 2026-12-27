@@ -1,13 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
-import de.mm20.launcher2.ui.launcher.pages.arrangeSlots
-import de.mm20.launcher2.ui.launcher.pages.canSkipSuggestions
-import de.mm20.launcher2.ui.launcher.pages.likelihood
-import de.mm20.launcher2.ui.launcher.pages.refreshPeriod
-import de.mm20.launcher2.ui.launcher.pages.shareHomeOrdering
-import de.mm20.launcher2.ui.launcher.pages.suggestApps
-import de.mm20.launcher2.ui.launcher.today.DayPart
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -32,6 +24,14 @@ import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
+import de.mm20.launcher2.ui.launcher.pages.arrangeSlots
+import de.mm20.launcher2.ui.launcher.pages.canSkipSuggestions
+import de.mm20.launcher2.ui.launcher.pages.likelihood
+import de.mm20.launcher2.ui.launcher.pages.refreshPeriod
+import de.mm20.launcher2.ui.launcher.pages.shareHomeOrdering
+import de.mm20.launcher2.ui.launcher.pages.suggestApps
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview

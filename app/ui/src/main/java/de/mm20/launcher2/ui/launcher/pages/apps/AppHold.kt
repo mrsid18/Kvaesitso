@@ -1,9 +1,5 @@
 package de.mm20.launcher2.ui.launcher.pages.apps
 
-import de.mm20.launcher2.ui.launcher.pages.PageBadge
-import de.mm20.launcher2.ui.launcher.pages.PageLauncher
-import de.mm20.launcher2.ui.launcher.pages.PageMotion
-import de.mm20.launcher2.ui.launcher.pages.PageTone
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -71,6 +67,10 @@ import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.pages.PageBadge
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope

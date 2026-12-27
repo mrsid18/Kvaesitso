@@ -2,17 +2,6 @@
 
 package de.mm20.launcher2.ui.launcher.pages.search
 
-import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
-import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
-import de.mm20.launcher2.ui.launcher.pages.PageLauncher
-import de.mm20.launcher2.ui.launcher.pages.PageMotion
-import de.mm20.launcher2.ui.launcher.pages.PageTone
-import de.mm20.launcher2.ui.launcher.pages.apps.AppEntry
-import de.mm20.launcher2.ui.launcher.pages.apps.AppHold
-import de.mm20.launcher2.ui.launcher.pages.apps.HiddenRow
-import de.mm20.launcher2.ui.launcher.pages.apps.HoldArea
-import de.mm20.launcher2.ui.launcher.pages.apps.appHold
-import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
@@ -132,6 +121,17 @@ import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.SearchActionIcon
 import de.mm20.launcher2.ui.launcher.isLocking
+import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.apps.AppEntry
+import de.mm20.launcher2.ui.launcher.pages.apps.AppHold
+import de.mm20.launcher2.ui.launcher.pages.apps.HiddenRow
+import de.mm20.launcher2.ui.launcher.pages.apps.HoldArea
+import de.mm20.launcher2.ui.launcher.pages.apps.appHold
+import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.search.SearchCategory

@@ -1,7 +1,5 @@
 package de.mm20.launcher2.ui.launcher.pages
 
-import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
-import de.mm20.launcher2.ui.launcher.pages.search.mostUsedKeys
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -20,6 +18,8 @@ import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.launcher.open
 import de.mm20.launcher2.ui.launcher.openOptions
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
+import de.mm20.launcher2.ui.launcher.pages.search.mostUsedKeys
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import java.time.LocalTime
 import java.util.Locale

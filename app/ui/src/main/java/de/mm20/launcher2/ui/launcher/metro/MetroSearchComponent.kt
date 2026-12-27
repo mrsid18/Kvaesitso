@@ -1,8 +1,8 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import androidx.compose.ui.Modifier
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
-import androidx.compose.ui.Modifier
 
 /**
  * Search of the Metro layout. The engine, the matching and the page are shared, there is one

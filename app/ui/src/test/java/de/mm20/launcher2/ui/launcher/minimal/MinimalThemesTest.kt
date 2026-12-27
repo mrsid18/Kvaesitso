@@ -1,12 +1,12 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.pages.lerpPaint
-import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
+import de.mm20.launcher2.ui.launcher.pages.lerpPaint
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

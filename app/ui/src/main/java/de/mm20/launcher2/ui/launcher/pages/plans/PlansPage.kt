@@ -1,15 +1,5 @@
 package de.mm20.launcher2.ui.launcher.pages.plans
 
-import de.mm20.launcher2.ui.launcher.pages.SentenceText
-import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
-import de.mm20.launcher2.ui.launcher.pages.LineIcon
-import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
-import de.mm20.launcher2.ui.launcher.pages.PageIcons
-import de.mm20.launcher2.ui.launcher.pages.PageMotion
-import de.mm20.launcher2.ui.launcher.pages.PageTone
-import de.mm20.launcher2.ui.launcher.pages.people.PageLine
-import de.mm20.launcher2.ui.launcher.pages.people.tabSwipe
-import de.mm20.launcher2.ui.launcher.today.BriefPart
 import android.content.ActivityNotFoundException
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -103,10 +93,20 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.calendar.TasksAccess
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.isLocking
+import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
+import de.mm20.launcher2.ui.launcher.pages.LineIcon
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageMotion
+import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.SentenceText
+import de.mm20.launcher2.ui.launcher.pages.people.PageLine
+import de.mm20.launcher2.ui.launcher.pages.people.tabSwipe
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.today.BriefPart
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate

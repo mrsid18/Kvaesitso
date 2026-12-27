@@ -1,10 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.pages.PagePaint
-import de.mm20.launcher2.ui.launcher.pages.PageTone
-import de.mm20.launcher2.ui.launcher.pages.animatePaintAsState
-import de.mm20.launcher2.ui.launcher.pages.pageBackground
-import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +10,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
+import de.mm20.launcher2.ui.launcher.pages.PagePaint
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.animatePaintAsState
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import java.time.LocalTime
 
 /** What the user picked in the settings. */

@@ -1,9 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
-import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
-import de.mm20.launcher2.ui.launcher.pages.pageBackground
-import de.mm20.launcher2.ui.launcher.today.DayPart
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +22,10 @@ import androidx.compose.ui.unit.sp
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.WallpaperStandIn
+import de.mm20.launcher2.ui.launcher.pages.pageBackground
+import de.mm20.launcher2.ui.launcher.today.DayPart
 
 /**
  * A taste of [look] for the settings. The afternoon, as many look alike at night. Auto shows its night

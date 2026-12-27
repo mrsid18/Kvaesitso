@@ -1,6 +1,5 @@
 package de.mm20.launcher2.ui.launcher.pages.apps
 
-import de.mm20.launcher2.ui.launcher.pages.search.filterLabels
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,6 +12,7 @@ import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.StringNormalizer
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
+import de.mm20.launcher2.ui.launcher.pages.search.filterLabels
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
