@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PagePaint
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.animatePaintAsState
@@ -22,16 +23,16 @@ import java.time.LocalTime
 data class MinimalLook(val background: MinimalBackground, val colors: MinimalColors)
 
 /** The look as all pages show it. Also read outside of composition, for the system bars. */
-internal object MinimalThemes {
+internal object MinimalThemes : PageLook {
     var current by mutableStateOf(MinimalLook(MinimalBackground.Plain, MinimalColors.Light))
 
     /** Follows the home page, also while its slider looks ahead. The pages share one background. */
     var part by mutableStateOf(DayPart.at(LocalTime.now()))
 
-    val tone: PageTone get() = current.tone(part)
+    override val tone: PageTone get() = current.tone(part)
 
     /** The shared background. Blends when the tone changes. */
-    val backdrop: Modifier = Modifier.composed {
+    override val backdrop: Modifier = Modifier.composed {
         val paint = animatePaintAsState(tone.paint, 300)
         pageBackground { paint.value }
     }

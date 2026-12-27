@@ -17,19 +17,23 @@ import androidx.compose.ui.unit.sp
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.base.LocalTime
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLook
+import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 import java.time.Instant
 import java.time.ZoneId
 
 /** The look and the sky as all Metro pages show them. Also read outside of composition, for the backdrop. */
-internal object MetroThemes {
+internal object MetroThemes : PageLook {
     var look by mutableStateOf(MetroLook.Sky)
     var sky by mutableStateOf(metroSkyAt(java.time.LocalTime.now().hour))
 
     val palette: MetroPalette get() = metroPalette(look, sky)
 
+    override val tone: PageTone get() = palette.tone
+
     /** The ground that all Metro pages share */
-    val backdrop: Modifier get() = Modifier.background(palette.ground)
+    override val backdrop: Modifier get() = Modifier.background(palette.ground)
 }
 
 /** Keeps [MetroThemes.sky] on the time of day while it is composed. */

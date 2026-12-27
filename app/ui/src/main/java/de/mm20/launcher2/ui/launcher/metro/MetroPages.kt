@@ -12,6 +12,7 @@ import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
 import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
 import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -29,12 +30,12 @@ internal object MetroPages : LayoutPages, KoinComponent {
 
     override val home = MetroHomeComponent
 
-    override fun search(openKeyboard: Boolean) = MetroSearchComponent(openKeyboard)
+    override fun search(openKeyboard: Boolean) = SearchPage(MetroThemes, openKeyboard)
 
     override val pages: Map<GestureAction, ScaffoldComponent> = mapOf(
-        GestureAction.AllApps to MetroAppsPage,
-        GestureAction.People to MetroPeoplePage,
-        GestureAction.Plans to MetroPlansPage,
+        GestureAction.AllApps to AppsPage(MetroThemes),
+        GestureAction.People to PeoplePage(MetroThemes),
+        GestureAction.Plans to PlansPage(MetroThemes),
     )
 
     /** Once [MetroThemes] has the stored look, so the pages never start in another one */
@@ -56,18 +57,3 @@ internal val MetroPalette.tone: PageTone
         muted = muted,
         soft = Color.White.copy(alpha = 0.1f),
     )
-
-private object MetroAppsPage : AppsPage() {
-    override val pageTone get() = MetroThemes.palette.tone
-    override val backdrop: Modifier get() = MetroThemes.backdrop
-}
-
-private object MetroPeoplePage : PeoplePage() {
-    override val pageTone get() = MetroThemes.palette.tone
-    override val backdrop: Modifier get() = MetroThemes.backdrop
-}
-
-private object MetroPlansPage : PlansPage() {
-    override val pageTone get() = MetroThemes.palette.tone
-    override val backdrop: Modifier get() = MetroThemes.backdrop
-}

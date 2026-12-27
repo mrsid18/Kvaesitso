@@ -124,6 +124,7 @@ import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.apps.AppEntry
@@ -163,16 +164,13 @@ private const val ActionSettleMs = 500L
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
  * Enter opens the best match; "All results" switches to the classic result list.
  */
-internal abstract class SearchPage(private val openKeyboard: Boolean) :
+internal class SearchPage(private val look: PageLook, private val openKeyboard: Boolean) :
     SearchComponent(openKeyboard = openKeyboard) {
     override val drawBackground = false
     override val showSearchBar = false
 
-    /** The layout supplies the colors of the page. */
-    protected abstract val searchTone: PageTone
-
     override val darkSystemBarIcons: Boolean?
-        get() = !searchTone.isDark
+        get() = !look.tone.isDark
 
     private val launcher = PageLauncher()
 
@@ -216,12 +214,12 @@ internal abstract class SearchPage(private val openKeyboard: Boolean) :
         fieldState.clearText()
     }
 
-    abstract override val backdrop: Modifier
+    override val backdrop: Modifier get() = look.backdrop
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val searchVM = viewModel<SearchVM>()
-        val tone = searchTone
+        val tone = look.tone
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val keyboard = LocalSoftwareKeyboardController.current

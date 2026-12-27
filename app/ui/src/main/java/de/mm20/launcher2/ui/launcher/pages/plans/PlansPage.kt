@@ -97,6 +97,7 @@ import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
 import de.mm20.launcher2.ui.launcher.pages.LineIcon
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.pages.PageTone
@@ -135,10 +136,7 @@ private enum class Kind { Todo, Note }
  * Swipe left from home: the week with its events and to-dos, and what was jotted down today. The field at the
  * bottom takes both. To-dos are kept in Tasks.org, notes in the daily note of Obsidian.
  */
-internal abstract class PlansPage : ScaffoldComponent() {
-    /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: PageTone
-
+internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
     override val drawBackground = false
     override val showSearchBar = false
     override val reservesSearchBar = false
@@ -147,9 +145,9 @@ internal abstract class PlansPage : ScaffoldComponent() {
     override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !pageTone.isDark
+        get() = !look.tone.isDark
 
-    abstract override val backdrop: Modifier
+    override val backdrop: Modifier get() = look.backdrop
 
     /** 0 Week, 1 Notes */
     private var tab by mutableIntStateOf(0)
@@ -185,7 +183,7 @@ internal abstract class PlansPage : ScaffoldComponent() {
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
         val focusManager = LocalFocusManager.current
-        val tone = pageTone
+        val tone = look.tone
         val mutedState = rememberUpdatedState(tone.muted)
         val locale = Locale.getDefault()
 

@@ -110,6 +110,7 @@ import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.pages.PageBadge
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
@@ -138,19 +139,16 @@ private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp 
  * All apps in one scrolling list. The letters on the right follow the list. One finger can also pick
  * a letter there to jump to it, slide left over the apps and lift to open the one under it.
  */
-internal abstract class AppsPage : ScaffoldComponent() {
-    /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: PageTone
-
+internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
     override val drawBackground = false
     override val showSearchBar = false
     override val isAtTop: MutableState<Boolean?> = mutableStateOf(true)
     override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !pageTone.isDark
+        get() = !look.tone.isDark
 
-    abstract override val backdrop: Modifier
+    override val backdrop: Modifier get() = look.backdrop
 
     private val launcher = PageLauncher()
 
@@ -171,7 +169,7 @@ internal abstract class AppsPage : ScaffoldComponent() {
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val vm = viewModel<AppsVM>()
         val data by vm.groups.collectAsStateWithLifecycle()
-        val tone = pageTone
+        val tone = look.tone
         val scope = rememberCoroutineScope()
 
         val focusManager = LocalFocusManager.current

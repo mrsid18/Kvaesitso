@@ -73,6 +73,7 @@ import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageIconBar
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.pages.PageTone
@@ -126,10 +127,7 @@ private class PeopleHold {
  * Swipe right from home: who is waiting for you, and who called. Tapping or holding a name shows what can be
  * done, a tap alone never calls. The rows are where home has its apps, and nothing scrolls.
  */
-internal abstract class PeoplePage : ScaffoldComponent() {
-    /** The layout supplies the colors of the page. */
-    protected abstract val pageTone: PageTone
-
+internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
     override val drawBackground = false
     override val showSearchBar = false
     override val reservesSearchBar = false // the same room as home, so that names and apps line up
@@ -137,9 +135,9 @@ internal abstract class PeoplePage : ScaffoldComponent() {
     override val isAtBottom: androidx.compose.runtime.MutableState<Boolean?> = mutableStateOf(true)
 
     override val darkSystemBarIcons: Boolean
-        get() = !pageTone.isDark
+        get() = !look.tone.isDark
 
-    abstract override val backdrop: Modifier
+    override val backdrop: Modifier get() = look.backdrop
 
     /** 0 People, 1 Calls */
     private var tab by mutableIntStateOf(0)
@@ -155,7 +153,7 @@ internal abstract class PeoplePage : ScaffoldComponent() {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val haptics = LocalHapticFeedback.current
-        val tone = pageTone
+        val tone = look.tone
         val mutedState = rememberUpdatedState(tone.muted)
 
         // Loads once ahead of time, so that the page never opens empty
