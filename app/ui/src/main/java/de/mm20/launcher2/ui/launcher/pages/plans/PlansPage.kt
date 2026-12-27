@@ -88,7 +88,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.calendar.TasksAccess
 import de.mm20.launcher2.permissions.PermissionGroup
@@ -102,6 +101,7 @@ import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.SentenceText
+import de.mm20.launcher2.ui.launcher.pages.pageValue
 import de.mm20.launcher2.ui.launcher.pages.people.PageLine
 import de.mm20.launcher2.ui.launcher.pages.people.tabSwipe
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -189,12 +189,13 @@ internal abstract class PlansPage : ScaffoldComponent() {
         val mutedState = rememberUpdatedState(tone.muted)
         val locale = Locale.getDefault()
 
-        val now by vm.now.collectAsStateWithLifecycle()
-        val week by vm.week.collectAsStateWithLifecycle()
-        val notes by vm.notes.collectAsStateWithLifecycle()
-        val hasVault by vm.hasVault.collectAsStateWithLifecycle()
-        val missing by vm.missingPermission.collectAsStateWithLifecycle()
-        val tasksAccess by vm.tasksAccess.collectAsStateWithLifecycle()
+        val shown = state.currentComponent === this
+        val now = vm.now.pageValue(shown)
+        val week = vm.week.pageValue(shown)
+        val notes = vm.notes.pageValue(shown)
+        val hasVault = vm.hasVault.pageValue(shown)
+        val missing = vm.missingPermission.pageValue(shown)
+        val tasksAccess = vm.tasksAccess.pageValue(shown)
         val strings = remember(now, locale) { vm.strings() }
         val today = now.toLocalDate()
         val onWeek = tab == 0
@@ -235,10 +236,8 @@ internal abstract class PlansPage : ScaffoldComponent() {
             },
         )
 
-        LaunchedEffect(isActive) { if (isActive) vm.refresh() }
         LaunchedEffect(dismissals) { if (dismissals > 0) focusManager.clearFocus() }
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-            vm.refresh()
             if (asking) scope.launch {
                 delay(500) // the scaffold asks whether to stay after this
                 asking = false

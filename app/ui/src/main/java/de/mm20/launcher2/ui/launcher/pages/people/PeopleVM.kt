@@ -234,23 +234,23 @@ class PeopleVM : ViewModel(), KoinComponent {
             peopleBrief = peopleBrief(chats, missed, now, strings),
             callsBrief = callsBrief(missed, now, strings),
         )
-    }.flowOn(Dispatchers.Default).shareIn(viewModelScope, SharingStarted.WhileSubscribed(5000), replay = 1)
+    }.flowOn(Dispatchers.Default).shareIn(viewModelScope, SharingStarted.WhileSubscribed(), replay = 1)
 
     /** Up to six people, null while loading. */
     val people: StateFlow<List<PersonEntry>?> = snapshot.map { it.people }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     /** The last six callers, null while loading. */
     val calls: StateFlow<List<PersonEntry>?> = snapshot.map { it.calls }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     internal val peopleBrief: StateFlow<PeopleBrief?> = snapshot.map { it.peopleBrief }
         .distinctUntilChanged { old, new -> old.sameAs(new) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     internal val callsBrief: StateFlow<PeopleBrief?> = snapshot.map { it.callsBrief }
         .distinctUntilChanged { old, new -> old.sameAs(new) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     // ---- Permissions ----
 
@@ -266,7 +266,7 @@ class PeopleVM : ViewModel(), KoinComponent {
             !notifications -> PermissionGroup.Notifications
             else -> null
         }
-    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     fun requestPermission(activity: AppCompatActivity, group: PermissionGroup) {
         permissionsManager.requestPermission(activity, group)

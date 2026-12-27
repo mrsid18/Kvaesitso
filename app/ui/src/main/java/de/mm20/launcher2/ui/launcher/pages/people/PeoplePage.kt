@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
@@ -79,6 +78,7 @@ import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.SentenceText
 import de.mm20.launcher2.ui.launcher.pages.StripHeight
+import de.mm20.launcher2.ui.launcher.pages.pageValue
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -158,11 +158,12 @@ internal abstract class PeoplePage : ScaffoldComponent() {
         val tone = pageTone
         val mutedState = rememberUpdatedState(tone.muted)
 
-        val people by vm.people.collectAsStateWithLifecycle()
-        val calls by vm.calls.collectAsStateWithLifecycle()
-        val peopleBrief by vm.peopleBrief.collectAsStateWithLifecycle()
-        val callsBrief by vm.callsBrief.collectAsStateWithLifecycle()
-        val missing by vm.missingPermission.collectAsStateWithLifecycle()
+        val shown = state.currentComponent === this
+        val people = vm.people.pageValue(shown)
+        val calls = vm.calls.pageValue(shown)
+        val peopleBrief = vm.peopleBrief.pageValue(shown)
+        val callsBrief = vm.callsBrief.pageValue(shown)
+        val missing = vm.missingPermission.pageValue(shown)
 
         val onPeople = tab == 0
         val loaded = if (onPeople) people else calls

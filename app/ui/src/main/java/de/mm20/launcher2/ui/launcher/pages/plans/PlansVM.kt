@@ -49,7 +49,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -80,8 +79,9 @@ internal class PlansVM : ViewModel(), KoinComponent {
     private val calendarGranted = permissionsManager.hasPermission(PermissionGroup.Calendar)
     private val tasksGranted = permissionsManager.hasPermission(PermissionGroup.Tasks)
 
-    private val _tasksAccess = MutableStateFlow(tasksEditor.access())
-    val tasksAccess: StateFlow<TasksAccess> = _tasksAccess
+    val tasksAccess = tasksGranted.map { tasksEditor.access() }
+        .flowOn(Dispatchers.IO)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), TasksAccess.NotInstalled)
 
     /** The time, by the minute. Only runs while the page is watched. */
     val now: StateFlow<LocalDateTime> = flow {
@@ -157,7 +157,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
                 PlanTodo(it.key, it.labelOverride ?: it.label, local(it.endTime).toLocalDate(), ticks[it.key]?.done ?: (it.isCompleted == true))
             },
         )
-    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     /** Ticks [todo] off, or back on. False if that failed. Opens it instead if it is from an app that can't be changed. */
     suspend fun toggle(context: Context, todo: PlanTodo): Boolean {
@@ -187,37 +187,28 @@ internal class PlansVM : ViewModel(), KoinComponent {
     private val _hasVault = MutableStateFlow(true)
     val hasVault: StateFlow<Boolean> = _hasVault
 
-    private val _notes = MutableStateFlow<List<Jot>?>(null)
+    private val noteChanges = MutableStateFlow(0)
 
-    /** What was jotted today, null while loading or if it can't be read. */
-    val notes: StateFlow<List<Jot>?> = _notes
-
-    private suspend fun readNotes() = withContext(Dispatchers.IO) {
+    /** Read on opening, resuming, or changing the note or vault. */
+    val notes: StateFlow<List<Jot>?> = noteChanges.map {
         _hasVault.value = dailyNotes.hasVault
-        _notes.value = dailyNotes.read(LocalDateTime.now())
-    }
+        dailyNotes.read(LocalDateTime.now())
+    }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     suspend fun addNote(text: String): Boolean {
         val at = LocalDateTime.now()
         val added = withContext(Dispatchers.IO) { dailyNotes.append(at, Jot(at.toLocalTime(), text)) }
-        readNotes()
+        noteChanges.value++
         return added
     }
 
     suspend fun setVault(tree: Uri): Boolean {
         val isVault = withContext(Dispatchers.IO) { dailyNotes.setVault(tree) }
-        readNotes()
+        noteChanges.value++
         return isVault
     }
 
     // ---- Access ----
-
-    /** Reads again what doesn't tell about its changes. */
-    fun refresh() {
-        _tasksAccess.value = tasksEditor.access()
-        reloads.value++
-        viewModelScope.launch { readNotes() }
-    }
 
     /** What the week lacks access to, null if nothing. */
     val missingPermission: StateFlow<PermissionGroup?> = combine(calendarGranted, tasksAccess) { calendar, tasks ->
@@ -226,7 +217,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
             tasks == TasksAccess.NeedsPermission -> PermissionGroup.Tasks
             else -> null
         }
-    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     fun requestPermission(activity: AppCompatActivity, group: PermissionGroup) {
         permissionsManager.requestPermission(activity, group)
