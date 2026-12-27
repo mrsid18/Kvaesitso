@@ -14,18 +14,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.base.LocalTime
 import de.mm20.launcher2.ui.launcher.minimal.MinimalFontFamily
 import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 import java.time.Instant
 import java.time.ZoneId
 
-/** The sky as all Metro pages show it. Also read outside of composition, for the backdrop. */
+/** The look and the sky as all Metro pages show them. Also read outside of composition, for the backdrop. */
 internal object MetroThemes {
+    var look by mutableStateOf(MetroLook.Sky)
     var sky by mutableStateOf(metroSkyAt(java.time.LocalTime.now().hour))
 
+    val palette: MetroPalette get() = metroPalette(look, sky)
+
     /** The ground that all Metro pages share */
-    val backdrop: Modifier get() = Modifier.background(sky.ground)
+    val backdrop: Modifier get() = Modifier.background(palette.ground)
 }
 
 /** Keeps [MetroThemes.sky] on the time of day while it is composed. */
@@ -46,7 +50,7 @@ internal val MetroNumeralFamily = GoogleSansFlex(mapOf("wdth" to 75f))
 internal val MetroEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
 internal const val MetroMoveMs = 260
 
-/** Changes of the sky */
+/** Changes of the sky and the look */
 internal const val MetroSkyMs = 400
 
 /** A press on a tile or key */

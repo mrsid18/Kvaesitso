@@ -51,8 +51,10 @@ internal val MetroBigAppPlaces: List<Int> = MetroSheetSizes.indices
     .filter { MetroSheetSizes[it] != MetroTileSize.Small }
     .mapNotNull(::metroAppPlace)
 
-/** Text on [fill] that steps back a little behind [metroInk]. */
-internal fun metroMutedInk(fill: Color): Color = metroInk(fill).copy(alpha = 0.9f).compositeOver(fill)
+/** Text on [fill] that steps back a little behind [metroInk]. On a translucent fill it stays translucent. */
+internal fun metroMutedInk(fill: Color): Color =
+    if (fill.alpha < 1f) metroInk(fill).copy(alpha = 0.92f)
+    else metroInk(fill).copy(alpha = 0.9f).compositeOver(fill)
 
 /**
  * Puts the apps of [keys] on the tiles so that the best ranked get the big ones, the big ones going

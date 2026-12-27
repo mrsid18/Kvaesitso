@@ -53,6 +53,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.minimal.MinimalApp
 import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsVM
@@ -69,7 +70,7 @@ private val Gap = 4.dp
 private const val UnfoldRows = 4
 
 /**
- * The home screen of the Metro layout: one sheet of flat tiles colored like the sky, row by row, with the
+ * The home screen of the Metro layout: one sheet of flat tiles, colored by the look and row by row, with the
  * clock and Today in its middle, and the way to all apps under it. A hold unfolds an app over the sheet.
  */
 internal object MetroHomeComponent : ScaffoldComponent() {
@@ -82,6 +83,8 @@ internal object MetroHomeComponent : ScaffoldComponent() {
 
     override val darkSystemBarIcons: Boolean = false
     override val backdrop: Modifier get() = MetroThemes.backdrop
+    override val showsWallpaper: Boolean
+        get() = MetroThemes.look == MetroLook.Wallpaper
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
@@ -98,9 +101,9 @@ internal object MetroHomeComponent : ScaffoldComponent() {
         val badges by vm.badges.collectAsStateWithLifecycle()
         val brief = rememberBrief()
 
-        val sky = MetroThemes.sky
+        val palette = MetroThemes.palette
         val steps = List(MetroSheetRows) { row ->
-            animateColorAsState(sky.row(row), tween(MetroSkyMs), label = "sky").value
+            animateColorAsState(palette.row(row), tween(MetroSkyMs), label = "sky").value
         }
 
         val placements = remember { metroPack(MetroSheetSizes) }
@@ -148,10 +151,12 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                     Box(Modifier.fillMaxWidth().height(sheetHeight)) {
                         val openRow = held?.let { metroUnfoldRow(placements[it].y, UnfoldRows, rows) }
                         placements.forEachIndexed { i, p ->
-                            val fill = steps[p.y.coerceAtMost(MetroSheetRows - 1)]
-                            val ink = metroInk(fill)
                             val corners = p.sheetCorners(rows)
                             val isHeld = held == i
+                            val step = steps[p.y.coerceAtMost(MetroSheetRows - 1)]
+                            // Other tiles lie under a held one, so they must not show through it
+                            val fill = if (isHeld) metroSolid(step) else step
+                            val ink = metroInk(fill)
                             val progress = if (isHeld) unfold.value else 0f
                             val covered = openRow != null && !isHeld &&
                                 p.y >= openRow && p.bottom <= openRow + UnfoldRows
@@ -257,7 +262,7 @@ private fun MetroBar(onFind: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(56.dp)
-            .background(MetroControl, RoundedCornerShape(28.dp))
+            .background(MetroThemes.palette.control, RoundedCornerShape(28.dp))
             .clickable(role = Role.Button, onClick = onFind)
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.CenterStart,

@@ -183,7 +183,7 @@ internal fun BoxScope.MetroTodayFace(brief: List<BriefPart>, fill: Color, ink: C
     val muted = metroMutedInk(fill)
     val style = BriefStyle(
         ink = ink,
-        background = fill,
+        background = metroSolid(fill),
         muted = muted,
         fontFamily = MetroFontFamily,
         fontWeight = FontWeight.W500,

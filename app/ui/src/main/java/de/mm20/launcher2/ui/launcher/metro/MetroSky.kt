@@ -1,6 +1,7 @@
 package de.mm20.launcher2.ui.launcher.metro
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MetroLook
 
@@ -31,8 +32,11 @@ internal fun metroSkyAt(hour: Int): MetroSky = when (hour) {
 /** Text on the light steps of the sky */
 internal val MetroInkDark = Color(0xFF0B1726)
 
-/** Text and icons on [fill]: white on the dark steps of the sky, deep blue on the light ones. */
-internal fun metroInk(fill: Color): Color = if (fill.luminance() > 0.2f) MetroInkDark else Color.White
+/** The opaque color a tile's [fill] stands for. A translucent one stands on black. */
+internal fun metroSolid(fill: Color): Color = fill.compositeOver(Color.Black)
+
+/** Text and icons on [fill]: white on the dark fills, deep blue on the light ones. */
+internal fun metroInk(fill: Color): Color = if (metroSolid(fill).luminance() > 0.2f) MetroInkDark else Color.White
 
 /** Secondary text, and keys that can't be used, on the ground */
 internal val MetroMuted = Color(0xFF8496AB)
@@ -56,5 +60,15 @@ internal data class MetroPalette(
 }
 
 internal fun metroPalette(look: MetroLook, sky: MetroSky): MetroPalette = when (look) {
-    MetroLook.Sky, MetroLook.Black, MetroLook.Wallpaper -> MetroPalette(sky.steps, sky.ground, MetroMuted, MetroControl)
+    MetroLook.Sky -> MetroPalette(sky.steps, sky.ground, MetroMuted, MetroControl)
+    // A quarter of the sky, so that the time of day still shows
+    MetroLook.Black -> MetroPalette(
+        sky.steps.map { it.copy(alpha = 0.25f).compositeOver(Color.Black) },
+        Color.Black, MetroMuted, MetroControl,
+    )
+    // Readable on any wallpaper, so the colors of the sky are left out
+    MetroLook.Wallpaper -> MetroPalette(
+        sky.steps.map { Color.White.copy(alpha = 0.12f) },
+        Color.Black.copy(alpha = 0.65f), Color.White.copy(alpha = 0.8f), MetroControl,
+    )
 }
