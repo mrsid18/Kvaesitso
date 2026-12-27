@@ -4,11 +4,8 @@ import android.app.PendingIntent
 import android.app.Person
 import android.content.Context
 import android.content.Intent
-import android.database.ContentObserver
 import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.provider.CallLog
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.PhoneLookup
@@ -26,20 +23,20 @@ import de.mm20.launcher2.notifications.NotificationRepository
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.TimeFormat
+import de.mm20.launcher2.ui.launcher.changesOf
+import de.mm20.launcher2.ui.launcher.localized
 import de.mm20.launcher2.ui.launcher.open
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -77,22 +74,6 @@ class PeopleVM : ViewModel(), KoinComponent {
     private var chatNotifications: Map<String, Notification> = emptyMap()
 
     // ---- Call log ----
-
-    /** Emits once, then whenever the call log changes. */
-    private fun callLogChanges(): Flow<Unit> = callbackFlow {
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) {
-                trySend(Unit)
-            }
-        }
-        try {
-            context.contentResolver.registerContentObserver(CallLog.Calls.CONTENT_URI, true, observer)
-        } catch (e: SecurityException) {
-            // No access: the permission flow restarts this
-        }
-        trySend(Unit)
-        awaitClose { context.contentResolver.unregisterContentObserver(observer) }
-    }.conflate()
 
     /** The newest rows only; older calls don't matter for six rows and today's sentence. */
     private fun readCallLog(contacts: Boolean): List<CallEntry> {
@@ -140,7 +121,7 @@ class PeopleVM : ViewModel(), KoinComponent {
         permissionsManager.hasPermission(PermissionGroup.Contacts),
     ) { log, contacts -> log to contacts }.flatMapLatest { (log, contacts) ->
         if (!log) flowOf(emptyList())
-        else callLogChanges().debounce(200.milliseconds).map { readCallLog(contacts) }
+        else context.changesOf(CallLog.Calls.CONTENT_URI).debounce(200.milliseconds).map { readCallLog(contacts) }
     }.catch { emit(emptyList()) }.flowOn(Dispatchers.IO)
 
     // ---- Messages ----
@@ -226,7 +207,7 @@ class PeopleVM : ViewModel(), KoinComponent {
     private val snapshot = combine(callLog, chats, minutes) { calls, chats, _ ->
         val now = ZonedDateTime.now()
         // Resolved per read, so that a language change applies without a restart
-        val strings = ResourcePeopleStrings(localizedContext(), DateFormat.is24HourFormat(context))
+        val strings = ResourcePeopleStrings(context.localized(), DateFormat.is24HourFormat(context))
         val missed = missedCalls(calls, now)
         Snapshot(
             people = peopleList(calls, chats, now, strings),
@@ -339,22 +320,13 @@ class PeopleVM : ViewModel(), KoinComponent {
 
     // ---- Words ----
 
-    private fun localizedContext(): Context {
-        val config = android.content.res.Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) }
-        return context.createConfigurationContext(config)
-    }
-
-    private class ResourcePeopleStrings(context: Context, private val is24Hour: Boolean) : PeopleStrings {
+    private class ResourcePeopleStrings(context: Context, is24Hour: Boolean) : PeopleStrings {
         private val res = context.resources
         private val locale = Locale.getDefault()
+        private val timeFormat = TimeFormat(locale, is24Hour)
         private fun pattern(skeleton: String) = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
 
-        // Like the home clock: the locale's best pattern, lowercase am/pm
-        override fun time(time: LocalTime): String {
-            val text = pattern(if (is24Hour) "Hm" else "hma").format(time)
-            return if (is24Hour) text else text.lowercase(locale)
-        }
-
+        override fun time(time: LocalTime): String = timeFormat.format(time)
         override fun weekday(date: LocalDate): String = pattern("EEE").format(date)
         override fun date(date: LocalDate): String = pattern("MMMd").format(date)
         override fun minutesAgo(minutes: Int): String = res.getString(R.string.minimal_minutes_ago, minutes)

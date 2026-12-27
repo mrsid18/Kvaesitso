@@ -2,16 +2,13 @@ package de.mm20.launcher2.ui.launcher.today
 
 import android.app.AlarmManager
 import android.content.BroadcastReceiver
-import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.res.Configuration
 import android.icu.util.LocaleData
 import android.icu.util.ULocale
 import android.net.Uri
 import android.provider.AlarmClock
-import android.provider.CalendarContract
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -32,7 +29,10 @@ import de.mm20.launcher2.preferences.MeasurementSystem
 import de.mm20.launcher2.preferences.ui.LocaleSettings
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.TimeFormat
+import de.mm20.launcher2.ui.launcher.localized
 import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.openCalendarAt
 import de.mm20.launcher2.weather.Forecast
 import de.mm20.launcher2.weather.WeatherRepository
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +62,6 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
@@ -175,7 +174,7 @@ class TodayVM : ViewModel(), KoinComponent {
     /** The sentence for the current time. Empty until the first data arrives. */
     val brief: StateFlow<List<BriefPart>> = combine(sources, time) { s, t ->
         // Resolved per sentence, so that a language change applies without a restart
-        val strings = ResourceBriefStrings(localizedContext())
+        val strings = ResourceBriefStrings(context.localized())
         buildBrief(inputOf(s, t), strings).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -186,11 +185,6 @@ class TodayVM : ViewModel(), KoinComponent {
     }
 
     private fun isTimed(e: CalendarEvent) = !e.isTask && !e.allDay && e.startTime != null
-
-    private fun localizedContext(): Context {
-        val config = Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) }
-        return context.createConfigurationContext(config)
-    }
 
     private class ResourceBriefStrings(context: Context) : BriefStrings {
         private val res = context.resources
@@ -224,12 +218,7 @@ class TodayVM : ViewModel(), KoinComponent {
                 .replaceFirstChar { it.uppercase(locale) }
         }
 
-        // Like the home clock: the locale's best pattern, lowercase am/pm
-        override fun time(time: LocalTime, is24Hour: Boolean): String {
-            val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hma")
-            val text = DateTimeFormatter.ofPattern(pattern, locale).format(time)
-            return if (is24Hour) text else text.lowercase(locale)
-        }
+        override fun time(time: LocalTime, is24Hour: Boolean): String = TimeFormat(locale, is24Hour).format(time)
     }
 
     private fun inputOf(s: Sources, t: ZonedDateTime): BriefInput {
@@ -260,7 +249,7 @@ class TodayVM : ViewModel(), KoinComponent {
 
     private fun actionOf(target: BriefTarget, s: Sources): ((Context) -> Unit)? = when (target) {
         BriefTarget.None -> null
-        BriefTarget.Calendar -> ::openCalendar
+        BriefTarget.Calendar -> { c -> c.openCalendarAt(System.currentTimeMillis()) }
 
         BriefTarget.Weather -> s.forecasts.firstOrNull()?.let { forecast ->
             val intent = when {
@@ -278,13 +267,6 @@ class TodayVM : ViewModel(), KoinComponent {
 
     private fun openClock(context: Context) {
         context.open(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
-
-    /** Opens the calendar on today. */
-    private fun openCalendar(context: Context) {
-        val uri = CalendarContract.CONTENT_URI.buildUpon().appendPath("time")
-            .also { ContentUris.appendId(it, System.currentTimeMillis()) }.build()
-        context.open(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private companion object {

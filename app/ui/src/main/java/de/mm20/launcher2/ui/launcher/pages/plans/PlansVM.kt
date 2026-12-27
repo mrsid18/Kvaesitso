@@ -1,13 +1,8 @@
 package de.mm20.launcher2.ui.launcher.pages.plans
 
-import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
-import android.database.ContentObserver
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
 import android.provider.CalendarContract
 import android.text.format.DateFormat
 import androidx.appcompat.app.AppCompatActivity
@@ -21,25 +16,26 @@ import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.TimeFormat
+import de.mm20.launcher2.ui.launcher.changesOf
+import de.mm20.launcher2.ui.launcher.localized
 import de.mm20.launcher2.ui.launcher.notes.DailyNotes
 import de.mm20.launcher2.ui.launcher.notes.Jot
 import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.openCalendarAt
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.async
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -95,21 +91,6 @@ internal class PlansVM : ViewModel(), KoinComponent {
 
     // ---- Week ----
 
-    private fun changesOf(uri: Uri): Flow<Unit> = callbackFlow {
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) {
-                trySend(Unit)
-            }
-        }
-        try {
-            context.contentResolver.registerContentObserver(uri, true, observer)
-        } catch (e: SecurityException) {
-            // No such app, or no access to it: the permission flow restarts this
-        }
-        trySend(Unit)
-        awaitClose { context.contentResolver.unregisterContentObserver(observer) }
-    }.conflate()
-
     /** A box that was ticked, until the tasks say the same. */
     private data class Tick(val done: Boolean, val due: Long)
 
@@ -124,7 +105,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
         calendarGranted, tasksGranted,
     ) { today, _, _ -> today }.flatMapLatest { today ->
         combine(
-            changesOf(CalendarContract.CONTENT_URI), changesOf("content://org.tasks.api/v0/tasks".toUri()), reloads,
+            context.changesOf(CalendarContract.CONTENT_URI), context.changesOf("content://org.tasks.api/v0/tasks".toUri()), reloads,
         ) { _, _, _ -> }.debounce(100.milliseconds).flatMapLatest {
             val zone = ZoneId.systemDefault()
             calendarRepository.findMany(
@@ -230,9 +211,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
     }
 
     fun openCalendar(context: Context, date: LocalDate) {
-        val at = date.atTime(LocalTime.NOON).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val uri = CalendarContract.CONTENT_URI.buildUpon().appendPath("time").also { ContentUris.appendId(it, at) }.build()
-        context.open(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.openCalendarAt(date.atTime(LocalTime.NOON).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
     }
 
     fun openTasks(context: Context) {
@@ -248,15 +227,12 @@ internal class PlansVM : ViewModel(), KoinComponent {
     // ---- Words ----
 
     /** Resolved per read, so that a language change applies without a restart. */
-    fun strings(): PlansStrings {
-        val config = Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) }
-        return ResourcePlansStrings(context.createConfigurationContext(config), DateFormat.is24HourFormat(context))
-    }
+    fun strings(): PlansStrings = ResourcePlansStrings(context.localized(), DateFormat.is24HourFormat(context))
 
-    private class ResourcePlansStrings(context: Context, private val is24Hour: Boolean) : PlansStrings {
+    private class ResourcePlansStrings(context: Context, is24Hour: Boolean) : PlansStrings {
         private val res = context.resources
         private val locale = Locale.getDefault()
-        private val timePattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hma")
+        private val timeFormat = TimeFormat(locale, is24Hour)
 
         override val today: String = res.getString(R.string.minimal_plans_today)
         override val allDay: String = res.getString(R.string.minimal_plans_all_day)
@@ -274,14 +250,10 @@ internal class PlansVM : ViewModel(), KoinComponent {
         override fun until(time: String): String = res.getString(R.string.minimal_plans_until, time)
         override fun weekday(date: LocalDate): String = DateTimeFormatter.ofPattern("EEEE", locale).format(date)
 
-        // Like the home clock: the locale's best pattern, lowercase am/pm
-        override fun time(time: LocalTime): String {
-            val text = DateTimeFormatter.ofPattern(timePattern, locale).format(time)
-            return if (is24Hour) text else text.lowercase(locale)
-        }
+        override fun time(time: LocalTime): String = timeFormat.format(time)
 
         override fun shortTime(time: LocalTime): String =
-            DateTimeFormatter.ofPattern(timePattern.replace("a", "").trim { it.isWhitespace() || it == ' ' }, locale).format(time)
+            DateTimeFormatter.ofPattern(timeFormat.pattern.replace("a", "").trim { it.isWhitespace() || it == ' ' }, locale).format(time)
 
         private fun count(plural: Int, count: Int): String {
             val word = if (count == 1) res.getString(R.string.minimal_plans_one)
