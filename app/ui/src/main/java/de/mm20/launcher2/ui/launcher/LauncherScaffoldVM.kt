@@ -102,7 +102,7 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
                 longPressAppKey,
                 doubleTapAppKey,
                 homeButtonAppKey,
-            ).let { searchableRepository.getByKeys(it).first() }
+            ).let { keys -> if (keys.isEmpty()) emptyList() else searchableRepository.getByKeys(keys).first() }
 
             GestureState(
                 swipeLeftAction = swipeLeftAction,
