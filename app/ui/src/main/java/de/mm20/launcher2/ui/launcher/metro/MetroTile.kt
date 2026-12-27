@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.metro
 import android.content.Intent
 import android.provider.AlarmClock
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -73,7 +74,7 @@ import java.util.Locale
 
 /**
  * The flat surface of a tile: its fill, its corners, and a slight give under the finger. What is on it is
- * read out as [label] alone.
+ * read out as [label] alone. A [panel] lies over the tile and is read out in its place.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -85,6 +86,7 @@ internal fun MetroTileSurface(
     modifier: Modifier = Modifier,
     holdLabel: String? = null,
     onHold: (() -> Unit)? = null,
+    panel: (@Composable () -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -95,23 +97,33 @@ internal fun MetroTileSurface(
         modifier
             .graphicsLayer { scaleX = press; scaleY = press }
             .clip(shape)
-            .background(fill)
-            .semantics { contentDescription = label }
-            .combinedClickable(
-                interactionSource = source,
-                indication = null,
-                role = Role.Button,
-                onClick = onClick,
-                onLongClickLabel = holdLabel,
-                onLongClick = onHold?.let {
-                    {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        it()
-                    }
-                },
-            ),
+            .background(fill),
     ) {
-        Box(Modifier.fillMaxSize().clearAndSetSemantics { }, content = content)
+        Box(
+            Modifier
+                .fillMaxSize()
+                // Under a panel the tile still takes touches, but screen readers pass over it
+                .then(
+                    if (panel == null) Modifier.semantics { contentDescription = label }
+                    else Modifier.clearAndSetSemantics { }
+                )
+                .combinedClickable(
+                    interactionSource = source,
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClickLabel = holdLabel,
+                    onLongClick = onHold?.let {
+                        {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            it()
+                        }
+                    },
+                ),
+        ) {
+            Box(Modifier.fillMaxSize().clearAndSetSemantics { }, content = content)
+        }
+        panel?.invoke()
     }
 }
 
@@ -146,9 +158,29 @@ internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: In
     if (badge == 0) Box(Modifier.align(Alignment.TopEnd).padding(14.dp).size(8.dp).background(ink, CircleShape))
 }
 
+/** The clock tile. On its own, so that only it follows the seconds of the time it reads out. */
+@Composable
+internal fun MetroClockTile(
+    fill: Color,
+    shape: Shape,
+    ink: Color,
+    numeral: TextUnit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val now = DateUtils.formatDateTime(
+        LocalContext.current,
+        LocalTime.current,
+        DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE,
+    )
+    MetroTileSurface(fill, shape, "${stringResource(R.string.metro_clock)}. $now", onClick, modifier) {
+        MetroClockFace(ink, numeral)
+    }
+}
+
 /** The clock: the time as the big number, as large as its tile takes, the date under it. */
 @Composable
-internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
+private fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
     val context = LocalContext.current
     val now = Instant.ofEpochMilli(LocalTime.current).atZone(ZoneId.systemDefault())
     val locale = Locale.getDefault()
