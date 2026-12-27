@@ -1,100 +1,34 @@
-# Kvaesitso
+# Kvaesitso Minimal
 
-<img src="https://raw.githubusercontent.com/MM2-0/Kvaesitso/main/assets/icons/ic_launcher.png" width="128">
+Kvaesitso Minimal is a fork of [Kvaesitso](https://github.com/MM2-0/Kvaesitso), an Android launcher by MM2-0 and its contributors.
 
-Kvaesitso is a search focused, free and open source launcher for Android.
+Choose a layout in **Settings > Home screen**.
 
-[Website and documentation](https://kvaesitso.mm20.de)
+- **Minimal** shows a list of apps and quick controls. You can choose the background and colors separately.
+- **Metro** arranges app tiles around a clock. The colors follow the sky throughout the day.
 
-## Installation
+Both layouts share All apps, People, Plans and search. People shows recent contacts and calls. Plans shows the week and your daily notes.
 
-Kvaesitso can be installed on Android devices running Android 8.0 or higher, but a Google Pixel
-device running Android 11 or higher is recommended for the best experience.
+## Build
 
-> [!IMPORTANT]
-> Kvaesitso is not signed with a verified developer's key. You need to allow apps from unverified
-> developers in order to install it.
->
-> See [https://support.google.com/android/answer/17588095](https://support.google.com/android/answer/17588095)
+Use JDK 17 or newer and the Android SDK with platform 37.2.
 
+```sh
+./gradlew :app:app:assembleDefaultMinimal
+```
 
-### Using an F-Droid client and MM20's repo
+The APK is at `app/app/build/outputs/apk/default/minimal/app-default-minimal.apk`.
 
-The preferred way of installation is using the [F-Droid](https://f-droid.org) application. That way
-you will always be notified about updates. Kvaesitso is available in the official F-Droid
-repository, but all features depending on non-foss external APIs were removed.
-For feature-complete builds you can add [MM20's repository](https://fdroid.mm20.de). Just scan the
-code below or open
-the link on your phone:
+## Unit tests
 
-<img src="https://fdroid.mm20.de/repo/index.png" width="150" alt="QR code">
-
-https://fdroid.mm20.de/repo/
-
-The same version is also available
-in [IzzyOnDroid's repository](https://apt.izzysoft.de/fdroid/index/apk/de.mm20.launcher2.release).
-
-### Manual installation
-
-You can also download the latest release from
-the [releases page](https://github.com/MM2-0/Kvaesitso/releases/latest) and install it manually.
-
-## Report issues
-
-If you notice any bugs or issues create a new issue in
-the [issue tracker](https://github.com/MM2-0/Kvaesitso/issues). Before you do, please search the
-existing issues for any similar issues. Please include any relevant information such as steps to
-reproduce, stack traces, logs, and device information. These information can be founder under
-Settings > Debug > Crash reporter and Settings > Debug > Export debug information.
-
-## Feature requests
-
-If you have an idea for a new feature, just create a new issue. However, there is no guarantee that
-they will be implemented.
-
-## Contribute
-
-Contributions are always welcome. If you want to fix any existing issues just create a new pull
-request. If you plan to implement any (bigger) new features, please
-create an issue first so we can discuss if and how this feature should be implemented.
-
-If you want to help translating,
-see [how to translate the project.](https://kvaesitso.mm20.de/docs/contributor-guide/i18n)
-
-<a href="https://i18n.mm20.de/engage/kvaesitso/">
-<img src="https://i18n.mm20.de/widgets/kvaesitso/-/287x66-grey.png" alt ="Translation Status">
-</a>
-
-## Links
-
-- User guide: https://kvaesitso.mm20.de/docs/user-guide
-- F-Droid-Repository: https://fdroid.mm20.de
-
-## Thanks to
-
-- [@EliotAku](https://github.com/EliotAku) for the app icon
-- All [translators and code contributors](https://github.com/MM2-0/Kvaesitso/graphs/contributors)
+```sh
+./gradlew :app:ui:testDebugUnitTest :core:preferences:testDebugUnitTest
+```
 
 ## License
 
-This software is free software licensed under the GNU General Public License 3.0.
+Copyright (C) 2021–2026 MM2-0 and the Kvaesitso contributors.
 
-```
+The launcher is licensed under the [GNU General Public License, version 3](LICENSE.txt) or later.
 
-Copyright (C) 2021–2026 MM2-0 and the Kvaesitso contributors
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-```
-
-The plugin SDK modules (`plugins/sdk` and `core/shared`) are licensed under the Apache License 2.0.
+The plugin SDK modules [plugins/sdk](plugins/sdk/LICENSE.txt) and [core/shared](core/shared/LICENSE.txt) are licensed under the Apache License 2.0.
