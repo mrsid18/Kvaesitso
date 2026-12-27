@@ -26,6 +26,9 @@ import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.ui.R
 
+/** Drawn in the settings where the wallpaper would show through */
+internal val WallpaperStandIn = Brush.linearGradient(listOf(Color(0xFF2F6FB0), Color(0xFFE08A5B), Color(0xFF4B3A6B)))
+
 /**
  * A taste of [look] for the settings. The afternoon, as many look alike at night. Auto shows its night
  * beside it.
@@ -35,9 +38,7 @@ internal fun MinimalThemeSwatch(look: MinimalLook, modifier: Modifier = Modifier
     val parts = if (look.colors == MinimalColors.Auto) listOf(DayPart.Afternoon to "A", DayPart.Night to "a")
     else listOf(DayPart.Afternoon to "Aa")
     val shape = RoundedCornerShape(8.dp)
-    // Stands in for the wallpaper, which shows through
-    val photo = if (look.background != MinimalBackground.Wallpaper) Modifier
-    else Modifier.background(Brush.linearGradient(listOf(Color(0xFF2F6FB0), Color(0xFFE08A5B), Color(0xFF4B3A6B))))
+    val photo = if (look.background != MinimalBackground.Wallpaper) Modifier else Modifier.background(WallpaperStandIn)
     Row(
         modifier
             .size(width = 48.dp, height = 40.dp)

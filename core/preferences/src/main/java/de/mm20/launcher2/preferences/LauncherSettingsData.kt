@@ -46,6 +46,7 @@ data class LauncherSettingsData internal constructor(
     val homeScreenMinimalTheme: MinimalTheme = MinimalTheme.Daylight,
     val homeScreenMinimalBackground: MinimalBackground = MinimalBackground.Plain,
     val homeScreenMinimalColors: MinimalColors = MinimalColors.Light,
+    val homeScreenMetroLook: MetroLook = MetroLook.Sky,
 
     val favoritesEnabled: Boolean = true,
     val favoritesFrequentlyUsed: Boolean = true,
@@ -226,6 +227,17 @@ enum class MinimalColors {
     Black,
     /** [Light] by day, [Black] at night */
     Auto,
+}
+
+/** What the tiles of the Metro home screen and the ground behind them look like. */
+@Serializable
+enum class MetroLook {
+    /** Tiles colored like the sky at the time of day */
+    Sky,
+    /** Dark tiles with a hint of [Sky] on black */
+    Black,
+    /** See-through tiles over the system wallpaper */
+    Wallpaper,
 }
 
 /** Replaced by [MinimalBackground] and [MinimalColors], only used for migration. */

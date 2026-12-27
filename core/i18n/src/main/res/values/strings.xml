@@ -577,6 +577,9 @@
     <string name="metro_clock">Clock</string>
     <string name="metro_open">Open</string>
     <string name="metro_fold_back">Fold back</string>
+    <string name="preference_metro_look">Metro look</string>
+    <string name="metro_look_sky">Sky</string>
+    <string name="metro_look_black">Black</string>
     <string name="preference_minimal_background">Minimal home background</string>
     <string name="minimal_background_plain">Plain</string>
     <string name="minimal_background_horizon">Horizon</string>
@@ -933,6 +936,8 @@
     <string name="note_widget_linked_file_summary">Linked to %1$s</string>
     <string name="note_widget_action_unlink_file">Unlink</string>
     <string name="note_widget_action_relink_file">Relink</string>
+    <string name="note_widget_daily_note">Obsidian daily note</string>
+    <string name="note_widget_daily_note_summary">Add lines to today’s note in your vault</string>
     <string name="note_widget_conflict">Conflict</string>
     <string name="note_widget_conflict_action_resolve">Resolve</string>
     <string name="note_widget_conflict_keep_selected">Keep selected</string>

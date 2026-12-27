@@ -2,6 +2,7 @@ package de.mm20.launcher2.ui.launcher.metro
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import de.mm20.launcher2.preferences.MetroLook
 
 /**
  * The sky the Metro tiles are colored like, by the time of day. Each row of the sheet takes one step of
@@ -38,3 +39,22 @@ internal val MetroMuted = Color(0xFF8496AB)
 
 /** Controls on the ground: the bar under the sheet */
 internal val MetroControl = Color(0x1FFFFFFF)
+
+/** The colors of all Metro pages. */
+internal data class MetroPalette(
+    /** Fills of the tiles, by row */
+    val steps: List<Color>,
+    /** Behind the tiles */
+    val ground: Color,
+    /** Secondary text on [ground] */
+    val muted: Color,
+    /** Controls on [ground] */
+    val control: Color,
+) {
+    /** The color of a tile whose top is in [row]. Rows past the last step keep the last one. */
+    fun row(row: Int): Color = steps[row.coerceIn(0, steps.lastIndex)]
+}
+
+internal fun metroPalette(look: MetroLook, sky: MetroSky): MetroPalette = when (look) {
+    MetroLook.Sky, MetroLook.Black, MetroLook.Wallpaper -> MetroPalette(sky.steps, sky.ground, MetroMuted, MetroControl)
+}

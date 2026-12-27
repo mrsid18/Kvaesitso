@@ -2,6 +2,7 @@ package de.mm20.launcher2.ui.launcher
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.ui.launcher.metro.MetroPages
@@ -36,6 +37,11 @@ internal interface LayoutPages {
     /** Appearance controls shown below the home layout picker. */
     @Composable
     fun AppearancePreferences() {
+    }
+
+    /** A small drawing of home in its current look, for the home layout picker. */
+    @Composable
+    fun Preview(modifier: Modifier) {
     }
 }
 

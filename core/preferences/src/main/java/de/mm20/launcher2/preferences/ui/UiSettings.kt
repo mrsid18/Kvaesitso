@@ -5,6 +5,7 @@ import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.LauncherDataStore
+import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.preferences.ScreenOrientation
@@ -321,6 +322,17 @@ class UiSettings internal constructor(
     fun setHomeScreenMinimalColors(colors: MinimalColors) {
         launcherDataStore.update {
             it.copy(homeScreenMinimalColors = colors)
+        }
+    }
+
+    val homeScreenMetroLook
+        get() = launcherDataStore.data.map {
+            it.homeScreenMetroLook
+        }.distinctUntilChanged()
+
+    fun setHomeScreenMetroLook(look: MetroLook) {
+        launcherDataStore.update {
+            it.copy(homeScreenMetroLook = look)
         }
     }
 
