@@ -33,7 +33,7 @@ internal interface LayoutPages {
      */
     val ready: Flow<Unit> get() = flowOf(Unit)
 
-    /** The settings for how this layout looks, as preferences in the first category of the appearance screen. */
+    /** Appearance controls shown below the home layout picker. */
     @Composable
     fun AppearancePreferences() {
     }

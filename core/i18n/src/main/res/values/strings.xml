@@ -435,6 +435,7 @@
     <string name="preference_icon_shape_teardrop">Teardrop</string>
     <string name="preference_icon_shape_pebble">Pebble</string>
     <string name="preference_icon_shape_hexagon">Hexagon</string>
+    <string name="preference_category_device_assistant">Device assistant</string>
     <string name="preference_category_searchbar">Search bar</string>
     <string name="preference_screen_integrations">Integrations</string>
     <string name="preference_screen_plugins">Plugins</string>
@@ -788,7 +789,7 @@
     <string name="minimal_allow_calendar">Allow access to your calendar</string>
     <string name="minimal_allow_tasks">Allow access to your tasks</string>
     <string name="preference_screen_homescreen">Home screen</string>
-    <string name="preference_screen_homescreen_summary">Search bar, wallpaper, system bars</string>
+    <string name="preference_screen_homescreen_summary">Layout, wallpaper, system bars</string>
     <string name="preference_screen_icons">Grid and icons</string>
     <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>

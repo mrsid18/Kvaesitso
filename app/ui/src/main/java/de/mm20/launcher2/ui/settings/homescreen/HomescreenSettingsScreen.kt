@@ -36,8 +36,6 @@ fun HomescreenSettingsScreen() {
     val layout by viewModel.layout.collectAsStateWithLifecycle(null)
     val fixedRotation by viewModel.fixedRotation.collectAsStateWithLifecycle(null)
     val editButton by viewModel.widgetEditButton.collectAsStateWithLifecycle(null)
-    val bottomSearchBar by viewModel.bottomSearchBar.collectAsStateWithLifecycle(null)
-    val fixedSearchBar by viewModel.fixedSearchBar.collectAsStateWithLifecycle(null)
     val lightStatusBar by viewModel.statusBarIcons.collectAsStateWithLifecycle(null)
     val dimWallpaper by viewModel.dimWallpaper.collectAsStateWithLifecycle()
     val blurWallpaper by viewModel.blurWallpaper.collectAsStateWithLifecycle()
@@ -60,6 +58,7 @@ fun HomescreenSettingsScreen() {
                         },
                     )
                 }
+                layout?.pages?.AppearancePreferences()
                 SwitchPreference(
                     title = stringResource(R.string.preference_layout_fixed_rotation),
                     summary = stringResource(R.string.preference_layout_fixed_rotation_summary),
@@ -83,29 +82,6 @@ fun HomescreenSettingsScreen() {
                     })
             }
 
-        }
-        item {
-            PreferenceCategory(stringResource(R.string.preference_category_searchbar)) {
-                ListPreference(
-                    title = stringResource(R.string.preference_layout_search_bar_position),
-                    items = listOf(
-                        stringResource(R.string.search_bar_position_top) to false,
-                        stringResource(R.string.search_bar_position_bottom) to true,
-                    ),
-                    value = bottomSearchBar,
-                    onValueChanged = {
-                        if (it != null) viewModel.setBottomSearchBar(it)
-                    },
-                )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_layout_fixed_search_bar),
-                    summary = stringResource(R.string.preference_layout_fixed_search_bar_summary),
-                    value = fixedSearchBar == true,
-                    onValueChanged = {
-                        viewModel.setFixedSearchBar(it)
-                    },
-                )
-            }
         }
         item {
             PreferenceCategory(stringResource(id = R.string.preference_category_wallpaper)) {

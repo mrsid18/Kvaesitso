@@ -24,9 +24,6 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
         uiSettings.setColorScheme(colorScheme)
     }
 
-    val layout = uiSettings.homeScreenLayout
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
     val colorThemeName = uiSettings.colorsId.flatMapLatest {
         themeRepository.colors.getOrDefault(it)
     }.map {

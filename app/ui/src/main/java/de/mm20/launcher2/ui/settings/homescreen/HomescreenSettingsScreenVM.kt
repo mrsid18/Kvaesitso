@@ -93,20 +93,6 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHideNavigationBar(hideNavBar)
     }
 
-    val fixedSearchBar = uiSettings.fixedSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setFixedSearchBar(fixedSearchBar: Boolean) {
-        uiSettings.setFixedSearchBar(fixedSearchBar)
-    }
-
-    val bottomSearchBar = uiSettings.bottomSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setBottomSearchBar(bottomSearchBar: Boolean) {
-        uiSettings.setBottomSearchBar(bottomSearchBar)
-    }
-
     val fixedRotation = uiSettings.orientation.map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
