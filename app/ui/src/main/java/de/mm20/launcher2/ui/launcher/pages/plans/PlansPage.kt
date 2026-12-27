@@ -562,12 +562,15 @@ private fun WeekSlider(
     val dateText = pattern.format(date)
     Row(
         Modifier.fillMaxWidth().height(DateHeight),
-        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // Takes what the day leaves, so that a large font shortens the date and not "Today"
         BasicText(
             dateText,
+            Modifier.weight(1f).padding(end = 12.dp),
             style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W600, color = tone.ink),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         SmallText(
             when (day) {
