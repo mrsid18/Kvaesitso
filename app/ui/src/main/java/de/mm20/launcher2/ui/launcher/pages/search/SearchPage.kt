@@ -369,6 +369,8 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 .take(limit).map { Match(it, null, false) }
         }
         else matches.filterIndexed { i, _ -> i != bestIndex }.take(limit)
+        // Found by meaning. Never the best match, so it can arrive late without changing what Enter does.
+        val related = rememberRelated(typedText, isActive, others.map { it.item } + listOfNotNull(best?.item))
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
                 matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > limit ||
@@ -515,6 +517,10 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
 
             HoldArea(hold, tone, Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
                 Column(Modifier.verticalScroll(scroll, reverseScrolling = true)) {
+                    // Above the matches, so that arriving late it doesn't move them
+                    RelatedRows(related, tone) { app ->
+                        MatchText(Match(app, null, false), tone, hold) { bounds -> open(app, bounds) }
+                    }
                     if (others.isNotEmpty()) {
                         // Best nearest the field, so the list reads bottom-up.
                         val shown = others.asReversed()
@@ -763,7 +769,7 @@ private fun kindIcon(kind: Int) = when (kind) {
 
 private class ResultLine(val display: String, val copyText: String)
 
-private fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
+internal fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
     fontFamily = PageFontFamily,
     fontSize = size,
     fontWeight = weight,

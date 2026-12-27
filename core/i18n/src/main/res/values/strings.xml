@@ -683,6 +683,7 @@
     <string name="minimal_search_kind_event">Event</string>
     <string name="minimal_search_kind_file">File</string>
     <string name="minimal_search_kind_website">Website</string>
+    <string name="minimal_search_related">Related</string>
     <string name="minimal_people">People</string>
     <string name="minimal_calls">Calls</string>
     <string name="minimal_search_contacts">Search contacts</string>
