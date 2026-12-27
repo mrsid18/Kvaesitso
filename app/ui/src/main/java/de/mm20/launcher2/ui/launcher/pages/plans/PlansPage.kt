@@ -189,7 +189,8 @@ internal abstract class PlansPage : ScaffoldComponent() {
         val mutedState = rememberUpdatedState(tone.muted)
         val locale = Locale.getDefault()
 
-        val shown = state.currentComponent === this
+        // Loads once ahead of time, so that the page never opens empty
+        val shown = state.currentComponent === this || vm.week.value == null
         val now = vm.now.pageValue(shown)
         val week = vm.week.pageValue(shown)
         val notes = vm.notes.pageValue(shown)

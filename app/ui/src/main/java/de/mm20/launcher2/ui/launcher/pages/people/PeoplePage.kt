@@ -158,7 +158,8 @@ internal abstract class PeoplePage : ScaffoldComponent() {
         val tone = pageTone
         val mutedState = rememberUpdatedState(tone.muted)
 
-        val shown = state.currentComponent === this
+        // Loads once ahead of time, so that the page never opens empty
+        val shown = state.currentComponent === this || vm.people.value == null
         val people = vm.people.pageValue(shown)
         val calls = vm.calls.pageValue(shown)
         val peopleBrief = vm.peopleBrief.pageValue(shown)
