@@ -22,6 +22,8 @@ import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.notes.DailyNotes
+import de.mm20.launcher2.ui.launcher.notes.Jot
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -69,7 +71,7 @@ internal class MinimalPlansVM : ViewModel(), KoinComponent {
     private val permissionsManager: PermissionsManager by inject()
     private val tasksEditor: TasksEditor by inject()
     private val launcher = MinimalLauncher()
-    private val dailyNotes = MinimalDailyNotes(context)
+    private val dailyNotes = DailyNotes(context)
 
     /** Counts up to read the calendar and tasks again. */
     private val reloads = MutableStateFlow(0)

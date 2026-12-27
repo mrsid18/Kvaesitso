@@ -98,6 +98,11 @@ fun NotesWidget(
         }
     }
 
+    if (widget.config.dailyNote) {
+        DailyNoteWidget(widget)
+        return
+    }
+
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/markdown"),
         onResult = {

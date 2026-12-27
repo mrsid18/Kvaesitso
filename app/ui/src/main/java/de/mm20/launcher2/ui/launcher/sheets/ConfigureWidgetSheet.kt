@@ -1062,6 +1062,14 @@ fun ConfigureNotesWidget(
         }
     }
     OutlinedCard {
+        SwitchPreference(
+            title = stringResource(R.string.note_widget_daily_note),
+            summary = stringResource(R.string.note_widget_daily_note_summary),
+            value = widget.config.dailyNote,
+            onValueChanged = { onWidgetUpdated(widget.copy(config = widget.config.copy(dailyNote = it))) },
+        )
+        // The daily note is used instead of a linked file
+        if (widget.config.dailyNote) return@OutlinedCard
         if (widget.config.linkedFile != null) {
             Preference(
                 icon = { Icon(painterResource(R.drawable.link_off_24px), null) },

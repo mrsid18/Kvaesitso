@@ -19,6 +19,10 @@ data class NotesWidgetConfig(
      * If false, a conflict resolver will be shown if the note content differs from the file content.
      */
     val lastSyncSuccessful: Boolean = false,
+    /**
+     * Shows and adds to today's note in the Obsidian vault instead. The text and file above stay as they are.
+     */
+    val dailyNote: Boolean = false,
 )
 
 data class NotesWidget(

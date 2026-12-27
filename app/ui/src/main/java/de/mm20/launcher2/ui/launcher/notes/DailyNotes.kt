@@ -1,4 +1,4 @@
-package de.mm20.launcher2.ui.launcher.minimal
+package de.mm20.launcher2.ui.launcher.notes
 
 import android.content.ContentResolver
 import android.content.Context
@@ -19,7 +19,7 @@ import java.util.Locale
  * without opening it, so this writes the file, where and as Obsidian's daily notes are set up to.
  * All functions but [hasVault] read or write files.
  */
-internal class MinimalDailyNotes(private val context: Context) {
+internal class DailyNotes(private val context: Context) {
     private val resolver: ContentResolver get() = context.contentResolver
     private val prefs by lazy { context.getSharedPreferences("minimal_notes", Context.MODE_PRIVATE) }
 
