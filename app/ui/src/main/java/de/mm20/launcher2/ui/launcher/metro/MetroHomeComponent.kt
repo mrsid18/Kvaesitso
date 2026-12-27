@@ -55,9 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.launcher.minimal.MinimalApp
 import de.mm20.launcher2.ui.launcher.minimal.MinimalAppsVM
-import de.mm20.launcher2.ui.launcher.minimal.MinimalHomeVM
 import de.mm20.launcher2.ui.launcher.minimal.MinimalLauncher
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
@@ -90,7 +88,6 @@ internal object MetroHomeComponent : ScaffoldComponent() {
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         FollowMetroSky()
         val vm: MetroHomeVM = viewModel()
-        val minimalVm: MinimalHomeVM = viewModel() // for the shortcuts of a held app
         viewModel<MinimalAppsVM>() // loads the app list before All apps opens
         val context = LocalContext.current
         val density = LocalDensity.current
@@ -230,7 +227,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                         app = app,
                                         fill = fill,
                                         rows = (((pitch * UnfoldRows - Gap) - 140.dp) / 60.dp).toInt().coerceIn(0, 4),
-                                        loadShortcuts = { minimalVm.shortcuts(MinimalApp(app.app, app.label, FontWeight.W300)) },
+                                        loadShortcuts = { launcher.shortcuts(app.app) },
                                         onOpenShortcut = { close(); launcher.launch(context, it) },
                                         onOpenInfo = { close(); app.app.openAppDetails(context) },
                                         onOpen = { close(); launcher.launch(context, app.app) },

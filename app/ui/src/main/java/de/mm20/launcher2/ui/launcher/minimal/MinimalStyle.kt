@@ -9,23 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
-import de.mm20.launcher2.ui.theme.typography.fontfamily.GoogleSansFlex
 import java.time.LocalTime
-
-@Immutable
-data class MinimalTone(
-    val paint: MinimalPaint,
-    val ink: Color,
-    val muted: Color,
-    val soft: Color,
-) {
-    /** The main color of [paint], for what has to blend into it */
-    val background: Color get() = paint.colors.first().copy(alpha = 1f)
-    val isDark: Boolean get() = ink.luminance() > background.luminance()
-}
 
 /** What the user picked in the settings. */
 @Immutable
@@ -252,6 +238,3 @@ private val Tones: Map<MinimalColors, Map<MinimalBackground, List<MinimalTone>>>
         ),
     ),
 )
-
-/** Variable font, FontWeight 100..900 in steps of 100. */
-val MinimalFontFamily = GoogleSansFlex(emptyMap())

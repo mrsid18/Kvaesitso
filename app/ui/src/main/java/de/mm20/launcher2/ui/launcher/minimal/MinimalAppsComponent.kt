@@ -132,10 +132,9 @@ private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp 
  * All apps in one scrolling list. The letters on the right follow the list. One finger can also pick
  * a letter there to jump to it, slide left over the apps and lift to open the one under it.
  */
-internal open class MinimalAppsComponent : ScaffoldComponent() {
-    /** The colors of the page. Open so that another layout can dress this page in its own. */
-    protected open val pageTone: MinimalTone
-        get() = MinimalThemes.tone
+internal abstract class MinimalAppsComponent : ScaffoldComponent() {
+    /** The layout supplies the colors of the page. */
+    protected abstract val pageTone: MinimalTone
 
     override val drawBackground = false
     override val showSearchBar = false
@@ -145,7 +144,7 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
     override val darkSystemBarIcons: Boolean
         get() = !pageTone.isDark
 
-    override val backdrop: Modifier get() = MinimalThemes.backdrop
+    abstract override val backdrop: Modifier
 
     private val launcher = MinimalLauncher()
 
@@ -165,7 +164,6 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {
         val vm = viewModel<MinimalAppsVM>()
-        val homeVm = viewModel<MinimalHomeVM>() // for the shortcuts of a held app
         val data by vm.groups.collectAsStateWithLifecycle()
         val tone = pageTone
         val scope = rememberCoroutineScope()

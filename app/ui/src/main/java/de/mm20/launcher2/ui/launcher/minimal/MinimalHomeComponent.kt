@@ -112,7 +112,9 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 
 private val RowHeight = 54.dp
-internal const val HoldMillis = 350L
+
+/** First appearance only, kept for the process so coming back from an app never replays it. */
+internal var minimalIntroPlayed = false
 
 /** The least the sentence may get beside the strip below the apps. */
 private val ReadableSentence = 96.dp
@@ -205,7 +207,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             loading?.cancel()
             shortcuts = null
             val app = apps?.getOrNull(index) ?: return
-            loading = scope.launch { shortcuts = vm.shortcuts(app) }
+            loading = scope.launch { shortcuts = launcher.shortcuts(app.app) }
         }
         BackHandler(held >= 0) { close() }
         LaunchedEffect(apps) { close() }

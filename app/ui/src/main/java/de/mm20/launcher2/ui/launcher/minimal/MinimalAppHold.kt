@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.roundToIntRect
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.searchable.VisibilityLevel
@@ -85,7 +84,6 @@ internal val HoldRowHeight = 46.dp
 internal fun rememberAppHold(launcher: MinimalLauncher, isActive: Boolean): AppHold {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val homeVm = viewModel<MinimalHomeVM>() // for the shortcuts
     val favorites: FavoritesService = koinInject()
     val hold = remember {
         lateinit var hold: AppHold
@@ -93,7 +91,7 @@ internal fun rememberAppHold(launcher: MinimalLauncher, isActive: Boolean): AppH
             scope,
             load = { e ->
                 val app = e.app
-                val shortcuts = homeVm.shortcuts(MinimalApp(app, e.label, FontWeight.W300))
+                val shortcuts = launcher.shortcuts(app)
                 val pinned = favorites.isPinned(app).first()
                 val actions = buildList {
                     if (pinned) add(HoldAction(R.string.minimal_apps_unpin) { favorites.unpinItem(app) })

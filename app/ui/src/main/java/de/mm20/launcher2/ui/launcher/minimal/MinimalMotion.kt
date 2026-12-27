@@ -48,5 +48,4 @@ internal object MinimalMotion {
         animateFloatAsState(if (on) distancePx else 0f, Nudge, label = "nudge")
 }
 
-/** First appearance only, kept for the process so coming back from an app never replays it. */
-internal var minimalIntroPlayed = false
+internal const val HoldMillis = 350L

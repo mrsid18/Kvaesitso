@@ -20,12 +20,12 @@ internal object MinimalPages : LayoutPages, KoinComponent {
 
     override val home = MinimalHomeComponent
 
-    override fun search(openKeyboard: Boolean) = MinimalSearchComponent(openKeyboard)
+    override fun search(openKeyboard: Boolean): ScaffoldComponent = MinimalSearchPage(openKeyboard)
 
     override val pages: Map<GestureAction, ScaffoldComponent> = mapOf(
-        GestureAction.AllApps to MinimalAppsComponent(),
-        GestureAction.People to MinimalPeopleComponent(),
-        GestureAction.Plans to MinimalPlansComponent(),
+        GestureAction.AllApps to MinimalAppsPage,
+        GestureAction.People to MinimalPeoplePage,
+        GestureAction.Plans to MinimalPlansPage,
     )
 
     /** Once [MinimalThemes] has the stored look, so the pages never start in another one */
@@ -41,4 +41,24 @@ internal object MinimalPages : LayoutPages, KoinComponent {
 
     @Composable
     override fun Preview(modifier: Modifier) = MinimalPreview(modifier)
+}
+
+private object MinimalAppsPage : MinimalAppsComponent() {
+    override val pageTone get() = MinimalThemes.tone
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
+}
+
+private object MinimalPeoplePage : MinimalPeopleComponent() {
+    override val pageTone get() = MinimalThemes.tone
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
+}
+
+private object MinimalPlansPage : MinimalPlansComponent() {
+    override val pageTone get() = MinimalThemes.tone
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
+}
+
+private class MinimalSearchPage(openKeyboard: Boolean) : MinimalSearchComponent(openKeyboard) {
+    override val searchTone get() = MinimalThemes.tone
+    override val backdrop: Modifier get() = MinimalThemes.backdrop
 }

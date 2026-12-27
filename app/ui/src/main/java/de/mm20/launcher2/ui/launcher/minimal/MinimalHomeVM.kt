@@ -16,18 +16,15 @@ import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.applications.AppRepository
-import de.mm20.launcher2.appshortcuts.AppShortcutRepository
 import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
 import de.mm20.launcher2.music.MusicService
 import de.mm20.launcher2.music.PlaybackState
-import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -50,7 +47,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.time.LocalDateTime
@@ -70,7 +66,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
     private val appRepository: AppRepository by inject()
     private val favoritesService: FavoritesService by inject()
-    private val appShortcutRepository: AppShortcutRepository by inject()
     private val badgeService: BadgeService by inject()
     private val musicService: MusicService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
@@ -260,23 +255,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     /** Shows the weights as of [time]: the current time, or one the user looks ahead to. */
     fun setTime(time: ZonedDateTime) {
         timeRequests.tryEmit(time)
-    }
-
-    /** At most [limit] shortcuts for [app]; empty if this isn't the default launcher. */
-    suspend fun shortcuts(app: MinimalApp, limit: Int = 4): List<AppShortcut> = try {
-        withTimeoutOrNull(1000) {
-            appShortcutRepository.findMany(
-                componentName = app.app.componentName,
-                user = app.app.user,
-                manifest = true,
-                dynamic = true,
-                limit = limit,
-            ).first().toList()
-        } ?: emptyList()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        emptyList()
     }
 
     private companion object {

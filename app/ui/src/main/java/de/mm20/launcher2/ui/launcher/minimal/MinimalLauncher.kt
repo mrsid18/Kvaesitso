@@ -1,8 +1,5 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
-import de.mm20.launcher2.ui.launcher.open
-import de.mm20.launcher2.ui.launcher.openOptions
-import de.mm20.launcher2.ui.launcher.today.DayPart
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -13,17 +10,44 @@ import android.telephony.TelephonyManager
 import androidx.compose.ui.unit.IntRect
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
+import de.mm20.launcher2.appshortcuts.AppShortcutRepository
+import de.mm20.launcher2.search.AppShortcut
+import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.services.favorites.FavoritesService
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.openOptions
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import java.time.LocalTime
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 /** Launches things from the Minimal screens and remembers at which time of day they were used. */
 class MinimalLauncher : KoinComponent {
     private val favoritesService: FavoritesService by inject()
+    private val appShortcutRepository: AppShortcutRepository by inject()
+
+    /** At most [limit] shortcuts for [app]; empty if this isn't the default launcher. */
+    suspend fun shortcuts(app: Application, limit: Int = 4): List<AppShortcut> = try {
+        withTimeoutOrNull(1000) {
+            appShortcutRepository.findMany(
+                componentName = app.componentName,
+                user = app.user,
+                manifest = true,
+                dynamic = true,
+                limit = limit,
+            ).first().toList()
+        } ?: emptyList()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        emptyList()
+    }
 
     fun launch(context: Context, searchable: SavableSearchable, bounds: IntRect? = null): Boolean {
         if (!searchable.launch(context, openOptions(context))) return false
