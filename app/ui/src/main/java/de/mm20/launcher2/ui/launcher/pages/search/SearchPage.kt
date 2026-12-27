@@ -333,7 +333,8 @@ internal abstract class SearchPage(private val openKeyboard: Boolean) :
         val candidates by remember(searchVM) {
             derivedStateOf {
                 // Filtered here too: until the engine catches up, its results are for the last query
-                val only = splitPrefix(fieldState.text.toString()).first
+                val (only, term) = splitPrefix(fieldState.text.toString())
+                if (term.isBlank()) return@derivedStateOf emptyList<Match>()
                 buildList {
                     searchVM.appResults.forEach { add(Match(it, null, false)) }
                     searchVM.workAppResults.forEach { add(Match(it, null, true)) }
@@ -349,7 +350,7 @@ internal abstract class SearchPage(private val openKeyboard: Boolean) :
             (m.item.score.takeUnless { it.isUnspecified }
                 ?: ResultScore.from(query.trim(), listOf(m.label))).score
         }
-        val strong = withoutWeakMatches(query, candidates.map { it.label })
+        val strong = if (query.isBlank()) emptyList() else withoutWeakMatches(query, candidates.map { it.label })
         val matches = strong.map { candidates[it] }
         val bestIndex = if (query.isBlank()) null
         else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] }) {
