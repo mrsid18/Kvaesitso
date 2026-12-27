@@ -16,6 +16,16 @@ class SearchUiSettings internal constructor(
         }
     }
 
+    /** Whether web searches go to Sift, if it is installed, instead of the system's web search. */
+    val webWithSift
+        get() = launcherDataStore.data.map { it.searchWebWithSift }.distinctUntilChanged()
+
+    fun setWebWithSift(webWithSift: Boolean) {
+        launcherDataStore.update {
+            it.copy(searchWebWithSift = webWithSift)
+        }
+    }
+
     val hiddenItemsButton
         get() = launcherDataStore.data.map { it.hiddenItemsShowButton }.distinctUntilChanged()
 

@@ -67,6 +67,9 @@ class SearchVM : ViewModel(), KoinComponent {
     val launchOnEnter = searchUiSettings.launchOnEnter
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val webWithSift = searchUiSettings.webWithSift
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     private val searchService: SearchService by inject()
 
     val searchQuery = mutableStateOf("")

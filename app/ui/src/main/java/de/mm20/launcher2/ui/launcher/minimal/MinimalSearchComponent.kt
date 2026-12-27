@@ -401,7 +401,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
             if (typedPrefix?.isDirect == true) {
                 if (term.isNotBlank()) {
                     if (typedPrefix == SearchPrefix.Maps) launcher.openMaps(context, term.trim())
-                    else WebsearchAction("", term.trim()).start(context)
+                    else WebsearchAction("", term.trim(), searchVM.webWithSift.value).start(context)
                 }
             } else scope.launch {
                 // A name that starts with what was typed is right, even if more results are on their way.

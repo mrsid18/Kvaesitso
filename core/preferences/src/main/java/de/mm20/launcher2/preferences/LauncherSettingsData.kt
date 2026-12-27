@@ -92,6 +92,7 @@ data class LauncherSettingsData internal constructor(
 
     val searchBarKeyboard: Boolean = true,
     val searchLaunchOnEnter: Boolean = true,
+    val searchWebWithSift: Boolean = true,
     val searchBarBottom: Boolean = false,
     val searchBarFixed: Boolean = false,
 

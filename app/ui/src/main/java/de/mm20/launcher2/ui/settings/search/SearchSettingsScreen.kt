@@ -23,6 +23,7 @@ import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.plugin.PluginType
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.DismissableBottomSheet
+import de.mm20.launcher2.searchactions.actions.WebsearchAction
 import de.mm20.launcher2.ui.component.SmallMessage
 import de.mm20.launcher2.ui.component.preferences.GuardedPreference
 import de.mm20.launcher2.ui.component.preferences.ListPreference
@@ -82,6 +83,7 @@ fun SearchSettingsScreen() {
 
 
     val autoFocus by viewModel.autoFocus.collectAsStateWithLifecycle(null)
+    val webWithSift by viewModel.webWithSift.collectAsStateWithLifecycle()
     val launchOnEnter by viewModel.launchOnEnter.collectAsStateWithLifecycle(null)
     val bottomSearchBar by viewModel.bottomSearchBar.collectAsStateWithLifecycle(null)
     val fixedSearchBar by viewModel.fixedSearchBar.collectAsStateWithLifecycle(null)
@@ -259,6 +261,19 @@ fun SearchSettingsScreen() {
                     onClick = {
                         backStack.add(SearchActionsSettingsRoute)
                     }
+                )
+                val hasSift = remember {
+                    context.packageManager.getLaunchIntentForPackage(WebsearchAction.SIFT_PACKAGE) != null
+                }
+                if (hasSift) ListPreference(
+                    title = stringResource(R.string.preference_search_web_with),
+                    items = listOf(
+                        stringResource(R.string.preference_search_web_with_sift) to true,
+                        stringResource(R.string.preference_search_web_with_system) to false,
+                    ),
+                    value = webWithSift,
+                    onValueChanged = { viewModel.setWebWithSift(it) },
+                    icon = R.drawable.search_24px,
                 )
             }
         }

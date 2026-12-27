@@ -13,8 +13,10 @@ import coil.request.ImageRequest
 import coil.size.Scale
 import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
+import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.searchactions.actions.SearchActionIcon
+import de.mm20.launcher2.searchactions.actions.WebsearchAction
 import de.mm20.launcher2.searchactions.builders.SearchActionBuilder
 import de.mm20.launcher2.searchactions.builders.CustomWebsearchActionBuilder
 import de.mm20.launcher2.searchactions.builders.PrivateSpaceLockActionBuilder
@@ -28,6 +30,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -59,6 +62,7 @@ internal class SearchActionServiceImpl(
     private val context: Context,
     private val repository: SearchActionRepository,
     private val textClassifier: TextClassifier,
+    private val searchUiSettings: SearchUiSettings,
 ) : SearchActionService {
     override suspend fun search(
         query: String
@@ -72,7 +76,7 @@ internal class SearchActionServiceImpl(
 
         val builders = repository.getSearchActionBuilders()
 
-        return builders.map {
+        return builders.combine(searchUiSettings.webWithSift) { it, withSift ->
             val results = mutableListOf<SearchAction>()
 
             if (isAtLeastApiLevel(35)) {
@@ -85,7 +89,7 @@ internal class SearchActionServiceImpl(
             for (builder in it) {
                 val result = builder.build(context, classificationResult)
                 if (result != null) {
-                    results += result
+                    results += if (result is WebsearchAction) result.copy(withSift = withSift) else result
                 }
             }
 

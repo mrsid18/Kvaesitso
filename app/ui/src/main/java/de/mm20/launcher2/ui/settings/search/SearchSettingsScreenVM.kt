@@ -114,6 +114,13 @@ class SearchSettingsScreenVM : ViewModel(), KoinComponent {
         searchUiSettings.setLaunchOnEnter(launchOnEnter)
     }
 
+    val webWithSift = searchUiSettings.webWithSift
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
+
+    fun setWebWithSift(webWithSift: Boolean) {
+        searchUiSettings.setWebWithSift(webWithSift)
+    }
+
     val hasAppShortcutPermission = permissionsManager.hasPermission(PermissionGroup.AppShortcuts)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
     val appShortcuts = shortcutSearchSettings.enabled

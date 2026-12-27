@@ -834,6 +834,9 @@
     <string name="favorites_skip_rows">Skip rows</string>
     <string name="preference_screen_search_actions">Quick actions</string>
     <string name="preference_search_search_actions_summary">Configure quick actions and search shortcuts</string>
+    <string name="preference_search_web_with">Search the web with</string>
+    <string name="preference_search_web_with_sift" translatable="false">Sift</string>
+    <string name="preference_search_web_with_system">System default</string>
     <string name="search_action_call">Call</string>
     <string name="search_action_message">Message</string>
     <string name="search_action_email">Email</string>
