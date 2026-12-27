@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,12 +38,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -55,6 +61,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.pages.LineIcon
+import de.mm20.launcher2.ui.launcher.pages.PageIcons
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
@@ -243,32 +251,56 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            MetroBar(onSearch = {
-                if (held != null) close()
-                scope.launch { state.onSearchBarTap() }
-            })
+            MetroBar(
+                onSearch = {
+                    if (held != null) close()
+                    scope.launch { state.onSearchBarTap() }
+                },
+                onAllApps = {
+                    if (held != null) close()
+                    scope.launch { state.openApps() }
+                },
+            )
         }
         }
     }
 }
 
-/** Under the sheet: opens search. All apps is a swipe, set in the gesture settings. */
+/** Under the sheet: search, and all apps at its end. */
 @Composable
-private fun MetroBar(onSearch: () -> Unit) {
-    Box(
+private fun MetroBar(onSearch: () -> Unit, onAllApps: () -> Unit) {
+    Row(
         Modifier
             .fillMaxWidth()
             .height(56.dp)
-            .background(MetroThemes.palette.control, RoundedCornerShape(28.dp))
-            .clickable(role = Role.Button, onClick = onSearch)
-            .padding(horizontal = 20.dp),
-        contentAlignment = Alignment.CenterStart,
+            .clip(RoundedCornerShape(28.dp))
+            .background(MetroThemes.palette.control)
     ) {
-        Text(
-            stringResource(R.string.search_bar_placeholder),
-            color = Color.White,
-            style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W500, fontSize = 18.sp),
-            maxLines = 1,
-        )
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .clickable(role = Role.Button, onClick = onSearch)
+                .padding(horizontal = 20.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                stringResource(R.string.search_bar_placeholder),
+                color = Color.White,
+                style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W500, fontSize = 18.sp),
+                maxLines = 1,
+            )
+        }
+        val allApps = stringResource(R.string.minimal_all_apps)
+        Box(
+            Modifier
+                .width(64.dp)
+                .fillMaxHeight()
+                .clickable(role = Role.Button, onClick = onAllApps)
+                .semantics { contentDescription = allApps },
+            contentAlignment = Alignment.Center,
+        ) {
+            LineIcon(PageIcons.AllApps, Color.White, 2.25f)
+        }
     }
 }
