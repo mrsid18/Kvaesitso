@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -116,14 +117,16 @@ internal fun MetroTileSurface(
 
 /**
  * An app on a tile. Small: its icon. Medium and wide: its name too, and with notifications their
- * count as the big number, the icon moving to the corner.
+ * count as the big number, the icon moving to the corner. Notifications without a count are a dot.
  */
 @Composable
 internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: Int?, ink: Color, numeral: TextUnit) {
     val big = size != MetroTileSize.Small
-    if (big && badge != null) {
+    // 0 stands for notifications without a count
+    val count = badge?.takeIf { it > 0 }
+    if (big && count != null) {
         Text(
-            if (badge > 99) "99+" else badge.toString(),
+            if (count > 99) "99+" else count.toString(),
             modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 8.dp),
             color = ink,
             style = metroNumeralStyle(numeral),
@@ -134,12 +137,13 @@ internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: In
         MetroAppIcon(app.app, 34.dp, ink, Modifier.align(Alignment.Center))
     }
     if (big) MetroTileLine(app.label, ink)
-    if (!big && badge != null) Text(
-        if (badge > 99) "99+" else badge.toString(),
+    if (!big && count != null) Text(
+        if (count > 99) "99+" else count.toString(),
         modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 8.dp),
         color = ink,
         style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 13.sp),
     )
+    if (badge == 0) Box(Modifier.align(Alignment.TopEnd).padding(14.dp).size(8.dp).background(ink, CircleShape))
 }
 
 /** The clock: the time as the big number, as large as its tile takes, the date under it. */
