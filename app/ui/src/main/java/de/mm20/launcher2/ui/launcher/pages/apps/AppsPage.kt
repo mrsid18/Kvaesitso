@@ -475,7 +475,8 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                 box[2] = it.size.width.toFloat()
             }
         ) {
-            LazyColumn(Modifier.fillMaxSize(), state = list) {
+            // The list skips a title without a height, and would then start at the first app
+            if (height > 0) LazyColumn(Modifier.fillMaxSize(), state = list) {
                 item {
                     Box(
                         Modifier
