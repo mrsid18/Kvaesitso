@@ -237,7 +237,7 @@ internal fun MetroUnfolded(
     modifier: Modifier = Modifier,
 ) {
     val ink = metroInk(fill)
-    var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>>(emptyList()) }
+    var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>?>(null) } // null while loading
     var pinned by remember(app) { mutableStateOf<Boolean?>(null) } // null while loading
     LaunchedEffect(app) {
         pinned = loadPinned()
@@ -266,7 +266,19 @@ internal fun MetroUnfolded(
             }
         }
         Spacer(Modifier.height(8.dp))
-        for (shortcut in shortcuts.take(rows)) {
+        val shortcutStyle = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 18.sp, lineHeight = 24.sp)
+        if (shortcuts?.isEmpty() == true) {
+            Box(Modifier.fillMaxWidth().height(60.dp), contentAlignment = Alignment.CenterStart) {
+                Text(
+                    stringResource(R.string.minimal_no_shortcuts, app.label),
+                    color = metroMutedInk(fill),
+                    style = shortcutStyle,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        for (shortcut in shortcuts.orEmpty().take(rows)) {
             Box(
                 Modifier.fillMaxWidth().height(60.dp).clickable(role = Role.Button) { onOpenShortcut(shortcut) },
                 contentAlignment = Alignment.CenterStart,
@@ -274,7 +286,7 @@ internal fun MetroUnfolded(
                 Text(
                     shortcut.label,
                     color = ink,
-                    style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 18.sp, lineHeight = 24.sp),
+                    style = shortcutStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
