@@ -118,6 +118,8 @@ import de.mm20.launcher2.ui.settings.search.SearchSettingsRoute
 import de.mm20.launcher2.ui.settings.search.SearchSettingsScreen
 import de.mm20.launcher2.ui.settings.searchactions.SearchActionsSettingsRoute
 import de.mm20.launcher2.ui.settings.searchactions.SearchActionsSettingsScreen
+import de.mm20.launcher2.ui.settings.semantic.SemanticSearchSettingsRoute
+import de.mm20.launcher2.ui.settings.semantic.SemanticSearchSettingsScreen
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemeSettingsRoute
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemeSettingsScreen
 import de.mm20.launcher2.ui.settings.shapes.ShapeSchemesSettingsRoute
@@ -212,6 +214,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<FileSearchSettingsRoute> {
                 FileSearchSettingsScreen()
+            }
+            entry<SemanticSearchSettingsRoute> {
+                SemanticSearchSettingsScreen()
             }
             entry<CalendarSearchSettingsRoute> {
                 CalendarSearchSettingsScreen()

@@ -43,6 +43,7 @@ import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.hiddenitems.HiddenItemsSettingsRoute
 import de.mm20.launcher2.ui.settings.searchactions.SearchActionsSettingsRoute
+import de.mm20.launcher2.ui.settings.semantic.SemanticSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsRoute
 import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterSettingsRoute
 import kotlinx.serialization.Serializable
@@ -110,6 +111,18 @@ fun SearchSettingsScreen() {
                     },
                     onClick = {
                         backStack.add(AppSearchSettingsRoute)
+                    }
+                )
+            }
+        }
+        item {
+            PreferenceCategory {
+                Preference(
+                    title = stringResource(R.string.preference_semantic_search),
+                    summary = stringResource(R.string.preference_semantic_search_summary),
+                    icon = R.drawable.manage_search_24px,
+                    onClick = {
+                        backStack.add(SemanticSearchSettingsRoute)
                     }
                 )
             }
