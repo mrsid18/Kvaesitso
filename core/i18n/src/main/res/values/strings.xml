@@ -603,12 +603,6 @@
         <item quantity="other">%1$d notifications</item>
     </plurals>
     <string name="minimal_paused">Paused</string>
-    <string name="minimal_flashlight">Flashlight</string>
-    <string name="minimal_flashlight_on">Flashlight is on</string>
-    <string name="minimal_flashlight_off">Flashlight is off</string>
-    <string name="minimal_quiet">Do not disturb</string>
-    <string name="minimal_quiet_on">Do not disturb is on</string>
-    <string name="minimal_quiet_off">Do not disturb is off</string>
     <string name="minimal_slide_to_shortcut">Slide to a shortcut, let go to open</string>
     <string name="minimal_no_shortcuts">No shortcuts for %1$s</string>
     <string name="minimal_show_shortcuts">Show shortcuts</string>

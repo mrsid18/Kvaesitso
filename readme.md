@@ -4,7 +4,7 @@ Kvaesitso Minimal is a fork of [Kvaesitso](https://github.com/MM2-0/Kvaesitso), 
 
 Choose a layout in **Settings > Home screen**.
 
-- **Minimal** shows a list of apps and quick controls. You can choose the background and colors separately.
+- **Minimal** shows a list of apps under a short summary of your day. You can choose the background and colors separately.
 - **Metro** arranges app tiles around a clock. The colors follow the sky throughout the day.
 
 Both layouts share All apps, People, Plans and search. People shows recent contacts and calls. Plans shows the week and your daily notes.

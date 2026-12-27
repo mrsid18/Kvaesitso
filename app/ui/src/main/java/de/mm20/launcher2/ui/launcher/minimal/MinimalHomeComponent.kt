@@ -126,7 +126,6 @@ internal const val HoldMillis = 350L
 
 /** The least the sentence may get beside the strip below the apps. */
 private val ReadableSentence = 96.dp
-private const val SaidMillis = 1600L
 
 /** What the strip between the apps and the icons shows: [text], or the media row. */
 private data class Strip(val text: String, val media: Boolean)
@@ -156,7 +155,6 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
         val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
-        val toggles = rememberMinimalToggles(isActive)
 
         // Time
         var now by remember { mutableStateOf(ZonedDateTime.now().truncatedTo(ChronoUnit.MINUTES)) }
@@ -221,18 +219,6 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         LaunchedEffect(apps) { close() }
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) { close() }
 
-        // What a control just did, for a moment
-        var said by remember { mutableStateOf<String?>(null) }
-        var saidId by remember { mutableIntStateOf(0) }
-        LaunchedEffect(saidId) {
-            delay(SaidMillis)
-            said = null
-        }
-        fun say(text: Int) {
-            said = context.getString(text)
-            saidId++
-        }
-
         val heldApp = appList.getOrNull(held)
         val hint = when {
             heldApp == null -> null
@@ -272,7 +258,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     }
 
                     val music = nowPlaying
-                    val note = said ?: if (music?.playing == false) stringResource(R.string.minimal_paused) else null
+                    val note = if (music?.playing == false) stringResource(R.string.minimal_paused) else null
                     val openPlayer = { close(); vm.openPlayer(context) }
                     val togglePause = { close(); vm.togglePause() }
                     val skipToNext = { close(); vm.skipToNext() }
@@ -408,7 +394,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     if (showStrip) {
                         var lastMedia by remember { mutableStateOf(music) } // kept for the fade out
                         if (music != null) lastMedia = music
-                        val strip = if (hint == null && music != null) Strip("", true) else Strip(hint ?: said.orEmpty(), false)
+                        val strip = if (hint == null && music != null) Strip("", true) else Strip(hint.orEmpty(), false)
                         Crossfade(
                             strip,
                             Modifier
@@ -428,7 +414,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     }
                     // Where there is no strip, what it would say takes the place of the icons.
                     Crossfade(
-                        if (showStrip) null else hint ?: said.takeIf { music == null },
+                        if (showStrip) null else hint,
                         Modifier.fillMaxWidth().height(IconBarHeight),
                         animationSpec = out(MinimalMotion.LabelMs),
                         label = "bar",
@@ -436,30 +422,16 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                         if (text != null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
                             BasicText(text, style = hintStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         } else MinimalIconBar(
-                            buildList {
-                                add(BarItem(stringResource(R.string.minimal_search), MinimalIcons.Search) {
+                            listOf(
+                                BarItem(stringResource(R.string.minimal_search), MinimalIcons.Search) {
                                     close()
                                     scope.launch { state.onSearchBarTap() }
-                                })
-                                if (toggles.hasTorch) add(
-                                    BarItem(stringResource(R.string.minimal_flashlight), MinimalIcons.Flashlight, on = toggles.torchOn) {
-                                        close()
-                                        toggles.toggleTorch()?.let {
-                                            say(if (it) R.string.minimal_flashlight_on else R.string.minimal_flashlight_off)
-                                        }
-                                    }
-                                )
-                                add(BarItem(stringResource(R.string.minimal_quiet), MinimalIcons.Quiet, on = toggles.quietOn) {
-                                    close()
-                                    toggles.toggleQuiet(context)?.let {
-                                        say(if (it) R.string.minimal_quiet_on else R.string.minimal_quiet_off)
-                                    }
-                                })
-                                add(BarItem(stringResource(R.string.minimal_all_apps), MinimalIcons.AllApps) {
+                                },
+                                BarItem(stringResource(R.string.minimal_all_apps), MinimalIcons.AllApps) {
                                     close()
                                     scope.launch { state.openApps() }
-                                })
-                            },
+                                },
+                            ),
                             tone,
                         )
                     }
