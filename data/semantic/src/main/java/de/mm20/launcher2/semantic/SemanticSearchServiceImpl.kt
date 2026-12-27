@@ -115,7 +115,7 @@ internal class SemanticSearchServiceImpl(
         val config = settings.config.first()
         if (!config.isUsable) return null
         val indexer = Indexer(
-            index, client, config.url, config.model,
+            index, client, config,
             isCurrent = { settings.config.first() == config },
             onChange = ::refresh,
         )
@@ -155,7 +155,7 @@ internal class SemanticSearchServiceImpl(
 
         val answer = try {
             withTimeoutOrNull(QUERY_TIMEOUT) {
-                client.embed(config.url, config.model, listOf(queryPrompt(config.model, query))).first()
+                client.embed(config, listOf(queryPrompt(config.model, query))).first()
             }
         } catch (e: EmbeddingException) {
             if (e.error == SemanticError.Unreachable) pause()
@@ -191,7 +191,7 @@ internal class SemanticSearchServiceImpl(
         if (warmUp?.isActive == true) return
         warmUp = scope.launch {
             try {
-                client.embed(config.url, config.model, listOf(queryPrompt(config.model, "hello")))
+                client.embed(config, listOf(queryPrompt(config.model, "hello")))
                 offlineUntil = 0
             } catch (e: EmbeddingException) {
                 pause()
@@ -224,7 +224,7 @@ internal class SemanticSearchServiceImpl(
         if (config.model.isBlank()) return SemanticError.ModelNotFound
         return try {
             val answer = withTimeoutOrNull(TEST_TIMEOUT) {
-                client.embed(config.url, config.model, listOf(queryPrompt(config.model, "hello")))
+                client.embed(config, listOf(queryPrompt(config.model, "hello")))
             }
             if (answer == null) return SemanticError.Unreachable
             offlineUntil = 0

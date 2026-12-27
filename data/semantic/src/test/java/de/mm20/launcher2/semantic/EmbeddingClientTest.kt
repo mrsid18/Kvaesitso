@@ -45,9 +45,19 @@ class EmbeddingClientTest {
     }
 
     @Test
+    fun tellsAWantedKey() {
+        val body = """{"error":{"message":"API key required","type":"authentication_error","param":null,"code":null}}"""
+
+        assertEquals(SemanticError.Unauthorized, error(401, body))
+        assertEquals(SemanticError.Unauthorized, error(403, "no access to embeddinggemma-2"))
+    }
+
+    @Test
     fun usesThePromptsOfTheModel() {
         assertEquals("task: search result | query: maps", queryPrompt("embeddinggemma-2", "maps"))
         assertEquals("title: Maps | text: Navigate", documentPrompt("embeddinggemma:300m", "Maps", "Navigate"))
+        assertEquals("task: search result | query: maps", queryPrompt("mlx-community/EmbeddingGemma-2-8bit", "maps"))
+        assertEquals(0.5f, minimumScore("mlx-community/embeddinggemma-2-8bit"), 0f)
         assertEquals(
             "Instruct: Given a phone search query, retrieve the app, file or note the user wants\nQuery: maps",
             queryPrompt("dengcao/qwen3-embedding-0.6b", "maps"),

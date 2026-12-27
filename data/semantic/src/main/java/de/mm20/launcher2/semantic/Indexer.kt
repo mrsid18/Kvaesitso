@@ -1,6 +1,7 @@
 package de.mm20.launcher2.semantic
 
 import de.mm20.launcher2.crashreporter.CrashReporter
+import de.mm20.launcher2.preferences.search.SemanticSearchConfig
 import kotlinx.coroutines.CancellationException
 
 private const val BATCH = 32
@@ -29,8 +30,7 @@ internal fun changes(listed: List<SemanticEntry>, stored: Map<String, String>, s
 internal class Indexer(
     private val index: SemanticIndex,
     private val client: EmbeddingClient,
-    private val url: String,
-    private val model: String,
+    private val config: SemanticSearchConfig,
     private val isCurrent: suspend () -> Boolean,
     private val onChange: () -> Unit,
 ) {
@@ -57,7 +57,7 @@ internal class Indexer(
         val listed = source.list() ?: return true
         if (!isCurrent()) return false
 
-        val stale = index.madeWith() != madeWith(model)
+        val stale = index.madeWith() != madeWith(config.model)
         val (removed, changed) = changes(listed, index.versions(source.id), stale)
         if (removed.isNotEmpty()) {
             index.remove(source.id, removed)
@@ -94,9 +94,9 @@ internal class Indexer(
     private suspend fun store(source: String, batch: List<Pair<SemanticEntry, List<String>>>): Boolean {
         if (!isCurrent()) return false
         val prompts = batch.flatMap { (entry, passages) ->
-            passages.map { documentPrompt(model, entry.title, it) }
+            passages.map { documentPrompt(config.model, entry.title, it) }
         }
-        val vectors = prompts.chunked(BATCH).flatMap { client.embed(url, model, it) }
+        val vectors = prompts.chunked(BATCH).flatMap { client.embed(config, it) }
         if (vectors.any { it.size != vectors[0].size }) throw EmbeddingException(SemanticError.BadResponse)
         if (!isCurrent()) return false
 
@@ -104,7 +104,7 @@ internal class Indexer(
         for ((entry, passages) in batch) {
             val own = vectors.subList(next, next + passages.size).map(::quantize)
             next += passages.size
-            if (!index.put(generation, madeWith(model), source, entry, passages, own)) return false
+            if (!index.put(generation, madeWith(config.model), source, entry, passages, own)) return false
         }
         onChange()
         return true

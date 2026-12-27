@@ -29,9 +29,10 @@ internal class SemanticIndexWorker(context: Context, params: WorkerParameters) :
     private val search: SemanticSearchServiceImpl by inject()
 
     override suspend fun doWork(): Result {
-        // The computer is often asleep, so this is nothing to report. A missing model won't appear soon.
+        // The computer is often asleep, so this is nothing to report
         return when (search.index()) {
-            null, SemanticError.ModelNotFound -> Result.success()
+            // A wrong key or a missing model doesn't fix itself soon
+            null, SemanticError.Unauthorized, SemanticError.ModelNotFound -> Result.success()
             else -> Result.retry()
         }
     }

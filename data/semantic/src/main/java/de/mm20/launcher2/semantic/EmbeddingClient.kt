@@ -1,8 +1,10 @@
 package de.mm20.launcher2.semantic
 
+import de.mm20.launcher2.preferences.search.SemanticSearchConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -21,16 +23,19 @@ private const val PROMPT_FORMAT = 1
 /** What an index was made with. Vectors can only be compared if this is the same. */
 internal fun madeWith(model: String) = "$PROMPT_FORMAT $model"
 
+/** Names can come with an owner and a variant, such as "mlx-community/embeddinggemma-2-8bit". */
+private fun String.isA(family: String) = contains(family, ignoreCase = true)
+
 internal fun queryPrompt(model: String, query: String): String = when {
-    model.startsWith("embeddinggemma") -> "task: search result | query: $query"
-    "qwen3-embedding" in model ->
+    model.isA("embeddinggemma") -> "task: search result | query: $query"
+    model.isA("qwen3-embedding") ->
         "Instruct: Given a phone search query, retrieve the app, file or note the user wants\nQuery: $query"
 
     else -> query
 }
 
 internal fun documentPrompt(model: String, title: String, text: String): String = when {
-    model.startsWith("embeddinggemma") -> "title: $title | text: $text"
+    model.isA("embeddinggemma") -> "title: $title | text: $text"
     else -> "$title: $text"
 }
 
@@ -39,8 +44,8 @@ internal fun documentPrompt(model: String, title: String, text: String): String 
  * only removes what is certainly unrelated.
  */
 internal fun minimumScore(model: String): Float = when {
-    model.startsWith("embeddinggemma") -> 0.5f
-    "qwen3-embedding" in model -> 0.45f
+    model.isA("embeddinggemma") -> 0.5f
+    model.isA("qwen3-embedding") -> 0.45f
     else -> Float.NEGATIVE_INFINITY
 }
 
@@ -59,6 +64,7 @@ private val json = Json { ignoreUnknownKeys = true }
 
 /** The [count] vectors in an answer with [status] and [body], in the order of the inputs. */
 internal fun parseEmbeddings(status: Int, body: String, model: String, count: Int): List<FloatArray> {
+    if (status == 401 || status == 403) throw EmbeddingException(SemanticError.Unauthorized)
     if (status !in 200..299) {
         val missing = status == 404 || body.contains(model, ignoreCase = true)
         throw EmbeddingException(if (missing) SemanticError.ModelNotFound else SemanticError.BadResponse)
@@ -81,6 +87,8 @@ internal fun parseEmbeddings(status: Int, body: String, model: String, count: In
 internal class EmbeddingClient {
     private val http by lazy {
         HttpClient(OkHttp) {
+            // So that the key and the text only go where the user said
+            followRedirects = false
             install(HttpTimeout) {
                 connectTimeoutMillis = 5_000
                 // A batch on a slow computer that still has to load the model
@@ -91,17 +99,19 @@ internal class EmbeddingClient {
     }
 
     /** One vector per text in [input]. Throws [EmbeddingException]. */
-    suspend fun embed(url: String, model: String, input: List<String>): List<FloatArray> {
+    suspend fun embed(config: SemanticSearchConfig, input: List<String>): List<FloatArray> {
+        val url = config.url
         // Without a scheme, ktor would ask the phone itself
         if (!url.startsWith("http://", true) && !url.startsWith("https://", true)) {
             throw EmbeddingException(SemanticError.Unreachable)
         }
         try {
             val response = http.post(url.trimEnd('/') + "/embeddings") {
+                if (config.apiKey.isNotBlank()) bearerAuth(config.apiKey)
                 contentType(ContentType.Application.Json)
-                setBody(json.encodeToString(EmbeddingRequest(model, input)))
+                setBody(json.encodeToString(EmbeddingRequest(config.model, input)))
             }
-            return parseEmbeddings(response.status.value, response.bodyAsText(), model, input.size)
+            return parseEmbeddings(response.status.value, response.bodyAsText(), config.model, input.size)
         } catch (e: Exception) {
             // Cancelled from outside stays cancelled, in whatever form that arrives
             currentCoroutineContext().ensureActive()

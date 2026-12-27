@@ -68,10 +68,11 @@ def ask(url, model, apps):
         "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": content}],
     }
     headers = {"Content-Type": "application/json", "User-Agent": "describe-apps"}
+    request = urllib.request.Request(url.rstrip("/") + "/chat/completions", json.dumps(body).encode(), headers)
     key = os.environ.get(KEY_VARIABLE)
     if key:
-        headers["Authorization"] = f"Bearer {key}"
-    request = urllib.request.Request(url.rstrip("/") + "/chat/completions", json.dumps(body).encode(), headers)
+        # Unredirected, so that the key doesn't follow to another server
+        request.add_unredirected_header("Authorization", f"Bearer {key}")
     with urllib.request.urlopen(request, timeout=600) as response:
         answer = json.load(response)
     try:
