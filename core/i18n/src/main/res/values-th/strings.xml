@@ -340,7 +340,6 @@
     <string name="preference_debug_dump_heap_summary">จับสแนปช็อตเพื่อวิเคราะห์การใช้งานเมมโมรี่ แอปจะค้างจนกว่ากระบวนการนี้จะสิ้นสุด</string>
     <string name="weather_condition_heavysleetshowersandthunder">ฝนน้ำแข็งตกหนักบางแห่งและมีท้องฟ้าคำราม</string>
     <string name="weather_condition_heavysleetshowers">ฝนน้ำแข็งตกหนักบางแห่ง</string>
-    <string name="preference_category_searchbar">แถบค้นหา</string>
     <string name="weather_condition_cloudy">ท้องฟ้ามีเมฆปกคลุม</string>
     <string name="preference_category_animations">ภาพเคลื่อนไหว</string>
     <string name="weather_condition_lightrainandthunder">ฝนตกเล็กน้อยและมีท้องฟ้าคำราม</string>

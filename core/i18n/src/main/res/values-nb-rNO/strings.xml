@@ -211,7 +211,6 @@
     <string name="preference_icon_shape_teardrop">Dråpe</string>
     <string name="preference_icon_shape_pebble">Småstein</string>
     <string name="preference_icon_shape_hexagon">Sekskant</string>
-    <string name="preference_category_searchbar">Søkefelt</string>
     <string name="preference_screen_integrations">Integrasjoner</string>
     <string name="preference_themed_icons_summary">Fargelegg ikoner med applikasjonens fargeskjema</string>
     <string name="preference_system_bar_icons_auto">Automatisk</string>

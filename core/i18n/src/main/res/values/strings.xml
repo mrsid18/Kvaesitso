@@ -438,7 +438,6 @@
     <string name="preference_icon_shape_pebble">Pebble</string>
     <string name="preference_icon_shape_hexagon">Hexagon</string>
     <string name="preference_category_device_assistant">Device assistant</string>
-    <string name="preference_category_searchbar">Search bar</string>
     <string name="preference_screen_integrations">Integrations</string>
     <string name="preference_screen_plugins">Plugins</string>
     <string name="preference_screen_plugins_summary">Manage installed extensions</string>

@@ -425,7 +425,6 @@
     <string name="preference_icon_shape_teardrop">Gözyaşı</string>
     <string name="preference_icon_shape_pebble">Çakıl taşı</string>
     <string name="preference_icon_shape_hexagon">Altıgen</string>
-    <string name="preference_category_searchbar">Arama çubuğu</string>
     <string name="preference_screen_integrations">Entegrasyonlar</string>
     <string name="preference_screen_plugins">Eklentiler</string>
     <string name="preference_screen_plugins_summary">Yüklü uzantıları yönet</string>

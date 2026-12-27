@@ -6,7 +6,6 @@
     <string name="show_all">顯示所有</string>
     <string name="weather_condition_lightsnowshowers">輕度陣雪</string>
     <string name="missing_permission_calendar_widget_settings">這個小工具需要日曆權限</string>
-    <string name="preference_category_searchbar">搜尋欄</string>
     <string name="preference_suspended_badges_summary">為已暫停的應用程式顯示標記</string>
     <string name="preference_suspended_badges">已暫停的應用程式</string>
     <string name="preference_shortcut_badges">捷徑標記</string>

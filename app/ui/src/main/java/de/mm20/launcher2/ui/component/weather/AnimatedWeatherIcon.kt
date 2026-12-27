@@ -14,23 +14,12 @@ import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +28,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.mm20.launcher2.ui.R
 import kotlin.math.PI
@@ -412,68 +400,6 @@ private fun Wind1(icon: WeatherIcon, colors: WeatherIconColors) {
     )
 }
 
-
-@Preview
-@Composable
-fun AnimatedWeatherIconTestPanel() {
-    var icon by remember { mutableStateOf(WeatherIcon.Thunderstorm) }
-    var night by remember { mutableStateOf(false) }
-    Row {
-        val icons = WeatherIcon.entries
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            AnimatedWeatherIcon(icon = icon, night = night)
-            WeatherIcon(icon = icon, night = night)
-
-            val monochromeColors = WeatherIconDefaults.themedColors(
-                MaterialTheme.colorScheme.secondary,
-            )
-
-            AnimatedWeatherIcon(
-                modifier = Modifier.background(MaterialTheme.colorScheme.secondary),
-                icon = icon,
-                night = night,
-                colors = monochromeColors
-            )
-
-            WeatherIcon(
-                modifier = Modifier.background(MaterialTheme.colorScheme.secondary),
-                icon = icon,
-                night = night,
-                colors = monochromeColors
-            )
-        }
-
-        Column {
-            Box {
-                var menu by remember { mutableStateOf(false) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    for (ic in icons) {
-                        DropdownMenuItem(
-                            onClick = {
-                                icon = ic
-                                menu = false
-                            },
-                            text = {
-                                Text(text = ic.name)
-                            }
-                        )
-                    }
-                }
-                Button(onClick = { menu = true }) {
-                    Text(text = icon.name)
-                }
-            }
-            Button(onClick = { night = !night }) {
-                Text(text = if (night) "Night" else "Day")
-            }
-        }
-
-    }
-
-}
 
 @Composable
 private fun Precipitation(icon: WeatherIcon, colors: WeatherIconColors) {

@@ -165,7 +165,6 @@
     <string name="provider_brightsky">خدمات هواشناسی آلمان (فقط آلمان)</string>
     <string name="preference_debug_dump_heap">تصویر حافظه</string>
     <string name="preference_icon_shape_hexagon">شش‌ضلعی</string>
-    <string name="preference_category_searchbar">نوار جستجو</string>
     <string name="preference_screen_integrations">یکپارچه‌سازی‌ها</string>
     <string name="preference_force_themed_icons">اجباری کردن نماد‌های پوسته‌دار</string>
     <string name="preference_force_themed_icons_summary">به‌کارگیری طرح رنگی برنامه برای کل نماد‌ها، شامل آن‌هایی که پشتیبانی نمی‌شوند (توصیه نمی‌شود)</string>

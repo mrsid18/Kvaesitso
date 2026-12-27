@@ -164,7 +164,6 @@
     <string name="missing_permission_notification_badges">Az értesítési jelvények megjelenítéséhez értesítési hozzáférés szükséges</string>
     <string name="preference_category_licenses">Nyílt forráskódú licencek</string>
     <string name="preference_icon_shape_hexagon">Hatszög</string>
-    <string name="preference_category_searchbar">Keresősáv</string>
     <string name="missing_permission_file_search_settings">A fájlok kereséséhez tárhelyengedély szükséges ezen az eszközön</string>
     <string name="widget_config_calendar_missing_calendars_hint">Nem találja a naptárakat?</string>
     <string name="missing_permission_file_search_settings_android10">A helyi fájlok kereséséhez az összes fájlhoz való hozzáférés szükséges</string>

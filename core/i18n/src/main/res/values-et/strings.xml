@@ -139,7 +139,6 @@
     <string name="preference_icon_shape_teardrop">Pisar</string>
     <string name="preference_icon_shape_pebble">Kivike</string>
     <string name="preference_icon_shape_hexagon">Kuusnurk</string>
-    <string name="preference_category_searchbar">Otsinguriba</string>
     <string name="preference_screen_integrations">Integreerimised</string>
     <string name="preference_screen_plugins">Pluginad</string>
     <string name="no_plugins_installed">Ühtegi pluginat pole paigaldatud</string>

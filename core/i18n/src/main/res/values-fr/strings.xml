@@ -61,7 +61,6 @@
     <string name="preference_icon_shape_squircle">Squircle</string>
     <string name="preference_icon_shape_triangle">Triangle arrondi</string>
     <string name="preference_icon_shape_circle">Cercle</string>
-    <string name="preference_category_searchbar">Barre de recherche</string>
     <string name="file_type_directory">Dossier</string>
     <string name="file_type_archive">Fichier d\'archive</string>
     <string name="file_type_android">Fichier APK</string>

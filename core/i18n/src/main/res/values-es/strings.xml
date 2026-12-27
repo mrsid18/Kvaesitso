@@ -99,7 +99,6 @@
     <string name="preference_location">Ubicación</string>
     <string name="preference_category_debug">Debug</string>
     <string name="preference_category_icons">Iconos</string>
-    <string name="preference_category_searchbar">Barra de búsqueda</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d evento en ejecución de días anteriores</item>
         <item quantity="many">+%1$d eventos en ejecución de días anteriores</item>

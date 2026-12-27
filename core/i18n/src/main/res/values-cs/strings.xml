@@ -26,7 +26,6 @@
     <string name="preference_automatic_location_summary">Použít polohové služby pro automatické zjištění polohy</string>
     <string name="weather_condition_lightssleetshowersandthunder">Slabé sněhové přeháňky a bouřky</string>
     <string name="preference_cards_shape_cut">Uřízlý</string>
-    <string name="preference_category_searchbar">Vyhledávací lišta</string>
     <string name="preference_icon_pack_summary_empty">Nejsou nainstalovány žádné balíčky ikon</string>
     <string name="weather_widget_set_location">Nastavit polohu</string>
     <string name="missing_permission_calendar_widget_settings">Tento widget vyžaduje přístup ke kalendáři</string>

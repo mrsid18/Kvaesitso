@@ -318,7 +318,6 @@
     <string name="preference_screen_search">البحث</string>
     <string name="preference_search_currencyconverter_summary">تنزيل أسعار الصرف بشكل دوري لتحويل العملات</string>
     <string name="preference_icon_shape_triangle">مثلث رولو</string>
-    <string name="preference_category_searchbar">شريط البحث</string>
     <string name="preference_screen_integrations">التكاملات</string>
     <string name="preference_screen_plugins">المكونات الإضافية</string>
     <string name="preference_themed_icons">رموز ذات سمات</string>

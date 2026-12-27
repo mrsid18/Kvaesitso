@@ -253,7 +253,6 @@
     <string name="preference_icon_shape_squircle">ריבוע עגלגל</string>
     <string name="preference_cards_shape_rounded">מעוגל</string>
     <string name="preference_cards_shape_cut">גזירה</string>
-    <string name="preference_category_searchbar">שורת החיפוש</string>
     <string name="preference_screen_integrations">אינטגרציות</string>
     <string name="preference_icon_shape_triangle">משולש רולו</string>
     <string name="preference_icon_shape_circle">עיגול</string>

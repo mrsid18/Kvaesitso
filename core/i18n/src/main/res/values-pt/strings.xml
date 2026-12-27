@@ -204,7 +204,6 @@
     <string name="preference_icon_shape_circle">Círculo</string>
     <string name="preference_icon_shape_teardrop">Gota</string>
     <string name="preference_icon_shape_hexagon">Hexágono</string>
-    <string name="preference_category_searchbar">Barra de pesquisa</string>
     <string name="preference_screen_integrations">Integrações</string>
     <string name="preference_screen_plugins">Plugins</string>
     <string name="preference_screen_plugins_summary">Gerir extensões instaladas</string>

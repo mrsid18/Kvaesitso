@@ -259,7 +259,6 @@
     <string name="preference_icon_shape_teardrop">Giọt nước mắt</string>
     <string name="preference_icon_shape_pebble">Sỏi</string>
     <string name="preference_icon_shape_hexagon">Hình lục giác</string>
-    <string name="preference_category_searchbar">Thanh tìm kiếm</string>
     <string name="preference_screen_integrations">Tích hợp</string>
     <string name="preference_screen_plugins">Plugin</string>
     <string name="preference_screen_plugins_summary">Quản lý các tiện ích mở rộng đã cài đặt</string>

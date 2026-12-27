@@ -142,7 +142,6 @@
     <string name="provider_brightsky">Deutscher Wetterdienst (독일 한정)</string>
     <string name="preference_location">위치</string>
     <string name="preference_debug_cleanup_database_summary">런처 데이터베이스에서 사용하지 않거나 잘못된 항목 제거</string>
-    <string name="preference_category_searchbar">검색 표시줄</string>
     <string name="preference_icon_pack">아이콘 팩</string>
     <string name="preference_force_themed_icons_summary">지원하지 않는 아이콘을 포함한 모든 아이콘에 애플리케이션의 색상 적용 (권장 안 함)</string>
     <string name="preference_about_fdroid">F-Droid 리포지터리</string>

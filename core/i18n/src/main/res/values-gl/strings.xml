@@ -274,7 +274,6 @@
     <string name="preference_icon_shape_teardrop">Bágoa</string>
     <string name="preference_icon_shape_pebble">Croio</string>
     <string name="preference_icon_shape_hexagon">Hexágono</string>
-    <string name="preference_category_searchbar">Barra de busca</string>
     <string name="preference_screen_integrations">Integracións</string>
     <string name="preference_screen_plugins">Complementos</string>
     <string name="preference_screen_plugins_summary">Xestionar as extensións instaladas</string>

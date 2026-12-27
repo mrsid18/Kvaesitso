@@ -146,7 +146,6 @@
     <string name="preference_icon_shape_circle">Skritulys</string>
     <string name="preference_icon_shape_teardrop">Ąšara</string>
     <string name="preference_icon_shape_hexagon">Šešiakampis</string>
-    <string name="preference_category_searchbar">Paieškos laukas</string>
     <string name="preference_force_themed_icons_summary">Nustatyti programos spalvų schema visom ikonom ,įskaičiuojant nepalaikomas (ne rekomenduotina)</string>
     <string name="preference_icon_pack_summary_empty">Nėra ikonų paketų</string>
     <string name="preference_category_animations">Animacijos</string>

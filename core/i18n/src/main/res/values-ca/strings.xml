@@ -180,7 +180,6 @@
     <string name="preference_icon_shape_teardrop">Llàgrima</string>
     <string name="preference_icon_shape_pebble">Còdol</string>
     <string name="preference_icon_shape_hexagon">Hexàgon</string>
-    <string name="preference_category_searchbar">Barra de cerca</string>
     <string name="preference_screen_integrations">Integracions</string>
     <string name="preference_theme_system">Seguiu el sistema</string>
     <string name="preference_themed_icons">Icones temàtiques</string>

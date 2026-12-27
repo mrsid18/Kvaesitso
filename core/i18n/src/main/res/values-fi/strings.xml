@@ -242,7 +242,6 @@
     <string name="preference_debug_reinstall_iconpacks">Asenna kuvakepaketit uudelleen</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Tyhjennä ja luo uudelleen kuvakepaketin välimuisti</string>
     <string name="preference_category_icons">Kuvakkeet</string>
-    <string name="preference_category_searchbar">Hakupalkki</string>
     <string name="preference_screen_integrations">Integraatiot</string>
     <string name="preference_theme_system">Seuraa järjestelmän asetusta</string>
     <string name="preference_category_favorites_frequently_used">Usein käytetty</string>

@@ -254,7 +254,6 @@
     <string name="preference_icon_shape_rounded_square">Закруглений квадрат</string>
     <string name="preference_icon_shape_circle">Круги</string>
     <string name="preference_icon_shape_hexagon">Шестикутник</string>
-    <string name="preference_category_searchbar">Рядок пошуку</string>
     <string name="preference_category_enabled_plugins">Увімкнено</string>
     <string name="preference_screen_plugins">Плагіни</string>
     <string name="no_plugins_installed">Не встановлено жодних плагінів</string>

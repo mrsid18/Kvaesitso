@@ -32,7 +32,6 @@
     <string name="preference_icon_shape_rounded_square">Abgerundetes Quadrat</string>
     <string name="preference_icon_shape_squircle">Squircle</string>
     <string name="preference_icon_shape_circle">Kreis</string>
-    <string name="preference_category_searchbar">Suchleiste</string>
     <string name="file_type_directory">Verzeichnis</string>
     <string name="file_type_archive">Archiv-Datei</string>
     <string name="file_type_android">Android-Paket-Datei</string>

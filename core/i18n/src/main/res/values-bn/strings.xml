@@ -245,7 +245,6 @@
     <string name="preference_icon_shape_teardrop">অশ্রুপাত</string>
     <string name="preference_icon_shape_pebble">পাথরের টুকরা</string>
     <string name="preference_icon_shape_hexagon">ষড়ভুজ</string>
-    <string name="preference_category_searchbar">অনুসন্ধান বক্স</string>
     <string name="preference_icon_pack">আইকন প্যাক</string>
     <string name="preference_debug_reinstall_iconpacks_summary">আইকন প্যাকের সঞ্চয় পরিষ্কার করুন এবং পুনর্নির্মাণ করুন</string>
     <string name="preference_category_animations">এনিমেশন</string>

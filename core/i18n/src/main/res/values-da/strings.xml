@@ -217,7 +217,6 @@
     <string name="provider_brightsky">Deutscher Wetterdienst (kun Tyskland)</string>
     <string name="preference_debug_reinstall_iconpacks">Geninstallér ikonpakker</string>
     <string name="preference_icon_shape_rounded_square">Afrundet firkant</string>
-    <string name="preference_category_searchbar">Søgefelt</string>
     <string name="preference_screen_plugins">Udvidelser</string>
     <string name="preference_screen_plugins_summary">Administrér installerede udvidelser</string>
     <string name="no_plugins_installed">Ingen udvidelser installeret</string>

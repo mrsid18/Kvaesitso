@@ -195,7 +195,6 @@
     <string name="open_webpage">Otwórz stronę internetową</string>
     <string name="preference_automatic_location">Automatyczna lokalizacja</string>
     <string name="preference_icon_shape_circle">Okrąg</string>
-    <string name="preference_category_searchbar">Pasek wyszukiwania</string>
     <string name="preference_screen_integrations_summary">Zarządzaj połączonymi kontami i usługami</string>
     <string name="preference_search_currencyconverter_summary">Cyklicznie pobieraj kurs walut do konwersji walut</string>
     <string name="preference_search_websites_summary">Pokazuj podgląd strony internetowej gdy wyszukiwaną frazą jest adres URL</string>
