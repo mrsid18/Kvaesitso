@@ -573,7 +573,6 @@
     <string name="preference_home_layout">Layout</string>
     <string name="home_layout_minimal">Minimal</string>
     <string name="home_layout_metro">Metro</string>
-    <string name="metro_find_an_app">Find an app</string>
     <string name="metro_clock">Clock</string>
     <string name="metro_open">Open</string>
     <string name="metro_fold_back">Fold back</string>

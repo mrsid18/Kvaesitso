@@ -71,7 +71,7 @@ private const val UnfoldRows = 4
 
 /**
  * The home screen of the Metro layout: one sheet of flat tiles, colored by the look and row by row, with the
- * clock and Today in its middle, and the way to all apps under it. A hold unfolds an app over the sheet.
+ * clock and Today in its middle, and search under it. A hold unfolds an app over the sheet.
  */
 internal object MetroHomeComponent : ScaffoldComponent() {
 
@@ -91,7 +91,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
         FollowMetroSky()
         val vm: MetroHomeVM = viewModel()
         val minimalVm: MinimalHomeVM = viewModel() // for the shortcuts of a held app
-        viewModel<MinimalAppsVM>() // loads the app list before the finder opens
+        viewModel<MinimalAppsVM>() // loads the app list before All apps opens
         val context = LocalContext.current
         val density = LocalDensity.current
         val scope = rememberCoroutineScope()
@@ -246,29 +246,29 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            MetroBar(onFind = {
+            MetroBar(onSearch = {
                 if (held != null) close()
-                scope.launch { state.openApps() }
+                scope.launch { state.onSearchBarTap() }
             })
         }
         }
     }
 }
 
-/** Under the sheet: the way to all apps, the same list a swipe up opens. */
+/** Under the sheet: opens search. All apps is a swipe, set in the gesture settings. */
 @Composable
-private fun MetroBar(onFind: () -> Unit) {
+private fun MetroBar(onSearch: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
             .height(56.dp)
             .background(MetroThemes.palette.control, RoundedCornerShape(28.dp))
-            .clickable(role = Role.Button, onClick = onFind)
+            .clickable(role = Role.Button, onClick = onSearch)
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
-            stringResource(R.string.metro_find_an_app),
+            stringResource(R.string.search_bar_placeholder),
             color = Color.White,
             style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W500, fontSize = 18.sp),
             maxLines = 1,
