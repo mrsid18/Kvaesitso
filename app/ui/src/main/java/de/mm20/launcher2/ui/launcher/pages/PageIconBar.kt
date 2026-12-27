@@ -40,7 +40,7 @@ internal val StripHeight = 72.dp
 internal object PageIcons {
     const val Search = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5"
     const val AllApps = "M4 6h16 M4 12h16 M4 18h10"
-    const val Keypad = "M5 5v.1 M12 5v.1 M19 5v.1 M5 12v.1 M12 12v.1 M19 12v.1 M5 19v.1 M12 19v.1 M19 19v.1"
+    const val Keypad = "M6 3v.1 M12 3v.1 M18 3v.1 M6 9v.1 M12 9v.1 M18 9v.1 M6 15v.1 M12 15v.1 M18 15v.1 M12 21v.1"
     const val Play = "M8 5l11 7-11 7z"
     const val Pause = "M8 5v14 M16 5v14"
     const val Next = "M6 5l9 7-9 7z M18 5v14"
