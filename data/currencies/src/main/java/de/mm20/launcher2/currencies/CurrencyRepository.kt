@@ -2,7 +2,9 @@ package de.mm20.launcher2.currencies
 
 import android.content.Context
 import android.util.Log
+import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
 import de.mm20.launcher2.database.AppDatabase
@@ -110,11 +112,12 @@ class CurrencyRepository(
 
     fun enableCurrencyUpdateWorker() {
         val currencyWorker =
-            PeriodicWorkRequest.Builder(ExchangeRateWorker::class.java, 60, TimeUnit.MINUTES)
+            PeriodicWorkRequest.Builder(ExchangeRateWorker::class.java, 1, TimeUnit.DAYS)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             "ExchangeRates",
-            ExistingPeriodicWorkPolicy.KEEP, currencyWorker
+            ExistingPeriodicWorkPolicy.UPDATE, currencyWorker
         )
     }
 
