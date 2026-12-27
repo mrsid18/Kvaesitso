@@ -227,7 +227,7 @@ internal fun BoxScope.MetroTodayFace(brief: List<BriefPart>, fill: Color, ink: C
         letterSpacing = 0.em,
         lineHeight = 1.3.em,
         minSize = 13.sp,
-        maxSize = 18.sp,
+        maxSize = 22.sp,
     )
     Box(Modifier.fillMaxSize().padding(14.dp)) {
         BriefText(brief, style, rememberUpdatedState(muted), interactive = false)
