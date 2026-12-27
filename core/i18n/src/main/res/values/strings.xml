@@ -550,12 +550,15 @@
     <string name="preference_semantic_search_switch_summary">Show related apps and notes while searching</string>
     <string name="preference_semantic_search_url">Address</string>
     <string name="preference_semantic_search_model">Model</string>
+    <string name="preference_semantic_search_key">API key</string>
+    <string name="preference_semantic_search_key_set">Set</string>
     <string name="preference_semantic_search_not_set">Not set</string>
     <string name="preference_semantic_search_test">Test connection</string>
     <string name="preference_semantic_search_test_summary">Check that the model answers</string>
     <string name="preference_semantic_search_testing">Testing…</string>
     <string name="preference_semantic_search_test_success">It works</string>
     <string name="preference_semantic_search_unreachable">Can’t reach the computer at this address</string>
+    <string name="preference_semantic_search_unauthorized">The computer answers, but wants the right API key</string>
     <string name="preference_semantic_search_model_not_found">The computer answers, but doesn’t have this model</string>
     <string name="preference_semantic_search_bad_response">The address answers, but not as a model would</string>
     <string name="preference_semantic_search_local_network">Android may block the connection until devices on your network are allowed.</string>

@@ -26,6 +26,8 @@ data class SemanticIndexStatus(
 enum class SemanticError {
     /** The computer or service can't be reached. */
     Unreachable,
+    /** It answered, but wants another API key, or one at all. */
+    Unauthorized,
     /** It answered, but doesn't have the model. */
     ModelNotFound,
     /** It answered with something else than vectors. */

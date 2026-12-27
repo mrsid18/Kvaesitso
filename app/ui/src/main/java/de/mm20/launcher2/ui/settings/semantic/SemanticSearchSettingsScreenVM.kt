@@ -76,6 +76,11 @@ internal class SemanticSearchSettingsScreenVM : ViewModel(), KoinComponent {
         settings.setModel(model)
     }
 
+    fun setApiKey(key: String) {
+        forgetTest()
+        settings.setApiKey(key)
+    }
+
     private fun forgetTest() {
         testJob?.cancel()
         test = null

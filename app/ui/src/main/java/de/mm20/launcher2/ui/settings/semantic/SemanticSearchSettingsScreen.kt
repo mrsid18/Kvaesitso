@@ -122,6 +122,14 @@ fun SemanticSearchSettingsScreen() {
                     summary = model.ifEmpty { notSet },
                     onValueChanged = viewModel::setModel,
                 )
+                TextPreference(
+                    title = stringResource(R.string.preference_semantic_search_key),
+                    value = config?.apiKey.orEmpty(),
+                    summary = if (config?.apiKey.isNullOrEmpty()) notSet
+                    else stringResource(R.string.preference_semantic_search_key_set),
+                    isSecret = true,
+                    onValueChanged = viewModel::setApiKey,
+                )
                 GuardedPreference(
                     locked = blocked && test == ConnectionTest.Done(SemanticError.Unreachable),
                     description = stringResource(R.string.preference_semantic_search_local_network),
@@ -212,6 +220,7 @@ fun SemanticSearchSettingsScreen() {
 private val SemanticError.message
     get() = when (this) {
         SemanticError.Unreachable -> R.string.preference_semantic_search_unreachable
+        SemanticError.Unauthorized -> R.string.preference_semantic_search_unauthorized
         SemanticError.ModelNotFound -> R.string.preference_semantic_search_model_not_found
         SemanticError.BadResponse -> R.string.preference_semantic_search_bad_response
     }

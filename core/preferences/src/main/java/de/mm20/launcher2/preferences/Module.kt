@@ -35,7 +35,7 @@ val preferencesModule = module {
     factory { UnitConverterSettings(get()) }
     factory { BadgeSettings(get()) }
     factory { UiSettings(get()) }
-    factory { SemanticSearchSettings(get()) }
+    single { SemanticSearchSettings(androidContext(), get()) }
     factory { ShortcutSearchSettings(get()) }
     factory { FavoritesSettings(get()) }
     factory { IconSettings(get()) }
