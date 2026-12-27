@@ -59,6 +59,11 @@ data class LauncherSettingsData internal constructor(
 
     val fileSearchProviders: Set<String> = setOf("local"),
 
+    val semanticSearchEnabled: Boolean = false,
+    /** Base address of an OpenAI-style API, like "http://my-computer:11434/v1". */
+    val semanticSearchUrl: String = "",
+    val semanticSearchModel: String = "embeddinggemma-2",
+
     @Deprecated("Use contactSearchProviders `local` instead")
     val contactSearchEnabled: Boolean = true,
     val contactSearchProviders: Set<String> = setOf("local"),

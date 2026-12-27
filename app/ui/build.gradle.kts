@@ -124,6 +124,7 @@ dependencies {
     implementation(project(":data:calculator"))
     implementation(project(":data:widgets"))
     implementation(project(":data:searchable"))
+    implementation(project(":data:semantic"))
     implementation(project(":data:themes"))
     implementation(project(":services:badges"))
     implementation(project(":core:crashreporter"))

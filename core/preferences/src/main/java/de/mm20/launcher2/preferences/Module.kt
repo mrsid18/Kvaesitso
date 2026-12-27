@@ -10,6 +10,7 @@ import de.mm20.launcher2.preferences.search.FavoritesSettings
 import de.mm20.launcher2.preferences.search.FileSearchSettings
 import de.mm20.launcher2.preferences.search.RankingSettings
 import de.mm20.launcher2.preferences.search.SearchFilterSettings
+import de.mm20.launcher2.preferences.search.SemanticSearchSettings
 import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.search.UnitConverterSettings
 import de.mm20.launcher2.preferences.search.WebsiteSearchSettings
@@ -34,6 +35,7 @@ val preferencesModule = module {
     factory { UnitConverterSettings(get()) }
     factory { BadgeSettings(get()) }
     factory { UiSettings(get()) }
+    factory { SemanticSearchSettings(get()) }
     factory { ShortcutSearchSettings(get()) }
     factory { FavoritesSettings(get()) }
     factory { IconSettings(get()) }
