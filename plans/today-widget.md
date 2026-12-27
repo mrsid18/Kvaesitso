@@ -56,9 +56,8 @@ No visible change. All later steps depend on it.
      `send` stays in `MinimalHomeVM`, and `safe` too, as badges and media use it; `TodayVM` gets its own private `safe`.
    - `BriefText.kt`: `SentenceText` and `BriefWeatherIcon`, taking `BriefStyle`. Add `interactive: Boolean = true`.
      When false, parts with an action are plain spans with the same weight and ink, not links, and icons are not clickable.
-     Keep the inline placeholder, the nonbreaking space after icons and `key(constraints)`. In a bounded height the text
-     shrinks to the smallest size and then drops whole lines with an ellipsis, never half a line. In an unbounded height it
-     uses the largest size, without auto size.
+     Keep the inline placeholder, the nonbreaking space after icons and `key(constraints)`. Text that doesn't fit at the smallest size is simply
+     cut off, with whatever Compose offers for it. No code of our own for that.
    - Update the imports of everything that used the moved code: `MinimalPeopleRules` (`BriefArg`, `fill`), `MinimalPlansRules`
      (`trimTitle`), `DayPart` and `BriefPart` in production code and tests.
 2. `context.open(intent)` lives in `MinimalLauncher.kt` and `today` needs it. Move that function and
@@ -82,10 +81,8 @@ from `minimal` or `metro`.
    slots. Replace the `if (i < MetroClockSlot) i else i - 1` in `MetroHomeComponent` with one tested function,
    `metroAppPlace(slot): Int?`: `[0,1,2,3,4,null,null,5,6,7,8,9,10,11]`. In the existing tests the packed sheet and the
    bottom left corner (`sheet[8]`, now 9) change. The ranking tests don't.
-2. **Clock:** the time at 80 dp doesn't fit a medium tile. Drop its decorative icon. Time and date get a region each, so
-   they can't overlap: the time in one line, sized to the width and height that are left, its line height in proportion; the date
-   under it, up to two lines with an ellipsis, shorter ("EEE MMM d") if the long one doesn't fit. Only in `MetroClockFace`, as badges share
-   the numeral size. Must hold at 320 dp screen width (a 148 by 140 dp tile), 23:58, the largest font size and a long date.
+2. **Clock:** the time at 80 dp doesn't fit a medium tile. Drop its decorative icon. A column: the time in one line, auto sized to the room it has, and
+   the date under it in one line with an ellipsis. Only in `MetroClockFace`, as badges share the numeral size.
 3. **Today tile:** `BriefText` with `interactive = false`, in the tile's ink, 14 dp padding, 13 to 18 sp. Muted is the ink at
    an opacity that keeps 4.5:1 on every step of every sky; add a test like the one for Minimal's themes, or use the
    plain ink if none does. An empty sentence shows the `today_24px` icon in the middle and "Today" below, like an app.
@@ -128,7 +125,7 @@ Done when: a unit test covers `toDatabaseEntity(position, parentId)` and reading
 
 ## Risks
 
-- **Three sentences don't always fit the tile** at large font sizes. Whole lines are dropped; screen readers get all of it.
+- **Three sentences don't always fit the tile** at large font sizes. The rest is cut off, which is fine.
 - **Two collectors of `TodayVM`:** Minimal's home and the widgets page can share an activity, so they share one
   instance. That is wanted. Nothing in it may depend on which layout collects it.
 - **Older versions and backups:** an older version hides the Today widget and may drop it when it writes its widget list.
