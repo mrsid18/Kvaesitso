@@ -29,6 +29,13 @@ class ResultScoreTest {
     }
 
     @Test
+    fun findsWholeQueryAnywhere() {
+        Assert.assertTrue(score("pass", "citypass") >= 0.95f)
+        // The letters of "pass" also appear scattered before the word itself
+        Assert.assertEquals(1f, score("pass", "paris city pass"), 0f)
+    }
+
+    @Test
     fun matchesAbbreviations() {
         Assert.assertTrue(matches("ytm", "yt music"))
         Assert.assertTrue(matches("pstr", "play store"))

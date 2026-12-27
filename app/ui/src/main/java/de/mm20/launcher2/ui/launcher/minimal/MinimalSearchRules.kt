@@ -117,15 +117,17 @@ internal fun searchNote(
 }
 
 /**
- * Indices of the matches worth showing. Once a name has a word that starts with [query], only names
- * that contain it or that it abbreviates are left; the engine also finds its letters scattered over
+ * Indices of the matches worth showing. Once a name has a word that starts with [query], or contains
+ * it if it is long enough not to be chance, only names that contain it or that it abbreviates are
+ * left; the engine also finds its letters scattered over
  * long titles, and scores those just as high.
  */
 internal fun withoutWeakMatches(query: String, labels: List<String>): List<Int> {
     val q = query.trim()
     val words = labels.map { label -> label.split(NonWord).filter { it.isNotEmpty() } }
     val exact = q.isNotEmpty() && labels.indices.any { i ->
-        labels[i].startsWith(q, ignoreCase = true) || words[i].any { it.startsWith(q, ignoreCase = true) }
+        labels[i].startsWith(q, ignoreCase = true) || words[i].any { it.startsWith(q, ignoreCase = true) } ||
+                (q.length >= 3 && labels[i].contains(q, ignoreCase = true))
     }
     if (!exact) return labels.indices.toList()
     return labels.indices.filter { labels[it].contains(q, ignoreCase = true) || abbreviates(q, words[it]) }

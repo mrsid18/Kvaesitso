@@ -122,6 +122,17 @@ class MinimalSearchRulesTest {
     }
 
     @Test
+    fun findsAWordInsideAName() {
+        val labels = listOf("citypass", "paris city pass", "passwords", "maps")
+        assertEquals(
+            listOf("passwords", "paris city pass", "citypass"),
+            filterLabels("pass", labels).map { labels[it] },
+        )
+        // Letters scattered over word starts don't beat the word itself
+        assertEquals(listOf(1), filterLabels("pass", listOf("paris stories", "citypass")))
+    }
+
+    @Test
     fun hidesWeakMatchesNextToAnExactOne() {
         fun names(query: String, vararg labels: String) =
             withoutWeakMatches(query, labels.toList()).map { labels[it] }

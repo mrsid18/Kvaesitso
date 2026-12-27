@@ -135,7 +135,7 @@ private val SidePadding = 28.dp
 private const val MaxMatches = 8
 
 /** Typed matches and people go in one column, so they stay short; favourites wrap and may be more. */
-private const val MaxListed = 5
+private const val MaxListed = 8
 
 /** Stands in for the name while the translated note is formatted, to find where the name lands. */
 private const val NameMark = "@@name@@"

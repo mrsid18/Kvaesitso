@@ -118,6 +118,18 @@ internal object FzfMatcher {
         if (query.isEmpty()) return 0
         if (query.length > target.length) return NoMatch
 
+        // Not in fzf: the scans below can miss a whole occurrence of the query when its characters
+        // also appear scattered before it, like "pass" in "paris city pass". Prefer the best whole one.
+        var whole = target.indexOf(query)
+        if (whole >= 0) {
+            var best = NoMatch
+            while (whole >= 0) {
+                best = maxOf(best, scoreWindow(query, target, whole, whole + query.length))
+                whole = target.indexOf(query, whole + 1)
+            }
+            return best
+        }
+
         // Forward scan: find the earliest position at which the whole query has been consumed.
         var queryIndex = 0
         var end = -1
