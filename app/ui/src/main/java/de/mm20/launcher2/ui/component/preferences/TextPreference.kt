@@ -3,7 +3,11 @@ package de.mm20.launcher2.ui.component.preferences
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentDataType
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDataType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -37,6 +41,8 @@ fun TextPreference(
             text = {
                 OutlinedTextField(
                     value = textFieldValue,
+                    // Not a login, so password managers shouldn't offer to save it
+                    modifier = if (isSecret) Modifier.semantics { contentDataType = ContentDataType.None } else Modifier,
                     textStyle = MaterialTheme.typography.bodyLarge,
                     onValueChange = { textFieldValue = it },
                     visualTransformation = if (isSecret) PasswordVisualTransformation() else VisualTransformation.None,

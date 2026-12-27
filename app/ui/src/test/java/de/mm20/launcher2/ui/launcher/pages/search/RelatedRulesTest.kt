@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RelatedRulesTest {
-    private fun match(source: String, id: String) = SemanticMatch(source, id, id, "", 1f)
+    private fun match(source: String, id: String, snippet: String = "text") = SemanticMatch(source, id, id, snippet, 1f)
 
     @Test
     fun asksFromThreeCharacters() {
@@ -32,6 +32,7 @@ class RelatedRulesTest {
             match("notes", "Car.md"),
             match("apps", "hidden"),
             match("notes", "gone.md"),
+            match("notes", "Empty.md", snippet = ""),
         )
         val found = resolveRelated(
             matches,

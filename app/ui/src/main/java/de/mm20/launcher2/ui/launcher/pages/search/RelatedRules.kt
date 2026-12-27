@@ -18,7 +18,8 @@ internal fun relatedQuery(typed: String): String? {
 
 /**
  * What [matches] stand for, best first. [app] and [note] return null for what is hidden, gone or
- * can't be opened; that and unknown sources are left out.
+ * can't be opened; that and unknown sources are left out. So are notes with nothing in them, which are
+ * close to anything.
  */
 internal fun <T : Any> resolveRelated(
     matches: List<SemanticMatch>,
@@ -27,7 +28,7 @@ internal fun <T : Any> resolveRelated(
 ): List<T> = matches.mapNotNull {
     when (it.source) {
         "apps" -> app(it.id)
-        "notes" -> note(it)
+        "notes" -> if (it.snippet.isBlank()) null else note(it)
         else -> null
     }
 }
