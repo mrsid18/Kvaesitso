@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.mm20.launcher2.semantic.SemanticSearchService
 import de.mm20.launcher2.ui.launcher.notes.DailyNotes
 import de.mm20.launcher2.ui.launcher.notes.Jot
 import kotlinx.coroutines.Dispatchers
@@ -22,6 +23,7 @@ import java.time.LocalDateTime
 internal class DailyNoteWidgetVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
     private val dailyNotes = DailyNotes(context)
+    private val semanticSearch: SemanticSearchService by inject()
 
     // Outlives the page, so that swiping away doesn't lose what was typed
     val field = TextFieldState()
@@ -66,6 +68,7 @@ internal class DailyNoteWidgetVM : ViewModel(), KoinComponent {
 
     suspend fun setVault(tree: Uri): Boolean {
         val isVault = withContext(Dispatchers.IO) { dailyNotes.setVault(tree) }
+        if (isVault) semanticSearch.requestIndex()
         read()
         return isVault
     }

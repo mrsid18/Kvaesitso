@@ -23,7 +23,8 @@ internal class DailyNotes(private val context: Context) {
     private val resolver: ContentResolver get() = context.contentResolver
     private val prefs by lazy { context.getSharedPreferences("minimal_notes", Context.MODE_PRIVATE) }
 
-    private val vault: Uri?
+    /** The folder of the vault, null if none was chosen or access to it was taken away. */
+    val vault: Uri?
         get() {
             val uri = prefs.getString(VAULT, null)?.toUri() ?: return null
             return uri.takeIf { resolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission && it.isWritePermission } }
@@ -86,13 +87,19 @@ internal class DailyNotes(private val context: Context) {
     /** Opens the note for the day of [at] in Obsidian, or the vault if there is no note yet. */
     fun openUri(at: LocalDateTime): Uri? = guarded {
         val tree = vault ?: return null
+        val path = notePath(config(tree), at)
+        linkTo(path.joinToString("/").takeIf { findPath(tree, path) != null })
+    }
+
+    /** Opens [file], a path in the vault, in Obsidian, or only the vault if it is null. */
+    fun linkTo(file: String?): Uri? = guarded {
+        val tree = vault ?: return null
         val name = resolver.query(
             documentUri(tree, rootOf(tree)), arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null,
         )?.use { if (it.moveToFirst()) it.getString(0) else null } ?: return null
-        val path = notePath(config(tree), at)
         Uri.Builder().scheme("obsidian").authority("open")
             .appendQueryParameter("vault", name)
-            .apply { if (findPath(tree, path) != null) appendQueryParameter("file", path.joinToString("/")) }
+            .apply { if (file != null) appendQueryParameter("file", file) }
             .build()
     }
 
@@ -142,7 +149,8 @@ internal class DailyNotes(private val context: Context) {
         null
     }
 
-    private fun findPath(tree: Uri, path: List<String>): String? =
+    /** The document id of what is at [path] in the vault. */
+    fun findPath(tree: Uri, path: List<String>): String? =
         path.fold(rootOf(tree)) { parent, name -> find(tree, parent, name) ?: return null }
 
     private fun create(tree: Uri, parent: String, type: String, name: String): String? =

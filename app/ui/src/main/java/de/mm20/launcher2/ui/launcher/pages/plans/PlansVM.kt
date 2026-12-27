@@ -15,6 +15,7 @@ import de.mm20.launcher2.calendar.TasksEditor
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.search.CalendarEvent
+import de.mm20.launcher2.semantic.SemanticSearchService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.TimeFormat
 import de.mm20.launcher2.ui.launcher.changesOf
@@ -66,6 +67,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
     private val calendarRepository: CalendarRepository by inject()
     private val permissionsManager: PermissionsManager by inject()
     private val tasksEditor: TasksEditor by inject()
+    private val semanticSearch: SemanticSearchService by inject()
     private val launcher = PageLauncher()
     private val dailyNotes = DailyNotes(context)
 
@@ -185,6 +187,7 @@ internal class PlansVM : ViewModel(), KoinComponent {
 
     suspend fun setVault(tree: Uri): Boolean {
         val isVault = withContext(Dispatchers.IO) { dailyNotes.setVault(tree) }
+        if (isVault) semanticSearch.requestIndex()
         noteChanges.value++
         return isVault
     }
