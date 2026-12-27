@@ -120,6 +120,7 @@ import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.SearchActionIcon
+import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.search.SearchCategory
@@ -231,9 +232,9 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 lazyListState.requestScrollToItem(0, 0)
             }
         }
-        // Coming back from an app means going home, not back to the old search
+        // Coming back from an app means going home, not back to the old search. After a lock it stays.
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-            if (isActive) scope.launch { state.reset() }
+            if (isActive && !context.isLocking()) scope.launch { state.reset() }
         }
         SideEffect(searchVM.isSearchEmpty.value) { isSticky = !searchVM.isSearchEmpty.value }
 

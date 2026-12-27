@@ -67,6 +67,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.delay
@@ -207,10 +208,10 @@ internal open class MinimalPeopleComponent : ScaffoldComponent() {
         // Whatever the choices were for is gone when these change. Notes change every minute, which is no reason
         val keys = loaded?.map { it.key }
         LaunchedEffect(keys, isActive, tab) { hold.close() }
-        // Coming back from an app means going home, not back to this page
+        // Coming back from an app means going home, not back to this page. After a lock it stays.
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
             hold.close()
-            if (isActive) scope.launch { state.reset() }
+            if (isActive && !context.isLocking()) scope.launch { state.reset() }
         }
 
         val rows by rememberUpdatedState(loaded.orEmpty())

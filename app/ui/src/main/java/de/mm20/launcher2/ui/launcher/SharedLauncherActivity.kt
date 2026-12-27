@@ -1,11 +1,14 @@
 package de.mm20.launcher2.ui.launcher
 
+import android.app.KeyguardManager
 import android.app.WallpaperManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Bundle
+import android.os.PowerManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -411,9 +414,22 @@ abstract class SharedLauncherActivity(
         isNewIntent = true
     }
 
+    /**
+     * True if the launcher was last left because the phone was locked, not for another app. Then
+     * the page that was open stays.
+     */
+    var leftByLock = false
+        private set
+
     override fun onPause() {
         super.onPause()
         isNewIntent = false
+        leftByLock = false
+    }
+
+    override fun onStop() {
+        super.onStop()
+        leftByLock = isLocking()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -435,3 +451,8 @@ abstract class SharedLauncherActivity(
         Assistant
     }
 }
+
+/** Whether the phone is locked or its screen is off. While the launcher stops, this tells why. */
+internal fun Context.isLocking(): Boolean =
+    getSystemService(PowerManager::class.java)?.isInteractive == false ||
+            getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true

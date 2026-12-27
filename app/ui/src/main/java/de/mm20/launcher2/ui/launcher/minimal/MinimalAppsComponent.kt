@@ -106,6 +106,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.first
@@ -205,10 +206,10 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
             }
         }
 
-        // Coming back from an app means going home, not back to this list
+        // Coming back from an app means going home, not back to this list. After a lock it stays.
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
             hold.close()
-            if (isActive) scope.launch { state.reset() }
+            if (isActive && !context.isLocking()) scope.launch { state.reset() }
         }
 
         Column(

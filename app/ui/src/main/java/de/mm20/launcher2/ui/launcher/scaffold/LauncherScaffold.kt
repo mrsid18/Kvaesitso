@@ -1183,7 +1183,7 @@ internal fun LauncherScaffold(
                         } else {
                             activity.onBackPressedDispatcher.onBackPressed()
                         }
-                    } else if (activity.pauseTime > 0L && System.currentTimeMillis() - activity.pauseTime > 5000L) {
+                    } else if (!activity.leftByLock && activity.pauseTime > 0L && System.currentTimeMillis() - activity.pauseTime > 5000L) {
                         if (!state.isLocked) {
                             if (state.currentComponent?.survivesPause != true) {
                                 state.reset()

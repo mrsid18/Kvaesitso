@@ -94,6 +94,7 @@ import de.mm20.launcher2.calendar.TasksAccess
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.delay
@@ -234,9 +235,9 @@ internal open class MinimalPlansComponent : ScaffoldComponent() {
                 asking = false
             }
         }
-        // Coming back from an app means going home, not back to this page
+        // Coming back from an app means going home, not back to this page. After a lock it stays.
         LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-            if (isActive && !asking) scope.launch { state.reset() }
+            if (isActive && !asking && !context.isLocking()) scope.launch { state.reset() }
         }
 
         val notVault = stringResource(R.string.minimal_plans_not_vault)
