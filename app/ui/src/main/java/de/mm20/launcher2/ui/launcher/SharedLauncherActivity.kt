@@ -299,6 +299,9 @@ abstract class SharedLauncherActivity(
                                         appsPage = pages.pages[GestureAction.AllApps]?.let {
                                             ScaffoldGesture(component = it, animation = ScaffoldAnimation.Push)
                                         },
+                                        plansPage = pages.pages[GestureAction.Plans]?.let {
+                                            ScaffoldGesture(component = it, animation = ScaffoldAnimation.Push)
+                                        },
                                         swipeUp = getScaffoldGesture(
                                             gestures.swipeUpAction,
                                             gestures.swipeUpApp,

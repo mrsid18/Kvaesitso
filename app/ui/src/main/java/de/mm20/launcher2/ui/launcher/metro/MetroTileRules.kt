@@ -1,5 +1,8 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+
 /** The sheet is this many small tiles wide. A wide tile spans all of them. */
 internal const val MetroColumns = 4
 
@@ -20,26 +23,36 @@ internal data class MetroPlacement(val size: MetroTileSize, val x: Int, val y: I
 }
 
 /**
- * What the home sheet holds, in order: a medium app with four small ones, the clock across, two medium
+ * What the home sheet holds, in order: a medium app with four small ones, the clock and Today, two medium
  * apps, and again a medium one with four small ones. Packed, that fills [MetroSheetRows] rows exactly.
  */
 internal val MetroSheetSizes: List<MetroTileSize> = run {
     val s = MetroTileSize.Small
     val m = MetroTileSize.Medium
-    listOf(m, s, s, s, s, MetroTileSize.Wide, m, m, m, s, s, s, s)
+    listOf(m, s, s, s, s, m, m, m, m, m, s, s, s, s)
 }
 
-/** The place of the clock in [MetroSheetSizes]. All others are apps. */
+/** The places of the clock and Today in [MetroSheetSizes]. All others are apps. */
 internal const val MetroClockSlot = 5
+internal const val MetroTodaySlot = 6
+
+/** Which app of the list is on the tile at [slot], or null for the clock and Today. */
+internal fun metroAppPlace(slot: Int): Int? = when {
+    slot < MetroClockSlot -> slot
+    slot > MetroTodaySlot -> slot - 2
+    else -> null
+}
 
 /** How many apps the sheet shows */
-internal val MetroSheetApps: Int = MetroSheetSizes.size - 1
+internal val MetroSheetApps: Int = MetroSheetSizes.indices.count { metroAppPlace(it) != null }
 
 /** The places in the list of apps whose tiles are bigger than small, top to bottom. */
-internal val MetroBigAppPlaces: List<Int> = MetroSheetSizes
-    .withIndex()
-    .filter { it.index != MetroClockSlot }
-    .mapIndexedNotNull { place, tile -> place.takeIf { tile.value != MetroTileSize.Small } }
+internal val MetroBigAppPlaces: List<Int> = MetroSheetSizes.indices
+    .filter { MetroSheetSizes[it] != MetroTileSize.Small }
+    .mapNotNull(::metroAppPlace)
+
+/** Text on [fill] that steps back a little behind [metroInk]. */
+internal fun metroMutedInk(fill: Color): Color = metroInk(fill).copy(alpha = 0.9f).compositeOver(fill)
 
 /**
  * Puts the apps of [keys] on the tiles so that the best ranked get the big ones, the big ones going

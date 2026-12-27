@@ -186,6 +186,10 @@ internal data class ScaffoldConfiguration(
      */
     val appsPage: ScaffoldGesture? = null,
     /**
+     * Plans page that home opens with a button, see [LauncherScaffoldState.openPlans]
+     */
+    val plansPage: ScaffoldGesture? = null,
+    /**
      * Position of the search bar
      */
     val searchBarPosition: SearchBarPosition = SearchBarPosition.Top,
@@ -297,16 +301,17 @@ internal class LauncherScaffoldState(
     }
 
     /**
-     * True if the page was opened with [openApps]. It moves like a swipe up, whatever that is set to.
+     * The page opened with [openApps] or [openPlans], if one was. It moves like a swipe up, whatever
+     * that is set to.
      */
-    private var isAppsPage by mutableStateOf(false)
+    private var buttonPage by mutableStateOf<ScaffoldGesture?>(null)
 
     private fun pageFor(gesture: Gesture): ScaffoldGesture? =
-        if (isAppsPage) config.appsPage else config[gesture]
+        buttonPage ?: config[gesture]
 
-    /** The gesture to restore the open page with. [openApps] isn't one. */
+    /** The gesture to restore the open page with. A button isn't one. */
     val savedGesture: Gesture?
-        get() = currentGesture.takeIf { !isAppsPage }
+        get() = currentGesture.takeIf { buttonPage == null }
 
     private val initialOffset3D: Offset3D = initialGesture?.let { gesture ->
         getAnimationController(config[gesture]?.animation)?.initialOffset(gesture, size)
@@ -517,7 +522,7 @@ internal class LauncherScaffoldState(
     fun onDrag(offset: Offset) {
         if (isLocked || currentZOffset > 0f) return
         if (currentGesture == null || (!isSettledOnSecondaryPage && currentOffset.x.absoluteValue <= touchSlop && currentOffset.y.absoluteValue <= touchSlop)) {
-            isAppsPage = false
+            buttonPage = null
             currentGesture = getSwipeDirection(config, offset)
         }
 
@@ -697,7 +702,7 @@ internal class LauncherScaffoldState(
 
         if (!isSettledOnSecondaryPage) {
             currentGesture = null
-            isAppsPage = false
+            buttonPage = null
         }
     }
 
@@ -856,7 +861,7 @@ internal class LauncherScaffoldState(
             openSearch()
             return
         }
-        isAppsPage = false
+        buttonPage = null
         currentGesture = gesture
 
         currentOffset3D = currentOffset3D.copy(z = 0f)
@@ -899,7 +904,7 @@ internal class LauncherScaffoldState(
                 config.homeComponent.onActivate(this@LauncherScaffoldState)
                 component.onDismiss(this@LauncherScaffoldState)
                 currentGesture = null
-                isAppsPage = false
+                buttonPage = null
                 secondaryPageSearchBarOffset = 0f
             }
         }
@@ -929,9 +934,13 @@ internal class LauncherScaffoldState(
         isOpeningSearch = false
     }
 
-    suspend fun openApps() {
-        if (config.appsPage == null || currentGesture != null) return
-        isAppsPage = true
+    suspend fun openApps() = openButtonPage(config.appsPage)
+
+    suspend fun openPlans() = openButtonPage(config.plansPage)
+
+    private suspend fun openButtonPage(page: ScaffoldGesture?) {
+        if (page == null || currentGesture != null) return
+        buttonPage = page
         navigateToPage(Gesture.SwipeUp)
     }
 
@@ -1637,6 +1646,7 @@ private fun SecondaryPage(
             config.longPress?.component,
             config.homeButton?.component,
             config.appsPage?.component,
+            config.plansPage?.component,
             config.searchComponent,
         )
     }

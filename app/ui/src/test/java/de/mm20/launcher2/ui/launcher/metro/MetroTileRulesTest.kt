@@ -1,5 +1,7 @@
 package de.mm20.launcher2.ui.launcher.metro
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -16,7 +18,7 @@ class MetroTileRulesTest {
         assertEquals(
             listOf(
                 Triple(m, 0, 0), Triple(s, 2, 0), Triple(s, 3, 0), Triple(s, 2, 1), Triple(s, 3, 1),
-                Triple(MetroTileSize.Wide, 0, 2),
+                Triple(m, 0, 2), Triple(m, 2, 2),
                 Triple(m, 0, 4), Triple(m, 2, 4),
                 Triple(m, 0, 6), Triple(s, 2, 6), Triple(s, 3, 6), Triple(s, 2, 7), Triple(s, 3, 7),
             ),
@@ -38,9 +40,30 @@ class MetroTileRulesTest {
         assertTrue(first.topStart)
         assertFalse(first.topEnd)
         assertTrue(sheet[2].sheetCorners(rows).topEnd)
-        assertTrue(sheet[8].sheetCorners(rows).bottomStart)
+        assertTrue(sheet[9].sheetCorners(rows).bottomStart)
         assertTrue(sheet.last().sheetCorners(rows).bottomEnd)
         assertEquals(MetroCorners(false, false, false, false), sheet[MetroClockSlot].sheetCorners(rows))
+    }
+
+    @Test
+    fun appsSkipTheClockAndToday() {
+        assertEquals(
+            listOf(0, 1, 2, 3, 4, null, null, 5, 6, 7, 8, 9, 10, 11),
+            MetroSheetSizes.indices.map(::metroAppPlace),
+        )
+        assertEquals(12, MetroSheetApps)
+    }
+
+    @Test
+    fun mutedInkIsReadableOnEverySky() {
+        fun contrast(a: Color, b: Color): Float {
+            val (low, high) = listOf(a.luminance(), b.luminance()).sorted()
+            return (high + 0.05f) / (low + 0.05f)
+        }
+        for (sky in MetroSky.entries) for (fill in sky.steps) {
+            val ratio = contrast(metroMutedInk(fill), fill)
+            assertTrue("$sky $fill: $ratio", ratio >= 4.5f)
+        }
     }
 
     @Test

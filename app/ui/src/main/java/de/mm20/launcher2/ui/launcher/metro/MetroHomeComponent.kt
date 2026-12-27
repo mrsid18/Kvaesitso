@@ -60,6 +60,7 @@ import de.mm20.launcher2.ui.launcher.minimal.MinimalHomeVM
 import de.mm20.launcher2.ui.launcher.minimal.MinimalLauncher
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.today.rememberBrief
 import kotlinx.coroutines.launch
 
 private val Gap = 4.dp
@@ -69,7 +70,7 @@ private const val UnfoldRows = 4
 
 /**
  * The home screen of the Metro layout: one sheet of flat tiles colored like the sky, row by row, with the
- * clock across its middle, and the way to all apps under it. A hold unfolds an app over the sheet.
+ * clock and Today in its middle, and the way to all apps under it. A hold unfolds an app over the sheet.
  */
 internal object MetroHomeComponent : ScaffoldComponent() {
 
@@ -95,6 +96,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
 
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
+        val brief = rememberBrief()
 
         val sky = MetroThemes.sky
         val steps = List(MetroSheetRows) { row ->
@@ -182,7 +184,19 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                 ) { MetroClockFace(ink, numeral) }
                                 return@forEachIndexed
                             }
-                            val app = apps?.getOrNull(if (i < MetroClockSlot) i else i - 1)
+                            if (i == MetroTodaySlot) {
+                                val today = stringResource(R.string.widget_name_today)
+                                val sentence = brief.filter { it.icon == null }.joinToString("") { it.text }
+                                MetroTileSurface(
+                                    fill = fill,
+                                    shape = shape,
+                                    label = if (sentence.isEmpty()) today else "$today. $sentence",
+                                    onClick = { if (held != null) close() else scope.launch { state.openPlans() } },
+                                    modifier = tileModifier,
+                                ) { MetroTodayFace(brief, fill, ink) }
+                                return@forEachIndexed
+                            }
+                            val app = metroAppPlace(i)?.let { apps?.getOrNull(it) }
                             if (app == null) {
                                 // Keeps the sheet whole while there are fewer apps than tiles
                                 Box(tileModifier.background(fill, shape))

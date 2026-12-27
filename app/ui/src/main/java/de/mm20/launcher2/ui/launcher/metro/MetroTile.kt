@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +33,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,6 +62,9 @@ import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalTime
+import de.mm20.launcher2.ui.launcher.today.BriefPart
+import de.mm20.launcher2.ui.launcher.today.BriefStyle
+import de.mm20.launcher2.ui.launcher.today.BriefText
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -136,7 +142,7 @@ internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: In
     )
 }
 
-/** The clock across the sheet: the time as the big number, the date under it. */
+/** The clock: the time as the big number, as large as its tile takes, the date under it. */
 @Composable
 internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
     val context = LocalContext.current
@@ -148,20 +154,48 @@ internal fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
     val date = remember(locale) {
         DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
     }
-    Text(
-        time.format(now),
-        modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 8.dp),
-        color = ink,
-        style = metroNumeralStyle(numeral),
-        maxLines = 1,
+    Column(Modifier.fillMaxSize().padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
+        BasicText(
+            time.format(now),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            style = metroNumeralStyle(numeral).copy(color = ink, lineHeight = 1.em),
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(maxFontSize = numeral),
+        )
+        Text(date.format(now), color = ink, style = MetroLineStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** The sentence about today on its tile. Without one, the tile looks like an app. */
+@Composable
+internal fun BoxScope.MetroTodayFace(brief: List<BriefPart>, fill: Color, ink: Color) {
+    if (brief.isEmpty()) {
+        Icon(
+            painterResource(R.drawable.today_24px),
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.Center).size(34.dp),
+            tint = ink,
+        )
+        MetroTileLine(stringResource(R.string.widget_name_today), ink)
+        return
+    }
+    val muted = metroMutedInk(fill)
+    val style = BriefStyle(
+        ink = ink,
+        background = fill,
+        muted = muted,
+        fontFamily = MetroFontFamily,
+        fontWeight = FontWeight.W500,
+        boldWeight = FontWeight.W700,
+        letterSpacing = 0.em,
+        lineHeight = 1.3.em,
+        minSize = 13.sp,
+        maxSize = 18.sp,
     )
-    Icon(
-        painterResource(R.drawable.schedule_24px),
-        contentDescription = null,
-        modifier = Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 14.dp).size(24.dp),
-        tint = ink,
-    )
-    MetroTileLine(date.format(now), ink)
+    Box(Modifier.fillMaxSize().padding(14.dp)) {
+        BriefText(brief, style, rememberUpdatedState(muted), interactive = false)
+    }
 }
 
 /** What a tap on the clock does: the alarms of the clock app */
