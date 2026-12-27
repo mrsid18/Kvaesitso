@@ -55,8 +55,8 @@ internal fun MinimalLook.tone(part: DayPart): PageTone {
     return tones.getValue(background)[part.ordinal]
 }
 
-/** How much the color covers the wallpaper: enough to read large text on any wallpaper. */
-internal const val WallpaperWash = 0.55f
+/** How much the color covers the wallpaper: enough to read the text on any wallpaper. */
+internal const val WallpaperWash = 0.75f
 
 private fun tone(ink: Long, muted: Long, paint: PagePaint, soft: Color = Color(ink).copy(alpha = 0.1f)) =
     PageTone(paint, Color(ink), Color(muted), soft)
