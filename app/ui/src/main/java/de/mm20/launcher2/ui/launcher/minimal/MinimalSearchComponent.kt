@@ -10,7 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -53,13 +52,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.snapshots.Snapshot
@@ -80,7 +79,6 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -91,7 +89,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -106,6 +103,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.search.ContactSearchSettings
+import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.File
@@ -176,12 +174,18 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
     companion object {
         /** Set right before opening search to look for one kind of thing only. */
         var startWith: SearchPrefix? = null
+
+        /** Set right before opening search to look for this text. */
+        var startText: String? = null
     }
 
     override fun onPreActivate(state: LauncherScaffoldState) {
         val prefix = startWith
         startWith = null
-        if (prefix != null) fieldState.setTextAndPlaceCursorAtEnd("${prefix.letter} ")
+        val text = startText
+        startText = null
+        if (text != null) fieldState.setTextAndPlaceCursorAtEnd(text)
+        else if (prefix != null) fieldState.setTextAndPlaceCursorAtEnd("${prefix.letter} ")
         else if (!openKeyboard) return
         wantFocus = true
         focusTick++
@@ -330,7 +334,9 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
         val strong = withoutWeakMatches(query, candidates.map { it.label })
         val matches = strong.map { candidates[it] }
         val bestIndex = if (query.isBlank()) null
-        else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] })
+        else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] }) {
+            matches[it].item is Application
+        }
         val best = bestIndex?.let { matches[it] }
         // Favourites are for browsing and wrap; everything else is a column above the field
         val listed = query.isNotBlank() || prefix != null
@@ -510,12 +516,6 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 }
             }
 
-            if (typedText.isEmpty()) PrefixList(tone) {
-                fieldState.setTextAndPlaceCursorAtEnd("${it.letter} ")
-                focusRequester.requestFocus()
-                keyboard?.show()
-            }
-
             val fieldLabel = stringResource(R.string.minimal_search_field)
             val fieldStyle = TextStyle(
                 fontFamily = MinimalFontFamily,
@@ -566,7 +566,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
             val noteText: AnnotatedString = if (direct) AnnotatedString(stringResource(
                 if (prefix == SearchPrefix.Maps) R.string.minimal_search_maps else R.string.minimal_search_web
             )) else when (note) {
-                SearchNote.Hint -> AnnotatedString(stringResource(prefix?.label ?: R.string.minimal_search_hint))
+                SearchNote.Hint -> AnnotatedString(prefix?.let { stringResource(it.label) }.orEmpty())
                 SearchNote.NoMatches -> AnnotatedString(stringResource(R.string.minimal_search_no_matches))
                 SearchNote.NoMatchesWeb -> AnnotatedString(stringResource(R.string.minimal_search_no_matches_web))
                 SearchNote.Silent -> AnnotatedString("")
@@ -710,51 +710,6 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
     SearchPrefix.File -> item is File
     SearchPrefix.Event -> item is CalendarEvent
     SearchPrefix.Web, SearchPrefix.Maps -> false
-}
-
-/** The letters that can go in front of a search. Tapping one types it. */
-@Composable
-private fun PrefixList(tone: MinimalTone, onClick: (SearchPrefix) -> Unit) {
-    val style = searchStyle(16.sp, FontWeight.W400)
-    val gap = 12.dp
-    val measurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val labels = SearchPrefix.entries.map { it to stringResource(it.label) }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        // Three columns when the longest label fits one, else two; large fonts and narrow screens end up there
-        val widest = labels.maxOf { (prefix, label) ->
-            with(density) { measurer.measure(AnnotatedString("${prefix.letter} $label"), style, maxLines = 1).size.width.toDp() }
-        }
-        val columns = if (widest + 2.dp <= (maxWidth - gap * 2) / 3) 3 else 2 // the letter is bold, so a little wider
-        Column(Modifier.fillMaxWidth()) {
-            labels.chunked(columns).forEach { rowItems ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    rowItems.forEach { (prefix, label) ->
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .clickable(role = Role.Button) { onClick(prefix) },
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            Text(
-                                buildAnnotatedString {
-                                    withStyle(SpanStyle(color = tone.ink, fontWeight = FontWeight.W700)) { append(prefix.letter) }
-                                    append(" $label")
-                                },
-                                color = tone.muted,
-                                style = style,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    // Keeps the last row's cells the same width as the rest
-                    repeat(columns - rowItems.size) { Spacer(Modifier.weight(1f)) }
-                }
-            }
-        }
-    }
 }
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {

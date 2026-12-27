@@ -40,19 +40,26 @@ internal fun mostUsedKeys(counts: Map<String, *>, prefix: SearchPrefix, limit: I
 }
 
 /**
- * Index of the match Enter opens: the first whose name starts with [query] (case-insensitive),
- * else the one with the best [scores]. The scores are Kvaesitso's own (`ResultScore`), which
- * already rewards word starts and usage-independent fuzziness; ties keep the engine's order.
- * Null for a blank query or no matches.
+ * Enter prefers apps among the results of [withoutWeakMatches], unless the user has typed
+ * nearly a whole other name. Prefixes win over scores and ties keep the engine's order.
  */
-internal fun bestMatchIndex(query: String, labels: List<String>, scores: List<Float>): Int? {
+internal fun bestMatchIndex(
+    query: String,
+    labels: List<String>,
+    scores: List<Float>,
+    isApp: (Int) -> Boolean = { false },
+): Int? {
     val q = query.trim()
     if (q.isEmpty() || labels.isEmpty()) return null
-    val prefix = labels.indexOfFirst { it.startsWith(q, ignoreCase = true) }
-    if (prefix >= 0) return prefix
-    var best = 0
-    for (i in 1 until labels.size) if (scores[i] > scores[best]) best = i
-    return best
+    fun startsWithQuery(i: Int) = labels[i].startsWith(q, ignoreCase = true)
+
+    val apps = labels.indices.filter(isApp)
+    if (apps.isEmpty()) {
+        return labels.indices.firstOrNull(::startsWithQuery) ?: labels.indices.maxByOrNull { scores[it] }
+    }
+    return apps.firstOrNull(::startsWithQuery)
+        ?: labels.indices.firstOrNull { startsWithQuery(it) && q.length * 5 >= labels[it].length * 4 }
+        ?: apps.maxByOrNull { scores[it] }
 }
 
 /**

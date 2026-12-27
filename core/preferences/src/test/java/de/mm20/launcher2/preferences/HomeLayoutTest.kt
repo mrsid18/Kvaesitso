@@ -12,15 +12,17 @@ class HomeLayoutTest {
     fun aNewLayoutStartsWithItsOwnGestures() {
         val metro = minimal.withLayout(HomeLayout.Metro)
         assertEquals(HomeLayout.Metro, metro.homeScreenLayout)
-        assertEquals(HomeLayout.Metro.defaultGestures, metro.gestures)
+        assertEquals(GestureAction.AllApps, minimal.gesturesSwipeUp)
+        assertEquals(LauncherSettingsData().gestures, metro.gestures)
         assertEquals(7, metro.gridColumnCount)
     }
 
     @Test
     fun eachLayoutKeepsItsGestures() {
-        val metro = minimal.withLayout(HomeLayout.Metro).copy(gesturesDoubleTap = GestureAction.Notifications)
+        val original = minimal.copy(gesturesSwipeUp = GestureAction.Widgets())
+        val metro = original.withLayout(HomeLayout.Metro).copy(gesturesDoubleTap = GestureAction.Notifications)
         val back = metro.withLayout(HomeLayout.Minimal)
-        assertEquals(minimal.gestures, back.gestures)
+        assertEquals(original.gestures, back.gestures)
         assertEquals(metro.gestures, back.withLayout(HomeLayout.Metro).gestures)
     }
 

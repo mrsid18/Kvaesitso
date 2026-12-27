@@ -24,6 +24,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -47,6 +48,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -82,7 +84,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -110,24 +114,32 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.roundToIntRect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import de.mm20.launcher2.searchable.VisibilityLevel
+import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-private val StripWidth = 100.dp
-private val ListEndPadding = 84.dp
-private val EdgePadding = 28.dp // as on home, so names stay put between the screens
+private val StripWidth = 56.dp
+private val LettersHeight = 440.dp // at the bottom, so a thumb reaches every letter
+private val ListEndPadding = StripWidth + MinimalMotion.NudgeDistance
+private val EdgePadding = 28.dp
 private val ActiveCell = 60.dp
 private val MinCell = 26.dp
-private val RowHeight = 54.dp
+private val RowHeight = 46.dp
 private val EdgeZone = 64.dp // near the top and bottom, where a sliding finger pulls the list along
 private val EdgeSpeed = 1100.dp // per second, at the very edge
 private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp vertically
@@ -179,15 +191,48 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
         var focused by remember { mutableStateOf(false) }
         val query = fieldState.text.toString()
         val searching = focused || query.isNotEmpty()
-        val results = remember(query, data) { if (query.isBlank()) null else vm.search(query) }
+        val results = remember(query, data) { if (query.isBlank() || data == null) null else vm.search(query) }
         val launchOnEnter by vm.launchOnEnter.collectAsStateWithLifecycle()
         val context = LocalContext.current
+        val favorites: FavoritesService = koinInject()
+        val navigationScope = LocalLifecycleOwner.current.lifecycleScope
+        var hidden by remember { mutableStateOf<HiddenApp?>(null) }
+        LaunchedEffect(hidden, isActive) {
+            if (hidden != null && isActive) delay(5000)
+            hidden = null
+        }
+
+        fun searchEverything(text: String) {
+            MinimalSearchComponent.startText = text
+            // Opening search dismisses this page first.
+            navigationScope.launch { state.onSearchBarTap() }
+        }
+
         val hold = remember {
             AppHold(
                 scope,
-                load = { e -> homeVm.shortcuts(MinimalApp(e.app, e.label, FontWeight.W300)) },
+                load = { e ->
+                    val app = e.app
+                    val shortcuts = homeVm.shortcuts(MinimalApp(app, e.label, FontWeight.W300))
+                    val pinned = favorites.isPinned(app).first()
+                    val actions = buildList {
+                        if (pinned) add(HoldAction(R.string.minimal_apps_unpin) { favorites.unpinItem(app) })
+                        else add(HoldAction(R.string.minimal_apps_pin) { favorites.pinItem(app) })
+                        add(HoldAction(R.string.minimal_apps_hide) {
+                            scope.launch {
+                                val previous = favorites.getVisibility(app).first()
+                                favorites.setVisibility(app, VisibilityLevel.Hidden)
+                                // Wait for the asynchronous write before offering Undo.
+                                favorites.getVisibility(app).first { it == VisibilityLevel.Hidden }
+                                hidden = HiddenApp(e, previous)
+                            }
+                        })
+                        if (app.canUninstall) add(HoldAction(R.string.menu_uninstall) { app.uninstall(context) })
+                        add(HoldAction(R.string.menu_app_info) { app.openAppDetails(context) })
+                    }
+                    HoldMenu(shortcuts, actions)
+                },
                 open = { item, bounds -> launcher.launch(context, item, bounds) },
-                openInfo = { e -> e.app.openAppDetails(context) },
             )
         }
 
@@ -234,7 +279,7 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                         .graphicsLayer { alpha = names.value }
                         .then(if (hold.active) Modifier.clearAndSetSemantics { } else Modifier)
                 ) {
-                    if (results != null) Results(results, query, launchOnEnter, tone, vm, hold)
+                    if (results != null) Results(results, query, launchOnEnter, tone, vm, hold, ::searchEverything)
                     else data?.takeIf { it.count > 0 }
                         ?.let { Content(it, tone, vm, hold, showLetters = !searching && !hold.active) }
                 }
@@ -262,9 +307,11 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                     ),
                     onKeyboardAction = {
                         // Searches again, the list on screen may be one key behind
-                        val best = fieldState.text.toString().takeIf { it.isNotBlank() }?.let { vm.search(it).firstOrNull() }
+                        val text = fieldState.text.toString()
+                        val best = text.takeIf { it.isNotBlank() }?.let { vm.search(it).firstOrNull() }
                         keyboard?.hide()
                         if (best != null && launchOnEnter) launcher.launch(context, best.app)
+                        else if (best == null && text.isNotBlank() && vm.groups.value != null) searchEverything(text)
                     },
                     decorator = { field ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -303,6 +350,31 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                     )
                 }
             }
+            hidden?.let { item ->
+                Row(
+                    Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.minimal_apps_hidden, item.entry.label),
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                        color = tone.ink,
+                        style = style(18.sp, FontWeight.W400),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        stringResource(R.string.action_undo),
+                        modifier = Modifier.clickable(role = Role.Button) {
+                            // Visibility writes preserve the original pin position.
+                            favorites.setVisibility(item.entry.app, item.previous)
+                            hidden = null
+                        }.padding(horizontal = EdgePadding, vertical = 14.dp),
+                        color = tone.ink,
+                        style = style(18.sp, FontWeight.W700),
+                    )
+                }
+            }
         }
     }
 
@@ -315,23 +387,38 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
         tone: MinimalTone,
         vm: MinimalAppsVM,
         hold: AppHold,
+        searchEverything: (String) -> Unit,
     ) {
         val context = LocalContext.current
+        if (results.isEmpty()) {
+            LaunchedEffect(Unit) {
+                isAtTop.value = true
+                isAtBottom.value = true
+            }
+            Column(Modifier.fillMaxSize().padding(horizontal = EdgePadding), verticalArrangement = Arrangement.Bottom) {
+                Text(
+                    stringResource(R.string.minimal_search_no_matches),
+                    color = tone.muted,
+                    style = style(18.sp, FontWeight.W400),
+                )
+                Text(
+                    stringResource(R.string.minimal_apps_search_everything),
+                    modifier = Modifier.clickable(role = Role.Button) { searchEverything(query) }.padding(vertical = 12.dp),
+                    color = tone.ink,
+                    style = style(22.sp, FontWeight.W500),
+                )
+            }
+            return
+        }
         val list = rememberLazyListState()
         LaunchedEffect(query) { list.scrollToItem(0) }
         LaunchedEffect(list) {
-            snapshotFlow { !list.canScrollBackward }.collect { isAtTop.value = it }
+            snapshotFlow { list.canScrollForward to list.canScrollBackward }.collect { (up, down) ->
+                isAtTop.value = !up
+                isAtBottom.value = !down
+            }
         }
-        if (results.isEmpty()) {
-            Text(
-                stringResource(R.string.minimal_search_no_matches),
-                modifier = Modifier.padding(horizontal = EdgePadding, vertical = 16.dp),
-                color = tone.muted,
-                style = style(18.sp, FontWeight.W400),
-            )
-            return
-        }
-        LazyColumn(Modifier.fillMaxSize(), state = list) {
+        LazyColumn(Modifier.fillMaxSize(), state = list, reverseLayout = true) {
             itemsIndexed(results) { i, entry ->
                 AppRow(
                     entry = entry,
@@ -362,11 +449,13 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
         val entries = remember(data) { data.groups.flatten() }
         val starts = remember(data) { groupStarts(data.groups.map { it.size }) }
 
+        val stripHeight = minOf(height, with(density) { LettersHeight.roundToPx() })
+
         // Lens shapes for every possible active letter, so the gliding lens only interpolates.
-        val shapes = remember(count, height) {
+        val shapes = remember(count, stripHeight) {
             Array(count) {
                 lensTops(
-                    count, it, height.toFloat(),
+                    count, it, stripHeight.toFloat(),
                     with(density) { ActiveCell.toPx() }, with(density) { MinCell.toPx() },
                 )
             }
@@ -382,9 +471,13 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
 
         val latest = rememberUpdatedState(Triple(data, entries, starts))
         val latestTops = rememberUpdatedState(shapes)
+        val stripTop = rememberUpdatedState(height - stripHeight)
 
         LaunchedEffect(list) {
-            snapshotFlow { !list.canScrollBackward }.collect { isAtTop.value = it }
+            snapshotFlow { list.canScrollBackward to list.canScrollForward }.collect { (up, down) ->
+                isAtTop.value = !up
+                isAtBottom.value = !down
+            }
         }
 
         // The letter follows the list while that is dragged or flung. Jumps from the strip don't
@@ -436,7 +529,8 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
         fun jumpTo(letter: Int) {
             val (d, all, s) = latest.value
             val t = latestTops.value[letter]
-            val top = listTop(d.groups[letter].size, rowPx.toFloat(), (t[letter] + t[letter + 1]) / 2, height.toFloat())
+            val center = stripTop.value + (t[letter] + t[letter + 1]) / 2
+            val top = listTop(d.groups[letter].size, rowPx.toFloat(), center, height.toFloat())
             val max = (all.size * rowPx - height).coerceAtLeast(0)
             val target = (s[letter] * rowPx - top.roundToInt()).coerceIn(0, max)
             list.requestScrollToItem(target / rowPx, target % rowPx)
@@ -474,9 +568,9 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
             // slides left over the list (pointer events keep going to the node that got the down).
             if (showLetters) Box(
                 Modifier
-                    .align(Alignment.CenterEnd)
+                    .align(Alignment.BottomEnd)
                     .width(StripWidth)
-                    .fillMaxHeight()
+                    .height(with(density) { stripHeight.toDp() })
                     // Only matters when a finger lands, so it stays in the middle, where a thumb
                     // does, instead of following the letter
                     .systemGestureExclusion { c ->
@@ -495,20 +589,21 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                                     change.consume()
                                     val (d, all, _) = latest.value
                                     val pos = change.position
-                                    val h = size.height.toFloat()
                                     if (pos.x >= 0f) {
                                         over = -1
                                         pull = 0f
-                                        val i = letterAt(pos.y, h, d.letters.size)
+                                        val i = letterAt(pos.y, size.height.toFloat(), d.letters.size)
                                         // The first touch always jumps, the list may have moved on
                                         if (i >= 0 && (change === down || d.letters[i] != activeLetter)) {
                                             jumpTo(i)
                                             haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                                         }
                                     } else {
-                                        fingerY[0] = pos.y
-                                        pull = edgePull(pos.y, h, EdgeZone.toPx())
-                                        slideTo(pos.y)
+                                        // The list is taller than the strip
+                                        val y = pos.y + stripTop.value
+                                        fingerY[0] = y
+                                        pull = edgePull(y, height.toFloat(), EdgeZone.toPx())
+                                        slideTo(y)
                                     }
                                     if (!change.pressed) {
                                         val i = over
@@ -530,7 +625,7 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                         }
                     }
             ) {
-                Letters(data.letters, active, shapes, lens, height.toFloat(), tone, ::jumpTo)
+                Letters(data.letters, active, shapes, lens, stripHeight.toFloat(), tone, ::jumpTo)
             }
         }
     }
@@ -544,7 +639,7 @@ private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
 )
 
-private fun nameStyle(weight: FontWeight) = style(36.sp, weight).copy(letterSpacing = (-0.02).em)
+private fun nameStyle(weight: FontWeight) = style(30.sp, weight).copy(letterSpacing = (-0.02).em)
 
 @Composable
 private fun rowText(entry: AppEntry, tone: MinimalTone): AnnotatedString {
@@ -660,15 +755,18 @@ private fun AppRow(
 private const val ON_NAME = -2
 private const val ON_NOTHING = -1
 
+private class HiddenApp(val entry: AppEntry, val previous: VisibilityLevel)
+private class HoldAction(val label: Int, val run: () -> Unit)
+private class HoldMenu(val shortcuts: List<AppShortcut>, val actions: List<HoldAction>)
+
 /**
  * The shortcut menu of one app. It is drawn as an overlay over the list area, so the rows of the
  * list, and everything that assumes their height, stay as they are.
  */
 private class AppHold(
     private val scope: CoroutineScope,
-    private val load: suspend (AppEntry) -> List<AppShortcut>,
+    private val load: suspend (AppEntry) -> HoldMenu,
     private val open: (SavableSearchable, IntRect) -> Unit,
-    private val openInfo: (AppEntry) -> Unit,
 ) {
     var entry by mutableStateOf<AppEntry?>(null)
         private set
@@ -676,7 +774,7 @@ private class AppHold(
         private set
 
     /** Null while loading */
-    var shortcuts by mutableStateOf<List<AppShortcut>?>(null)
+    var menu by mutableStateOf<HoldMenu?>(null)
         private set
     var over by mutableIntStateOf(ON_NOTHING)
     var rowPx = 0f
@@ -707,12 +805,12 @@ private class AppHold(
         this.rowPx = rowPx
         entry = e
         this.badge = badge
-        shortcuts = null
+        menu = null
         over = ON_NAME
         rowTop = windowTop - areaTop
         job = scope.launch {
             val loaded = load(e)
-            if (entry === e) shortcuts = loaded
+            if (entry === e) menu = loaded
         }
     }
 
@@ -720,17 +818,17 @@ private class AppHold(
         job?.cancel()
         job = null
         entry = null
-        shortcuts = null
+        menu = null
         over = ON_NOTHING
     }
 
     /** Nothing is placed until the shortcuts are known, so the menu only grows once. */
-    fun layout() = holdLayout(rowTop, areaHeight, rowPx, shortcuts?.size ?: 0)
+    fun layout() = holdLayout(rowTop, areaHeight, rowPx, menu?.shortcuts?.size ?: 0, menu?.actions?.size ?: 0)
 
     fun target(y: Float): Int {
         val l = layout()
         if (y >= l.nameTop && y < l.nameTop + rowPx) return ON_NAME
-        if (shortcuts == null) return ON_NOTHING
+        if (menu == null) return ON_NOTHING
         return l.tops.indexOfFirst { y >= it && y < it + rowPx }
     }
 
@@ -740,11 +838,11 @@ private class AppHold(
     )
 
     fun pick(index: Int) {
-        val e = entry ?: return
         val l = layout()
-        val list = shortcuts ?: return
+        val items = menu ?: return
         if (index !in l.tops.indices) return
-        if (index < l.shortcuts) open(list[index], rect(l.tops[index])) else openInfo(e)
+        if (index < l.shortcuts) open(items.shortcuts[index], rect(l.tops[index]))
+        else items.actions[index - l.shortcuts].run()
         close()
     }
 
@@ -772,18 +870,23 @@ private suspend fun AwaitPointerEventScope.trackHold(
     haptic: HapticFeedback,
     yOf: (PointerInputChange) -> Float,
 ) {
-    hold.over = hold.target(yOf(down))
+    val startY = yOf(down)
+    hold.over = hold.target(startY)
+    var moved = sticky
     while (hold.active) {
         val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
         // The system took the gesture over, e.g. for back. This isn't a lift.
         if (!change.pressed && change.isConsumed) break
         change.consume()
         val y = yOf(change)
+        // The name may shift to fit the actions. A stationary lift must still keep the menu.
+        if (abs(y - startY) > viewConfiguration.touchSlop) moved = true
         if (change.changedToUpIgnoreConsumed()) {
-            hold.release(y, sticky)
+            if (moved) hold.release(y, sticky) else hold.over = ON_NOTHING
             return
         }
         if (!change.pressed) break
+        if (!moved) continue
         val t = hold.target(y)
         if (t != hold.over) {
             hold.over = t
@@ -799,6 +902,10 @@ private fun HoldOverlay(hold: AppHold, tone: MinimalTone) {
     val density = LocalDensity.current
     val haptic = LocalHapticFeedback.current
     val layout = hold.layout()
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(hold.menu, hold.areaHeight) {
+        if (hold.areaHeight < (layout.tops.size + 1) * hold.rowPx) keyboard?.hide()
+    }
     val rowHeight = with(density) { hold.rowPx.toDp() }
     val text = rowText(entry, tone)
     Box(
@@ -830,22 +937,24 @@ private fun HoldOverlay(hold: AppHold, tone: MinimalTone) {
                 modifier = Modifier.weight(1f, fill = false),
                 color = tone.ink,
                 style = nameStyle(FontWeight.W800),
+                autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 30.sp, stepSize = 1.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             hold.badge?.let { MinimalBadge(it, tone.ink) }
         }
-        val shortcuts = hold.shortcuts
-        if (shortcuts != null) layout.tops.forEachIndexed { k, top ->
-            val label = if (k < layout.shortcuts) shortcuts[k].label else stringResource(R.string.menu_app_info)
+        val menu = hold.menu
+        if (menu != null) layout.tops.forEachIndexed { k, top ->
+            val action = k >= layout.shortcuts
+            val label = if (action) stringResource(menu.actions[k - layout.shortcuts].label) else menu.shortcuts[k].label
             key(entry, k) {
-                HoldItem(label, top, rowHeight, k, layout.below, hold.over == k, tone) { hold.pick(k) }
+                HoldItem(label, top, rowHeight, k, layout.below, hold.over == k, action, tone) { hold.pick(k) }
             }
         }
     }
 }
 
-/** A shortcut, or App info. It fades in after the ones nearer the app and slides out from it. */
+/** A shortcut or app action. It fades in after the ones nearer the app and slides out from it. */
 @Composable
 private fun HoldItem(
     label: String,
@@ -854,6 +963,7 @@ private fun HoldItem(
     index: Int,
     below: Boolean,
     lit: Boolean,
+    action: Boolean,
     tone: MinimalTone,
     onPick: () -> Unit,
 ) {
@@ -884,8 +994,8 @@ private fun HoldItem(
     ) {
         Text(
             text = label,
-            color = tone.ink,
-            style = style(26.sp, if (lit) FontWeight.W700 else FontWeight.W300).copy(letterSpacing = (-0.02).em),
+            color = if (action && !lit) tone.muted else tone.ink,
+            style = nameStyle(if (lit) FontWeight.W700 else if (action) FontWeight.W400 else FontWeight.W300),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -907,7 +1017,7 @@ private fun Letters(
     onSelect: (Int) -> Unit,
 ) {
     val density = LocalDensity.current
-    val endPad = with(density) { 20.dp.toPx() }
+    val endPad = with(density) { 6.dp.toPx() }
     val cellPx = with(density) { ActiveCell.roundToPx() }
     val count = letters.size
     Layout(
@@ -939,7 +1049,7 @@ private fun Letters(
                             contentDescription = description
                             onClick { onSelect(i); true }
                         }
-                        .padding(end = 20.dp),
+                        .padding(end = 6.dp),
                     contentAlignment = Alignment.CenterEnd,
                 ) {
                     Text(
@@ -952,9 +1062,9 @@ private fun Letters(
                                 distance == 1 -> FontWeight.W500
                                 else -> FontWeight.W400
                             },
-                        ),
+                        ).copy(lineHeight = 1.em),
                         maxLines = 1,
-                        softWrap = false,
+                        autoSize = TextAutoSize.StepBased(16.sp, lensTextSize(0f, true).sp, 1.sp),
                         overflow = TextOverflow.Visible, // the line is tighter than the glyphs
                     )
                 }

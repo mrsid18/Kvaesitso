@@ -10,15 +10,6 @@ enum class HomeLayout {
     Metro,
 }
 
-internal val HomeLayout.defaultGestures: GestureSettingsData
-    get() = when (this) {
-        HomeLayout.Minimal -> LauncherSettingsData().gestures
-        // Minimal's pages, in Metro's colors
-        HomeLayout.Metro -> LauncherSettingsData().gestures.copy(
-            swipeUp = GestureAction.AllApps,
-        )
-    }
-
 /** The gestures of the layout in use */
 internal val LauncherSettingsData.gestures: GestureSettingsData
     get() = GestureSettingsData(
@@ -34,7 +25,7 @@ internal val LauncherSettingsData.gestures: GestureSettingsData
 /** Switches to [layout]. The gestures of the current one are kept for when the user comes back to it. */
 internal fun LauncherSettingsData.withLayout(layout: HomeLayout): LauncherSettingsData {
     if (layout == homeScreenLayout) return this
-    val next = homeScreenLayoutGestures[layout] ?: layout.defaultGestures
+    val next = homeScreenLayoutGestures[layout] ?: LauncherSettingsData().gestures
     return copy(
         homeScreenLayout = layout,
         homeScreenLayoutGestures = homeScreenLayoutGestures + (homeScreenLayout to gestures),

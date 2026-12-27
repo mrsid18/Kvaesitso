@@ -60,6 +60,28 @@ class MinimalSearchRulesTest {
     }
 
     @Test
+    fun passOpensTheHighestScoringApp() {
+        val names = listOf("Password generator", "Priority Pass", "Samsung Pass", "ClassPass", "My CityPASS")
+        assertEquals(2, bestMatchIndex("pass", names, listOf(1f, 0.9f, 0.95f, 0.95f, 0.8f)) { it > 0 })
+    }
+
+    @Test
+    fun nearlyCompleteNameWinsUnlessAnAppStartsWithTheQuery() {
+        val names = listOf("Password generator", "Passy", "Priority Pass", "Passbook")
+        val scores = listOf(1f, 0.9f, 0.95f, 0.8f)
+        assertEquals(1, bestMatchIndex("pass", names, scores) { it == 2 })
+        assertEquals(3, bestMatchIndex("pass", names, scores) { it >= 2 })
+    }
+
+    @Test
+    fun weakAppIsFilteredBeforeChoosingWhatEnterOpens() {
+        val names = listOf("Google", "Goli Grading")
+        val shown = withoutWeakMatches("goli", names)
+        val best = bestMatchIndex("goli", shown.map { names[it] }, shown.map { 1f }) { shown[it] == 0 }
+        assertEquals("Goli Grading", names[shown[best!!]])
+    }
+
+    @Test
     fun ghostIsTheRestOfTheName() {
         assertEquals("ps", ghostFor("Ma", "Maps"))
         assertEquals("", ghostFor("Maps", "Maps"))
