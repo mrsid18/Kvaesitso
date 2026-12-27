@@ -5,9 +5,11 @@ Kvaesitso Minimal is a fork of [Kvaesitso](https://github.com/MM2-0/Kvaesitso), 
 Choose a layout in **Settings > Home screen**.
 
 - **Minimal** shows a list of apps under a short summary of your day. You can choose the background and colors separately.
-- **Metro** arranges app tiles around a clock. The colors follow the sky throughout the day.
+- **Metro** arranges app tiles around a clock and the same summary. The colors follow the sky throughout the day.
 
 Both layouts share All apps, People, Plans and search. People shows recent contacts and calls. Plans shows the week and your daily notes.
+
+The summary is also a widget, called **Today**, for the widgets page.
 
 ## Build
 
@@ -22,7 +24,7 @@ The APK is at `app/app/build/outputs/apk/default/minimal/app-default-minimal.apk
 ## Unit tests
 
 ```sh
-./gradlew :app:ui:testDebugUnitTest :core:preferences:testDebugUnitTest
+./gradlew :app:ui:testDebugUnitTest :core:preferences:testDebugUnitTest :data:widgets:testDebugUnitTest
 ```
 
 ## License
