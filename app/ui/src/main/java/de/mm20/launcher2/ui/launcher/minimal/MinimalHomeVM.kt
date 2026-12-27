@@ -43,6 +43,7 @@ import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
+import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.weather.Forecast
@@ -135,36 +136,47 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         favorites(PinnedLevel.AutomaticallySorted, SLOTS),
         favorites(PinnedLevel.FrequentlyUsed, SLOTS * 4),
         appRepository.findMany().filter { it.isNotEmpty() },
-    ) { manual, automatic, frequent, installed ->
+        searchableRepository.getKeys(
+            includeTypes = listOf(APP_DOMAIN),
+            maxVisibility = VisibilityLevel.Hidden,
+        ).map { it.toSet() }.distinctUntilChanged(),
+    ) { manual, automatic, frequent, installed, hidden ->
         val user = Process.myUserHandle()
-        val apps = installed.filter { it.user == user && !it.isPrivate }.associateBy { it.key }
+        val apps = installed.filter { it.user == user && !it.isPrivate && it.key !in hidden }.associateBy { it.key }
         fun keyOf(pkg: String) = apps.values.firstOrNull { it.componentName.packageName == pkg }?.key
-        val ranked = frequent.map { it.key }
-        val phone = phonePackage?.let(::keyOf)
-        val suggested = suggestApps(
-            ranked = ranked,
-            weights = searchableRepository.getWeights(ranked).first(),
-            launches = searchableRepository.getLaunchCounts(ranked).first(),
-            phone = phone,
-        )
         val period = refreshPeriod(LocalDateTime.now())
+        val refresh = slots.getString("period", null) != period
+        val previous = slots.getString("keys", null)?.takeIf { it.isNotEmpty() }?.split('\n').orEmpty()
+        // Sorted by label, because Kvaesitso's own order changes with usage
+        val pinned = (manual + automatic.sortedBy { (it.labelOverride ?: it.label).lowercase() }).map { it.key }
+        val skip = canSkipSuggestions(previous, pinned, apps.keys, SLOTS, refresh)
+        val phone = if (skip) null else phonePackage?.let(::keyOf)
+        val suggested = if (skip) emptyList() else {
+            val ranked = frequent.map { it.key }.filter { it in apps }
+            suggestApps(
+                ranked = ranked,
+                weights = searchableRepository.getWeights(ranked).first(),
+                launches = searchableRepository.getLaunchCounts(ranked).first(),
+                phone = phone,
+            )
+        }
         val keys = arrangeSlots(
-            previous = slots.getString("keys", null)?.split('\n').orEmpty(),
-            // Sorted by label, because Kvaesitso's own order changes with usage
-            pinned = (manual + automatic.sortedBy { (it.labelOverride ?: it.label).lowercase() }).map { it.key },
+            previous = previous,
+            pinned = pinned,
             suggested = suggested,
-            defaults = defaultPackages.mapNotNull(::keyOf),
-            installed = apps.keys,
+            defaults = if (skip) emptyList() else defaultPackages.mapNotNull(::keyOf),
+            eligible = apps.keys,
             size = SLOTS,
-            refresh = slots.getString("period", null) != period,
+            refresh = refresh,
         )
-        slots.edit {
-            putString("keys", keys.joinToString("\n"))
-            // Without suggestions yet, e.g. before a backup is restored, the first ones needn't wait
-            if (suggested.any { it != phone }) putString("period", period)
+        // Let the first suggestions after a restore appear without waiting for a refresh.
+        val savePeriod = refresh && suggested.any { it != phone }
+        if (keys != previous || savePeriod) slots.edit {
+            if (keys != previous) putString("keys", keys.joinToString("\n"))
+            if (savePeriod) putString("period", period)
         }
         keys.mapNotNull { apps[it] }
-    }.flowOn(Dispatchers.Default).distinctUntilChanged()
+    }.flowOn(Dispatchers.Default).distinctUntilChanged().shareHomeOrdering(viewModelScope)
 
     private val slots by lazy { context.getSharedPreferences("minimal_slots", Context.MODE_PRIVATE) }
 

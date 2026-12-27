@@ -1,6 +1,8 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 
@@ -38,6 +40,31 @@ class MinimalSlotsTest {
         setOf("phone", "maps", "cal", "a"),
         arrange(previous = defaults, suggested = listOf("a"), installed = all - "sms", refresh = false).toSet(),
     )
+
+    @Test
+    fun hiddenAppIsReplacedInPlaceEvenIfStillPinnedOrSuggested() {
+        val eligible = all - "sms"
+        val pinned = listOf("phone", "sms")
+        assertFalse(canSkipSuggestions(defaults, pinned, eligible, 4, false))
+        assertEquals(
+            listOf("phone", "a", "maps", "cal"),
+            arrange(defaults, pinned, listOf("sms", "a"), eligible, refresh = false),
+        )
+    }
+
+    @Test
+    fun skippingSuggestionsPreservesTheFullArrangement() {
+        fun check(pins: List<String>, installed: Set<String>) {
+            assertTrue(canSkipSuggestions(defaults, pins, installed, 4, false))
+            assertEquals(
+                arrange(defaults, pins, listOf("b", "c"), installed, refresh = false),
+                arrangeSlots(defaults, pins, emptyList(), emptyList(), installed, 4, false),
+            )
+        }
+        check(emptyList(), all)
+        check(listOf("maps"), all)
+        check(listOf("a"), all - "sms")
+    }
 
     @Test
     fun moreThanFitIsCut() =

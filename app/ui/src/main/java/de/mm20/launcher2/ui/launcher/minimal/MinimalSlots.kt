@@ -1,5 +1,11 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
 import java.time.LocalDateTime
 
 /** Reached after a few launches. Apps above it come before the phone app. */
@@ -30,6 +36,21 @@ internal fun refreshPeriod(now: LocalDateTime): String {
     return "${sinceSix.toLocalDate()}/${(sinceSix.hour / 6).coerceAtMost(2)}"
 }
 
+// Deliver ordering failures to each collector so badges can still fall back to an empty map.
+internal fun <T> Flow<T>.shareHomeOrdering(scope: CoroutineScope): Flow<T> =
+    map { Result.success(it) }
+        .catch { emit(Result.failure(it)) }
+        .shareIn(scope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), replay = 1)
+        .map { it.getOrThrow() }
+
+internal fun canSkipSuggestions(
+    previous: List<String>,
+    pinned: List<String>,
+    eligible: Set<String>,
+    size: Int,
+    refresh: Boolean,
+): Boolean = !refresh && (pinned + previous).filter { it in eligible }.distinct().size >= size
+
 /**
  * Which apps are on home, and where. Pinned apps come first, in the user's order. The rest of the
  * [size] slots are filled with [suggested] apps, then [defaults]. An app that stays keeps its slot,
@@ -43,14 +64,15 @@ internal fun arrangeSlots(
     pinned: List<String>,
     suggested: List<String>,
     defaults: List<String>,
-    installed: Set<String>,
+    eligible: Set<String>,
     size: Int,
     refresh: Boolean,
 ): List<String> {
-    val top = pinned.take(size)
-    val old = previous.filter { it !in top && it in installed }
+    val top = pinned.filter { it in eligible }.distinct().take(size)
+    // Keep gaps left by hidden or uninstalled apps until we place the newcomers.
+    val old = previous.filter { it !in top }
     val wanted = ((if (refresh) emptyList() else old) + suggested + defaults)
-        .filter { it !in top && it in installed }
+        .filter { it !in top && it in eligible }
         .distinct()
         .take(size - top.size)
     val kept = List(wanted.size) { i -> old.getOrNull(i)?.takeIf { it in wanted } }

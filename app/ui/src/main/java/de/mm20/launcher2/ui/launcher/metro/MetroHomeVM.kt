@@ -13,9 +13,12 @@ import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
+import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.launcher.minimal.arrangeSlots
+import de.mm20.launcher2.ui.launcher.minimal.canSkipSuggestions
 import de.mm20.launcher2.ui.launcher.minimal.refreshPeriod
+import de.mm20.launcher2.ui.launcher.minimal.shareHomeOrdering
 import de.mm20.launcher2.ui.launcher.minimal.suggestApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -66,27 +69,40 @@ class MetroHomeVM : ViewModel(), KoinComponent {
         favorites(PinnedLevel.AutomaticallySorted, TILES),
         favorites(PinnedLevel.FrequentlyUsed, TILES * 4),
         appRepository.findMany().filter { it.isNotEmpty() },
-    ) { manual, automatic, frequent, installed ->
+        combine(
+            searchableRepository.getKeys(includeTypes = listOf(APP_DOMAIN), maxVisibility = VisibilityLevel.Hidden),
+            searchableRepository.getKeys(includeTypes = listOf(APP_DOMAIN), maxVisibility = VisibilityLevel.SearchOnly),
+        ) { hidden, drawerExcluded -> hidden.toSet() to drawerExcluded.toSet() }.distinctUntilChanged(),
+    ) { manual, automatic, frequent, installed, (hidden, drawerExcluded) ->
         val user = Process.myUserHandle()
-        val apps = installed.filter { it.user == user && !it.isPrivate }.associateBy { it.key }
-        val phone = phonePackage?.let { pkg -> apps.values.firstOrNull { it.componentName.packageName == pkg }?.key }
-        val ranked = frequent.map { it.key }
-        val suggested = suggestApps(
-            ranked = ranked,
-            weights = searchableRepository.getWeights(ranked).first(),
-            launches = searchableRepository.getLaunchCounts(ranked).first(),
-            phone = phone,
-        )
+        val apps = installed.filter { it.user == user && !it.isPrivate && it.key !in hidden }.associateBy { it.key }
         val period = refreshPeriod(LocalDateTime.now())
         val refresh = slots.getString("period", null) != period
+        val previous = slots.getString("keys", null)?.takeIf { it.isNotEmpty() }?.split('\n').orEmpty()
         // Sorted by label, because Kvaesitso's own order changes with usage
         val pinned = (manual + automatic.sortedBy { label(it).lowercase() }).map { it.key }
+        val skip = canSkipSuggestions(previous, pinned, apps.keys, TILES, refresh)
+        val phone = if (skip) null else phonePackage?.let { pkg ->
+            apps.values.firstOrNull { it.componentName.packageName == pkg }?.key
+        }
+        val suggested = if (skip) emptyList() else {
+            val ranked = frequent.map { it.key }.filter { it in apps }
+            suggestApps(
+                ranked = ranked,
+                weights = searchableRepository.getWeights(ranked).first(),
+                launches = searchableRepository.getLaunchCounts(ranked).first(),
+                phone = phone,
+            )
+        }
         val arranged = arrangeSlots(
-            previous = slots.getString("keys", null)?.split('\n').orEmpty(),
+            previous = previous,
             pinned = pinned,
             suggested = suggested,
-            defaults = listOfNotNull(phone) + apps.values.sortedBy { label(it).lowercase() }.map { it.key },
-            installed = apps.keys,
+            defaults = if (skip) emptyList() else listOfNotNull(phone) + apps.values
+                .filter { it.key !in drawerExcluded }
+                .sortedBy { label(it).lowercase() }
+                .map { it.key },
+            eligible = apps.keys,
             size = TILES,
             refresh = refresh,
         )
@@ -97,13 +113,14 @@ class MetroHomeVM : ViewModel(), KoinComponent {
             val pinnedSet = pinned.toSet()
             metroRankTiles(arranged, arranged.takeWhile { it in pinnedSet }.size, { rank[it] ?: Int.MAX_VALUE })
         }
-        slots.edit {
-            putString("keys", keys.joinToString("\n"))
-            // Without suggestions yet, e.g. before a backup is restored, the first ones needn't wait
-            if (suggested.any { it != phone }) putString("period", period)
+        // Let the first suggestions after a restore appear without waiting for a refresh.
+        val savePeriod = refresh && suggested.any { it != phone }
+        if (keys != previous || savePeriod) slots.edit {
+            if (keys != previous) putString("keys", keys.joinToString("\n"))
+            if (savePeriod) putString("period", period)
         }
         keys.mapNotNull { apps[it] }
-    }.flowOn(Dispatchers.Default).distinctUntilChanged()
+    }.flowOn(Dispatchers.Default).distinctUntilChanged().shareHomeOrdering(viewModelScope)
 
     private val slots by lazy { context.getSharedPreferences("metro_slots", Context.MODE_PRIVATE) }
 
