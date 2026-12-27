@@ -184,7 +184,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
     // Not remembered in the composition, which would restore the old query when opened again
     private val fieldState = TextFieldState()
 
-    /** Focus the field (true) or drop focus (false). Our field, not the hidden classic search bar. */
+    /** Focus the field (true) or drop focus (false). */
     private var wantFocus = false
     private var focusTick by mutableIntStateOf(0)
 

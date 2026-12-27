@@ -250,7 +250,8 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                                 // Pinned apps move to the front, so only once folded
                                                 // back, or the panel would change to another app
                                                 scope.launch {
-                                                    close().join()
+                                                    close()
+                                                    snapshotFlow { held }.first { it == null }
                                                     if (pinned) favorites.unpinItem(app.app)
                                                     else favorites.pinItem(app.app)
                                                 }

@@ -55,8 +55,6 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         isSystemInDarkMode.value = darkMode
     }
 
-    val bottomSearchBar = uiSettings.bottomSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
     val fixedRotation = uiSettings.orientation
         .map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)

@@ -52,7 +52,6 @@ import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffold
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldAnimation
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldConfiguration
 import de.mm20.launcher2.ui.launcher.scaffold.ScaffoldGesture
-import de.mm20.launcher2.ui.launcher.scaffold.SearchBarPosition
 import de.mm20.launcher2.ui.launcher.scaffold.components.DismissComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.FeedComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.LaunchComponent
@@ -139,7 +138,6 @@ abstract class SharedLauncherActivity(
 
                         val hideStatus by viewModel.hideStatusBar.collectAsState()
                         val hideNav by viewModel.hideNavBar.collectAsState()
-                        val bottomSearchBar by viewModel.bottomSearchBar.collectAsState()
                         val gestures by viewModel.gestureState.collectAsState()
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
                         val layout by viewModel.layout.collectAsState()
@@ -218,7 +216,6 @@ abstract class SharedLauncherActivity(
                             val config = remember(
                                 mode,
                                 layout,
-                                bottomSearchBar,
                                 gestures,
                                 backgroundColor,
                                 lightStatus,
@@ -323,7 +320,6 @@ abstract class SharedLauncherActivity(
                                             gestures.homeButtonApp,
                                             Gesture.HomeButton,
                                         ),
-                                        searchBarPosition = if (bottomSearchBar) SearchBarPosition.Bottom else SearchBarPosition.Top,
                                         darkStatusBarIcons = lightStatus,
                                         darkNavBarIcons = lightNav,
                                         backgroundColor = backgroundColor,

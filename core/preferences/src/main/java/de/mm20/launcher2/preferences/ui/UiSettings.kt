@@ -191,11 +191,6 @@ class UiSettings internal constructor(
         }
     }
 
-    val bottomSearchBar
-        get() = launcherDataStore.data.map {
-            it.searchBarBottom
-        }.distinctUntilChanged()
-
     val openKeyboardOnSearch
         get() = launcherDataStore.data.map {
             it.searchBarKeyboard
