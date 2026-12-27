@@ -5,20 +5,8 @@ package de.mm20.launcher2.ui.launcher.minimal
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.key
-import androidx.compose.ui.hapticfeedback.HapticFeedback
-import androidx.compose.ui.input.pointer.AwaitPointerEventScope
-import androidx.compose.ui.input.pointer.PointerInputChange
-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
-import androidx.compose.ui.semantics.onLongClick
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.em
-import de.mm20.launcher2.search.AppShortcut
-import de.mm20.launcher2.search.SavableSearchable
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -75,8 +63,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
@@ -84,9 +70,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -120,12 +104,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -137,9 +119,10 @@ private val StripWidth = 56.dp
 private val LettersHeight = 440.dp // at the bottom, so a thumb reaches every letter
 private val ListEndPadding = StripWidth + MinimalMotion.NudgeDistance
 private val EdgePadding = 28.dp
+private val RowPadding = PaddingValues(start = EdgePadding, end = ListEndPadding)
 private val ActiveCell = 60.dp
 private val MinCell = 26.dp
-private val RowHeight = 46.dp
+private val RowHeight = HoldRowHeight
 private val EdgeZone = 64.dp // near the top and bottom, where a sliding finger pulls the list along
 private val EdgeSpeed = 1100.dp // per second, at the very edge
 private val ExclusionHeight = 200.dp // Android caps gesture exclusion at 200dp vertically
@@ -196,11 +179,6 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
         val context = LocalContext.current
         val favorites: FavoritesService = koinInject()
         val navigationScope = LocalLifecycleOwner.current.lifecycleScope
-        var hidden by remember { mutableStateOf<HiddenApp?>(null) }
-        LaunchedEffect(hidden, isActive) {
-            if (hidden != null && isActive) delay(5000)
-            hidden = null
-        }
 
         fun searchEverything(text: String) {
             MinimalSearchComponent.startText = text
@@ -208,33 +186,7 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
             navigationScope.launch { state.onSearchBarTap() }
         }
 
-        val hold = remember {
-            AppHold(
-                scope,
-                load = { e ->
-                    val app = e.app
-                    val shortcuts = homeVm.shortcuts(MinimalApp(app, e.label, FontWeight.W300))
-                    val pinned = favorites.isPinned(app).first()
-                    val actions = buildList {
-                        if (pinned) add(HoldAction(R.string.minimal_apps_unpin) { favorites.unpinItem(app) })
-                        else add(HoldAction(R.string.minimal_apps_pin) { favorites.pinItem(app) })
-                        add(HoldAction(R.string.minimal_apps_hide) {
-                            scope.launch {
-                                val previous = favorites.getVisibility(app).first()
-                                favorites.setVisibility(app, VisibilityLevel.Hidden)
-                                // Wait for the asynchronous write before offering Undo.
-                                favorites.getVisibility(app).first { it == VisibilityLevel.Hidden }
-                                hidden = HiddenApp(e, previous)
-                            }
-                        })
-                        if (app.canUninstall) add(HoldAction(R.string.menu_uninstall) { app.uninstall(context) })
-                        add(HoldAction(R.string.menu_app_info) { app.openAppDetails(context) })
-                    }
-                    HoldMenu(shortcuts, actions)
-                },
-                open = { item, bounds -> launcher.launch(context, item, bounds) },
-            )
-        }
+        val hold = rememberAppHold(launcher, isActive)
 
         fun endSearch() {
             fieldState.clearText()
@@ -266,24 +218,10 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                     WindowInsets.systemBars.union(WindowInsets.displayCutout).union(WindowInsets.ime)
                 )
         ) {
-            Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { hold.setArea(it) }) {
-                // The names fade out under the menu, at once back in when it closes
-                val names = remember(hold.entry) { Animatable(1f) }
-                LaunchedEffect(hold.entry) {
-                    if (hold.active) names.animateTo(0f, MinimalMotion.out(MinimalMotion.NamesOutMs))
-                }
-                // Hidden from screen readers while the menu covers it
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { alpha = names.value }
-                        .then(if (hold.active) Modifier.clearAndSetSemantics { } else Modifier)
-                ) {
-                    if (results != null) Results(results, query, launchOnEnter, tone, vm, hold, ::searchEverything)
-                    else data?.takeIf { it.count > 0 }
-                        ?.let { Content(it, tone, vm, hold, showLetters = !searching && !hold.active) }
-                }
-                if (hold.active) HoldOverlay(hold, tone)
+            HoldArea(hold, tone, Modifier.weight(1f).fillMaxWidth(), RowPadding) {
+                if (results != null) Results(results, query, launchOnEnter, tone, vm, hold, ::searchEverything)
+                else data?.takeIf { it.count > 0 }
+                    ?.let { Content(it, tone, vm, hold, showLetters = !searching && !hold.active) }
             }
             Row(
                 Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
@@ -350,31 +288,7 @@ internal open class MinimalAppsComponent : ScaffoldComponent() {
                     )
                 }
             }
-            hidden?.let { item ->
-                Row(
-                    Modifier.fillMaxWidth().height(48.dp).padding(start = EdgePadding),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(R.string.minimal_apps_hidden, item.entry.label),
-                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-                        color = tone.ink,
-                        style = style(18.sp, FontWeight.W400),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        stringResource(R.string.action_undo),
-                        modifier = Modifier.clickable(role = Role.Button) {
-                            // Visibility writes preserve the original pin position.
-                            favorites.setVisibility(item.entry.app, item.previous)
-                            hidden = null
-                        }.padding(horizontal = EdgePadding, vertical = 14.dp),
-                        color = tone.ink,
-                        style = style(18.sp, FontWeight.W700),
-                    )
-                }
-            }
+            HiddenRow(hold, tone, PaddingValues(horizontal = EdgePadding))
         }
     }
 
@@ -639,10 +553,10 @@ private fun style(size: TextUnit, weight: FontWeight) = TextStyle(
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
 )
 
-private fun nameStyle(weight: FontWeight) = style(30.sp, weight).copy(letterSpacing = (-0.02).em)
+internal fun nameStyle(weight: FontWeight) = style(30.sp, weight).copy(letterSpacing = (-0.02).em)
 
 @Composable
-private fun rowText(entry: AppEntry, tone: MinimalTone): AnnotatedString {
+internal fun rowText(entry: AppEntry, tone: MinimalTone): AnnotatedString {
     val workSuffix = stringResource(R.string.minimal_work_suffix)
     return remember(entry, tone, workSuffix) {
         buildAnnotatedString {
@@ -670,62 +584,16 @@ private fun AppRow(
     hold: AppHold,
     onOpen: (IntRect?) -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
-    val rowPx = with(LocalDensity.current) { height.roundToPx().toFloat() }
-    val bounds = remember { arrayOfNulls<IntRect>(1) }
-    val windowTop = remember { FloatArray(1) }
     var pressed by remember { mutableStateOf(false) }
     val press by animateFloatAsState(if (pressed) MinimalMotion.PressScale else 1f, MinimalMotion.Snappy, label = "press")
     val nudge by MinimalMotion.nudge(selected, with(LocalDensity.current) { MinimalMotion.NudgeDistance.toPx() })
     val text = rowText(entry, tone)
-    val showShortcuts = stringResource(R.string.minimal_show_shortcuts)
-    val open by rememberUpdatedState(onOpen)
     Box(
         Modifier
             .fillMaxWidth()
             .height(height)
-            .onGloballyPositioned {
-                bounds[0] = it.boundsInWindow().roundToIntRect()
-                windowTop[0] = it.positionInWindow().y
-            }
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                onClick { open(bounds[0]); true }
-                onLongClick(showShortcuts) { hold.begin(entry, windowTop[0], rowPx, badge); true }
-            }
-            .pointerInput(entry, hold) {
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    // Keeps the scaffold's tap and long press out; scrolling doesn't need an unconsumed down.
-                    down.consume()
-                    pressed = true
-                    val slop = viewConfiguration.touchSlop
-                    var lifted = false
-                    // Null once the finger has stayed put long enough
-                    val early = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                        while (true) {
-                            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
-                            if (change == null || change.isConsumed ||
-                                (change.position - down.position).getDistance() > slop
-                            ) return@withTimeoutOrNull
-                            if (change.changedToUpIgnoreConsumed()) {
-                                change.consume()
-                                lifted = true
-                                return@withTimeoutOrNull
-                            }
-                        }
-                    }
-                    pressed = false
-                    if (early != null) {
-                        if (lifted) open(bounds[0])
-                        return@awaitEachGesture
-                    }
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    hold.begin(entry, windowTop[0], rowPx, badge)
-                    trackHold(down, sticky = false, hold, haptic) { windowTop[0] - hold.areaTop + it.position.y }
-                }
-            }
-            .padding(start = EdgePadding, end = ListEndPadding),
+            .appHold(entry, hold, badge, onPress = { pressed = it }, onOpen = onOpen)
+            .padding(RowPadding),
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(
@@ -748,257 +616,6 @@ private fun AppRow(
             )
             badge?.let { MinimalBadge(it, tone.ink) }
         }
-    }
-}
-
-/** Where a finger in hold mode is: on an item (its index), on the held app's name, or nowhere. */
-private const val ON_NAME = -2
-private const val ON_NOTHING = -1
-
-private class HiddenApp(val entry: AppEntry, val previous: VisibilityLevel)
-private class HoldAction(val label: Int, val run: () -> Unit)
-private class HoldMenu(val shortcuts: List<AppShortcut>, val actions: List<HoldAction>)
-
-/**
- * The shortcut menu of one app. It is drawn as an overlay over the list area, so the rows of the
- * list, and everything that assumes their height, stay as they are.
- */
-private class AppHold(
-    private val scope: CoroutineScope,
-    private val load: suspend (AppEntry) -> HoldMenu,
-    private val open: (SavableSearchable, IntRect) -> Unit,
-) {
-    var entry by mutableStateOf<AppEntry?>(null)
-        private set
-    var badge by mutableStateOf<Int?>(null)
-        private set
-
-    /** Null while loading */
-    var menu by mutableStateOf<HoldMenu?>(null)
-        private set
-    var over by mutableIntStateOf(ON_NOTHING)
-    var rowPx = 0f
-        private set
-
-    // The list area, in the window
-    var areaTop = 0f
-        private set
-    private var areaLeft = 0f
-    private var areaWidth = 0f
-    var areaHeight by mutableFloatStateOf(0f)
-        private set
-    private var rowTop by mutableFloatStateOf(0f) // of the held app, in the area
-    private var job: Job? = null
-
-    val active get() = entry != null
-
-    fun setArea(c: LayoutCoordinates) {
-        val p = c.positionInWindow()
-        areaLeft = p.x
-        areaTop = p.y
-        areaWidth = c.size.width.toFloat()
-        areaHeight = c.size.height.toFloat()
-    }
-
-    fun begin(e: AppEntry, windowTop: Float, rowPx: Float, badge: Int?) {
-        job?.cancel()
-        this.rowPx = rowPx
-        entry = e
-        this.badge = badge
-        menu = null
-        over = ON_NAME
-        rowTop = windowTop - areaTop
-        job = scope.launch {
-            val loaded = load(e)
-            if (entry === e) menu = loaded
-        }
-    }
-
-    fun close() {
-        job?.cancel()
-        job = null
-        entry = null
-        menu = null
-        over = ON_NOTHING
-    }
-
-    /** Nothing is placed until the shortcuts are known, so the menu only grows once. */
-    fun layout() = holdLayout(rowTop, areaHeight, rowPx, menu?.shortcuts?.size ?: 0, menu?.actions?.size ?: 0)
-
-    fun target(y: Float): Int {
-        val l = layout()
-        if (y >= l.nameTop && y < l.nameTop + rowPx) return ON_NAME
-        if (menu == null) return ON_NOTHING
-        return l.tops.indexOfFirst { y >= it && y < it + rowPx }
-    }
-
-    private fun rect(top: Float) = IntRect(
-        areaLeft.roundToInt(), (areaTop + top).roundToInt(),
-        (areaLeft + areaWidth).roundToInt(), (areaTop + top + rowPx).roundToInt(),
-    )
-
-    fun pick(index: Int) {
-        val l = layout()
-        val items = menu ?: return
-        if (index !in l.tops.indices) return
-        if (index < l.shortcuts) open(items.shortcuts[index], rect(l.tops[index]))
-        else items.actions[index - l.shortcuts].run()
-        close()
-    }
-
-    fun openApp() {
-        val e = entry ?: return
-        open(e.app, rect(layout().nameTop))
-        close()
-    }
-
-    /** The finger lifted at [y]. [sticky]: the menu was already open when this touch began. */
-    fun release(y: Float, sticky: Boolean) {
-        when (val t = target(y)) {
-            ON_NAME -> if (sticky) openApp() else over = ON_NOTHING // lifting on the app keeps the menu
-            ON_NOTHING -> close()
-            else -> pick(t)
-        }
-    }
-}
-
-/** Follows one finger in hold mode until it lifts. [yOf] gives its y in the list area. */
-private suspend fun AwaitPointerEventScope.trackHold(
-    down: PointerInputChange,
-    sticky: Boolean,
-    hold: AppHold,
-    haptic: HapticFeedback,
-    yOf: (PointerInputChange) -> Float,
-) {
-    val startY = yOf(down)
-    hold.over = hold.target(startY)
-    var moved = sticky
-    while (hold.active) {
-        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-        // The system took the gesture over, e.g. for back. This isn't a lift.
-        if (!change.pressed && change.isConsumed) break
-        change.consume()
-        val y = yOf(change)
-        // The name may shift to fit the actions. A stationary lift must still keep the menu.
-        if (abs(y - startY) > viewConfiguration.touchSlop) moved = true
-        if (change.changedToUpIgnoreConsumed()) {
-            if (moved) hold.release(y, sticky) else hold.over = ON_NOTHING
-            return
-        }
-        if (!change.pressed) break
-        if (!moved) continue
-        val t = hold.target(y)
-        if (t != hold.over) {
-            hold.over = t
-            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        }
-    }
-    hold.close()
-}
-
-@Composable
-private fun HoldOverlay(hold: AppHold, tone: MinimalTone) {
-    val entry = hold.entry ?: return
-    val density = LocalDensity.current
-    val haptic = LocalHapticFeedback.current
-    val layout = hold.layout()
-    val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(hold.menu, hold.areaHeight) {
-        if (hold.areaHeight < (layout.tops.size + 1) * hold.rowPx) keyboard?.hide()
-    }
-    val rowHeight = with(density) { hold.rowPx.toDp() }
-    val text = rowText(entry, tone)
-    Box(
-        Modifier
-            .fillMaxSize()
-            // Takes every touch while the menu is open, also the ones that land outside of it
-            .pointerInput(hold) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    down.consume()
-                    trackHold(down, sticky = true, hold, haptic) { it.position.y }
-                }
-            }
-    ) {
-        Row(
-            Modifier
-                .offset { IntOffset(0, layout.nameTop.roundToInt()) }
-                .fillMaxWidth()
-                .height(rowHeight)
-                .semantics(mergeDescendants = true) {
-                    role = Role.Button
-                    onClick { hold.openApp(); true }
-                }
-                .padding(start = EdgePadding, end = ListEndPadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = text,
-                modifier = Modifier.weight(1f, fill = false),
-                color = tone.ink,
-                style = nameStyle(FontWeight.W800),
-                autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 30.sp, stepSize = 1.sp),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            hold.badge?.let { MinimalBadge(it, tone.ink) }
-        }
-        val menu = hold.menu
-        if (menu != null) layout.tops.forEachIndexed { k, top ->
-            val action = k >= layout.shortcuts
-            val label = if (action) stringResource(menu.actions[k - layout.shortcuts].label) else menu.shortcuts[k].label
-            key(entry, k) {
-                HoldItem(label, top, rowHeight, k, layout.below, hold.over == k, action, tone) { hold.pick(k) }
-            }
-        }
-    }
-}
-
-/** A shortcut or app action. It fades in after the ones nearer the app and slides out from it. */
-@Composable
-private fun HoldItem(
-    label: String,
-    top: Float,
-    height: Dp,
-    index: Int,
-    below: Boolean,
-    lit: Boolean,
-    action: Boolean,
-    tone: MinimalTone,
-    onPick: () -> Unit,
-) {
-    val density = LocalDensity.current
-    val alpha = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        val delay = ((index + 1) * MinimalMotion.StaggerMs).coerceAtMost(MinimalMotion.MaxStaggerMs)
-        alpha.animateTo(1f, MinimalMotion.out(MinimalMotion.ShortcutsInMs, delay))
-    }
-    val nudge by MinimalMotion.nudge(lit, with(density) { MinimalMotion.NudgeDistance.toPx() })
-    val slide = with(density) { MinimalMotion.ShortcutSlide.toPx() } * if (below) -1 else 1
-    Box(
-        Modifier
-            .offset { IntOffset(0, top.roundToInt()) }
-            .fillMaxWidth()
-            .height(height)
-            .graphicsLayer {
-                this.alpha = alpha.value
-                translationY = (1f - alpha.value) * slide
-                translationX = nudge
-            }
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                onClick { onPick(); true }
-            }
-            .padding(start = EdgePadding, end = ListEndPadding),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(
-            text = label,
-            color = if (action && !lit) tone.muted else tone.ink,
-            style = nameStyle(if (lit) FontWeight.W700 else if (action) FontWeight.W400 else FontWeight.W300),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
     }
 }
 

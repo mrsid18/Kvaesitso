@@ -5,6 +5,7 @@ package de.mm20.launcher2.ui.launcher.minimal
 import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -70,6 +71,8 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -291,6 +294,10 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
         BackHandler(enabled = showAll && isActive) { showAll = false }
 
         val typedText = fieldState.text.toString()
+        val hold = rememberAppHold(launcher, isActive)
+        BackHandler(enabled = hold.active && isActive) { hold.close() }
+        // Whatever the menu was for is gone when these change
+        LaunchedEffect(typedText, showAll, isActive) { hold.close() }
         val (prefix, query) = splitPrefix(typedText)
         val favorites by produceState<List<SavableSearchable>>(emptyList(), isActive) {
             favoritesService.getFavorites(includeTypes = listOf("app"), limit = MaxMatches)
@@ -486,7 +493,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
                 }
             }
 
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+            HoldArea(hold, tone, Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
                 Column(Modifier.verticalScroll(scroll, reverseScrolling = true)) {
                     if (others.isNotEmpty()) {
                         // Best nearest the field, so the list reads bottom-up.
@@ -494,7 +501,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
                         val row: @Composable (Match) -> Unit = { match ->
                             val contact = match.item as? Contact
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                MatchText(match, tone, Modifier.weight(1f, fill = false)) { bounds ->
+                                MatchText(match, tone, hold, Modifier.weight(1f, fill = false)) { bounds ->
                                     open(match.item, bounds)
                                 }
                                 if (contact != null && contact.phoneNumbers.isNotEmpty() &&
@@ -595,6 +602,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
             }
             val isResult = note is SearchNote.Result && !direct
             val copyLabel = stringResource(R.string.minimal_search_copy)
+            val bestApp = best?.rememberEntry()
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Row(
                     Modifier
@@ -605,7 +613,9 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
                                 is SearchNote.Result -> Modifier.clickable(onClickLabel = copyLabel) {
                                     clipboard.setText(AnnotatedString(result!!.copyText))
                                 }
-                                is SearchNote.Opens -> Modifier.clickable(role = Role.Button, onClick = onEnter)
+                                is SearchNote.Opens ->
+                                    if (bestApp != null) Modifier.appHold(bestApp, hold, null, onPress = {}) { onEnter() }
+                                    else Modifier.clickable(role = Role.Button, onClick = onEnter)
                                 else -> Modifier
                             }
                         )
@@ -678,6 +688,7 @@ internal open class MinimalSearchComponent(private val openKeyboard: Boolean) :
             } else {
                 Box(Modifier.height(16.dp))
             }
+            HiddenRow(hold, tone)
         }
     }
 }
@@ -714,6 +725,12 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
     val label: String = item.labelOverride ?: item.label
+
+    /** For the hold menu, which only apps have. */
+    @Composable
+    fun rememberEntry(): AppEntry? = remember(item, label, work) {
+        (item as? Application)?.let { AppEntry(it, label, work, label) }
+    }
 }
 
 private fun kindIcon(kind: Int) = when (kind) {
@@ -770,19 +787,35 @@ private fun ActionChip(label: String, tone: MinimalTone, icon: @Composable () ->
 private fun MatchText(
     match: Match,
     tone: MinimalTone,
+    hold: AppHold,
     modifier: Modifier = Modifier,
     onClick: (IntRect?) -> Unit,
 ) {
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val suffix = if (match.work) stringResource(R.string.minimal_work_suffix) else null
     val kindDescription = match.kind?.let { stringResource(it) }
+    val app = match.rememberEntry()
+    var pressed by remember { mutableStateOf(false) }
+    val press by animateFloatAsState(if (pressed) MinimalMotion.PressScale else 1f, MinimalMotion.Snappy, label = "press")
     Row(
         modifier
             .heightIn(min = 48.dp)
-            .onGloballyPositioned { coordinates[0] = it }
-            .clickable(role = Role.Button) {
-                onClick(coordinates[0]?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect())
-            },
+            .then(
+                if (app != null) Modifier
+                    .appHold(app, hold, badge = null, onPress = { pressed = it }, onOpen = onClick)
+                    .graphicsLayer {
+                        scaleX = press
+                        scaleY = press
+                        transformOrigin = TransformOrigin(0f, 0.5f)
+                        // The menu draws the held app itself
+                        alpha = if (hold.entry === app) 0f else 1f
+                    }
+                else Modifier
+                    .onGloballyPositioned { coordinates[0] = it }
+                    .clickable(role = Role.Button) {
+                        onClick(coordinates[0]?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect())
+                    }
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
