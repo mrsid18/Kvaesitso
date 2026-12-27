@@ -1,6 +1,5 @@
 package de.mm20.launcher2.ui.launcher.search
 
-import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -107,7 +106,6 @@ class SearchVM : ViewModel(), KoinComponent {
 
     var previousResults: SearchResults? = null
 
-    val hiddenResultsButton = searchUiSettings.hiddenItemsButton
     val hiddenResults = mutableStateListOf<SavableSearchable>()
 
     val favoritesEnabled = searchUiSettings.favorites
@@ -123,25 +121,11 @@ class SearchVM : ViewModel(), KoinComponent {
         SearchFilters()
     )
     val filters = mutableStateOf(defaultFilters.value)
-    val filterBar = searchFilterSettings.filterBar
-    val filterBarItems = searchFilterSettings.filterBarItems
 
     val bestMatch = mutableStateOf<Searchable?>(null)
 
     init {
         search("", forceRestart = true)
-    }
-
-    fun launchBestMatchOrAction(context: Context) {
-        val bestMatch = bestMatch.value
-        if (bestMatch is SavableSearchable) {
-            bestMatch.launch(context, null)
-            favoritesService.reportLaunch(bestMatch)
-            return
-        } else if (bestMatch is SearchAction) {
-            bestMatch.start(context)
-            return
-        }
     }
 
     fun setFilters(filters: SearchFilters) {

@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.time.LocalTime
 
 /**
  * Metro brings its own home. All apps, People, Plans and search are shared pages, one set
@@ -40,7 +41,10 @@ internal object MetroPages : LayoutPages, KoinComponent {
 
     /** Once [MetroThemes] has the stored look, so the pages never start in another one */
     override val ready: Flow<Unit>
-        get() = uiSettings.homeScreenMetroLook.map { MetroThemes.look = it }
+        get() = uiSettings.homeScreenMetroLook.map {
+            MetroThemes.look = it
+            MetroThemes.sky = metroSkyAt(LocalTime.now().hour) // home, which follows the day, isn't in the assistant
+        }
 
     @Composable
     override fun AppearancePreferences() = MetroAppearancePreferences()

@@ -11,7 +11,6 @@
     <string name="action_import">Importdi</string>
     <string name="action_done">Valmis</string>
     <string name="action_more_actions">Veel tegevusi</string>
-    <string name="action_clear">Tühjenda</string>
     <string name="action_install">Paigalda</string>
     <string name="menu_delete">Kustuta</string>
     <string name="menu_remove">Eemalda</string>
@@ -235,11 +234,6 @@
     <string name="more_information">Lisainfo</string>
     <string name="experimental_feature">Eksperimentaalne</string>
     <string name="tag_name">Sildi nimi</string>
-    <string name="preference_layout_search_bar_position">Otsinguriba asukoht</string>
-    <string name="search_bar_position_top">Üleval</string>
-    <string name="search_bar_position_bottom">All</string>
-    <string name="search_results_order_top_down">Ülevalt alla</string>
-    <string name="search_results_order_bottom_up">Alt üles</string>
     <string name="preference_screen_gestures">Viiped</string>
     <string name="preference_gesture_swipe_down">Viipa alla</string>
     <string name="preference_gesture_swipe_left">Viipa vasakule</string>
@@ -281,13 +275,10 @@
     <string name="plugin_action_setup">Seadista</string>
     <string name="plugin_type_contacts">Kontaktid</string>
     <string name="plugin_type_weather">Ilmateenuse pakkuja</string>
-    <string name="menu_show_filters">Näita filtreid</string>
-    <string name="menu_hide_filters">Peida filtreid</string>
     <string name="search_filter_tools">Tööriistad</string>
     <string name="search_filter_apps">Rakendused</string>
     <string name="plugin_type_calendar">Kalender</string>
     <string name="preference_default_filter">Vaikimisi filter</string>
-    <string name="preference_filter_bar">Näita filtrite riba</string>
     <string name="customize_item_label">Silt</string>
     <string name="customize_item_tags">Sildid</string>
     <string name="item_visibility_hidden">Mitte kunagi</string>
@@ -367,12 +358,10 @@
     <string name="preference_search_files">Failid</string>
     <string name="preference_search_supportedunits">Toetatud ühikud</string>
     <string name="preference_weather_integration">Ilm</string>
-    <string name="preference_layout_fixed_search_bar">Fikseeritud otsinguriba</string>
     <string name="preference_search_result_ordering_weight_factor_default">Tasakaalus</string>
     <string name="preference_search_files_summary">Otsi kohalikest- ja pilvefailidest</string>
     <string name="preference_contacts_call_on_tap">Helistamiseks vajuta</string>
     <string name="frequently_used_rows">Ridade arv</string>
-    <string name="preference_layout_search_results">Otsingutulemuste järjestus</string>
     <string name="preference_search_localfiles_summary">Otsi dokumente, fotosid ja teisi faile, mis on selles seadmes</string>
     <string name="preference_screen_homescreen">Avaekraan</string>
     <string name="icon_picker_default_icon">Vaikeväärtus</string>

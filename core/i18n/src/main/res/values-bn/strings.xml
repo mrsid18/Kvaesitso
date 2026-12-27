@@ -161,7 +161,6 @@
     <string name="widget_config_calendar_missing_calendars_hint">আপনার ক্যালেন্ডার খুঁজে পাচ্ছেন না?</string>
     <string name="action_done">হয়েছে</string>
     <string name="action_more_actions">আরো একশন</string>
-    <string name="action_clear">মুছে ফেলুন</string>
     <string name="weather_condition_thunderstorm">বজ্রঝড়</string>
     <string name="weather_condition_heavysnowshowersandthunder">ভারী তুষারপাত ও বজ্রপাত</string>
     <string name="weather_condition_lightsleetshowers">হালকা শিলাবৃষ্টি</string>

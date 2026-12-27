@@ -128,9 +128,6 @@
     <string name="preference_search_search_actions_summary">Säädä pikatoimintoja ja hakuoikoteitä</string>
     <string name="search_action_websearch_url_hint">URL-pohja, jota käytetään verkkohaun osoitteena. Käytä \'${1}\' osoittamaan varsinaisen hakutermin paikkaa osoitteessa, esimerkiksi https://google.com/search?q=${1}.</string>
     <string name="preference_logs_summary">Näytä tai vie sovelluksen lokit</string>
-    <string name="preference_layout_search_bar_position">Hakupalkin sijainti</string>
-    <string name="search_bar_position_top">Ylhäällä</string>
-    <string name="search_bar_position_bottom">Alhaalla</string>
     <string name="preference_status_bar_icons">Tilapalkin kuvakkeet</string>
     <string name="preference_icon_shape_pentagon">Viisikulmio</string>
     <string name="preference_category_wallpaper">Taustakuva</string>
@@ -175,8 +172,6 @@
     <string name="preference_search_bar_launch_on_enter_summary">Käynnistä korostettu osuma tai pikatoiminto enter-painikkeella</string>
     <string name="preference_hidden_items_summary">Hallitse piilotettuja sovelluksia ja hakutuloksia</string>
     <string name="preference_hidden_items">Piilotetut hakutulokset</string>
-    <string name="preference_hidden_items_reveal_button">Näytä \"paljasta\"-painike</string>
-    <string name="preference_hidden_items_reveal_button_summary">Näytä painike piilotettujen hakutulosten paljastamiseksi</string>
     <string name="preference_screen_tags">Avainsanat</string>
     <string name="preference_weather_integration">Sää</string>
     <string name="preference_media_integration">Mediasäätimet</string>
@@ -248,9 +243,6 @@
     <string name="preference_favorites_frequently_used_summary">Näytä usein käytetyt kohteet suosikeissa</string>
     <string name="tag_exists_message">Avainsana on jo olemassa. Jos jatkat, nämä kaksi avainsanaa yhdistetään.</string>
     <string name="tag_select_items">Valitse kohteet:</string>
-    <string name="search_results_order_top_down">Ylhäältä alas</string>
-    <string name="search_results_order_bottom_up">Alhaalta ylös</string>
-    <string name="preference_layout_fixed_search_bar">Kiinteä hakupalkki</string>
     <string name="preference_colors_default">Oletus</string>
     <string name="preference_colors_bw">Mustavalkoinen</string>
     <string name="preference_custom_colors_corepalette">Väripaletti</string>
@@ -345,8 +337,6 @@
     <string name="more_information">Lisätietoja</string>
     <string name="experimental_feature">Kokeellinen</string>
     <string name="tag_exists_error">Avainsana on jo olemassa.</string>
-    <string name="preference_layout_search_results">Hakutulosten järjestys</string>
-    <string name="preference_layout_fixed_search_bar_summary">Älä vieritä hakupalkkia pois näkyvistä</string>
     <string name="preference_search_currencyconverter_summary">Lataa säännöllisesti valuuttojen vaihtokurssit</string>
     <string name="preference_layout_fixed_rotation">Lukittu näytön kierto</string>
     <string name="preference_shortcut_badges">Oikoteiden merkit</string>

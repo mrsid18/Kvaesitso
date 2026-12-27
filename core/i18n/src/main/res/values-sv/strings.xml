@@ -238,7 +238,6 @@
     <string name="action_import">Importera</string>
     <string name="action_done">Klar</string>
     <string name="action_more_actions">Fler åtgärder</string>
-    <string name="action_clear">Rensa</string>
     <string name="action_install">Installera</string>
     <string name="action_quit">Avsluta</string>
     <string name="menu_remove">Ta bort</string>

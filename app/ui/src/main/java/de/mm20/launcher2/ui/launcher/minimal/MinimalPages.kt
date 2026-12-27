@@ -11,11 +11,13 @@ import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
 import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.today.DayPart
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.time.LocalTime
 
 internal object MinimalPages : LayoutPages, KoinComponent {
     private val uiSettings: UiSettings by inject()
@@ -38,7 +40,10 @@ internal object MinimalPages : LayoutPages, KoinComponent {
             uiSettings.homeScreenMinimalBackground,
             uiSettings.homeScreenMinimalColors,
             ::MinimalLook,
-        ).map { MinimalThemes.current = it }
+        ).map {
+            MinimalThemes.current = it
+            MinimalThemes.part = DayPart.at(LocalTime.now()) // home, which follows the day, isn't in the assistant
+        }
 
     @Composable
     override fun AppearancePreferences() = MinimalAppearancePreferences()

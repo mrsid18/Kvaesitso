@@ -291,8 +291,6 @@
     <string name="preference_search_bar_launch_on_enter">Enter sakatzean abiarazi</string>
     <string name="preference_hidden_items">Bilaketa-emaitza ezkutuak</string>
     <string name="preference_hidden_items_summary">Ezkutuko aplikazioak eta bilaketa-emaitzak kudeatu</string>
-    <string name="preference_hidden_items_reveal_button_summary">Erakutsi botoi bat ezkutuko bilaketa-emaitzak agerian jartzeko</string>
-    <string name="preference_hidden_items_reveal_button">Erakutsi agerian jartzeko botoia</string>
     <string name="preference_screen_tags">Etiketak</string>
     <string name="preference_screen_tags_summary">Etiketak eta etiketatutako elementuak kudeatu</string>
     <string name="preference_edit_favorites_summary">Ainguratutako elementuen ordena aldatu</string>
@@ -373,14 +371,6 @@
     <string name="tag_exists_message">Izen hau duen etiketa bat badago. Jarraitzen baduzu, bi etiketak batu egingo dira</string>
     <string name="tag_select_items">Elementuak aukeratu:</string>
     <string name="tag_name">Etiketaren izena</string>
-    <string name="preference_layout_search_bar_position">Bilaketa-barraren posizioa</string>
-    <string name="search_bar_position_top">Goian</string>
-    <string name="search_bar_position_bottom">Behean</string>
-    <string name="preference_layout_search_results">Bilaketa-emaitzen antolaketa</string>
-    <string name="search_results_order_top_down">Goitik behera</string>
-    <string name="search_results_order_bottom_up">Behetik gora</string>
-    <string name="preference_layout_fixed_search_bar">Bilaketa-barra finkoa</string>
-    <string name="preference_layout_fixed_search_bar_summary">Ez korritu bilaketa-barra bistatik kanpo</string>
     <string name="preference_layout_fixed_rotation">Pantailaren biratze finkoa</string>
     <string name="preference_layout_fixed_rotation_summary">Blokeatu pantailaren biratzea modu bertikalean</string>
     <string name="preference_search_result_ordering_weight_factor">Sailkapenaren malgutasuna</string>
@@ -441,7 +431,6 @@
     <string name="plugin_type_calendar">Egutegia</string>
     <string name="search_filter_apps">Aplikazioak</string>
     <string name="action_more_actions">Ekintza gehiago</string>
-    <string name="action_clear">Garbitu</string>
     <string name="disclaimer">Erantzukizun-deskargua</string>
     <string name="apps_profile_main">Pertsonala</string>
     <string name="search_action_share">Partekatu</string>
@@ -554,15 +543,9 @@
     <string name="plugin_weather_provider_enable">Eguraldi hornitzaile gisa ezarri</string>
     <string name="plugin_weather_provider_enabled">Une honetan eguraldi hornitzaile gisa ezarrita</string>
     <string name="unavailable_searchable">Elementu hau ez da gehiago existitzen</string>
-    <string name="menu_show_filters">Iragazkiak erakutsi</string>
-    <string name="menu_hide_filters">Iragazkiak ezkutatu</string>
     <string name="search_filter_tools">Tresnak</string>
     <string name="preference_default_filter">Iragazki lehenetsia</string>
     <string name="preference_default_filter_summary">Bilaketen iragazki lehenetsia pertsonalizatu</string>
-    <string name="preference_filter_bar">Iragazki-barra erakutsi</string>
-    <string name="preference_filter_bar_summary">Iragazki azkarrak teklatuaren gainean erakutsi</string>
-    <string name="preference_customize_filter_bar">Iragazki-barra pertsonalizatu</string>
-    <string name="preference_customize_filter_bar_summary">Iragazki-barran ageri diren elementuak pertsonalizatu</string>
     <string name="filter_settings_network_warning">Uneko iragazkiak online emaitzak lehenespenez gaitzen ditu. Baliteke zure bilaketa-kontsultak nahi gabe kanpoko web zerbitzuetara bidaltzea. Pribatutasun arrazoiengatik, ez da gomendagarria.</string>
     <string name="item_visibility_app_default">Aplikazioen sareta eta bilaketaren emaitzak</string>
     <string name="item_visibility_calendar_default">Egutegiaren trepeta eta bilaketa-emaitzak</string>

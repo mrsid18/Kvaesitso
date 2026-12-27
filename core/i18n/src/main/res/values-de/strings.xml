@@ -356,12 +356,6 @@
         <item quantity="one">%1$d Element ausgewählt</item>
         <item quantity="other">%1$d Elemente ausgewählt</item>
     </plurals>
-    <string name="search_bar_position_top">Oben</string>
-    <string name="search_bar_position_bottom">Unten</string>
-    <string name="preference_layout_search_results">Anordnung der Suchergebnisse</string>
-    <string name="search_results_order_top_down">Von oben nach unten</string>
-    <string name="search_results_order_bottom_up">Von unten nach oben</string>
-    <string name="preference_layout_search_bar_position">Position der Suchleiste</string>
     <string name="preference_screen_gestures">Gesten</string>
     <string name="preference_gesture_swipe_down">Nach unten wischen</string>
     <string name="preference_gesture_swipe_left">Nach links wischen</string>
@@ -379,8 +373,6 @@
     <string name="missing_permission_accessibility_gesture_settings">Diese Aktion erfordert, dass der Launcher als Bedienungshilfe eingestellt ist.</string>
     <string name="preference_screen_gestures_summary">Gesten und Gestenaktionen</string>
     <string name="gesture_failed_message">Sie haben eine „%1$s“-Geste ausgeführt. Diese Geste ist momentan konfiguriert, eine „%2$s“-Aktion auszulösen. Diese Aktion konnte aus dem folgenden Grund nicht durchgeführt werden:</string>
-    <string name="preference_layout_fixed_search_bar">Angeheftete Suchleiste</string>
-    <string name="preference_layout_fixed_search_bar_summary">Suchleiste nicht aus dem Sichtbereich heraus scrollen</string>
     <string name="preference_layout_fixed_rotation">Feste Bildschirmausrichtung</string>
     <string name="preference_layout_fixed_rotation_summary">Porträtmodus erzwingen</string>
     <string name="preference_search_result_ordering_weight_factor">Ranking-Flexibilität</string>
@@ -411,8 +403,6 @@
     <string name="notes_widget_export_filename">Notiz_%1$s</string>
     <string name="notes_widget_action_dismiss">Verwerfen</string>
     <string name="notes_widget_dismissed">Notiz verworfen</string>
-    <string name="preference_hidden_items_reveal_button">Einblenden-Button anzeigen</string>
-    <string name="preference_hidden_items_reveal_button_summary">Eine Schaltfläche zum Einblenden ausgeblendeter Suchergebnisse anzeigen</string>
     <string name="widget_config_appwidget_background">Hintergrundkarte</string>
     <string name="widget_config_calendar_missing_calendars_hint">Sie können Ihre Kalender nicht finden\?</string>
     <string name="note_widget_linked_file_summary">Mit %1$s verknüpft</string>
@@ -478,12 +468,8 @@
     <string name="search_filter_tools">Werkzeuge</string>
     <string name="search_filter_apps">Apps</string>
     <string name="preference_default_filter_summary">Standardfilter für Suchen anpassen</string>
-    <string name="preference_filter_bar">Filterleiste anzeigen</string>
     <string name="preference_default_filter">Standardfilter</string>
-    <string name="preference_filter_bar_summary">Schnellfilter über der Tastatur anzeigen</string>
     <string name="filter_settings_network_warning">Mit dem aktuellen Filter sind Online-Suchen standardmäßig aktiviert. Ihre Suchanfragen könnten unbeabsichtigt an externe Webdienste gesendet werden. Aus Datenschutzgründen ist dies nicht empfohlen.</string>
-    <string name="preference_customize_filter_bar">Filterleiste anpassen</string>
-    <string name="preference_customize_filter_bar_summary">Die in der Filterleiste enthaltenen Elemente anpassen</string>
     <string name="preference_location_managed">Von Plugin verwaltet</string>
     <string name="preference_location_managed_summary">Der Standort für diesen Provider wird von der Plugin-App verwaltet</string>
     <string name="weather_condition_thunderstorm">Gewitter</string>
@@ -517,9 +503,6 @@
     <string name="apps_profile_private">Vertraulich</string>
     <string name="action_done">Fertig</string>
     <string name="action_more_actions">Weitere Aktionen</string>
-    <string name="action_clear">Leeren</string>
-    <string name="menu_show_filters">Filter anzeigen</string>
-    <string name="menu_hide_filters">Filter ausblenden</string>
     <string name="music_widget_previous_track">Vorheriger Titel</string>
     <string name="music_widget_next_track">Nächster Titel</string>
     <string name="music_widget_play">Wiedergabe</string>

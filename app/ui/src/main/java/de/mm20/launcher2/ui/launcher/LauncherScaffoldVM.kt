@@ -57,10 +57,6 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
 
     val bottomSearchBar = uiSettings.bottomSearchBar
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
-    val reverseSearchResults = uiSettings.reverseSearchResults
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
-    val fixedSearchBar = uiSettings.fixedSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
     val fixedRotation = uiSettings.orientation
         .map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)

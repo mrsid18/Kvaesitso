@@ -41,7 +41,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.GestureAction
-import de.mm20.launcher2.preferences.SearchBarStyle
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.base.BaseActivity
@@ -63,7 +62,6 @@ import de.mm20.launcher2.ui.launcher.scaffold.components.PowerMenuComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.QuickSettingsComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.RecentsComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScreenOffComponent
-import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
 import de.mm20.launcher2.ui.launcher.scaffold.components.WidgetsComponent
 import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheetManager
 import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheets
@@ -142,8 +140,6 @@ abstract class SharedLauncherActivity(
                         val hideStatus by viewModel.hideStatusBar.collectAsState()
                         val hideNav by viewModel.hideNavBar.collectAsState()
                         val bottomSearchBar by viewModel.bottomSearchBar.collectAsState()
-                        val reverseSearchResults by viewModel.reverseSearchResults.collectAsState()
-                        val fixedSearchBar by viewModel.fixedSearchBar.collectAsState()
                         val gestures by viewModel.gestureState.collectAsState()
                         val searchBarAutofocus by viewModel.autoFocusSearch.collectAsState(false)
                         val layout by viewModel.layout.collectAsState()
@@ -222,9 +218,7 @@ abstract class SharedLauncherActivity(
                             val config = remember(
                                 mode,
                                 layout,
-                                reverseSearchResults,
                                 bottomSearchBar,
-                                fixedSearchBar,
                                 gestures,
                                 backgroundColor,
                                 lightStatus,
@@ -235,16 +229,14 @@ abstract class SharedLauncherActivity(
                                 wallpaperBlur,
                                 wallpaperBlurRadius,
                             ) {
+                                val pages = layout!!.pages
+                                val search = pages.search(openKeyboard = searchBarAutofocus)
                                 if (mode == LauncherActivityMode.Assistant) {
-                                    val searchComponent = SearchComponent(
-                                        reverse = reverseSearchResults,
-                                        openKeyboard = searchBarAutofocus,
-                                    )
                                     val dismissComponent =
                                         DismissComponent(this@SharedLauncherActivity)
                                     ScaffoldConfiguration(
-                                        homeComponent = searchComponent,
-                                        searchComponent = searchComponent,
+                                        homeComponent = search,
+                                        searchComponent = search,
                                         swipeDown = ScaffoldGesture(
                                             component = dismissComponent,
                                             animation = ScaffoldAnimation.Push
@@ -253,16 +245,10 @@ abstract class SharedLauncherActivity(
                                             component = dismissComponent,
                                             animation = ScaffoldAnimation.Push
                                         ),
-                                        fixedSearchBar = fixedSearchBar,
-                                        searchBarStyle = SearchBarStyle.Solid,
-                                        searchBarPosition = if (bottomSearchBar) SearchBarPosition.Bottom else SearchBarPosition.Top,
                                         finishOnBack = true,
                                         backgroundColor = backgroundColor,
                                     )
                                 } else {
-                                    val pages = layout!!.pages
-                                    val search = pages.search(openKeyboard = searchBarAutofocus)
-
                                     fun getScaffoldGesture(
                                         action: GestureAction?,
                                         searchable: SavableSearchable?,
@@ -337,8 +323,6 @@ abstract class SharedLauncherActivity(
                                             gestures.homeButtonApp,
                                             Gesture.HomeButton,
                                         ),
-                                        fixedSearchBar = fixedSearchBar,
-                                        searchBarStyle = SearchBarStyle.Hidden,
                                         searchBarPosition = if (bottomSearchBar) SearchBarPosition.Bottom else SearchBarPosition.Top,
                                         darkStatusBarIcons = lightStatus,
                                         darkNavBarIcons = lightNav,

@@ -5,6 +5,7 @@ package de.mm20.launcher2.ui.launcher.pages.search
 import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,6 +51,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -134,7 +136,7 @@ import de.mm20.launcher2.ui.launcher.pages.apps.HoldArea
 import de.mm20.launcher2.ui.launcher.pages.apps.appHold
 import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
-import de.mm20.launcher2.ui.launcher.scaffold.components.SearchComponent
+import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.search.SearchCategory
 import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
@@ -164,10 +166,13 @@ private const val ActionSettleMs = 500L
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
  * Enter opens the best match; "All results" switches to the classic result list.
  */
-internal class SearchPage(private val look: PageLook, private val openKeyboard: Boolean) :
-    SearchComponent(openKeyboard = openKeyboard) {
+internal class SearchPage(private val look: PageLook, private val openKeyboard: Boolean) : ScaffoldComponent() {
     override val drawBackground = false
     override val showSearchBar = false
+    override val hasIme = true
+    override val isAtTop: MutableState<Boolean?> = mutableStateOf(true)
+    override val isAtBottom: MutableState<Boolean?> = mutableStateOf(true)
+    override var isSticky by mutableStateOf(false)
 
     override val darkSystemBarIcons: Boolean?
         get() = !look.tone.isDark
@@ -222,6 +227,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         val tone = look.tone
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
+        val back = LocalOnBackPressedDispatcherOwner.current
         val keyboard = LocalSoftwareKeyboardController.current
         val focusManager = LocalFocusManager.current
         val focusRequester = remember { FocusRequester() }
@@ -477,7 +483,11 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                 // The buttons pad their glyphs by 12dp; moved out so the glyphs line up with the side padding
                 IconButton(
-                    onClick = { scope.launch { state.navigateBack() } },
+                    onClick = {
+                        // Opened as the assistant, this is the home page and there is nothing behind it
+                        if (state.currentGesture == null) back?.onBackPressedDispatcher?.onBackPressed()
+                        else scope.launch { state.navigateBack() }
+                    },
                     modifier = Modifier.offset(x = (-12).dp),
                 ) {
                     Icon(

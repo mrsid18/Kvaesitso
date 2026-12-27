@@ -260,8 +260,6 @@
     <string name="preference_search_bar_launch_on_enter">Llançar a l\'entrar</string>
     <string name="preference_hidden_items">Resultats de cerca ocults</string>
     <string name="preference_hidden_items_summary">Gestioneu les aplicacions ocultes i els resultats de la cerca</string>
-    <string name="preference_hidden_items_reveal_button">Mostra el botó \"reveal\"</string>
-    <string name="preference_hidden_items_reveal_button_summary">Mostra un botó per mostrar els resultats de la cerca ocults</string>
     <string name="preference_screen_tags">Etiquetes</string>
     <string name="preference_screen_tags_summary">Gestioneu les etiquetes i els elements etiquetats</string>
     <string name="preference_edit_favorites_summary">Canvia l\'ordre dels elements fixats</string>
@@ -322,13 +320,6 @@
         <item quantity="many">%1$d elements seleccionats</item>
         <item quantity="other">%1$d elements seleccionats</item>
     </plurals>
-    <string name="preference_layout_search_bar_position">Posició de la barra de cerca</string>
-    <string name="search_bar_position_top">Superior</string>
-    <string name="search_bar_position_bottom">Inferior</string>
-    <string name="preference_layout_search_results">Ordenació dels resultats de la cerca</string>
-    <string name="search_results_order_top_down">De dalt a baix</string>
-    <string name="search_results_order_bottom_up">De baix a dalt</string>
-    <string name="preference_layout_fixed_search_bar_summary">No desplaceu la barra de cerca fora de la vista</string>
     <string name="preference_layout_fixed_rotation">Rotació de pantalla fixada</string>
     <string name="preference_layout_fixed_rotation_summary">Bloqueja la rotació de la pantalla amb mode vertical</string>
     <string name="preference_screen_gestures">Gestos</string>
@@ -410,7 +401,6 @@
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="weather_condition_heavyrainshowersandthunder">Ruixats de pluja intensa i trons</string>
     <string name="preference_themed_icons_summary">Icones de colors amb l\'esquema de colors de l\'aplicació</string>
-    <string name="preference_layout_fixed_search_bar">Barra de cerca fixada</string>
     <string name="app_info_version">Versió %1$s</string>
     <string name="preference_force_themed_icons_summary">Apliqueu l\'esquema de colors de l\'aplicació a totes les icones, incloses les no compatibles (no recomanat)</string>
     <string name="gesture_action_launch_app">Inicia l\'aplicació</string>
@@ -481,12 +471,8 @@
     <string name="preference_default_filter_summary">Personalitzeu el filtre predeterminat per a les cerques</string>
     <string name="search_filter_online">Resultats en línia</string>
     <string name="search_filter_tools">Eines</string>
-    <string name="preference_filter_bar">Mostra la barra de filtres</string>
-    <string name="preference_filter_bar_summary">Mostra els filtres ràpids a sobre del teclat</string>
     <string name="search_filter_apps">Aplicacions</string>
     <string name="preference_default_filter">Filtre per defecte</string>
-    <string name="preference_customize_filter_bar">Personalitza la barra de filtres</string>
-    <string name="preference_customize_filter_bar_summary">Personalitza quins elements s\'inclouen a la barra de filtres</string>
     <string name="preference_location_managed">Gestionat pel connector</string>
     <string name="preference_location_managed_summary">La ubicació d\'aquest proveïdor la gestiona l\'aplicació del connector</string>
     <string name="filter_settings_network_warning">El filtre actual activa els resultats en línia de manera predeterminada. Les vostres consultes de cerca poden ser enviades sense voler a serveis web externs. Per motius de privadesa, això no es recomana.</string>
@@ -532,7 +518,6 @@
     <string name="profile_work_profile_state_locked">Les aplicacions de treball estan en pausa</string>
     <string name="action_done">Fet</string>
     <string name="action_more_actions">Més accions</string>
-    <string name="action_clear">Borra el camp</string>
     <string name="preference_compact_tags_summary">Amaga les etiquetes o icones d\'etiquetes per reduir l\'espai que ocupen les etiquetes</string>
     <string name="preference_compact_tags">Etiquetes compactes</string>
     <string name="plugin_type_calendar">Calendari</string>
@@ -560,8 +545,6 @@
     <string name="profile_private_profile_action_unlock">Desbloqueja</string>
     <string name="app_label_locked_profile">Bloquejat</string>
     <string name="widget_removed">S\'ha eliminat el widget</string>
-    <string name="menu_show_filters">Mostra els filtres</string>
-    <string name="menu_hide_filters">Amaga els filtres</string>
     <string name="theme_import_title">Importa el tema</string>
     <string name="import_theme_contents">Contingut</string>
     <string name="theme_bundle_author">Autor</string>

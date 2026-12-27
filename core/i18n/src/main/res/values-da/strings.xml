@@ -258,7 +258,6 @@
     <string name="preference_search_localfiles_summary">Søg i dokumenter, fotos og andre filer gemt på denne enhed</string>
     <string name="preference_search_bar_auto_focus">Åbn tastatur</string>
     <string name="preference_search_bar_launch_on_enter">Start ved enter</string>
-    <string name="preference_hidden_items_reveal_button_summary">Vis en knap for at afsløre skjulte søgeresultater</string>
     <string name="preference_screen_tags_summary">Administrér tags og taggede elementer</string>
     <string name="preference_screen_tags">Tags</string>
     <string name="preference_edit_favorites_summary">Ændr rækkefølgen af fastgjorte elementer</string>
@@ -282,7 +281,6 @@
     <string name="preference_screen_buildinfo">Build-oplysninger</string>
     <string name="preference_hidden_items">Skjulte søgeresultater</string>
     <string name="preference_hidden_items_summary">Administrér skjulte apps og søgeresultater</string>
-    <string name="preference_hidden_items_reveal_button">Vis afslør-knap</string>
     <string name="preference_search_bar_auto_focus_summary">Vis automatisk tastaturet, når du åbner app-skuffen</string>
     <string name="preference_debug_dump_heap_in_progress">Tager snapshot…</string>
     <string name="preference_debug_dump_heap_summary">Tag et snapshot for at analysere hukommelsesforbruget. Appen vil fryse, indtil denne proces er afsluttet.</string>
@@ -373,13 +371,6 @@
         <item quantity="one">%1$d element valgt</item>
         <item quantity="other">%1$d elementer valgt</item>
     </plurals>
-    <string name="preference_layout_search_bar_position">Position for søgefelt</string>
-    <string name="search_bar_position_top">Øverst</string>
-    <string name="search_bar_position_bottom">Nederst</string>
-    <string name="preference_layout_search_results">Opsætning af søgeresultater</string>
-    <string name="search_results_order_top_down">Øverst-ned</string>
-    <string name="search_results_order_bottom_up">Nederst-op</string>
-    <string name="preference_layout_fixed_search_bar">Fast søgefelt</string>
     <string name="preference_layout_fixed_rotation">Fast skærmrotation</string>
     <string name="preference_screen_gestures">Bevægelser</string>
     <string name="preference_screen_gestures_summary">Bevægelser og bevægelseshandlinger</string>
@@ -445,7 +436,6 @@
     <string name="search_action_websearch_url">URL-skabelon</string>
     <string name="more_information">Mere information</string>
     <string name="tag_exists_message">Der findes allerede et tag med dette navn. Hvis du fortsætter, bliver de to tags flettet.</string>
-    <string name="preference_layout_fixed_search_bar_summary">Scroll ikke søgefeltet ud af syne</string>
     <string name="preference_layout_fixed_rotation_summary">Lås skærmrotation til portræt-tilstand</string>
     <string name="gesture_action_quick_settings">Åbn hurtigindstillinger</string>
     <string name="gesture_failed_message">Du har udført en \"%1$s\"-bevægelse. Denne gestus er i øjeblikket indstillet til at udløse en \"%2$s\"-handling. Handlingen kunne dog ikke udføres af følgende grund:</string>
@@ -492,7 +482,6 @@
     <string name="task_due_date">Forfalder d. %1$s</string>
     <string name="task_due_today">Forfalder i dag</string>
     <string name="search_filter_tools">Værktøjer</string>
-    <string name="preference_filter_bar">Vis filterlinje</string>
     <string name="contact_info_home">Hjem</string>
     <string name="music_widget_play">Afspil</string>
     <string name="music_widget_pause">Pause</string>
@@ -508,21 +497,16 @@
     <string name="weather_widget_no_provider">Ingen vejrtjeneste valgt, eller den valgte tjeneste er ikke tilgængelig</string>
     <string name="action_done">Færdig</string>
     <string name="action_more_actions">Flere handlinger</string>
-    <string name="action_clear">Ryd</string>
     <string name="search_filter_online">Online resultater</string>
     <string name="search_filter_apps">Apps</string>
     <string name="customize_item_tags">Tags</string>
     <string name="customize_item_visibility">Vis i</string>
     <string name="music_widget_next_track">Næste sang</string>
-    <string name="preference_customize_filter_bar">Tilpas filterlinje</string>
-    <string name="preference_customize_filter_bar_summary">Tilpas hvilke elementer, der vises i filterlinjen</string>
     <string name="profile_work_profile_state_locked">Arbejdsapps er sat på pause.</string>
     <string name="hint_drag_and_drop_reorder">Hold og træk elementer for at omarrangere dem</string>
     <string name="preference_clock_widget_time_format">Tidsformat</string>
     <string name="preference_clock_widget_time_format_24h">24 timer</string>
     <string name="preference_clock_widget_time_format_12h">12 timer</string>
-    <string name="menu_show_filters">Vis filtre</string>
-    <string name="menu_hide_filters">Skjul filtre</string>
     <string name="plugin_type_calendar">Kalender</string>
     <plurals name="contact_email_addresses">
         <item quantity="one">%1$s e-mailadresse</item>
@@ -550,6 +534,5 @@
     <string name="apps_profile_private">Privat</string>
     <string name="preference_default_filter">Standardfilter</string>
     <string name="preference_default_filter_summary">Tilpas standardfilteret for søgninger</string>
-    <string name="preference_filter_bar_summary">Vis hurtige filtre over tastaturet</string>
     <string name="preference_search_local_calendar_summary">Søg i kalendere på denne enhed</string>
 </resources>

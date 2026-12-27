@@ -318,7 +318,6 @@
     <string name="preference_logs_summary">Προβολή και εξαγωγή αρχείων καταγραφής</string>
     <string name="help">Βοήθεια</string>
     <string name="skip">Παράλειψη</string>
-    <string name="preference_hidden_items_reveal_button">Εμφάνιση κουμπιού αποκάλυψης</string>
     <string name="preference_debug_dump_heap_summary">Τραβήξτε ένα στιγμιότυπο για να αναλύσετε τη χρήση μνήμης. Η εφαρμογή θα μπει σε αδράνεια μέχρι να ολοκληρωθεί αυτή η διαδικασία.</string>
     <string name="widget_name_notes">Ένα γραφικό στοιχείο που αποθηκεύει μία μόνο σημείωση</string>
     <string name="search_action_message">Μήνυμα</string>
@@ -333,7 +332,6 @@
     <string name="preference_screen_icons_summary">Μέγεθος πλέγματος, εικονίδια, σήματα</string>
     <string name="preference_screen_search_actions">Γρήγορες ενέργειες</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Εκκαθαρίστε και δημιουργήστε ξανά την προσωρινή μνήμη του πακέτου εικονιδίων</string>
-    <string name="preference_hidden_items_reveal_button_summary">Εμφάνιση κουμπιού για αποκάλυψη εξαιρουμένων αποτελεσμάτων αναζήτησης</string>
     <string name="preference_search_search_actions_summary">Διαμορφώστε τις γρήγορες ενέργειες και τις συντομεύσεις αναζήτησης</string>
     <string name="create_search_action_website_invalid_url">Ο συγκεκριμένος ιστότοπος δεν μπορεί να εισαχθεί αυτόματα ως αναζήτηση ιστού. Μπορείτε να δοκιμάσετε έναν διαφορετικό ιστότοπο ή να εισαγάγετε τα απαιτούμενα δεδομένα με μη αυτόματο τρόπο στο επόμενο βήμα.</string>
     <string name="search_action_app">Εφαρμογή</string>
@@ -381,7 +379,6 @@
     <string name="experimental_feature">Πειραματικό</string>
     <string name="action_done">Τέλος</string>
     <string name="action_more_actions">Περισσότερες ενέργειες</string>
-    <string name="action_clear">Εκκαθάριση</string>
     <string name="action_install">Εγκατάσταση</string>
     <string name="action_quit">Έξοδος</string>
     <string name="uv_index">UV %1$d</string>

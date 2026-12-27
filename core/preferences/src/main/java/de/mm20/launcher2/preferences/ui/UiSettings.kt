@@ -196,34 +196,6 @@ class UiSettings internal constructor(
             it.searchBarBottom
         }.distinctUntilChanged()
 
-    fun setBottomSearchBar(bottomSearchBar: Boolean) {
-        launcherDataStore.update {
-            it.copy(searchBarBottom = bottomSearchBar)
-        }
-    }
-
-    val reverseSearchResults
-        get() = launcherDataStore.data.map {
-            it.searchResultsReversed
-        }.distinctUntilChanged()
-
-    fun setReverseSearchResults(reverseSearchResults: Boolean) {
-        launcherDataStore.update {
-            it.copy(searchResultsReversed = reverseSearchResults)
-        }
-    }
-
-    val fixedSearchBar
-        get() = launcherDataStore.data.map {
-            it.searchBarFixed
-        }.distinctUntilChanged()
-
-    fun setFixedSearchBar(fixedSearchBar: Boolean) {
-        launcherDataStore.update {
-            it.copy(searchBarFixed = fixedSearchBar)
-        }
-    }
-
     val openKeyboardOnSearch
         get() = launcherDataStore.data.map {
             it.searchBarKeyboard

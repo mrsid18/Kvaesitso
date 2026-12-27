@@ -65,11 +65,4 @@ class HiddenItemsSettingsScreenVM : ViewModel(), KoinComponent {
     fun openAppInfo(context: Context, app: Application) {
         app.openAppDetails(context)
     }
-
-    val hiddenItemsButton = searchUiSettings.hiddenItemsButton
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
-
-    fun setHiddenItemsButton(hidden: Boolean) {
-        searchUiSettings.setHiddenItemsButton(hidden)
-    }
 }

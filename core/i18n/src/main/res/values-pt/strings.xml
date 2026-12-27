@@ -290,7 +290,6 @@
     <string name="preference_favorites_frequently_used_summary">Mostrar itens frequentes nos favoritos</string>
     <string name="icon_picker_search_icon">Pesquisar nos pacotes de ícones</string>
     <string name="search_action_event">Agendar evento</string>
-    <string name="search_results_order_top_down">De cima para baixo</string>
     <string name="search_action_open_url">Ir para o site</string>
     <string name="gesture_action_none">Nada fazer</string>
     <string name="gesture_action_open_search">Abrir pesquisa</string>
@@ -310,9 +309,7 @@
     <string name="note_widget_conflict_description">O ficheiro associado não está vazio e o seu conteúdo não coincide com a última versão guardada da nota. Qual a versão que deseja manter?</string>
     <string name="theme_color_scheme_palette_color">Paleta</string>
     <string name="plugin_action_setup">Configurar</string>
-    <string name="preference_hidden_items_reveal_button_summary">Mostrar botão para revelar os resultados ocultos</string>
     <string name="preference_search_supportedunits">Unidades suportadas</string>
-    <string name="preference_hidden_items_reveal_button">Mostrar botão \"Revelar\"</string>
     <string name="preference_edit_favorites_summary">Alterar ordem dos itens afixados</string>
     <string name="preference_category_favorites_frequently_used">Frequentes</string>
     <string name="preference_edit_button">Botão Editar</string>
@@ -321,8 +318,6 @@
     <string name="search_action_call">Ligar</string>
     <string name="search_action_alarm">Definir alarme</string>
     <string name="search_action_timer">Iniciar temporizador</string>
-    <string name="search_results_order_bottom_up">De baixo para cima</string>
-    <string name="preference_layout_fixed_search_bar_summary">Não deslocar barra de pesquisa para fora de vista</string>
     <string name="gesture_failed_message">Executou o gesto \"%1$s\" e este gesto está definido para ativar a ação \"%2$s\". Contudo, não foi possível executar a ação por este motivo:</string>
     <string name="preference_icon_shape_squircle">Círculo arredondado</string>
     <string name="preference_icon_shape_triangle">Triângulo de Reuleaux</string>
@@ -335,9 +330,6 @@
     <string name="preference_search_bar_launch_on_enter">Abrir ao entrar</string>
     <string name="preference_search_bar_auto_focus_summary">Mostrar teclado ao abrir o menu de aplicações</string>
     <string name="more_information">Mais informação</string>
-    <string name="preference_layout_search_bar_position">Posição da barra de pesquisa</string>
-    <string name="search_bar_position_top">Cima</string>
-    <string name="search_bar_position_bottom">Baixo</string>
     <string name="gesture_action_recents">Abrir aplicações recentes</string>
     <string name="widget_config_weather_integration_settings">Definições de integração</string>
     <string name="note_widget_link_file_summary">Sincronizar conteúdo deste widget com um ficheiro externo</string>
@@ -380,7 +372,6 @@
     <string name="note_widget_file_read_error_description">Não foi possível ler a nota. Foi reposta a cópia guardada na memória interna desta aplicação. Se editar a nota, é possível que o ficheiro associado seja substituído.</string>
     <string name="note_widget_file_write_error_description">Não foi possível guardar a nota no ficheiro associado. Foi reposta uma cópia guardada na memória interna desta aplicação.</string>
     <string name="plugin_state_error">Este plugin não está a funcionar corretamente</string>
-    <string name="preference_layout_search_results">Disposição dos resultados</string>
     <string name="preference_hidden_items">Resultados ocultos</string>
     <string name="tag_name">Nome da etiqueta</string>
     <string name="icon_picker_default_icon">Padrão</string>
@@ -439,7 +430,6 @@
     <string name="experimental_feature">Experimental</string>
     <string name="tag_exists_error">Já existe uma etiqueta com este nome</string>
     <string name="tag_exists_message">Já existe uma etiqueta com este nome. Se continuar, as etiquetas serão combinadas.</string>
-    <string name="preference_layout_fixed_search_bar">Barra de pesquisa fixa</string>
     <string name="missing_permission_accessibility_gesture_failed">Tem que ativar o serviço de acessibilidade para poder executar esta ação.</string>
     <string name="missing_permission_accessibility_gesture_settings">Esta ação necessita que o serviço de acessibilidade esteja ativado.</string>
     <string name="widget_config_appwidget_configure">Configurar widget</string>
@@ -460,9 +450,6 @@
     <string name="search_action_contact">Criar contacto</string>
     <string name="action_done">Feito</string>
     <string name="action_more_actions">Mais ações</string>
-    <string name="action_clear">Limpar</string>
-    <string name="menu_hide_filters">Ocultar filtros</string>
-    <string name="menu_show_filters">Mostrar filtros</string>
     <string name="import_theme_apply">Aplicar tema</string>
     <string name="shortcut_label_unavailable">Indisponível</string>
     <string name="create_search_action_website_invalid_url">O site indicado não pode ser importado como uma pesquisa web. Pode experimentar com outro site ou introduzir manualmente os dados no próximo passo.</string>
@@ -470,11 +457,7 @@
     <string name="search_filter_tools">Ferramentas</string>
     <string name="search_filter_apps">Aplicações</string>
     <string name="preference_default_filter">Filtro padrão</string>
-    <string name="preference_customize_filter_bar_summary">Personalizar os itens a mostrar na barra de filtros</string>
-    <string name="preference_customize_filter_bar">Personalizar barra de filtros</string>
-    <string name="preference_filter_bar">Mostrar barra de filtro</string>
     <string name="preference_default_filter_summary">Personalizar filtro padrão para pesquisas</string>
-    <string name="preference_filter_bar_summary">Mostrar filtros acima do teclado</string>
     <string name="filter_settings_network_warning">O filtro atual ativa os resultados online por omissão. As suas pesquisas poderão ser envidas para serviços web. Por precaução, não recomendamos ativar esta opção.</string>
     <string name="search_action_websearch_url_hint">O modelo que será utilizado para construir o URL da pesquisa web. Utilize ‘${1}’ como marcador de posição para o termo de pesquisa.</string>
     <string name="preference_restore_default">Restaurar valores padrão</string>

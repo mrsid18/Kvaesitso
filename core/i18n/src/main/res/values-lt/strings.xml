@@ -325,8 +325,6 @@
     <string name="preference_search_bar_launch_on_enter_summary">Atidaryti pažymėta mąča at greita veiksmą paspaudus go</string>
     <string name="preference_hidden_items">Paslėpti paieškos rezultatus</string>
     <string name="preference_hidden_items_summary">Tvarkyti paslėptas programas ir paieškos rezultatus</string>
-    <string name="preference_hidden_items_reveal_button">Rodyti parodyti mygtuka</string>
-    <string name="preference_hidden_items_reveal_button_summary">Rodyti mygtuką kuris parodo paslėptus paieškos rezultatus</string>
     <string name="preference_edit_favorites_summary">Pakeisti prisegtų programų eiliškuma</string>
     <string name="preference_edit_button">Keisti mygtukas</string>
     <string name="preference_favorites_edit_button_summary">Rodyti mygtuką kad pakeist mėgstamų eiliškuma</string>
@@ -356,7 +354,6 @@
         <item quantity="few">%1$d jau pažymėti</item>
         <item quantity="other">%1$d jau pažymėtų</item>
     </plurals>
-    <string name="preference_layout_fixed_search_bar_summary">Netempkite ieškos lauko iki nematomos vietos</string>
     <string name="preference_layout_fixed_rotation">Jokios vaizdo rotacijos tik vertikalus arba horizontalus</string>
     <string name="preference_layout_fixed_rotation_summary">Ūžrakto ekranas portretinių režimu</string>
     <string name="preference_screen_gestures">Gestai</string>
@@ -422,13 +419,6 @@
     <string name="more_information">Daugiau informacijos</string>
     <string name="experimental_feature">Expermentinis</string>
     <string name="tag_select_items">Pasirinkite dalykus:</string>
-    <string name="preference_layout_search_bar_position">Ieškos lauko pozicija</string>
-    <string name="search_bar_position_top">Viršus</string>
-    <string name="search_bar_position_bottom">Apačia</string>
-    <string name="preference_layout_search_results">Paieškos rezultatų išdėstymas</string>
-    <string name="search_results_order_top_down">Viršus-žemyn</string>
-    <string name="search_results_order_bottom_up">Apačia-viršun</string>
-    <string name="preference_layout_fixed_search_bar">Status paieškos laukas</string>
     <string name="preference_screen_gestures_summary">Gestai ir jų veiksmai</string>
     <string name="preference_gesture_swipe_down">Tempti žemyn</string>
     <string name="preference_gesture_swipe_left">Tempti kairėn</string>

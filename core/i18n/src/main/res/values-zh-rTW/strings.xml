@@ -352,14 +352,6 @@
     <string name="tag_exists_message">已有同名的標籤。如果繼續，則會合併兩個標籤</string>
     <string name="tag_select_items">選擇項目</string>
     <string name="tag_name">標籤名字</string>
-    <string name="preference_layout_search_bar_position">搜尋欄位置</string>
-    <string name="search_bar_position_top">頂部</string>
-    <string name="search_bar_position_bottom">底部</string>
-    <string name="preference_layout_search_results">搜尋結果排列方式</string>
-    <string name="search_results_order_top_down">從頂部到底部</string>
-    <string name="search_results_order_bottom_up">從底部到頂部</string>
-    <string name="preference_layout_fixed_search_bar">固定搜尋欄</string>
-    <string name="preference_layout_fixed_search_bar_summary">捲動頁面時不隱藏搜尋欄</string>
     <string name="preference_layout_fixed_rotation">固定螢幕方向</string>
     <string name="preference_layout_fixed_rotation_summary">鎖定螢幕方向為豎屏模式</string>
     <string name="preference_screen_gestures">手勢</string>
@@ -385,8 +377,6 @@
     <string name="preference_search_result_ordering_weight_factor_high">敏感</string>
     <string name="widget_config_calendar_no_calendars">找不到任何行事曆</string>
     <string name="preference_screen_integrations">整合功能</string>
-    <string name="preference_hidden_items_reveal_button">顯示揭露按鈕</string>
-    <string name="preference_hidden_items_reveal_button_summary">顯示按鈕以顯示已排除的搜尋結果</string>
     <string name="preference_screen_homescreen">主畫面</string>
     <string name="preference_screen_homescreen_summary">搜尋欄、桌布、系統列</string>
     <string name="widget_config_weather_integration_settings">氣象整合設定</string>
@@ -464,7 +454,6 @@
     <string name="preference_debug_dump_heap">記憶體快照</string>
     <string name="edit">編輯</string>
     <string name="preference_blur_wallpaper_radius">模糊半徑</string>
-    <string name="action_clear">清除</string>
     <string name="action_done">完成</string>
     <string name="action_more_actions">更多動作</string>
     <string name="preference_category_animations">動畫</string>
@@ -475,8 +464,6 @@
     <string name="search_filter_tools">工具</string>
     <string name="search_filter_online">線上結果</string>
     <string name="search_filter_apps">應用程式</string>
-    <string name="preference_customize_filter_bar">自訂篩選器列</string>
-    <string name="preference_customize_filter_bar_summary">自訂篩選器列上的選項</string>
     <string name="plugin_type_calendar">日曆</string>
     <string name="action_import">匯入</string>
     <string name="profile_work_profile_action_unlock">解除暫停</string>
@@ -488,11 +475,7 @@
     <string name="plugin_action_setup">設定</string>
     <string name="plugin_state_error">此外掛程式未正常運作</string>
     <string name="plugin_state_setup_required">請先設定此外掛程式</string>
-    <string name="preference_filter_bar">顯示篩選器列</string>
-    <string name="menu_hide_filters">隱藏篩選器</string>
-    <string name="menu_show_filters">顯示篩選器</string>
     <string name="preference_default_filter">預設篩選器</string>
-    <string name="preference_filter_bar_summary">在鍵盤上方顯示快速篩選器</string>
     <string name="profile_private_profile_action_unlock">解鎖</string>
     <string name="music_widget_play">播放</string>
     <string name="profile_private_profile_state_locked">私人空間被鎖定</string>

@@ -24,7 +24,6 @@
     <string name="action_import">İçe Aktar</string>
     <string name="action_done">Bitti</string>
     <string name="action_more_actions">Diğer eylemler</string>
-    <string name="action_clear">Temizle</string>
     <string name="action_install">Yükle</string>
     <!-- Delete something (a file or a web search shortcut) -->
     <string name="menu_delete">Sil</string>
@@ -537,8 +536,6 @@
     <string name="preference_search_bar_launch_on_enter_summary">Git\'e dokunduğunuzda vurgulanan eşleşmeyi veya hızlı eylemi başlatın</string>
     <string name="preference_hidden_items">Hariç tutulan arama sonuçları</string>
     <string name="preference_hidden_items_summary">Hariç tutulan uygulamaları ve arama sonuçlarını yönet</string>
-    <string name="preference_hidden_items_reveal_button">Göster düğmesini göster</string>
-    <string name="preference_hidden_items_reveal_button_summary">Hariç tutulan arama sonuçlarını göstermek için bir düğme göster</string>
     <string name="preference_screen_tags">Etiketler</string>
     <string name="preference_screen_tags_summary">Etiketleri ve etiketlenmiş öğeleri yönet</string>
     <string name="preference_edit_favorites_summary">Sabitlenmiş öğelerin sırasını değiştir</string>
@@ -621,14 +618,6 @@
         <item quantity="one">%1$d öğe seçildi</item>
         <item quantity="other">%1$d öğe seçildi</item>
     </plurals>
-    <string name="preference_layout_search_bar_position">Arama çubuğu konumu</string>
-    <string name="search_bar_position_top">Üst</string>
-    <string name="search_bar_position_bottom">Alt</string>
-    <string name="preference_layout_search_results">Arama sonuçlarının düzeni</string>
-    <string name="search_results_order_top_down">Yukarıdan aşağıya</string>
-    <string name="search_results_order_bottom_up">Aşağıdan yukarıya</string>
-    <string name="preference_layout_fixed_search_bar">Sabit arama çubuğu</string>
-    <string name="preference_layout_fixed_search_bar_summary">Arama çubuğunu görünümden kaydırma</string>
     <string name="preference_layout_fixed_rotation">Sabit ekran döndürme</string>
     <string name="preference_layout_fixed_rotation_summary">Ekran döndürmeyi dikey moda kilitle</string>
     <string name="preference_screen_gestures">Hareketler</string>
@@ -706,18 +695,12 @@
     <string name="plugin_weather_provider_enable">Hava durumu sağlayıcısı olarak ayarla</string>
     <string name="plugin_weather_provider_enabled">Şu anda hava durumu sağlayıcısı olarak ayarlı</string>
     <string name="unavailable_searchable">Bu öğe artık mevcut değil</string>
-    <string name="menu_show_filters">Filtreleri göster</string>
-    <string name="menu_hide_filters">Filtreleri gizle</string>
     <string name="search_filter_tools">Araçlar</string>
     <string name="search_filter_online">Çevrimiçi sonuçlar</string>
     <string name="search_filter_apps">Uygulamalar</string>
     <string name="plugin_type_calendar">Takvim</string>
     <string name="preference_default_filter">Varsayılan filtre</string>
     <string name="preference_default_filter_summary">Aramalar için varsayılan filtreyi özelleştir</string>
-    <string name="preference_filter_bar">Filtre çubuğunu göster</string>
-    <string name="preference_filter_bar_summary">Klavyenin üzerinde hızlı filtreleri göster</string>
-    <string name="preference_customize_filter_bar">Filtre çubuğunu özelleştir</string>
-    <string name="preference_customize_filter_bar_summary">Filtre çubuğuna hangi öğelerin dahil edileceğini özelleştir</string>
     <string name="filter_settings_network_warning">Mevcut filtre varsayılan olarak çevrimiçi sonuçları etkinleştirir. Arama sorgularınız istemeden harici web hizmetlerine gönderilebilir. Gizlilik nedenleriyle bu önerilmez.</string>
     <string name="customize_item_label">Etiket</string>
     <string name="customize_item_tags">Etiketler</string>

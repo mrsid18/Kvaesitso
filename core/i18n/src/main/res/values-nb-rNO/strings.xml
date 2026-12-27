@@ -333,7 +333,6 @@
     <string name="preference_blur_wallpaper_radius">Tilsløringsradius</string>
     <string name="action_done">Ferdig</string>
     <string name="action_more_actions">Flere handlinger</string>
-    <string name="action_clear">Tøm</string>
     <string name="weather_condition_heavyrainshowers">Kraftige regnbyger</string>
     <string name="weather_condition_heavysnowshowers">Kraftige snøbyger</string>
     <string name="missing_permission_auto_location">Lokasjonstilgang kreves for å automatisk kunne fastslå lokasjon</string>
@@ -386,7 +385,6 @@
     <string name="apps_profile_main">Personlig</string>
     <string name="preference_layout_fixed_rotation">Festet skjermrotasjon</string>
     <string name="preference_gesture_swipe_right">Sveip til høyre</string>
-    <string name="search_results_order_top_down">Øverst-ned</string>
     <string name="widget_config_appwidget_borderless">Uten kanter</string>
     <string name="note_widget_link_file">Lenke til fil</string>
     <string name="note_widget_link_file_summary">Synkroniser widget-innhold med en ekstern fil</string>
@@ -410,9 +408,6 @@
     </plurals>
     <string name="preference_search_calculator">Kalkulator</string>
     <string name="search_action_event">Planlegg hendelse</string>
-    <string name="search_bar_position_top">Øverst</string>
-    <string name="preference_layout_fixed_search_bar">Fast søkefelt</string>
-    <string name="search_results_order_bottom_up">Nederst-opp</string>
     <string name="preference_gesture_swipe_down">Sveip ned</string>
     <string name="preference_gesture_double_tap">Dobbelttrykk</string>
     <string name="preference_gesture_long_press">Langt trykk</string>
@@ -452,7 +447,6 @@
     <string name="preference_layout_fixed_rotation_summary">Lås skjermrotasjon til portrettmodus</string>
     <string name="preference_gesture_swipe_left">Sveip til venstre</string>
     <string name="gesture_action_none">Gjør ingenting</string>
-    <string name="search_bar_position_bottom">Nederst</string>
     <string name="gesture_action_open_search">Søk / appskuff</string>
     <string name="preference_search_result_ordering_weight_factor">Rangeringsfleksibilitet</string>
     <string name="widget_config_weather_integration_settings">Innstillinger for værintegrasjon</string>
@@ -480,8 +474,6 @@
     <string name="shortcut_label_unavailable">Utilgjengelig</string>
     <string name="plugin_state_error">Dette programtillegget fungerer ikke som det skal</string>
     <string name="unavailable_searchable">Denne oppføringen eksisterer ikke lengre.</string>
-    <string name="menu_show_filters">Vis filtre</string>
-    <string name="menu_hide_filters">Skjul filtre</string>
     <string name="plugin_state_setup_required">Du må konfigurere dette programtillegget først</string>
     <string name="music_widget_play">Spill av</string>
     <string name="action_install">Installer</string>

@@ -30,6 +30,5 @@
     <string name="search_action_websearch_url_hint">Шаблон URL-адраса, які выкарыстоўваецца для стварэння спасылкі пошуку. Выкарыстоўвай ‘${1}’ у якасці пошукавага запыту</string>
     <string name="tag_select_items">Выберы ярлыкі</string>
     <string name="gesture_action_launch_select_app">Выберы праграму або ярлык</string>
-    <string name="preference_customize_filter_bar_summary">Дапасуй элементы ў панэлі фільтраў</string>
     <string name="hint_drag_and_drop_reorder">Утрымлівай і перацягвай элементы, каб змяніць іх парадак</string>
 </resources>

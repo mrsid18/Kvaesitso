@@ -16,7 +16,6 @@ import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.search.UnitConverterSettings
 import de.mm20.launcher2.preferences.search.WebsiteSearchSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
-import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SearchFilters
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -26,7 +25,6 @@ import org.koin.core.component.inject
 
 class SearchSettingsScreenVM : ViewModel(), KoinComponent {
     private val searchUiSettings: SearchUiSettings by inject()
-    private val uiSettings: UiSettings by inject()
     private val contactSearchSettings: ContactSearchSettings by inject()
     private val calendarSearchSettings: CalendarSearchSettings by inject()
     private val shortcutSearchSettings: ShortcutSearchSettings by inject()
@@ -130,36 +128,8 @@ class SearchSettingsScreenVM : ViewModel(), KoinComponent {
         shortcutSearchSettings.setEnabled(appShortcuts)
     }
 
-    val fixedSearchBar = uiSettings.fixedSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setFixedSearchBar(fixedSearchBar: Boolean) {
-        uiSettings.setFixedSearchBar(fixedSearchBar)
-    }
-
-    val bottomSearchBar = uiSettings.bottomSearchBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setBottomSearchBar(bottomSearchBar: Boolean) {
-        uiSettings.setBottomSearchBar(bottomSearchBar)
-    }
-
-    val reverseSearchResults = searchUiSettings.reversedResults
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setReverseSearchResults(reverseSearchResults: Boolean) {
-        searchUiSettings.setReversedResults(reverseSearchResults)
-    }
-
     fun requestAppShortcutsPermission(activity: AppCompatActivity) {
         permissionsManager.requestPermission(activity, PermissionGroup.AppShortcuts)
-    }
-
-    val filterBar = searchFilterSettings.filterBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setFilterBar(filterBar: Boolean) {
-        searchFilterSettings.setFilterBar(filterBar)
     }
 
     val searchFilters = searchFilterSettings.defaultFilter

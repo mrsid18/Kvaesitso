@@ -284,14 +284,9 @@
     <string name="preference_themed_icons_summary">애플리케이션의 색 구성에 따라 아이콘 색상 바꾸기</string>
     <string name="gesture_action_none">없음</string>
     <string name="music_widget_default_title">%1$s 앱에서 미디어 재생 중</string>
-    <string name="preference_layout_fixed_search_bar">검색 표시줄 고정</string>
-    <string name="search_bar_position_top">위쪽</string>
-    <string name="preference_layout_search_bar_position">검색 표시줄 위치</string>
-    <string name="preference_layout_fixed_search_bar_summary">스크롤할 때 검색 표시줄 항상 표시</string>
     <string name="preference_cards_shape_rounded">둥근 모서리</string>
     <string name="preference_theme_system">시스템 설정에 따름</string>
     <string name="preference_search_bar_launch_on_enter">엔터로 실행</string>
-    <string name="search_bar_position_bottom">아래쪽</string>
     <string name="preference_cards_shape_cut">각진 모서리</string>
     <string name="preference_debug_dump_heap_summary">메모리 사용량을 분석하기 위해 스냅샷을 찍습니다. 찍는 동안 앱이 잠시 멈춥니다.</string>
     <string name="calendar_event_allday">종일</string>
@@ -323,7 +318,6 @@
     <string name="create_search_action_type_web">웹사이트에서 검색</string>
     <string name="preference_gesture_double_tap">두 번 누르기</string>
     <string name="preference_gesture_long_press">길게 누르기</string>
-    <string name="preference_layout_search_results">검색 결과 정렬</string>
     <string name="widget_config_calendar_missing_calendars_hint">캘린더를 찾을 수 없나요\?</string>
     <string name="create_search_action_type_app">앱에서 검색</string>
     <string name="preference_search_search_actions_summary">빠른 동작 구성 및 검색 바로 가기</string>

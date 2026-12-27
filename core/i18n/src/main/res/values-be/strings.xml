@@ -63,7 +63,6 @@
     <string name="default_websearch_2_name">YouTube</string>
     <string name="action_done">Гатова</string>
     <string name="action_more_actions">Больш дзеянняў</string>
-    <string name="action_clear">Ачысціць</string>
     <string name="websearch_dialog_query_encoding">Кадзіраванне запыту</string>
     <string name="websearch_dialog_replace_icon">Змяніць значок</string>
     <string name="websearch_dialog_delete_icon">Выдаліць значок</string>
@@ -347,9 +346,7 @@
     <string name="preference_search_bar_auto_focus">Адкрываць клавіятуру</string>
     <string name="preference_search_supportedunits">Адзінкі, якія падтрымліваюцца</string>
     <string name="preference_screen_tags_summary">Кіраванне цэтлікамі і ярлыкамі</string>
-    <string name="preference_hidden_items_reveal_button_summary">Адлюстроўваць кнопку для паказу выключаных пошукавых вынікаў</string>
     <string name="preference_screen_tags">Цэтлікі</string>
-    <string name="preference_hidden_items_reveal_button">Кнопка \"Паказаць схаваныя\"</string>
     <string name="preference_category_favorites_frequently_used">Нядаўна выкарыстаныя</string>
     <string name="preference_screen_icons">Сетка і значкі</string>
     <string name="preference_screen_icons_summary">Памер сеткі, значкі, бэйджы</string>
@@ -415,9 +412,6 @@
         <item quantity="many">Выбраныя %1$d ярлыкоў</item>
         <item quantity="other">Выбраныя %1$d ярлыкоў</item>
     </plurals>
-    <string name="search_bar_position_top">Наверсе</string>
-    <string name="search_bar_position_bottom">Унізе</string>
-    <string name="preference_layout_search_bar_position">Пазіцыя поля пошуку</string>
     <string name="preference_compact_tags">Кампактныя цэтлікі</string>
     <string name="preference_compact_tags_summary">Схаваць назвы або значкі цэтлікаў, каб паменшыць месца, якое яны займаюць</string>
     <string name="preference_layout_fixed_rotation_summary">Зафіксаваць арыентацыю экрана на кніжную</string>
@@ -425,7 +419,6 @@
     <string name="missing_permission_accessibility_gesture_failed">Сэрвісы спецыяльных магчымасцяў для праграмы запуску павінны быць уключаны, каб выканаць гэтае дзеянне.</string>
     <string name="preference_layout_fixed_rotation">Зафіксаваць паварот экрана</string>
     <string name="gesture_failed_message">Вы зрабілі жэст «%1$s». Гэты жэст наладжаны на дзеянне «%2$s». Але гэта дзеянне не было выканана па наступнай прычыне:</string>
-    <string name="preference_layout_search_results">Размяшчэнне пошукавых вынікаў</string>
     <string name="preference_screen_gestures">Жэсты</string>
     <string name="preference_screen_gestures_summary">Жэсты і дзеянні жэстамі</string>
     <string name="preference_gesture_swipe_down">Чырканне ўніз</string>
@@ -437,10 +430,6 @@
     <string name="widget_config_appwidget_borderless">Без краёў</string>
     <string name="preference_search_result_ordering_weight_factor_default">Збалансаваная</string>
     <string name="preference_search_result_ordering_weight_factor_high">Пераменная</string>
-    <string name="search_results_order_top_down">Зверху ўніз</string>
-    <string name="search_results_order_bottom_up">Знізу ўверх</string>
-    <string name="preference_layout_fixed_search_bar_summary">Не хаваць поле пошуку пры прагортцы</string>
-    <string name="preference_layout_fixed_search_bar">Зафіксаваць поле пошуку</string>
     <string name="preference_gesture_swipe_left">Чырканне ўлева</string>
     <string name="preference_gesture_swipe_right">Чырканне ўправа</string>
     <string name="gesture_action_none">Нічога не рабіць</string>
@@ -493,17 +482,11 @@
     <string name="plugin_weather_provider_enable">Задаць правайдарам надвор\'я</string>
     <string name="plugin_weather_provider_enabled">Бягучы правайдар надвор\'я</string>
     <string name="plugin_type_filesearch">Файлы</string>
-    <string name="preference_customize_filter_bar_summary">Дапасуйце элементы ў панэлі фільтраў</string>
-    <string name="menu_show_filters">Паказаць фільтры</string>
-    <string name="menu_hide_filters">Схаваць фільтры</string>
     <string name="search_filter_online">Сеткавыя рэзультаты</string>
     <string name="search_filter_apps">Праграмы</string>
-    <string name="preference_filter_bar_summary">Адлюстроўваць хуткія фільтры над клавіятурай</string>
-    <string name="preference_customize_filter_bar">Дапасаваць панэль фільтраў</string>
     <string name="plugin_type_calendar">Каляндар</string>
     <string name="preference_default_filter">Прадвызначаны фільтр</string>
     <string name="preference_default_filter_summary">Дапасаваць прадвызначаны фільтр для пошуку</string>
-    <string name="preference_filter_bar">Адлюстроўваць панэль фільтраў</string>
     <string name="filter_settings_network_warning">Бягучы фільтр прадвызначана ўключае рэзультаты з сетцы. Вашы пошукавыя запыты могуць выпадкова быць дасланыя да знешніх вэб-сэрвісаў. Дзеля прыватнасці, гэты фільтр не рэкамендуецца.</string>
     <string name="search_filter_tools">Інструменты</string>
     <string name="customize_item_label">Подпіс</string>

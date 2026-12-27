@@ -40,9 +40,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.imeAnimationSource
-import androidx.compose.foundation.layout.imeAnimationTarget
-import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -54,7 +51,6 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.waterfall
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,7 +61,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
@@ -108,7 +103,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.times
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
@@ -116,11 +110,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
-import de.mm20.launcher2.preferences.SearchBarStyle
-import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.animation.FixedDurationScale
-import de.mm20.launcher2.ui.component.SearchBarLevel
 import de.mm20.launcher2.ui.ktx.toPixels
 import de.mm20.launcher2.ui.launcher.SharedLauncherActivity
 import de.mm20.launcher2.ui.launcher.helper.WallpaperBlur
@@ -131,8 +122,6 @@ import de.mm20.launcher2.ui.launcher.scaffold.animation.ScaffoldAnimationControl
 import de.mm20.launcher2.ui.launcher.scaffold.animation.ZoomInScaffoldAnimationController
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.search.SearchVM
-import de.mm20.launcher2.ui.launcher.search.filters.KeyboardFilterBar
-import de.mm20.launcher2.ui.launcher.searchbar.LauncherSearchBar
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -146,8 +135,6 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.absoluteValue
-import kotlin.math.pow
-import kotlin.math.roundToInt
 
 enum class ScaffoldAnimation {
     Rubberband,
@@ -193,11 +180,6 @@ internal data class ScaffoldConfiguration(
      * Position of the search bar
      */
     val searchBarPosition: SearchBarPosition = SearchBarPosition.Top,
-    val searchBarStyle: SearchBarStyle = SearchBarStyle.Hidden,
-    /**
-     * If true, the search bar does not scroll out of view
-     */
-    val fixedSearchBar: Boolean = false,
     /**
      * The color that is used as background for secondary pages.
      */
@@ -402,50 +384,6 @@ internal class LauncherScaffoldState(
     val isAtBottom by derivedStateOf {
         val component = if (!isSettledOnSecondaryPage) null else currentComponent
         (component?.isAtBottom?.value ?: config.homeComponent.isAtBottom.value) != false
-    }
-
-    val searchBarLevel by derivedStateOf {
-        val component = currentComponent
-
-        val homeLevel = if (config.searchBarPosition == SearchBarPosition.Top) {
-            when (config.homeComponent.isAtTop.value) {
-                true if config.homeComponent.drawBackground -> SearchBarLevel.Active
-                true -> SearchBarLevel.Resting
-                false -> SearchBarLevel.Raised
-                null -> null
-            }
-        } else {
-            when (config.homeComponent.isAtBottom.value) {
-                true if config.homeComponent.drawBackground -> SearchBarLevel.Active
-                true -> SearchBarLevel.Resting
-                false -> SearchBarLevel.Raised
-                null -> null
-            }
-        }
-
-        val secondaryLevel = if (config.searchBarPosition == SearchBarPosition.Top) {
-            when (component?.isAtTop?.value) {
-                true if (component.drawBackground) -> SearchBarLevel.Active
-                true -> SearchBarLevel.Resting
-                false -> SearchBarLevel.Raised
-                null -> null
-            }
-        } else {
-            when (component?.isAtBottom?.value) {
-                true if (component.drawBackground) -> SearchBarLevel.Active
-                true -> SearchBarLevel.Resting
-                false -> SearchBarLevel.Raised
-                null -> null
-            }
-        }
-
-        when (currentProgress) {
-            0f -> homeLevel ?: SearchBarLevel.Active
-            1f -> secondaryLevel ?: homeLevel ?: SearchBarLevel.Active
-            else if homeLevel != null && secondaryLevel != null -> maxOf(homeLevel, secondaryLevel)
-            else if homeLevel != null -> homeLevel
-            else -> SearchBarLevel.Active
-        }
     }
 
     /**
@@ -732,7 +670,7 @@ internal class LauncherScaffoldState(
      * @param delta The y delta of the scroll event, in pixels.
      */
     fun onComponentScroll(delta: Float) {
-        if (isSearchBarHidden || config.fixedSearchBar) return
+        if (isSearchBarHidden) return
         if (isSettledOnSecondaryPage) {
             secondaryPageSearchBarOffset = if (config.searchBarPosition == SearchBarPosition.Top) {
                 (secondaryPageSearchBarOffset - delta).coerceIn(-maxSearchBarOffset, 0f)
@@ -1070,11 +1008,6 @@ internal fun LauncherScaffold(
 
     val searchVM = viewModel<SearchVM>()
     val searchActions = searchVM.searchActionResults
-    val highlightedResult by searchVM.bestMatch
-    val filters by searchVM.filters
-    val filterBar by searchVM.filterBar.collectAsState(false)
-    val filterBarItems by searchVM.filterBarItems.collectAsState(emptyList())
-    val launchOnEnter by searchVM.launchOnEnter.collectAsState(false)
 
     val hazeState = rememberHazeState()
 
@@ -1158,21 +1091,6 @@ internal fun LauncherScaffold(
             else if (searchActions.isEmpty()) 56.dp
             else 104.dp
         )
-
-        val isFilterBarVisible =
-            (state.currentProgress == 1f && state.currentComponent == config.searchComponent ||
-                    state.currentProgress == 0f && config.homeComponent == config.searchComponent) &&
-                    filterBar && config.searchComponent.showSearchBar && WindowInsets.isImeVisible
-
-
-        val imeCurrent = WindowInsets.ime.getBottom(LocalDensity.current).toFloat()
-        val imeSource = WindowInsets.imeAnimationSource.getBottom(LocalDensity.current).toFloat()
-        val imeTarget = WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current).toFloat()
-        val imeProgress = (imeCurrent /
-                (imeSource - imeTarget).absoluteValue.coerceAtLeast(imeCurrent))
-            .coerceIn(0f, 1f)
-
-        val filterBarHeight by animateDpAsState(if (isFilterBarVisible) imeProgress * 50.dp else 0.dp)
 
         LaunchedEffect(state) {
             config.homeComponent.onPreActivate(state)
@@ -1380,10 +1298,6 @@ internal fun LauncherScaffold(
                 bottom = if (config.searchBarPosition == SearchBarPosition.Bottom) searchBarHeight + 8.dp else 8.dp
             )
 
-            val filterBarInsets = WindowInsets(
-                bottom = filterBarHeight
-            )
-
             val systemGestureBottomInset =
                 WindowInsets.systemGestures.getBottom(LocalDensity.current)
 
@@ -1438,11 +1352,6 @@ internal fun LauncherScaffold(
                         .then(homeBackdrop?.takeUnless { sharesBackdrop } ?: Modifier),
                     insets = systemBarInsets
                         .let { if (config.homeComponent.hasIme) it.union(WindowInsets.ime) else it }
-                        .let {
-                            if (config.searchBarStyle == SearchBarStyle.Hidden) it else it.add(
-                                searchBarInsets
-                            )
-                        }
                         .asPaddingValues(),
                     state
                 )
@@ -1456,67 +1365,8 @@ internal fun LauncherScaffold(
                 insets = systemBarInsets
                     .let { if (state.currentComponent?.hasIme == true) it.union(WindowInsets.ime) else it }
                     .let { if (state.currentComponent?.reservesSearchBar == false) it else it.add(searchBarInsets) }
-                    .add(filterBarInsets)
                     .asPaddingValues(),
             )
-
-            // A hidden bar still takes taps, so leave it out if the search page has its own field
-            if (config.searchComponent.showSearchBar) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .searchBarAnimation(
-                            state,
-                            config,
-                            systemBarInsets
-                                .union(WindowInsets.ime)
-                                .add(filterBarInsets)
-                                .asPaddingValues()
-                        )
-                ) {
-                    LauncherSearchBar(
-                        modifier = Modifier
-                            .widthIn(max = 916.dp)
-                            .align(
-                                if (config.searchBarPosition == SearchBarPosition.Top) Alignment.TopCenter
-                                else Alignment.BottomCenter
-                            ),
-                        searchBarOffset = { state.currentSearchBarOffset.roundToInt() },
-                        style = config.searchBarStyle,
-                        focused = state.isSearchBarFocused,
-                        actions = searchActions,
-                        level = { state.searchBarLevel },
-                        bottomSearchBar = config.searchBarPosition == SearchBarPosition.Bottom,
-                        onFocusChange = {
-                            if (it) {
-                                scope.launch { state.onSearchBarTap() }
-                            }
-                            state.isSearchBarFocused = it
-                        },
-                        onKeyboardActionGo = if (launchOnEnter) {
-                            { searchVM.launchBestMatchOrAction(activity) }
-                        } else null,
-                        highlightedAction = highlightedResult as? SearchAction,
-                        isSearchOpen = state.currentComponent == config.searchComponent && state.isSettledOnSecondaryPage ||
-                                config.homeComponent == config.searchComponent && !state.isSettledOnSecondaryPage,
-                    )
-                }
-            }
-            if (isFilterBarVisible) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .offset(y = (1f - imeProgress) * 50.dp)
-                        .alpha(imeProgress),
-                    contentAlignment = Alignment.BottomCenter,
-                ) {
-                    KeyboardFilterBar(
-                        filters = filters,
-                        onFiltersChange = { searchVM.setFilters(it) },
-                        items = filterBarItems
-                    )
-                }
-            }
 
             CapturedAnimatedVisibility(
                 state.unstickProgress > 0f,
@@ -1647,7 +1497,8 @@ private fun SecondaryPage(
             config.homeButton?.component,
             config.appsPage?.component,
             config.plansPage?.component,
-            config.searchComponent,
+            // Home isn't a page of its own, not even when it is the search
+            config.searchComponent.takeIf { it != config.homeComponent },
         )
     }
 
@@ -1833,40 +1684,4 @@ private fun Modifier.secondaryPageAnimation(
                 .background(background, shape)
                 .clip(shape)
         }
-}
-
-private fun Modifier.searchBarAnimation(
-    state: LauncherScaffoldState,
-    config: ScaffoldConfiguration,
-    insets: PaddingValues,
-): Modifier {
-    val offsetFactor = if (config.searchBarPosition == SearchBarPosition.Top) -1f else 1f
-
-    val component = state.currentComponent
-    val anim = state.currentAnimation
-
-    val progress = if (anim == ScaffoldAnimation.Rubberband) {
-        (state.currentProgress * 2f).coerceAtMost(1f)
-    } else {
-        state.currentProgress
-    }
-
-    val systemBarInset =
-        if (config.searchBarPosition == SearchBarPosition.Top) insets.calculateTopPadding() else insets.calculateBottomPadding()
-
-    val offset = if (config.searchBarStyle == SearchBarStyle.Hidden) {
-        offsetFactor * (1 - progress).pow(2) * (128.dp + systemBarInset)
-    } else {
-        0.dp
-    }
-
-    val modifier =
-        if (component?.showSearchBar == false && config.searchBarStyle == SearchBarStyle.Hidden) {
-            Modifier.alpha(0f)
-        } else {
-            Modifier.offset(y = offset)
-        }
-
-    return this then (component?.searchBarModifier(state, modifier)
-        ?: modifier) then Modifier.padding(insets)
 }

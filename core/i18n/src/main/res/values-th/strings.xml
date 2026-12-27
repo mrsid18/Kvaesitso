@@ -187,7 +187,6 @@
     <string name="preference_search_bar_launch_on_enter">เปิดแอปเมื่อกด Enter</string>
     <string name="preference_hidden_items">ผลการค้นหาที่ถูกตัดออก</string>
     <string name="preference_hidden_items_summary">จัดการแอปและผลการค้นหาที่ถูกตัดออก</string>
-    <string name="preference_hidden_items_reveal_button_summary">แสดงปุ่มเผยผลการค้นหาที่ถูกตัดออก</string>
     <string name="preference_screen_tags">แท็ก</string>
     <string name="preference_screen_tags_summary">จัดการแท็ก และสิ่งที่ถูกแท็ก</string>
     <string name="preference_edit_favorites_summary">เปลี่ยนการเรียงของสิ่งที่ถูกปักหมุด</string>
@@ -220,11 +219,6 @@
     <plurals name="tag_selected_items">
         <item quantity="other">เลือกแล้ว %1$d อย่าง</item>
     </plurals>
-    <string name="preference_layout_search_bar_position">ตำแหน่งของแถบค้นหา</string>
-    <string name="search_bar_position_top">ด้านบน</string>
-    <string name="search_results_order_top_down">จากด้านบนไปด้านล่าง</string>
-    <string name="search_results_order_bottom_up">จากด้านล่างไปด้านบน</string>
-    <string name="preference_layout_fixed_search_bar">แถบค้นหาแบบอยู่กับที่</string>
     <string name="preference_screen_gestures">ท่าทางการสัมผัส</string>
     <string name="preference_screen_gestures_summary">ท่าทางการสัมผัสและการตอบสนอง</string>
     <string name="preference_gesture_swipe_down">ปัดลง</string>
@@ -405,7 +399,6 @@
     <string name="restore_different_minor_version">ข้อมูลสำรองนี้ถูกสร้างโดย %1$s คนละเวอร์ชั่น ข้อมูลบางส่วนอาจไม่ถูกกู้คืนอย่างถูกต้อง</string>
     <string name="preference_search_bar_launch_on_enter_summary">เปิดสิ่งที่ถูกไฮไลต์หรือควิกแอกชันเมื่อแตะ \"ไป\"</string>
     <string name="favorites">รายการโปรด</string>
-    <string name="preference_hidden_items_reveal_button">แสดงปุ่มเลิกซ่อน</string>
     <string name="favorites_empty">สิ่งที่ถูกปักหมุดไว้และสิ่งที่ถูกใช้บ่อยจะถูกแสดงที่นี่</string>
     <string name="frequently_used_show_in_favorites">แสดงในรายการโปรด</string>
     <string name="preference_search_search_actions_summary">ปรับแต่งควิกแอกชัน</string>
@@ -422,9 +415,6 @@
     <string name="tag_exists_message">มีแท็กชื่อนี้อยู่แล้ว ถ้าคุณไปต่อ ทั้งสองแท็กจะถูกนำมารวมกัน</string>
     <string name="tag_select_items">สิ่งที่ถูกเลือก:</string>
     <string name="tag_name">ชื่อแท็ก</string>
-    <string name="search_bar_position_bottom">ด้านล่าง</string>
-    <string name="preference_layout_search_results">การจัดเรียงของผลการค้นหา</string>
-    <string name="preference_layout_fixed_search_bar_summary">ไม่เลื่อนแถบค้นหาออกไปจากหน้าจอ</string>
     <string name="preference_layout_fixed_rotation">ไม่หมุนหน้าจอ</string>
     <string name="preference_layout_fixed_rotation_summary">ล็อกการหมุนหน้าจอให้เป็นแบบแนวตั้ง</string>
     <string name="preference_gesture_swipe_right">ปัดขวา</string>
@@ -478,7 +468,6 @@
     </plurals>
     <string name="action_done">เรียบร้อยแล้ว</string>
     <string name="action_more_actions">เมนูเพิ่มเติม</string>
-    <string name="action_clear">ล้าง</string>
     <string name="preference_calendar_hide_completed">ซ่อนงานที่ทำเสร็จแล้ว</string>
     <string name="preference_default_filter_summary">ตั้งค่าตัวกรองเริ่มต้นสำหรับการค้นหา</string>
     <string name="filter_settings_network_warning">คุณได้เปิดใช้งานผลการค้นหาออนไลน์ในตัวกรองปัจจุบันซึ่งไม่แนะนำให้ใช้ด้วยเหตุผลด้านความเป็นส่วนตัว เนื่องจากคำค้นหาของคุณอาจถูกส่งไปยังบริการค้นหาภายนอก</string>
@@ -487,12 +476,9 @@
         <item quantity="other">ที่อยู่ไปรษณีย์ %1$s ที่</item>
     </plurals>
     <string name="hint_drag_and_drop_reorder">แตะค้างไว้และลากเพื่อจัดเรียงสิ่งต่างๆ</string>
-    <string name="menu_show_filters">แสดงตัวกรอง</string>
-    <string name="menu_hide_filters">ซ่อนตัวกรอง</string>
     <string name="calendar_widget_previous_day">วันก่อนหน้า</string>
     <string name="preference_search_supportedunits">หน่วยที่รองรับ</string>
     <string name="search_filter_apps">แอป</string>
-    <string name="preference_filter_bar">แสดงแผงตัวกรอง</string>
     <string name="customize_item_tags">แท็ก</string>
     <string name="item_visibility_app_default">ลิ้นชักรวมแอปและผลการค้นหา</string>
     <string name="item_visibility_calendar_default">วิดเจ็ตปฏิทินและผลการค้นหา</string>
@@ -507,8 +493,6 @@
     <string name="search_filter_online">ผลการค้นหาออนไลน์</string>
     <string name="unavailable_searchable">ไม่มีสิ่งนี้อยู่แล้ว</string>
     <string name="preference_default_filter">ตัวกรองเริ่มต้น</string>
-    <string name="preference_customize_filter_bar_summary">ตั้งค่าสิ่งที่แสดงในแผงตัวกรอง</string>
-    <string name="preference_customize_filter_bar">ปรับแต่งแผงตัวกรอง</string>
     <string name="plugin_type_calendar">ปฏิทิน</string>
     <string name="profile_work_profile_state_locked">แอปในโปรไฟล์งานถูกพักอยู่</string>
     <string name="profile_work_profile_action_unlock">เลิกพัก</string>
@@ -530,7 +514,6 @@
     <plurals name="contact_email_addresses">
         <item quantity="other">ที่อยู่อีเมล %1$s ที่</item>
     </plurals>
-    <string name="preference_filter_bar_summary">แสดงตัวกรองลัดด้านบนแป้นพิมพ์</string>
     <string name="item_visibility_search_only">ผลการค้นหา</string>
     <string name="item_visibility_hidden">ไม่ต้องแสดง</string>
     <string name="music_widget_next_track">เพลงถัดไป</string>

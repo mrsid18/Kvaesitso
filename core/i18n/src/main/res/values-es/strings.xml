@@ -191,11 +191,6 @@
     <string name="preference_hide_nav_bar">Ocultar barra de navegación</string>
     <string name="preference_category_wallpaper">Fondo de pantalla</string>
     <string name="preference_notification_badges_summary">Mostrar una insignia en aplicaciones con notificaciones no leídas</string>
-    <string name="search_bar_position_top">Arriba</string>
-    <string name="search_bar_position_bottom">Abajo</string>
-    <string name="preference_layout_search_results">Organización de los resultados de búsqueda</string>
-    <string name="search_results_order_top_down">De arriba hacia abajo</string>
-    <string name="search_results_order_bottom_up">De abajo hacia arriba</string>
     <string name="preference_status_bar_icons">Iconos de barra de estado</string>
     <string name="preference_nav_bar_icons">Iconos de barra de navegación</string>
     <string name="preference_system_bar_icons_auto">Auto</string>
@@ -293,7 +288,6 @@
     <string name="search_action_label">Nombre</string>
     <string name="preference_screen_backup">Copia de seguridad y restauración</string>
     <string name="search_action_websearch_url">Plantilla de URL</string>
-    <string name="preference_layout_search_bar_position">Posición de la barra de búsqueda</string>
     <string name="preference_crash_reporter_summary">Reportes de errores y fallos</string>
     <string name="preference_logs">Registros</string>
     <string name="preference_screen_search">Buscar</string>
@@ -311,8 +305,6 @@
     <string name="search_action_message">Mensaje</string>
     <string name="search_action_email">Correo</string>
     <string name="preference_search_localfiles_summary">Buscar documentos, imágenes y otros archivos almacenados en este dispositivo</string>
-    <string name="preference_layout_fixed_search_bar">Barra de búsqueda fija</string>
-    <string name="preference_layout_fixed_search_bar_summary">No desplazar la barra de búsqueda fuera de vista</string>
     <string name="preference_screen_buildinfo_summary">Más información sobre esta versión de aplicación</string>
     <string name="websearch_dialog_query_encoding_none">Ninguna</string>
     <string name="save">Guardar</string>
@@ -395,7 +387,6 @@
     <string name="widget_config_weather_compact">Modo compacto</string>
     <string name="preference_debug_reinstall_iconpacks">Reinstalar paquete de iconos</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Limpiar y reiniciar la caché del paquete de iconos</string>
-    <string name="preference_hidden_items_reveal_button">Mostrar el botón de revelar</string>
     <string name="widget_config_appwidget_configure">Configurar widget</string>
     <string name="preference_search_bar_launch_on_enter">Iniciar al entrar</string>
     <string name="preference_search_bar_launch_on_enter_summary">Inicie la coincidencia destacada o una acción rápida al pulsar ir</string>
@@ -411,7 +402,6 @@
     <string name="note_widget_conflict">Incoherencia</string>
     <string name="note_widget_action_relink_file">Restablecer conexión</string>
     <string name="note_widget_link_file_summary">Sincronizar el contenido de este widget con un archivo externo</string>
-    <string name="preference_hidden_items_reveal_button_summary">Mostrar un botón para revelar los resultados de búsqueda excluidos</string>
     <string name="widget_config_calendar_no_calendars">Calendarios no encontrados</string>
     <string name="app_widget_loading_failed">El widget de la aplicación ha fallado en cargar</string>
     <string name="note_widget_conflict_description">El archivo vinculado no está vacío y su contenido no coincide con la última versión guardada de esta nota. ¿Qué versión deseas conservar?</string>
@@ -482,14 +472,10 @@
     <string name="search_filter_apps">Aplicaciones</string>
     <string name="preference_default_filter">Filtro por defecto</string>
     <string name="preference_default_filter_summary">Personalizar el filtro por defecto para las búsquedas</string>
-    <string name="preference_filter_bar">Mostrar barra de filtros</string>
-    <string name="preference_filter_bar_summary">Mostrar filtros rápidos sobre el teclado</string>
     <string name="filter_settings_network_warning">El filtro actual activa los resultados en línea por defecto. Tus búsquedas realizadas pueden ser enviadas sin querer a servicios web externos. Por razones de privacidad, esto no es recomendado.</string>
     <string name="weather_condition_thunderstorm">Tormenta</string>
     <string name="preference_location_managed">Manejado por complemento</string>
     <string name="preference_location_managed_summary">La ubicación para este proveedor es gestionado por el complemento de la app</string>
-    <string name="preference_customize_filter_bar">Personalizar barra de filtro</string>
-    <string name="preference_customize_filter_bar_summary">Personalizar que elementos son incluidos en la barra de filtro</string>
     <string name="weather_condition_thunder">Trueno</string>
     <string name="weather_condition_haze">Bruma</string>
     <string name="preference_search_tasks_summary">Buscar tareas en la aplicación Tasks</string>
@@ -508,7 +494,6 @@
     <string name="preference_grid_list_style_summary">Mostrar aplicaciones en una lista en lugar de una cuadrícula</string>
     <string name="preference_search_tasks">Tareas</string>
     <string name="preference_calendar_hide_completed">Ocultar tareas completadas</string>
-    <string name="action_clear">Limpiar</string>
     <string name="action_more_actions">Más acciones</string>
     <string name="preference_clock_widget_time_format_12h">12 horas</string>
     <string name="preference_clock_widget_time_format">Formato de hora</string>
@@ -588,8 +573,6 @@
     <string name="preference_tasks_integration_description">Tasks es una aplicación de listas de tareas y recordatorios gratuita y de código abierto. Si está instalada, %1$s puede mostrar y buscar tus tareas de la aplicación Tasks.</string>
     <string name="preference_compact_tags_summary">Ocultar nombres de etiquetas o iconos para reducir el espacio ocupado por las etiquetas</string>
     <string name="plugin_type_calendar">Calendario</string>
-    <string name="menu_show_filters">Mostrar filtros</string>
-    <string name="menu_hide_filters">Ocultar filtros</string>
     <string name="preference_launch_breezyweather_app">Abrir Breezy Weather</string>
     <string name="preference_contacts_call_on_tap_summary">Llamar inmediatamente al presionar el número telefónico</string>
     <string name="preference_gesture_swipe_up">Deslizar arriba</string>

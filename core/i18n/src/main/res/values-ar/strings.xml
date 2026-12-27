@@ -296,8 +296,6 @@
     <string name="search_action_label">الاسم</string>
     <string name="more_information">مزيد من المعلومات</string>
     <string name="experimental_feature">تجريبي</string>
-    <string name="search_results_order_top_down">من الأعلى إلى الأسفل</string>
-    <string name="search_results_order_bottom_up">من الأسفل إلى الأعلى</string>
     <string name="preference_gesture_swipe_down">السحب لأسفل</string>
     <string name="gesture_action_open_search">البحث \\ درج التطبيقات</string>
     <string name="gesture_action_launch_app">تشغيل التطبيق</string>
@@ -313,7 +311,6 @@
     <string name="preference_category_widgets">عناصر واجهة المستخدم</string>
     <string name="contact_info_mobile">جوال</string>
     <string name="search_action_event">جدولة حدث</string>
-    <string name="search_bar_position_top">أعلى</string>
     <string name="shortcut_label_unavailable">غير متاح</string>
     <string name="preference_screen_search">البحث</string>
     <string name="preference_search_currencyconverter_summary">تنزيل أسعار الصرف بشكل دوري لتحويل العملات</string>
@@ -349,7 +346,6 @@
     <string name="preference_calendar_hide_completed">إخفاء المهام المكتملة</string>
     <string name="preference_search_bar_launch_on_enter_summary">تشغيل التطابق المميز أو الإجراء السريع عند النقر فوق انتقال</string>
     <string name="preference_hidden_items_summary">إدارة التطبيقات المستبعدة ونتائج البحث</string>
-    <string name="preference_hidden_items_reveal_button">إظهار زر الكشف</string>
     <string name="preference_compact_tags_summary">إخفاء تسميات العلامات أو الرموز لتقليل المساحة التي تشغلها العلامات</string>
     <string name="preference_screen_icons">الشبكة والأيقونات</string>
     <string name="preference_screen_icons_summary">حجم الشبكة، والأيقونات، والشارات</string>
@@ -391,12 +387,8 @@
     <string name="preference_use_system_default">استخدام النظام الافتراضي</string>
     <string name="plugin_type_weather">مقدم خدمة الطقس</string>
     <string name="plugin_weather_provider_enable">تعيين كموفر للطقس</string>
-    <string name="menu_show_filters">إظهار المرشحات</string>
-    <string name="menu_hide_filters">إخفاء المرشحات</string>
     <string name="preference_screen_tags_summary">إدارة العلامات والعناصر الموسومة</string>
     <string name="preference_default_filter_summary">تخصيص المرشح الافتراضي لعمليات البحث</string>
-    <string name="preference_filter_bar_summary">إظهار المرشحات السريعة أعلى لوحة المفاتيح</string>
-    <string name="preference_customize_filter_bar_summary">تخصيص العناصر المضمنة في شريط المرشح</string>
     <string name="filter_settings_network_warning">يمكّن المرشح الحالي النتائج عبر الإنترنت بشكل افتراضي. قد يتم إرسال استعلامات البحث الخاصة بك عن غير قصد إلى خدمات الويب الخارجية. لأسباب تتعلق بالخصوصية، لا يوصى بذلك.</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="zero">تم تحديد %1$s قائمة</item>
@@ -428,9 +420,6 @@
     <string name="create_search_action_pick_app">اختر تطبيقًا للبحث فيه:</string>
     <string name="search_action_app">التطبيق</string>
     <string name="tag_select_items">تحديد العناصر</string>
-    <string name="preference_layout_search_bar_position">موضع شريط البحث</string>
-    <string name="search_bar_position_bottom">أسفل</string>
-    <string name="preference_layout_fixed_search_bar_summary">عدم تمرير شريط البحث خارج العرض</string>
     <string name="preference_layout_fixed_rotation">تدوير الشاشة الثابت</string>
     <string name="preference_screen_gestures">الإيماءات</string>
     <string name="preference_gesture_swipe_left">السحب لليسار</string>
@@ -453,7 +442,6 @@
     <string name="preference_screen_buildinfo">معلومات الإصدار</string>
     <string name="preference_search_bar_auto_focus">فتح لوحة المفاتيح</string>
     <string name="preference_search_bar_launch_on_enter">التشغيل عند الإدخال</string>
-    <string name="preference_hidden_items_reveal_button_summary">أظهر زرًا لعرض نتائج البحث المستبعدة</string>
     <string name="preference_screen_tags">العلامات</string>
     <string name="preference_edit_favorites_summary">تغيير ترتيب العناصر المثبتة</string>
     <string name="preference_edit_button">زر التحرير</string>
@@ -483,8 +471,6 @@
     <string name="create_search_action_type_intent">غرض مخصص</string>
     <string name="search_action_websearch_url">قالب عنوان URL</string>
     <string name="tag_name">اسم العلامة</string>
-    <string name="preference_layout_search_results">ترتيب نتائج البحث</string>
-    <string name="preference_layout_fixed_search_bar">شريط بحث ثابت</string>
     <string name="preference_gesture_swipe_right">السحب لليمين</string>
     <string name="preference_gesture_double_tap">النقر المزدوج</string>
     <string name="preference_gesture_long_press">الضغط الطويل</string>
@@ -506,8 +492,6 @@
     <string name="shortcut_unavailable_description">هذا الاختصار غير متوفر لأن %1$s ليس المشغل الافتراضي</string>
     <string name="plugin_state_error">هذا المكون الإضافي لا يعمل بشكل صحيح</string>
     <string name="unavailable_searchable">لم يعد هذا العنصر موجودًا</string>
-    <string name="preference_filter_bar">إظهار شريط المرشح</string>
-    <string name="preference_customize_filter_bar">تخصيص شريط المرشح</string>
     <string name="contact_info_home">المنزل</string>
     <string name="customize_item_tags">العلامات</string>
     <string name="customize_item_visibility">إظهار في</string>
@@ -613,7 +597,6 @@
     <string name="weather_condition_thunder">رعد وبرق</string>
     <string name="widget_name_apps">التطبيقات</string>
     <string name="action_more_actions">إجراءات إضافية</string>
-    <string name="action_clear">مسح</string>
     <string name="create_search_action_title">إنشاء إجراء بحث</string>
     <string name="create_tag_title">إنشاء تصنيف</string>
     <string name="dialog_discard_unsaved">هل تريد إغلاق بدون حفظ التغييرات؟</string>

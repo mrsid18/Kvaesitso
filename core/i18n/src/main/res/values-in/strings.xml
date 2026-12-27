@@ -254,9 +254,6 @@
     <string name="search_action_label">Nama</string>
     <string name="search_action_app">Aplikasi</string>
     <string name="more_information">Informasi lebih</string>
-    <string name="preference_layout_search_bar_position">Posisi bar pencarian</string>
-    <string name="search_bar_position_top">Atas</string>
-    <string name="search_bar_position_bottom">Bawah</string>
     <string name="missing_permission_file_search_settings">Izin penyimpanan eksternal diperlukan untuk mencari berkas lokal</string>
     <string name="missing_permission_notification_badges">Akses notifikasi diperlukan untuk menampilkan lencana notifikasi</string>
     <string name="preference_colors_bw">Hitam dan Putih</string>
@@ -331,7 +328,6 @@
     <string name="restore_meta">Dibuat %1$s pada %2$s dengan %3$s.</string>
     <string name="action_done">Selesai</string>
     <string name="action_more_actions">Lebih banyak tindakan</string>
-    <string name="action_clear">Bersihkan</string>
     <string name="preference_screen_plugins">Plugin</string>
     <string name="preference_screen_plugins_summary">Kelola ekstensi yang terinstal</string>
     <string name="no_plugins_installed">Tidak ada plugin yang terpasang</string>

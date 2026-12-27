@@ -43,9 +43,7 @@ import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.ShapedLauncherIcon
-import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
-import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -60,29 +58,10 @@ fun HiddenItemsSettingsScreen() {
     val apps by viewModel.allApps.collectAsState()
     val other by viewModel.hiddenItems.collectAsState()
 
-    val showButton by viewModel.hiddenItemsButton.collectAsState()
-
     PreferenceScreen(
         title = stringResource(R.string.preference_hidden_items),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        item {
-            PreferenceCategory {
-                SwitchPreference(
-                    title = stringResource(R.string.preference_hidden_items_reveal_button),
-                    summary = stringResource(R.string.preference_hidden_items_reveal_button_summary),
-                    value = showButton,
-                    onValueChanged = { viewModel.setHiddenItemsButton(it) }
-                )
-            }
-        }
-        item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-            )
-        }
         itemsIndexed(apps, key = { i, it -> it.key }) { i, searchable ->
             val icon by remember(searchable.key) {
                 viewModel.getIcon(searchable, with(density) { 32.dp.roundToPx() })

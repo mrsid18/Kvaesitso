@@ -355,12 +355,6 @@
     <string name="tag_exists_error">Esiste già un tag con questo nome</string>
     <string name="tag_select_items">Seleziona elementi</string>
     <string name="tag_name">Nome tag</string>
-    <string name="preference_layout_search_bar_position">Posizione barra di ricerca</string>
-    <string name="search_bar_position_top">Alto</string>
-    <string name="search_bar_position_bottom">Basso</string>
-    <string name="search_results_order_bottom_up">Dal basso verso l\'alto</string>
-    <string name="search_results_order_top_down">Dall\'alto verso il basso</string>
-    <string name="preference_layout_search_results">Organizzazione risultati della ricerca</string>
     <string name="preference_screen_gestures">Gesti</string>
     <string name="preference_gesture_swipe_down">Scorri in basso</string>
     <string name="preference_gesture_swipe_left">Scorri a sinistra</string>
@@ -378,8 +372,6 @@
     <string name="missing_permission_accessibility_gesture_failed">Il servizio di accessibilità del launcher deve essere abilitato per eseguire questa azione.</string>
     <string name="preference_screen_gestures_summary">Gesti e azioni gestuali</string>
     <string name="gesture_failed_message">Hai eseguito un gesto \"%1$s\". Questo gesto è attualmente impostato per attivare un\'azione \"%2$s\". Tuttavia, l\'azione non può essere eseguita per il seguente motivo:</string>
-    <string name="preference_layout_fixed_search_bar">Barra di ricerca fissa</string>
-    <string name="preference_layout_fixed_search_bar_summary">Non far scorrere la barra di ricerca fuori dalla vista</string>
     <string name="preference_layout_fixed_rotation">Rotazione schermo fissa</string>
     <string name="preference_layout_fixed_rotation_summary">Blocca rotazione dello schermo in modalità verticale</string>
     <string name="widget_config_weather_compact">Modalità compatta</string>
@@ -414,8 +406,6 @@
     <string name="notes_widget_export_filename">Nota_%1$s</string>
     <string name="notes_widget_dismissed">Nota respinta</string>
     <string name="notes_widget_action_dismiss">Respingi</string>
-    <string name="preference_hidden_items_reveal_button">Mostra pulsante rivelazione</string>
-    <string name="preference_hidden_items_reveal_button_summary">Mostra un pulsante per rivelare i risultati di ricerca esclusi</string>
     <string name="widget_config_appwidget_background">Sfondo scheda</string>
     <string name="widget_config_calendar_missing_calendars_hint">Non riesci a trovare i tuoi calendari?</string>
     <string name="note_widget_link_file">Collegamento al file</string>
@@ -479,16 +469,12 @@
     <string name="search_action_share">Condividi</string>
     <string name="search_filter_online">Risultati in linea</string>
     <string name="search_filter_apps">App</string>
-    <string name="preference_filter_bar">Mostra barra filtri</string>
-    <string name="preference_filter_bar_summary">Mostra filtri rapidi sopra la tastiera</string>
     <string name="preference_default_filter_summary">Personalizza filtro predefinito per ricerche</string>
     <string name="search_filter_tools">Strumenti</string>
     <string name="preference_default_filter">Filtro predefinito</string>
     <string name="filter_settings_network_warning">Il filtro attuale abilita i risultati in linea per impostazione predefinita. Le tue query di ricerca potrebbero essere inviate involontariamente a servizi web esterni. Per motivi di privacy, questo non è raccomandato.</string>
     <string name="preference_location_managed">Gestito dal plugin</string>
     <string name="preference_location_managed_summary">La posizione di questo provider è gestita dall\'app plugin</string>
-    <string name="preference_customize_filter_bar">Personalizza barra dei filtri</string>
-    <string name="preference_customize_filter_bar_summary">Personalizza quali elementi includere nella barra dei filtri</string>
     <string name="weather_condition_thunderstorm">Temporale</string>
     <string name="item_visibility_calendar_default">Widget calendario e risultati ricerca</string>
     <string name="customize_item_tags">Tag</string>
@@ -522,13 +508,10 @@
     </plurals>
     <string name="weather_widget_no_provider">Nessun fornitore meteo selezionato oppure il fornitore selezionato non è disponibile</string>
     <string name="action_done">Fatto</string>
-    <string name="menu_show_filters">Mostra filtri</string>
-    <string name="menu_hide_filters">Nascondi filtri</string>
     <string name="music_widget_previous_track">Titolo precedente</string>
     <string name="music_widget_play">Riproduci</string>
     <string name="apps_profile_private">Privato</string>
     <string name="action_more_actions">Più azioni</string>
-    <string name="action_clear">Cancella contenuto campo di testo</string>
     <string name="music_widget_next_track">Titolo successivo</string>
     <string name="music_widget_pause">Pausa</string>
     <string name="music_widget_open_player">Apri lettore</string>

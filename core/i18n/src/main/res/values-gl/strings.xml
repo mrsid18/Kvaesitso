@@ -15,7 +15,6 @@
     <string name="action_import">Importar</string>
     <string name="action_done">Feito</string>
     <string name="action_more_actions">Máis accións</string>
-    <string name="action_clear">Limpar</string>
     <string name="action_install">Instalar</string>
     <string name="action_quit">Saír</string>
     <string name="menu_delete">Eliminar</string>
@@ -392,8 +391,6 @@
     <string name="preference_search_bar_launch_on_enter_summary">Iniciar a coincidencia destacada ou a acción rápida ao premer en Ir</string>
     <string name="preference_hidden_items">Resultados de busca excluídos</string>
     <string name="preference_hidden_items_summary">Xestionar as aplicacións e os resultados de busca excluídos</string>
-    <string name="preference_hidden_items_reveal_button">Botón para amosar o contido</string>
-    <string name="preference_hidden_items_reveal_button_summary">Amosar un botón para revelar os resultados de busca excluídos</string>
     <string name="preference_screen_tags">Etiquetas</string>
     <string name="preference_screen_tags_summary">Xestionar etiquetas e elementos etiquetados</string>
     <string name="preference_edit_favorites_summary">Cambiar a orde dos elementos fixados</string>
@@ -484,14 +481,6 @@
         <item quantity="one">%1$d elemento seleccionado</item>
         <item quantity="other">%1$d elementos seleccionados</item>
     </plurals>
-    <string name="preference_layout_search_bar_position">Posición da barra de busca</string>
-    <string name="search_bar_position_top">Arriba</string>
-    <string name="search_bar_position_bottom">Parte inferior</string>
-    <string name="preference_layout_search_results">Disposición dos resultados da busca</string>
-    <string name="search_results_order_top_down">De arriba a abaixo</string>
-    <string name="search_results_order_bottom_up">De abaixo cara a arriba</string>
-    <string name="preference_layout_fixed_search_bar">Barra de busca fixa</string>
-    <string name="preference_layout_fixed_search_bar_summary">Non desplaces a barra de busca fóra da vista</string>
     <string name="preference_layout_fixed_rotation">Corrección da rotación da pantalla</string>
     <string name="preference_layout_fixed_rotation_summary">Bloquear a rotación da pantalla no modo vertical</string>
     <string name="preference_screen_gestures">Xestos</string>
@@ -575,18 +564,12 @@
     <string name="plugin_weather_provider_enable">Definir como provedor meteorolóxico</string>
     <string name="plugin_weather_provider_enabled">Actualmente configurado como provedor meteorolóxico</string>
     <string name="unavailable_searchable">Este elemento xa non existe</string>
-    <string name="menu_show_filters">Amosar filtros</string>
-    <string name="menu_hide_filters">Agochar filtros</string>
     <string name="search_filter_tools">Ferramentas</string>
     <string name="search_filter_online">Resultados en liña</string>
     <string name="search_filter_apps">Aplicacións</string>
     <string name="plugin_type_calendar">Calendario</string>
     <string name="preference_default_filter">Filtro predeterminado</string>
     <string name="preference_default_filter_summary">Personaliza o filtro predeterminado para as buscas</string>
-    <string name="preference_filter_bar">Amosar a barra dos filtros</string>
-    <string name="preference_filter_bar_summary">Mostrar filtros rápidos enriba do teclado</string>
-    <string name="preference_customize_filter_bar">Personalizar a barra dos filtros</string>
-    <string name="preference_customize_filter_bar_summary">Personaliza que elementos se inclúen na barra dos filtros</string>
     <string name="filter_settings_network_warning">O filtro actual activa os resultados en liña por defecto. É posible que as túas consultas de busca sexan enviadas involuntariamente a servizos web externos. Por razóns de privacidade, non se recomenda facelo.</string>
     <string name="customize_item_label">Etiqueta</string>
     <string name="customize_item_tags">Etiquetas</string>

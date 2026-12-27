@@ -41,7 +41,6 @@ import de.mm20.launcher2.ui.settings.calendarsearch.CalendarSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.contacts.ContactsSettingsRoute
 import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsRoute
-import de.mm20.launcher2.ui.settings.filterbar.FilterBarSettingsRoute
 import de.mm20.launcher2.ui.settings.hiddenitems.HiddenItemsSettingsRoute
 import de.mm20.launcher2.ui.settings.searchactions.SearchActionsSettingsRoute
 import de.mm20.launcher2.ui.settings.tags.TagsSettingsRoute
@@ -85,10 +84,6 @@ fun SearchSettingsScreen() {
     val autoFocus by viewModel.autoFocus.collectAsStateWithLifecycle(null)
     val webWithSift by viewModel.webWithSift.collectAsStateWithLifecycle()
     val launchOnEnter by viewModel.launchOnEnter.collectAsStateWithLifecycle(null)
-    val bottomSearchBar by viewModel.bottomSearchBar.collectAsStateWithLifecycle(null)
-    val fixedSearchBar by viewModel.fixedSearchBar.collectAsStateWithLifecycle(null)
-    val reverseSearchResults by viewModel.reverseSearchResults.collectAsStateWithLifecycle(null)
-    val filterBar by viewModel.filterBar.collectAsStateWithLifecycle(null)
 
     PreferenceScreen(title = stringResource(R.string.preference_screen_search)) {
         item {
@@ -307,25 +302,6 @@ fun SearchSettingsScreen() {
                         showFilterEditor = true
                     },
                 )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_filter_bar),
-                    iconPadding = true,
-                    summary = stringResource(R.string.preference_filter_bar_summary),
-                    value = filterBar == true,
-                    onValueChanged = {
-                        viewModel.setFilterBar(it)
-                    }
-                )
-                AnimatedVisibility(filterBar == true) {
-                    Preference(
-                        title = stringResource(R.string.preference_customize_filter_bar),
-                        iconPadding = true,
-                        summary = stringResource(R.string.preference_customize_filter_bar_summary),
-                        onClick = {
-                            backStack.add(FilterBarSettingsRoute)
-                        }
-                    )
-                }
             }
         }
         item {
@@ -347,43 +323,6 @@ fun SearchSettingsScreen() {
                     onValueChanged = {
                         viewModel.setLaunchOnEnter(it)
                     }
-                )
-            }
-        }
-        item {
-            PreferenceCategory(stringResource(R.string.preference_category_device_assistant)) {
-                ListPreference(
-                    title = stringResource(R.string.preference_layout_search_results),
-                    items = listOf(
-                        stringResource(R.string.search_results_order_top_down) to false,
-                        stringResource(R.string.search_results_order_bottom_up) to true,
-                    ),
-                    value = reverseSearchResults,
-                    onValueChanged = {
-                        if (it != null) viewModel.setReverseSearchResults(it)
-                    },
-                    icon = R.drawable.sort_24px
-                )
-                ListPreference(
-                    title = stringResource(R.string.preference_layout_search_bar_position),
-                    items = listOf(
-                        stringResource(R.string.search_bar_position_top) to false,
-                        stringResource(R.string.search_bar_position_bottom) to true,
-                    ),
-                    iconPadding = true,
-                    value = bottomSearchBar,
-                    onValueChanged = {
-                        if (it != null) viewModel.setBottomSearchBar(it)
-                    },
-                )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_layout_fixed_search_bar),
-                    summary = stringResource(R.string.preference_layout_fixed_search_bar_summary),
-                    iconPadding = true,
-                    value = fixedSearchBar == true,
-                    onValueChanged = {
-                        viewModel.setFixedSearchBar(it)
-                    },
                 )
             }
         }

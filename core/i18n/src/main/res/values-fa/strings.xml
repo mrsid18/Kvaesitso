@@ -234,14 +234,11 @@
     <string name="search_action_share">هم‌رسانی</string>
     <string name="preference_contacts_call_on_tap_summary">شروع مستقیم تماس‌ها با لمس شماره‌های تلفن</string>
     <string name="search_action_websearch_url">قالب URL</string>
-    <string name="preference_layout_search_results">چیدمان یافته‌های جستجو</string>
-    <string name="search_results_order_top_down">از بالا به پایین</string>
     <string name="widget_config_appwidget_borderless">بدون حاشیه</string>
     <string name="widget_config_appwidget_background">کارت دارای پس‌زمینه</string>
     <string name="app_label_locked_profile">قفل شده</string>
     <string name="plugin_weather_provider_enable">تنظیم به عنوان ارائه‌دهنده آب و هوا</string>
     <string name="plugin_weather_provider_enabled">در حال حاضر به عنوان ارائه‌دهنده آب و هوا تنظیم شده است</string>
-    <string name="preference_filter_bar_summary">نمایش پالایش‌های سریع بالای صفحه‌کلید</string>
     <string name="search_filter_tools">ابزارها</string>
     <string name="disclaimer_currency_converter">نرخ ارز منتشر شده روزانه توسط بانک مرکزی اروپا. تمامی داده‌ها «به همان صورت» ارائه شده و بدون هیچ گونه ضمانتی است. مسئولیتی در قبال این اطلاعات پذیرفته نمی‌شود.\n\nآخرین به‌روزرسانی: %1$s</string>
     <string name="preference_search_local_calendar_summary">جستجوی تقویم‌ها روی این دستگاه</string>
@@ -255,8 +252,6 @@
     <string name="icon_picker_suggestions">پیشنهادات</string>
     <string name="tag_select_items">انتخاب موارد:</string>
     <string name="search_action_websearch_url_hint">قالب نشانی وبی که برای ساخت نشانی وب جستجو به‌کار میرود. ‘${1}’ را به عنوان جایگزینی برای عبارت واقعی جستجو بنویسید، مثال: https://google.com/search?q=${1}.</string>
-    <string name="search_bar_position_top">بالا</string>
-    <string name="search_bar_position_bottom">پایین</string>
     <string name="preference_search_result_ordering_weight_factor_low">پایدار</string>
     <string name="preference_search_result_ordering_weight_factor_default">متوازن</string>
     <string name="preference_search_result_ordering_weight_factor">انعطاف‌پذیری رتبه‌بندی</string>
@@ -426,10 +421,6 @@
     <string name="search_action_call">تماس</string>
     <string name="action_done">انجام شده</string>
     <string name="action_more_actions">کنش‌های بیشتر</string>
-    <string name="preference_layout_search_bar_position">جایگاه نوار جستجو</string>
-    <string name="action_clear">پاک‌سازی</string>
-    <string name="preference_layout_fixed_search_bar">نوار جستجوی ثابت</string>
-    <string name="preference_layout_fixed_search_bar_summary">نوار جستجو را بیرون از دیدره پیمایش نکنید</string>
     <string name="preference_layout_fixed_rotation">چرخش ثابت صفحه</string>
     <string name="preference_layout_fixed_rotation_summary">قفل کردن چرخش صفحه در حالت عمودی</string>
     <string name="preference_gesture_long_press">نگه‌داشتن</string>
@@ -486,8 +477,6 @@
     <string name="preference_calendar_calendars">تقویم‌ها</string>
     <string name="preference_screen_buildinfo">درباره ساخت</string>
     <string name="preference_screen_buildinfo_summary">داده‌های بیشتر درباره این نگارش از برنامه</string>
-    <string name="preference_hidden_items_reveal_button">نمایش دکمه آشکارسازی</string>
-    <string name="preference_hidden_items_reveal_button_summary">نمایش دکمه‌ای برای آشکار کردن یافته‌های جستجوی پنهان</string>
     <string name="preference_screen_tags">برچسب‌ها</string>
     <string name="preference_favorites_frequently_used_summary">نمایش موارد مورد استفاده بالا در موارد دلخواه</string>
     <string name="preference_favorites_edit_button_summary">نمایش دکمه‌ای برای بازچینی موارد دلخواه</string>
@@ -509,17 +498,11 @@
     <string name="experimental_feature">آزمایشی</string>
     <string name="tag_exists_message">برچسبی با این نام از پیش دارید. اگر ادامه دهید، دو برچسب یکی خواهند شد.</string>
     <string name="gesture_action_quick_settings">بازکردن تنظیمات سریع</string>
-    <string name="search_results_order_bottom_up">از پایین به بالا</string>
     <string name="preference_gesture_double_tap">دوبار زدن</string>
     <string name="missing_permission_accessibility_gesture_settings">این کار نیازمند روشن بودن خدمات دسترسی برنامه راه‌انداز است.</string>
     <string name="preference_default_filter">پالایش پیش‌گزیده</string>
-    <string name="preference_filter_bar">نمایش نوار پالایش</string>
-    <string name="preference_customize_filter_bar">سفارشی کردن نوار پالایش</string>
-    <string name="menu_show_filters">نمایش پالایشها</string>
-    <string name="menu_hide_filters">مخفی کردن پالایشها</string>
     <string name="search_filter_online">یافته‌های برخط</string>
     <string name="search_filter_apps">برنامه‌ها</string>
-    <string name="preference_customize_filter_bar_summary">سفارشی‌سازی موارد موجود در نوار پالایش</string>
     <string name="widget_removed">ابزارک پاک شد</string>
     <string name="weather_condition_sleetshowers">بارش باران و برف</string>
     <string name="weather_condition_heavyrain">بارش سنگین باران</string>

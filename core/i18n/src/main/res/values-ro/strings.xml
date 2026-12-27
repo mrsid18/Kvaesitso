@@ -257,7 +257,6 @@
     <string name="preference_debug_dump_heap_summary">Capturați un snapshot pentru a analiza utilizarea memoriei. Aplicația se va bloca până la finalizarea procesului.</string>
     <string name="action_done">Terminat</string>
     <string name="action_more_actions">Mai multe acțiuni</string>
-    <string name="action_clear">Goliți</string>
     <string name="duplicate">Duplicați</string>
     <string name="save">Salvați</string>
     <string name="missing_permission_appshortcuts_create">Setați %1$s ca aplicația de pornire implicită pentru a crea scurtături.</string>
@@ -321,17 +320,13 @@
     <string name="edit_favorites_dialog_tags">Etichete</string>
     <string name="edit_favorites_dialog_tag_section_empty">Etichetele fixate vor apărea aici</string>
     <string name="preference_screen_backup">Backup &amp; Restaurare</string>
-    <string name="search_bar_position_top">Sus</string>
-    <string name="search_bar_position_bottom">Jos</string>
     <string name="preference_screen_gestures_summary">Gesturi și acțiuni prin gesturi</string>
     <string name="preference_layout_fixed_rotation">Rotire ecran blocată</string>
-    <string name="preference_layout_fixed_search_bar">Bară de căutare fixă</string>
     <string name="preference_grid_labels">Arată etichete</string>
     <string name="preference_grid_labels_summary">Arată numele aplicației sub iconiță</string>
     <string name="preference_screen_homescreen">Ecran de pornire</string>
     <string name="preference_screen_gestures">Gesturi</string>
     <string name="preference_layout_fixed_rotation_summary">Blochează rotirea ecranului la modul portret</string>
-    <string name="preference_layout_fixed_search_bar_summary">Nu derula bara de căutare din vedere</string>
     <string name="preference_screen_icons">Grilă &amp; iconițe</string>
     <string name="preference_screen_icons_summary">Grilă, dimensiune pictograme, pachete de iconițe, insigne</string>
     <string name="preference_screen_backup_summary">Exportă și importă informații despre lansator</string>
@@ -339,7 +334,6 @@
     <string name="preference_blur_wallpaper_summary">Folosește un efect de ceață asupra fundalului</string>
     <string name="preference_blur_wallpaper_unsupported">Nesuportat de acest dispozitiv</string>
     <string name="preference_screen_homescreen_summary">Bară de căutare, fundal, bare de sistem</string>
-    <string name="preference_layout_search_bar_position">Poziția barei de căutare</string>
     <string name="widget_use_theme_colors">Folosește temă colorată</string>
     <string name="preference_plugin_badges">Plugin \"badges\"</string>
     <string name="preference_blur_wallpaper_radius">Raza de vedere burată</string>
@@ -353,7 +347,6 @@
     <string name="favorites">Favorite</string>
     <string name="widget_config_appwidget_borderless">Fără margini</string>
     <string name="preference_search_result_ordering_weight_factor_low">Stabil</string>
-    <string name="search_results_order_bottom_up">De jos in sus</string>
     <string name="create_search_action_type_web">Caută pe un site</string>
     <string name="more_information">Mai multe informații</string>
     <string name="preference_gesture_swipe_down">Glisează jos</string>
@@ -389,7 +382,6 @@
     <string name="no_selection">Nicio selecție</string>
     <string name="music_widget_interactive_progress_bar">Bară de progres interactivă</string>
     <string name="search_action_timer">Start cronometru</string>
-    <string name="search_results_order_top_down">De sus în jos</string>
     <string name="app_widget_loading_failed">Widgetul nu s-a putut încărca.</string>
     <string name="search_action_email">Email</string>
     <string name="preference_favorites_edit_button_summary">Afișează buton pentru rearanjarea favoritelor</string>
@@ -414,7 +406,6 @@
     <string name="preference_screen_typography">Tipografie</string>
     <string name="preference_grid_list_style_summary">Afișează aplicatii intr-o lista in loc de o grila</string>
     <string name="create_search_action_type_app">Căutare cu aplicație</string>
-    <string name="preference_hidden_items_reveal_button">Afișează butonul de dezvăluire</string>
     <string name="preference_contacts_call_on_tap_summary">Inițiați imediat un apel când atingeți un număr de telefon</string>
     <string name="preference_search_bar_launch_on_enter">Lansare la intrare</string>
     <string name="preference_weather_integration">Vreme</string>
