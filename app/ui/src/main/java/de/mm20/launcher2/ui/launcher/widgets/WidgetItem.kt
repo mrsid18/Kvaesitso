@@ -37,6 +37,7 @@ import de.mm20.launcher2.ui.launcher.widgets.external.AppWidget
 import de.mm20.launcher2.ui.launcher.widgets.favorites.AppsWidget
 import de.mm20.launcher2.ui.launcher.widgets.music.MusicWidget
 import de.mm20.launcher2.ui.launcher.widgets.notes.NotesWidget
+import de.mm20.launcher2.ui.launcher.widgets.today.TodayWidget
 import de.mm20.launcher2.ui.launcher.widgets.weather.WeatherWidget
 import de.mm20.launcher2.ui.theme.transparency.transparency
 import de.mm20.launcher2.widgets.AppWidget
@@ -44,6 +45,7 @@ import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
 
@@ -61,6 +63,8 @@ fun WidgetItem(
     val context = LocalContext.current
 
     var configure by rememberSaveable { mutableStateOf(false) }
+    // Today has no settings
+    val configurable = widget !is TodayWidget
 
     var isDragged by remember { mutableStateOf(false) }
     val elevation by animateDpAsState(if (isDragged) 8.dp else 0.dp)
@@ -106,13 +110,15 @@ fun WidgetItem(
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
-                    IconButton(onClick = {
-                        configure = true
-                    }) {
-                        Icon(
-                            painterResource(R.drawable.tune_24px),
-                            contentDescription = stringResource(R.string.settings)
-                        )
+                    if (configurable) {
+                        IconButton(onClick = {
+                            configure = true
+                        }) {
+                            Icon(
+                                painterResource(R.drawable.tune_24px),
+                                contentDescription = stringResource(R.string.settings)
+                            )
+                        }
                     }
                     IconButton(onClick = { onWidgetRemove() }) {
                         Icon(
@@ -154,14 +160,20 @@ fun WidgetItem(
                             onWidgetRemove = onWidgetRemove,
                         )
                     }
+
+                    is TodayWidget -> {
+                        TodayWidget()
+                    }
                 }
             }
         }
     }
-    ConfigureWidgetSheet(
-        expanded = configure,
-        widget = widget,
-        onWidgetUpdated = onWidgetUpdate,
-        onDismiss = { configure = false },
-    )
+    if (configurable) {
+        ConfigureWidgetSheet(
+            expanded = configure,
+            widget = widget,
+            onWidgetUpdated = onWidgetUpdate,
+            onDismiss = { configure = false },
+        )
+    }
 }
