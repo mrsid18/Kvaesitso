@@ -1,6 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
@@ -29,6 +30,19 @@ class MinimalThemesTest {
             }
             val rim = tone.paint.rim
             if (rim.alpha > 0f) assertTrue("$look $part: rim", contrast(tone.ink, rim) >= 3f)
+        }
+    }
+
+    @Test
+    fun `large text is readable on any wallpaper`() {
+        for (colors in MinimalColors.entries) for (part in DayPart.entries) {
+            val tone = MinimalLook(MinimalBackground.Wallpaper, colors).tone(part)
+            for (wallpaper in listOf(Color.Black, Color.White)) {
+                val behind = tone.paint.colors.single().compositeOver(wallpaper)
+                val ink = contrast(tone.ink, behind)
+                val muted = contrast(tone.muted, behind)
+                assertTrue("$colors $part on $wallpaper: $ink $muted", ink >= 3f && muted >= 2.5f)
+            }
         }
     }
 

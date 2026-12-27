@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
@@ -36,7 +37,7 @@ data class MinimalTone(
     val soft: Color,
 ) {
     /** The main color of [paint], for what has to blend into it */
-    val background: Color get() = paint.colors.first()
+    val background: Color get() = paint.colors.first().copy(alpha = 1f)
     val isDark: Boolean get() = ink.luminance() > background.luminance()
 }
 
@@ -66,8 +67,20 @@ internal fun MinimalLook.tone(part: DayPart): MinimalTone {
         part == DayPart.Night -> MinimalColors.Black
         else -> MinimalColors.Light
     }
-    return Tones.getValue(shown).getValue(background)[part.ordinal]
+    val tones = Tones.getValue(shown)
+    if (background == MinimalBackground.Wallpaper) {
+        val plain = tones.getValue(MinimalBackground.Plain)[part.ordinal]
+        return plain.copy(
+            paint = plain.paint.copy(colors = plain.paint.colors.map { it.copy(alpha = WallpaperWash) }),
+            // Closer to ink, as the wallpaper can be of any color
+            muted = lerp(plain.muted, plain.ink, 0.75f),
+        )
+    }
+    return tones.getValue(background)[part.ordinal]
 }
+
+/** How much the color covers the wallpaper: enough to read large text on any wallpaper. */
+internal const val WallpaperWash = 0.55f
 
 private fun tone(ink: Long, muted: Long, paint: MinimalPaint, soft: Color = Color(ink).copy(alpha = 0.1f)) =
     MinimalTone(paint, Color(ink), Color(muted), soft)

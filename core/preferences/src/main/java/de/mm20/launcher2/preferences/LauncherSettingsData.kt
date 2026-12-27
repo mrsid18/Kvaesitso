@@ -213,6 +213,8 @@ enum class MinimalBackground {
     Bloom,
     Dunes,
     Window,
+    /** The system wallpaper, under a wash of the [Plain] color */
+    Wallpaper,
 }
 
 /** Colors of the minimal home screen, for every [MinimalBackground]. They follow the time of day. */

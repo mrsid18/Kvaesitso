@@ -1,6 +1,7 @@
 package de.mm20.launcher2.ui.launcher.minimal
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +34,9 @@ internal fun MinimalThemeSwatch(look: MinimalLook, modifier: Modifier = Modifier
     val parts = if (look.colors == MinimalColors.Auto) listOf(DayPart.Afternoon to "A", DayPart.Night to "a")
     else listOf(DayPart.Afternoon to "Aa")
     val shape = RoundedCornerShape(8.dp)
+    // Stands in for the wallpaper, which shows through
+    val photo = if (look.background != MinimalBackground.Wallpaper) Modifier
+    else Modifier.background(Brush.linearGradient(listOf(Color(0xFF2F6FB0), Color(0xFFE08A5B), Color(0xFF4B3A6B))))
     Row(
         modifier
             .size(width = 48.dp, height = 40.dp)
@@ -41,7 +47,7 @@ internal fun MinimalThemeSwatch(look: MinimalLook, modifier: Modifier = Modifier
         for ((part, text) in parts) {
             val tone = look.tone(part)
             Box(
-                Modifier.weight(1f).fillMaxHeight().clipToBounds().minimalBackground(tone),
+                Modifier.weight(1f).fillMaxHeight().clipToBounds().then(photo).minimalBackground(tone),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(text, color = tone.ink, fontFamily = MinimalFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp)
@@ -60,6 +66,7 @@ internal val MinimalBackground.label: Int
         MinimalBackground.Bloom -> R.string.minimal_background_bloom
         MinimalBackground.Dunes -> R.string.minimal_background_dunes
         MinimalBackground.Window -> R.string.minimal_background_window
+        MinimalBackground.Wallpaper -> R.string.wallpaper
     }
 
 @get:StringRes

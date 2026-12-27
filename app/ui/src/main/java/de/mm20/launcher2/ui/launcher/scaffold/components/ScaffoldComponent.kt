@@ -80,6 +80,10 @@ internal abstract class ScaffoldComponent {
     open val backdrop: Modifier?
         get() = null
 
+    /** Whether the wallpaper shows through [backdrop]. If the home page's does, it is blurred all the time. */
+    open val showsWallpaper: Boolean
+        get() = false
+
     @SuppressLint("ModifierFactoryExtensionFunction")
     open fun homePageModifier(state: LauncherScaffoldState, defaultModifier: Modifier): Modifier =
         defaultModifier

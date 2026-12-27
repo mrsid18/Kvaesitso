@@ -107,6 +107,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.launcher.minimal.MinimalMotion.out
+import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
@@ -141,6 +142,8 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
     override val darkSystemBarIcons: Boolean
         get() = !MinimalThemes.tone.isDark
     override val backdrop: Modifier get() = MinimalThemes.backdrop
+    override val showsWallpaper: Boolean
+        get() = MinimalThemes.current.background == MinimalBackground.Wallpaper
 
     @Composable
     override fun Component(modifier: Modifier, insets: PaddingValues, state: LauncherScaffoldState) {

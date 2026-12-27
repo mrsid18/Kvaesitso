@@ -1222,12 +1222,14 @@ internal fun LauncherScaffold(
             }
         }
 
-        if (config.wallpaperBlurRadius > 0.dp) {
-            val maxRadius = config.wallpaperBlurRadius.toPixels()
-            WallpaperBlur {
+        val maxRadius = config.wallpaperBlurRadius.toPixels()
+        // Also without a radius, to take the blur away when it is turned off
+        WallpaperBlur {
+            when {
+                config.homeComponent.showsWallpaper -> maxRadius.toInt()
                 // Never seen behind a page that paints its own background, and costly on every frame
-                if (state.currentComponent?.darkSystemBarIcons != null) 0
-                else (maxRadius * state.currentProgress).toInt()
+                state.currentComponent?.darkSystemBarIcons != null -> 0
+                else -> (maxRadius * state.currentProgress).toInt()
             }
         }
 
