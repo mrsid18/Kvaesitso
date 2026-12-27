@@ -60,6 +60,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.preferences.MetroLook
+import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.pages.LineIcon
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
@@ -68,7 +69,9 @@ import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.rememberBrief
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 private val Gap = 4.dp
 
@@ -97,6 +100,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
         FollowMetroSky()
         val vm: MetroHomeVM = viewModel()
         viewModel<AppsVM>() // loads the app list before All apps opens
+        val favorites: FavoritesService = koinInject()
         val context = LocalContext.current
         val density = LocalDensity.current
         val scope = rememberCoroutineScope()
@@ -236,9 +240,18 @@ internal object MetroHomeComponent : ScaffoldComponent() {
                                         fill = fill,
                                         rows = (((pitch * UnfoldRows - Gap) - 140.dp) / 60.dp).toInt().coerceIn(0, 4),
                                         loadShortcuts = { launcher.shortcuts(app.app) },
+                                        loadPinned = { favorites.isPinned(app.app).first() },
                                         onOpenShortcut = { close(); launcher.launch(context, it) },
                                         onOpenInfo = { close(); app.app.openAppDetails(context) },
-                                        onOpen = { close(); launcher.launch(context, app.app) },
+                                        onTogglePin = { pinned ->
+                                            // Pinned apps move to the front, so only once folded
+                                            // back, or the panel would change to another app
+                                            scope.launch {
+                                                close().join()
+                                                if (pinned) favorites.unpinItem(app.app)
+                                                else favorites.pinItem(app.app)
+                                            }
+                                        },
                                         onClose = { close() },
                                         modifier = Modifier
                                             .size(sheetWidth, pitch * UnfoldRows - Gap)

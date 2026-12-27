@@ -574,7 +574,6 @@
     <string name="home_layout_minimal">Minimal</string>
     <string name="home_layout_metro">Metro</string>
     <string name="metro_clock">Clock</string>
-    <string name="metro_open">Open</string>
     <string name="metro_fold_back">Fold back</string>
     <string name="preference_metro_look">Metro look</string>
     <string name="metro_look_sky">Sky</string>

@@ -221,7 +221,7 @@ private fun BoxScope.MetroTileLine(text: String, ink: Color) {
 
 /**
  * A held app, unfolded over the top of the sheet: its shortcuts, as many as fit in [rows], and buttons
- * for App info and to open it.
+ * for App info and to pin it to home or unpin it.
  */
 @Composable
 internal fun MetroUnfolded(
@@ -229,15 +229,20 @@ internal fun MetroUnfolded(
     fill: Color,
     rows: Int,
     loadShortcuts: suspend () -> List<AppShortcut>,
+    loadPinned: suspend () -> Boolean,
     onOpenShortcut: (AppShortcut) -> Unit,
     onOpenInfo: () -> Unit,
-    onOpen: () -> Unit,
+    onTogglePin: (pinned: Boolean) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ink = metroInk(fill)
     var shortcuts by remember(app) { mutableStateOf<List<AppShortcut>>(emptyList()) }
-    LaunchedEffect(app) { shortcuts = loadShortcuts() }
+    var pinned by remember(app) { mutableStateOf<Boolean?>(null) } // null while loading
+    LaunchedEffect(app) {
+        pinned = loadPinned()
+        shortcuts = loadShortcuts()
+    }
     Column(modifier.padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 18.dp)) {
         Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -278,7 +283,10 @@ internal fun MetroUnfolded(
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             MetroPanelButton(stringResource(R.string.menu_app_info), ink, fill, onOpenInfo, Modifier.weight(1f))
-            MetroPanelButton(stringResource(R.string.metro_open), ink, fill, onOpen, Modifier.weight(1f))
+            MetroPanelButton(
+                pinned?.let { stringResource(if (it) R.string.minimal_apps_unpin else R.string.minimal_apps_pin) }.orEmpty(),
+                ink, fill, { pinned?.let(onTogglePin) }, Modifier.weight(1f),
+            )
         }
     }
 }
@@ -297,6 +305,7 @@ private fun MetroPanelButton(text: String, ink: Color, fill: Color, onClick: () 
             text,
             color = fill,
             style = TextStyle(fontFamily = MetroFontFamily, fontWeight = FontWeight.W600, fontSize = 17.sp, textAlign = TextAlign.Center),
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 17.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
