@@ -3,6 +3,7 @@ package de.mm20.launcher2.ui.launcher.pages
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -188,4 +190,27 @@ internal fun SentenceText(brief: List<BriefPart>, tone: PageTone, muted: State<C
         )
     }
     BriefText(brief, style, muted)
+}
+
+/** A line of small text on the page, a button if there is an [onClick]. */
+@Composable
+internal fun PageLine(text: String, tone: PageTone, modifier: Modifier, onClick: (() -> Unit)?) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicText(
+            text,
+            style = TextStyle(
+                fontFamily = PageFontFamily,
+                fontSize = 17.sp,
+                fontWeight = if (onClick != null) FontWeight.W500 else FontWeight.W400,
+                color = if (onClick != null) tone.ink else tone.muted,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

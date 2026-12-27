@@ -6,7 +6,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -28,7 +27,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -60,7 +58,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -97,14 +94,16 @@ import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
 import de.mm20.launcher2.ui.launcher.pages.LineIcon
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageLine
 import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageTabs
 import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.Said
 import de.mm20.launcher2.ui.launcher.pages.SentenceText
 import de.mm20.launcher2.ui.launcher.pages.pageValue
-import de.mm20.launcher2.ui.launcher.pages.people.PageLine
-import de.mm20.launcher2.ui.launcher.pages.people.tabSwipe
+import de.mm20.launcher2.ui.launcher.pages.rememberTabSwitch
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.BriefPart
@@ -114,7 +113,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as NameStyle
 import java.util.Locale
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private val PlanRowHeight = 54.dp
@@ -199,41 +197,13 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
         val today = now.toLocalDate()
         val onWeek = tab == 0
 
-        var said by remember { mutableStateOf<String?>(null) }
-        var saidId by remember { mutableIntStateOf(0) }
-        LaunchedEffect(saidId) {
-            if (saidId > 0) {
-                delay(SaidMillis)
-                said = null
-            }
-        }
-        fun say(text: String) {
-            said = text
-            saidId++
-        }
-
-        val slide = remember { Animatable(0f) }
-        val slidePx = with(LocalDensity.current) { 48.dp.toPx() }
-        fun switchTab(to: Int) {
-            if (to == tab) return
-            val from = if (to > tab) slidePx else -slidePx
-            said = null
+        val said = remember { Said(scope, SaidMillis) }
+        // As between People and Calls: swiping right on the first tab still goes home
+        val tabs = rememberTabSwitch({ tab }) { to ->
+            said.clear()
             kind = null
             tab = to
-            scope.launch {
-                slide.snapTo(from)
-                slide.animateTo(0f, out(PageMotion.SentenceMs))
-            }
         }
-        // As between People and Calls: swiping right on the first tab still goes home
-        val tabSwipe = Modifier.tabSwipe(
-            canSwipe = { left -> tab == if (left) 0 else 1 },
-            onDrag = { dx -> scope.launch { slide.snapTo((dx * 0.4f).coerceIn(-slidePx, slidePx)) } },
-            onEnd = { switch ->
-                if (switch) switchTab(1 - tab)
-                else scope.launch { slide.animateTo(0f, PageMotion.Snappy) }
-            },
-        )
 
         LaunchedEffect(dismissals) { if (dismissals > 0) focusManager.clearFocus() }
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -249,7 +219,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
 
         val notVault = stringResource(R.string.minimal_plans_not_vault)
         val vaultPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
-            if (tree != null) scope.launch { if (!vm.setVault(tree)) say(notVault) }
+            if (tree != null) scope.launch { if (!vm.setVault(tree)) said.say(notVault) }
         }
         fun chooseVault() {
             asking = true
@@ -257,7 +227,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                 vaultPicker.launch(null)
             } catch (e: ActivityNotFoundException) {
                 asking = false
-                say(context.getString(R.string.minimal_plans_failed))
+                said.say(context.getString(R.string.minimal_plans_failed))
             }
         }
         fun askAccess(group: PermissionGroup) {
@@ -266,7 +236,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
             vm.requestPermission(activity, group)
         }
         fun openNotes() {
-            scope.launch { if (!vm.openNotes(context)) say(context.getString(R.string.minimal_plans_failed)) }
+            scope.launch { if (!vm.openNotes(context)) said.say(context.getString(R.string.minimal_plans_failed)) }
         }
 
         // ---- What is typed ----
@@ -296,8 +266,8 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
             if (asTodo) when (tasksAccess) {
                 TasksAccess.Ready -> {}
                 TasksAccess.NeedsPermission -> return askAccess(PermissionGroup.Tasks)
-                TasksAccess.ReadOnly -> return say(context.getString(R.string.minimal_plans_old_tasks))
-                TasksAccess.NotInstalled -> return say(context.getString(R.string.minimal_plans_no_tasks))
+                TasksAccess.ReadOnly -> return said.say(context.getString(R.string.minimal_plans_old_tasks))
+                TasksAccess.NotInstalled -> return said.say(context.getString(R.string.minimal_plans_no_tasks))
             } else if (!hasVault) return chooseVault()
             val to = target
             val todo = asTodo
@@ -305,14 +275,14 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
             scope.launch {
                 try {
                     val saved = if (todo) vm.addTodo(text, today.plusDays(to.toLong())) else vm.addNote(text)
-                    if (!saved) return@launch say(context.getString(R.string.minimal_plans_failed))
+                    if (!saved) return@launch said.say(context.getString(R.string.minimal_plans_failed))
                     if (field.text.toString() == typed) field.clearText()
                     kind = null
                     if (todo) {
                         day = to
                         addedOn = to
                     }
-                    say(
+                    said.say(
                         if (todo) context.getString(R.string.minimal_plans_saved_todo, nameOf(to))
                         else context.getString(R.string.minimal_plans_saved_note)
                     )
@@ -362,28 +332,10 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                     }
                 }
 
-                Row(
-                    Modifier.fillMaxWidth().height(TabsHeight).then(tabSwipe),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
-                ) {
-                    listOf(R.string.minimal_plans_week, R.string.minimal_plans_notes).forEachIndexed { i, name ->
-                        val selected = tab == i
-                        Box(
-                            Modifier.height(48.dp).selectable(selected, role = Role.Tab) { switchTab(i) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            BasicText(
-                                stringResource(name),
-                                style = TextStyle(
-                                    fontFamily = PageFontFamily,
-                                    fontSize = 18.sp,
-                                    fontWeight = if (selected) FontWeight.W700 else FontWeight.W400,
-                                    color = if (selected) tone.ink else tone.muted,
-                                ),
-                            )
-                        }
-                    }
-                }
+                PageTabs(
+                    listOf(R.string.minimal_plans_week, R.string.minimal_plans_notes), tab, tabs, tone,
+                    Modifier.height(TabsHeight),
+                )
 
                 // Rows. The room is kept while loading and when empty, so that nothing below moves.
                 val scroll = remember(tab, if (onWeek) day else 0) { ScrollState(0) }
@@ -402,11 +354,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                     Modifier
                         .fillMaxWidth()
                         .height(listHeight)
-                        .then(tabSwipe)
-                        .graphicsLayer {
-                            translationX = slide.value
-                            alpha = 1f - (abs(slide.value) / (slidePx * 2)).coerceAtMost(0.7f)
-                        }
+                        .then(tabs.rows)
                         .verticalScroll(scroll),
                 ) {
                     val line = Modifier.height(PlanRowHeight)
@@ -429,7 +377,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                                 Modifier.toggleable(todo.done, role = Role.Checkbox) {
                                     haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                                     scope.launch {
-                                        if (!vm.toggle(context, todo)) say(context.getString(R.string.minimal_plans_failed))
+                                        if (!vm.toggle(context, todo)) said.say(context.getString(R.string.minimal_plans_failed))
                                     }
                                 },
                                 done = todo.done,
@@ -452,7 +400,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                     if (to != day) {
                         haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         day = to
-                        said = null
+                        said.clear()
                     }
                 }
 
@@ -478,7 +426,7 @@ internal class PlansPage(private val look: PageLook) : ScaffoldComponent() {
                             style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W500, color = tone.ink),
                         )
                     }
-                    val hint = said ?: when {
+                    val hint = said.text ?: when {
                         typed.isNotBlank() && asTodo -> when (tasksAccess) {
                             TasksAccess.NotInstalled -> stringResource(R.string.minimal_plans_no_tasks)
                             TasksAccess.ReadOnly -> stringResource(R.string.minimal_plans_old_tasks)

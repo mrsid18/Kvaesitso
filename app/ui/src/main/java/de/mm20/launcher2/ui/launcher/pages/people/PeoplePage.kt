@@ -5,11 +5,8 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Animatable
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -21,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -35,13 +31,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -57,7 +50,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -73,19 +65,23 @@ import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageIconBar
 import de.mm20.launcher2.ui.launcher.pages.PageIcons
+import de.mm20.launcher2.ui.launcher.pages.PageLine
 import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
+import de.mm20.launcher2.ui.launcher.pages.PageTabs
 import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.Said
 import de.mm20.launcher2.ui.launcher.pages.SentenceText
 import de.mm20.launcher2.ui.launcher.pages.StripHeight
+import de.mm20.launcher2.ui.launcher.pages.TabHeight
 import de.mm20.launcher2.ui.launcher.pages.pageValue
+import de.mm20.launcher2.ui.launcher.pages.rememberTabSwitch
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.BriefPart
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.abs
@@ -93,12 +89,8 @@ import kotlin.math.abs
 private val PersonRowHeight = 54.dp
 private val MinRowHeight = 40.dp // rows shrink down to this on short screens
 private val EdgePadding = 28.dp // as on home
-private val TabHeight = 48.dp
 private val AllowHeight = 48.dp
 private val ReadableSentence = 96.dp
-private val TabSlide = 48.dp
-private val TabSwipeDistance = 56.dp // a slow swipe has to get this far
-private val TabSwipeSpeed = 300.dp // per second, a quick one doesn't
 private const val SaidMillis = 1500L
 
 /** What a tapped or held name offers. */
@@ -171,18 +163,7 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
         val hold = remember { PeopleHold() }
 
         // The result of the last choice, in place of the hint for a moment
-        var said by remember { mutableStateOf<String?>(null) }
-        var saidId by remember { mutableIntStateOf(0) }
-        LaunchedEffect(saidId) {
-            if (saidId > 0) {
-                delay(SaidMillis)
-                said = null
-            }
-        }
-        fun say(text: String) {
-            said = text
-            saidId++
-        }
+        val said = remember { Said(scope, SaidMillis) }
 
         fun perform(action: PersonAction, person: PersonEntry) {
             when (action) {
@@ -191,31 +172,14 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
                 PersonAction.VideoCall -> vm.videoCall(context, person)
                 PersonAction.CallHistory -> vm.openCallHistory(context)
             }
-            say(context.getString(action.label) + ", " + person.name)
+            said.say(context.getString(action.label) + ", " + person.name)
         }
 
-        // The rows follow a swipe between the tabs a little, and come in from the side of the new tab
-        val slide = remember { Animatable(0f) }
-        val slidePx = with(LocalDensity.current) { TabSlide.toPx() }
-        fun switchTab(to: Int) {
-            if (to == tab) return
-            val from = if (to > tab) slidePx else -slidePx
+        val tabs = rememberTabSwitch({ tab }, canSwipe = { !hold.active }) { to ->
             hold.close()
-            said = null
+            said.clear()
             tab = to
-            scope.launch {
-                slide.snapTo(from)
-                slide.animateTo(0f, out(PageMotion.SentenceMs))
-            }
         }
-        val tabSwipe = Modifier.tabSwipe(
-            canSwipe = { left -> !hold.active && tab == if (left) 0 else 1 },
-            onDrag = { dx -> scope.launch { slide.snapTo((dx * 0.4f).coerceIn(-slidePx, slidePx)) } },
-            onEnd = { switch ->
-                if (switch) switchTab(1 - tab)
-                else scope.launch { slide.animateTo(0f, PageMotion.Snappy) }
-            },
-        )
 
         BackHandler(isActive && hold.active) { hold.close() }
         // Whatever the choices were for is gone when these change. Notes change every minute, which is no reason
@@ -306,27 +270,7 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
                     if (!showStrip && allow != null) PageLine(allow, tone, Modifier.height(AllowHeight), askAccess)
 
                     // Tabs
-                    Row(Modifier.fillMaxWidth().then(tabSwipe), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        listOf(R.string.minimal_people, R.string.minimal_calls).forEachIndexed { i, name ->
-                            val selected = tab == i
-                            Box(
-                                Modifier
-                                    .height(TabHeight)
-                                    .selectable(selected, role = Role.Tab) { switchTab(i) },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                BasicText(
-                                    stringResource(name),
-                                    style = TextStyle(
-                                        fontFamily = PageFontFamily,
-                                        fontSize = 18.sp,
-                                        fontWeight = if (selected) FontWeight.W700 else FontWeight.W400,
-                                        color = if (selected) tone.ink else tone.muted,
-                                    ),
-                                )
-                            }
-                        }
-                    }
+                    PageTabs(listOf(R.string.minimal_people, R.string.minimal_calls), tab, tabs, tone)
 
                     // Rows. The room is kept while loading and when empty, so that nothing below moves.
                     val currentSlots by rememberUpdatedState(slots)
@@ -336,11 +280,7 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
                         Modifier
                             .fillMaxWidth()
                             .height(rowHeight * PEOPLE_ROWS)
-                            .then(tabSwipe)
-                            .graphicsLayer {
-                                translationX = slide.value
-                                alpha = 1f - (abs(slide.value) / (TabSlide.toPx() * 2)).coerceAtMost(0.7f)
-                            }
+                            .then(tabs.rows)
                             .pointerInput(Unit) {
                                 val slop = viewConfiguration.touchSlop
                                 fun rowAt(y: Float) = (y / currentRowPx).toInt().coerceIn(0, PEOPLE_ROWS - 1)
@@ -484,7 +424,7 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
                     }
 
                     // The strip: the hint, or the one way to get data that is missing
-                    val hint = said ?: if (hold.active) stringResource(R.string.minimal_people_hold_hint) else null
+                    val hint = said.text ?: if (hold.active) stringResource(R.string.minimal_people_hold_hint) else null
                     if (showStrip) Crossfade(
                         hint ?: allow.orEmpty(),
                         Modifier
@@ -519,78 +459,6 @@ internal class PeoplePage(private val look: PageLook) : ScaffoldComponent() {
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-/** A line of small text on the page, a button if there is an [onClick]. */
-@Composable
-internal fun PageLine(text: String, tone: PageTone, modifier: Modifier, onClick: (() -> Unit)?) {
-    Box(
-        modifier
-            .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        BasicText(
-            text,
-            style = TextStyle(
-                fontFamily = PageFontFamily,
-                fontSize = 17.sp,
-                fontWeight = if (onClick != null) FontWeight.W500 else FontWeight.W400,
-                color = if (onClick != null) tone.ink else tone.muted,
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/**
- * Horizontal swipes between the tabs. Takes a drag only if [canSwipe] there (true for left), so that
- * the scaffold still gets the others: swiping left on the last tab goes home, as on the rest of the page.
- */
-@Composable
-internal fun Modifier.tabSwipe(
-    canSwipe: (left: Boolean) -> Boolean,
-    onDrag: (dx: Float) -> Unit,
-    onEnd: (switch: Boolean) -> Unit,
-): Modifier {
-    val can by rememberUpdatedState(canSwipe)
-    val drag by rememberUpdatedState(onDrag)
-    val end by rememberUpdatedState(onEnd)
-    return pointerInput(Unit) {
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false)
-            val velocity = VelocityTracker().apply { addPointerInputChange(down) }
-            var left: Boolean? = null // the direction, once this is ours
-            while (true) {
-                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
-                if (change == null || change.isConsumed) {
-                    if (left != null) end(false)
-                    break
-                }
-                velocity.addPointerInputChange(change)
-                val moved = change.position - down.position
-                if (left == null) {
-                    if (!change.pressed) break
-                    // Same distance as the scaffold's, which is asked after this
-                    if (moved.getDistance() <= viewConfiguration.touchSlop) continue
-                    if (abs(moved.x) <= abs(moved.y) || !can(moved.x < 0)) break
-                    left = moved.x < 0
-                }
-                change.consume()
-                // Distance and speed towards the other tab
-                val sign = if (left) -1 else 1
-                val along = (moved.x * sign).coerceAtLeast(0f)
-                if (!change.pressed) {
-                    val speed = velocity.calculateVelocity().x * sign
-                    end(along > 0f && speed > -TabSwipeSpeed.toPx() &&
-                            (speed > TabSwipeSpeed.toPx() || along > TabSwipeDistance.toPx()))
-                    break
-                }
-                drag(along * sign)
             }
         }
     }
