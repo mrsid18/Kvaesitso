@@ -20,11 +20,12 @@ import de.mm20.launcher2.ui.launcher.today.DayPart
 import java.time.Instant
 import java.time.ZoneId
 
-/** Home in small: the sentence, the apps and the two icons below, as bars on the background of the chosen look. */
+/** Home in small: the clock, the apps and the two icons below, as bars on the background of the chosen look. */
 @Composable
 internal fun MinimalPreview(modifier: Modifier) {
     val viewModel: MinimalAppearanceVM = viewModel()
     val look by viewModel.look.collectAsStateWithLifecycle()
+    val weather by viewModel.weather.collectAsStateWithLifecycle()
     val shown = look
     if (shown == null) {
         Box(modifier) // Keeps the place until the look is loaded
@@ -41,8 +42,10 @@ internal fun MinimalPreview(modifier: Modifier) {
             size = Size(size.width * width, size.height * height),
             cornerRadius = CornerRadius(size.height * height / 2),
         )
-        // The sentence
-        listOf(0.72f, 0.76f, 0.44f).forEachIndexed { i, width -> bar(0.11f + i * 0.04f, width, 0.02f, tone.muted) }
+        // The time, the date, and the weather
+        bar(0.1f, 0.4f, 0.06f, tone.ink)
+        bar(0.19f, 0.56f, 0.02f, tone.muted)
+        if (weather) bar(0.235f, 0.44f, 0.02f, tone.muted)
         // The apps, falling in weight
         listOf(0.5f, 0.64f, 0.42f, 0.56f, 0.46f, 0.36f).forEachIndexed { i, width ->
             bar(0.34f + i * 0.08f, width, 0.038f - i * 0.004f, tone.ink)

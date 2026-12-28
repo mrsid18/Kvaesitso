@@ -79,7 +79,7 @@ internal fun MetroPreview(modifier: Modifier) {
                     ) {
                         if (i == MetroClockSlot) {
                             // Sized with the tile, not with the font scale
-                            val numeral = with(density) { (width * 0.36f).toSp() }
+                            val numeral = with(density) { (width * 0.3f).toSp() }
                             BasicText(
                                 time,
                                 modifier = Modifier.padding(width * 0.12f),
@@ -88,13 +88,12 @@ internal fun MetroPreview(modifier: Modifier) {
                                 softWrap = false,
                             )
                         }
-                        if (i == MetroTodaySlot) Column(
+                        if (i == MetroWeatherSlot) Column(
                             Modifier.padding(width * 0.14f),
-                            verticalArrangement = Arrangement.spacedBy(height * 0.09f),
+                            verticalArrangement = Arrangement.spacedBy(height * 0.12f),
                         ) {
-                            for (length in listOf(1f, 0.85f, 0.6f)) {
-                                Box(Modifier.fillMaxWidth(length).height(height * 0.07f).background(ink, CircleShape))
-                            }
+                            Box(Modifier.size(height * 0.34f).background(ink, CircleShape))
+                            Box(Modifier.fillMaxWidth(0.8f).height(height * 0.07f).background(ink, CircleShape))
                         }
                     }
                 }

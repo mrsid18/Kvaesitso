@@ -70,7 +70,8 @@ import de.mm20.launcher2.ui.launcher.pages.badgeDescription
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
-import de.mm20.launcher2.ui.launcher.today.rememberBrief
+import de.mm20.launcher2.ui.launcher.today.openClock
+import de.mm20.launcher2.ui.launcher.today.rememberGlance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -82,7 +83,7 @@ private const val UnfoldRows = 4
 
 /**
  * The home screen of the Metro layout: one sheet of flat tiles, colored by the look and row by row, with the
- * clock and Today in its middle, and search under it. A hold unfolds an app over the sheet.
+ * clock and the weather in its middle, and search under it. A hold unfolds an app over the sheet.
  */
 internal object MetroHomeComponent : ScaffoldComponent() {
 
@@ -110,7 +111,7 @@ internal object MetroHomeComponent : ScaffoldComponent() {
 
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
-        val brief = rememberBrief()
+        val glance = rememberGlance()
 
         val palette = MetroThemes.palette
         val steps = List(MetroSheetRows) { row ->
@@ -194,25 +195,27 @@ internal object MetroHomeComponent : ScaffoldComponent() {
 
                             if (i == MetroClockSlot) {
                                 MetroClockTile(
+                                    alarm = glance.glance.alarm,
                                     fill = fill,
                                     shape = shape,
                                     ink = ink,
                                     numeral = numeral,
-                                    onClick = { if (held != null) close() else metroOpenClock(context) },
+                                    onClick = { if (held != null) close() else openClock(context) },
                                     modifier = tileModifier,
                                 )
                                 return@forEachIndexed
                             }
-                            if (i == MetroTodaySlot) {
-                                val today = stringResource(R.string.widget_name_today)
-                                val sentence = brief.filter { it.icon == null }.joinToString("") { it.text }
+                            if (i == MetroWeatherSlot) {
+                                val weather = glance.glance.weather
                                 MetroTileSurface(
                                     fill = fill,
                                     shape = shape,
-                                    label = if (sentence.isEmpty()) today else "$today. $sentence",
-                                    onClick = { if (held != null) close() else scope.launch { state.openPlans() } },
+                                    label = listOfNotNull(
+                                        stringResource(R.string.widget_name_weather), weather?.temperature, weather?.detail,
+                                    ).joinToString(". "),
+                                    onClick = { if (held != null) close() else glance.openWeather(context) },
                                     modifier = tileModifier,
-                                ) { MetroTodayFace(brief, fill, ink) }
+                                ) { MetroWeatherFace(weather, fill, ink, numeral) }
                                 return@forEachIndexed
                             }
                             val app = metroAppPlace(i)?.let { apps?.getOrNull(it) }

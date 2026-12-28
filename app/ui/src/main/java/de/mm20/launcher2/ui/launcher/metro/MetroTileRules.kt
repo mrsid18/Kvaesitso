@@ -23,7 +23,7 @@ internal data class MetroPlacement(val size: MetroTileSize, val x: Int, val y: I
 }
 
 /**
- * What the home sheet holds, in order: a medium app with four small ones, the clock and Today, two medium
+ * What the home sheet holds, in order: a medium app with four small ones, the clock and the weather, two medium
  * apps, and again a medium one with four small ones. Packed, that fills [MetroSheetRows] rows exactly.
  */
 internal val MetroSheetSizes: List<MetroTileSize> = run {
@@ -32,14 +32,14 @@ internal val MetroSheetSizes: List<MetroTileSize> = run {
     listOf(m, s, s, s, s, m, m, m, m, m, s, s, s, s)
 }
 
-/** The places of the clock and Today in [MetroSheetSizes]. All others are apps. */
+/** The places of the clock and the weather in [MetroSheetSizes]. All others are apps. */
 internal const val MetroClockSlot = 5
-internal const val MetroTodaySlot = 6
+internal const val MetroWeatherSlot = 6
 
-/** Which app of the list is on the tile at [slot], or null for the clock and Today. */
+/** Which app of the list is on the tile at [slot], or null for the clock and the weather. */
 internal fun metroAppPlace(slot: Int): Int? = when {
     slot < MetroClockSlot -> slot
-    slot > MetroTodaySlot -> slot - 2
+    slot > MetroWeatherSlot -> slot - 2
     else -> null
 }
 

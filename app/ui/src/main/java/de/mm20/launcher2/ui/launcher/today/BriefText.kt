@@ -34,7 +34,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -62,16 +61,16 @@ data class BriefStyle(
     val maxSize: TextUnit,
 )
 
-/** Kvaesitso's weather icon in the colors of [style], as large as its place in the text. */
+/** Kvaesitso's weather icon in the colors of a layout, as large as its place. */
 @Composable
-private fun BriefWeatherIcon(icon: BriefIcon, style: BriefStyle) {
-    val colors = remember(style) {
-        fun cloud(fade: Float) = lerp(style.muted, style.background, fade)
+internal fun BriefWeatherIcon(icon: BriefIcon, ink: Color, muted: Color, background: Color) {
+    val colors = remember(ink, muted, background) {
+        fun cloud(fade: Float) = lerp(muted, background, fade)
         WeatherIconColors(
-            sun = style.ink, moon = style.ink,
+            sun = ink, moon = ink,
             cloud1 = cloud(0f), cloud2 = cloud(0.15f), cloud3 = cloud(0.3f), cloud4 = cloud(0.4f), cloud5 = cloud(0.55f),
-            rain = style.ink, snow = style.ink, hail = style.ink, fog = style.muted, wind = style.muted,
-            lightningBolt = style.ink, hot = style.ink, cold = style.ink,
+            rain = ink, snow = ink, hail = ink, fog = muted, wind = muted,
+            lightningBolt = ink, hot = ink, cold = ink,
         )
     }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -86,17 +85,17 @@ private fun BriefWeatherIcon(icon: BriefIcon, style: BriefStyle) {
 }
 
 /**
- * The sentence, as large as fits. Without [interactive], nothing in it can be tapped.
+ * The sentence, as large as fits.
  * [muted] is read in the draw phase only, so a color tween never rebuilds the text.
  */
 @Composable
-fun BriefText(brief: List<BriefPart>, style: BriefStyle, muted: State<Color>, interactive: Boolean = true) {
+fun BriefText(brief: List<BriefPart>, style: BriefStyle, muted: State<Color>) {
     val context = LocalContext.current
     val linkInk = style.ink
-    val icons = remember(brief, style, interactive) {
+    val icons = remember(brief, style) {
         brief.filter { it.icon != null }.associate { part ->
             val icon = part.icon!!
-            val tap = part.onTap.takeIf { interactive }
+            val tap = part.onTap
             icon.toString() to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
                 Box(
                     Modifier
@@ -109,11 +108,11 @@ fun BriefText(brief: List<BriefPart>, style: BriefStyle, muted: State<Color>, in
                                 indication = null,
                             ) { tap(context) }
                         )
-                ) { BriefWeatherIcon(icon, style) }
+                ) { BriefWeatherIcon(icon, style.ink, style.muted, style.background) }
             }
         }
     }
-    val text = remember(brief, linkInk, style.boldWeight, interactive) {
+    val text = remember(brief, linkInk, style.boldWeight) {
         val bold = SpanStyle(fontWeight = style.boldWeight, color = linkInk, textDecoration = TextDecoration.None)
         buildAnnotatedString {
             for (part in brief) {
@@ -124,7 +123,6 @@ fun BriefText(brief: List<BriefPart>, style: BriefStyle, muted: State<Color>, in
                     continue
                 }
                 if (tap == null) append(part.text)
-                else if (!interactive) withStyle(bold) { append(part.text) }
                 else withLink(
                     LinkAnnotation.Clickable(tag = part.text, styles = TextLinkStyles(bold)) { tap(context) }
                 ) { append(part.text) }

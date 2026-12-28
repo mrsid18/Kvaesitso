@@ -173,10 +173,6 @@ internal data class ScaffoldConfiguration(
      */
     val appsPage: ScaffoldGesture? = null,
     /**
-     * Plans page that home opens with a button, see [LauncherScaffoldState.openPlans]
-     */
-    val plansPage: ScaffoldGesture? = null,
-    /**
      * Position of the search bar
      */
     val searchBarPosition: SearchBarPosition = SearchBarPosition.Top,
@@ -283,7 +279,7 @@ internal class LauncherScaffoldState(
     }
 
     /**
-     * The page opened with [openApps] or [openPlans], if one was. It moves like a swipe up, whatever
+     * The page opened with [openApps], if one was. It moves like a swipe up, whatever
      * that is set to.
      */
     private var buttonPage by mutableStateOf<ScaffoldGesture?>(null)
@@ -872,11 +868,8 @@ internal class LauncherScaffoldState(
         isOpeningSearch = false
     }
 
-    suspend fun openApps() = openButtonPage(config.appsPage)
-
-    suspend fun openPlans() = openButtonPage(config.plansPage)
-
-    private suspend fun openButtonPage(page: ScaffoldGesture?) {
+    suspend fun openApps() {
+        val page = config.appsPage
         if (page == null || currentGesture != null) return
         buttonPage = page
         navigateToPage(Gesture.SwipeUp)
@@ -1496,7 +1489,6 @@ private fun SecondaryPage(
             config.longPress?.component,
             config.homeButton?.component,
             config.appsPage?.component,
-            config.plansPage?.component,
             // Home isn't a page of its own, not even when it is the search
             config.searchComponent.takeIf { it != config.homeComponent },
         )

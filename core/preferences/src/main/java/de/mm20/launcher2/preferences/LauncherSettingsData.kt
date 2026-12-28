@@ -46,6 +46,8 @@ data class LauncherSettingsData internal constructor(
     val homeScreenMinimalTheme: MinimalTheme = MinimalTheme.Daylight,
     val homeScreenMinimalBackground: MinimalBackground = MinimalBackground.Plain,
     val homeScreenMinimalColors: MinimalColors = MinimalColors.Light,
+    /** Whether the clock of the Minimal layout has the weather under it */
+    val homeScreenMinimalWeather: Boolean = true,
     val homeScreenMetroLook: MetroLook = MetroLook.Sky,
 
     val favoritesEnabled: Boolean = true,

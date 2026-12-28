@@ -202,8 +202,8 @@ private fun currentWeather(input: BriefInput, strings: BriefStrings): List<Brief
     } else fill(strings.template(BriefText.Outside), listOf(temperature))
 }
 
-/** Rain or snow on the way, else the high of the day while it is still to come. */
-private fun weather(input: BriefInput, strings: BriefStrings): List<BriefSegment>? {
+/** When rain or snow starts or stops. */
+private fun wetChange(input: BriefInput, strings: BriefStrings): List<BriefSegment>? {
     val at = input.at
     fun time(t: LocalDateTime) = weatherArg(strings.time(t.toLocalTime(), input.is24Hour))
     val hours = input.hours.sortedBy { it.time }
@@ -221,10 +221,17 @@ private fun weather(input: BriefInput, strings: BriefStrings): List<BriefSegment
             return iconOf(wet) + fill(strings.template(text), listOf(time(wet.time)))
         }
     }
+    return null
+}
+
+/** Rain or snow on the way, else the high of the day while it is still to come. */
+private fun weather(input: BriefInput, strings: BriefStrings): List<BriefSegment>? {
+    wetChange(input, strings)?.let { return it }
+    val at = input.at
     if (at.toLocalTime() < LocalTime.of(15, 0)) {
-        val high = hours.filter { it.time.toLocalDate() == at.toLocalDate() }.maxOfOrNull { it.kelvin }
+        val high = input.hours.filter { it.time.toLocalDate() == at.toLocalDate() }.maxOfOrNull { it.kelvin }
         if (high != null) {
-            return iconOf(current) +
+            return iconOf(hourAt(input)) +
                     fill(strings.template(BriefText.HighToday), listOf(weatherArg(degrees(high, input.fahrenheit))))
         }
     }
@@ -239,11 +246,40 @@ private fun tasks(input: BriefInput, strings: BriefStrings): List<BriefSegment>?
     return fill(strings.dueToday(due.size), listOf(subject))
 }
 
-private fun alarm(input: BriefInput, part: DayPart, strings: BriefStrings): List<BriefSegment>? {
+/** The time of the alarm, if it is near enough to matter. */
+private fun alarmTime(input: BriefInput, part: DayPart, strings: BriefStrings): String? {
     val alarm = input.alarm ?: return null
     // Within 8 hours, like Kvaesitso's clock widget. From the evening on also the one for tomorrow.
     val hours = if (part == DayPart.Evening || part == DayPart.Night) 24L else 8L
     if (alarm <= input.at || alarm > input.at.plusHours(hours)) return null
-    val time = BriefArg(strings.time(alarm.toLocalTime(), input.is24Hour), true, BriefTarget.Alarm)
+    return strings.time(alarm.toLocalTime(), input.is24Hour)
+}
+
+private fun alarm(input: BriefInput, part: DayPart, strings: BriefStrings): List<BriefSegment>? {
+    val time = BriefArg(alarmTime(input, part, strings) ?: return null, true, BriefTarget.Alarm)
     return fill(strings.template(BriefText.AlarmSet), listOf(time))
 }
+
+/** The weather now, in a few words. */
+data class GlanceWeather(
+    val temperature: String,
+    /** When rain or snow starts or stops, else the condition, e.g. "Partly cloudy". */
+    val detail: String?,
+    val icon: BriefIcon?,
+)
+
+/** What a clock has beside the time: the next alarm if it is near, and the weather. */
+data class Glance(val alarm: String? = null, val weather: GlanceWeather? = null)
+
+fun buildGlance(input: BriefInput, strings: BriefStrings): Glance = Glance(
+    alarm = alarmTime(input, DayPart.at(input.at.toLocalTime()), strings),
+    weather = hourAt(input)?.let { hour ->
+        // A sentence of its own in the brief, only a few words here
+        val change = wetChange(input, strings)?.joinToString("") { it.text }?.removeSuffix(".")
+        GlanceWeather(
+            temperature = degrees(hour.kelvin, input.fahrenheit),
+            detail = change ?: hour.condition?.takeIf { it.isNotBlank() },
+            icon = hour.icon,
+        )
+    },
+)

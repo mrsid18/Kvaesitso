@@ -614,6 +614,8 @@
     <string name="preference_metro_look">Metro look</string>
     <string name="metro_look_sky">Sky</string>
     <string name="metro_look_black">Black</string>
+    <string name="preference_minimal_weather">Weather on home</string>
+    <string name="preference_minimal_weather_summary">Show it under the time, date and alarm</string>
     <string name="preference_minimal_background">Minimal home background</string>
     <string name="minimal_background_plain">Plain</string>
     <string name="minimal_background_horizon">Horizon</string>

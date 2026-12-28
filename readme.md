@@ -4,12 +4,12 @@ Kvaesitso Minimal is a fork of [Kvaesitso](https://github.com/MM2-0/Kvaesitso), 
 
 Choose a layout in **Settings > Home screen**.
 
-- **Minimal** shows a list of apps under a short summary of your day. You can choose the background and colors separately.
-- **Metro** arranges app tiles around a clock and the same summary. Its looks are Sky, whose colors follow the time of day, Black, and Wallpaper.
+- **Minimal** shows a list of apps under the time, the date and your next alarm, with or without the weather. You can choose the background and colors separately.
+- **Metro** arranges app tiles around a clock and the weather. Its looks are Sky, whose colors follow the time of day, Black, and Wallpaper.
 
 Both layouts share All apps, People, Plans and search. People shows recent contacts and calls. Plans shows the week and your daily notes.
 
-The summary is also a widget, called **Today**, for the widgets page. The **Note** widget can show and add to today's daily note in an Obsidian vault.
+The **Today** widget, for the widgets page, sums up your day in a few sentences. The **Note** widget can show and add to today's daily note in an Obsidian vault.
 
 ## Build
 

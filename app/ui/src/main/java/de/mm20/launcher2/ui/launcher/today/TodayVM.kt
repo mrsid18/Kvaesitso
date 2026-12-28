@@ -33,6 +33,7 @@ import de.mm20.launcher2.ui.launcher.TimeFormat
 import de.mm20.launcher2.ui.launcher.localized
 import de.mm20.launcher2.ui.launcher.open
 import de.mm20.launcher2.ui.launcher.openCalendarAt
+import de.mm20.launcher2.ui.settings.SettingsActivity
 import de.mm20.launcher2.weather.Forecast
 import de.mm20.launcher2.weather.WeatherRepository
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +86,31 @@ fun rememberBrief(): List<BriefPart> {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
     val brief by vm.brief.collectAsStateWithLifecycle()
     return brief
+}
+
+/** The alarm and the weather, for the layouts that show them with the time. */
+@Composable
+internal fun rememberGlance(): GlanceState {
+    val vm: TodayVM = viewModel()
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
+    val glance by vm.glance.collectAsStateWithLifecycle()
+    return glance
+}
+
+/** [openWeather] opens the weather app, or the weather settings if there is none. */
+@Immutable
+internal class GlanceState(val glance: Glance, val openWeather: (Context) -> Unit)
+
+internal fun openClock(context: Context) {
+    context.open(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+}
+
+private fun openWeatherSettings(context: Context) {
+    context.open(
+        Intent(context, SettingsActivity::class.java)
+            .putExtra(SettingsActivity.EXTRA_ROUTE, SettingsActivity.ROUTE_WEATHER_INTEGRATION)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    )
 }
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -148,6 +174,8 @@ class TodayVM : ViewModel(), KoinComponent {
                 LocaleData.getMeasurementSystem(ULocale.getDefault()) == LocaleData.MeasurementSystem.US)
     }.safe(false)
 
+    private val forecasts = weatherRepository.getForecasts().safe<List<Forecast>>(emptyList())
+
     private class Sources(
         val events: List<CalendarEvent>,
         val calendarGranted: Boolean,
@@ -161,7 +189,7 @@ class TodayVM : ViewModel(), KoinComponent {
         listOf<Flow<Any?>>(
             events,
             permissionsManager.hasPermission(PermissionGroup.Calendar).safe(false),
-            weatherRepository.getForecasts().safe<List<Forecast>>(emptyList()),
+            forecasts,
             nextAlarm,
             fahrenheit,
         )
@@ -178,6 +206,17 @@ class TodayVM : ViewModel(), KoinComponent {
         buildBrief(inputOf(s, t), strings).map { BriefPart(it.text, actionOf(it.target, s), it.icon) }
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /** Leaves the calendar alone, as it says nothing about it. */
+    internal val glance: StateFlow<GlanceState> = combine(forecasts, nextAlarm, fahrenheit, time) { f, alarm, fahrenheit, t ->
+        val sources = Sources(emptyList(), false, f, alarm, fahrenheit)
+        GlanceState(
+            buildGlance(inputOf(sources, t), ResourceBriefStrings(context.localized())),
+            actionOf(BriefTarget.Weather, sources) ?: ::openWeatherSettings,
+        )
+    }.debounce(150.milliseconds)
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GlanceState(Glance(), ::openWeatherSettings))
 
     /** Builds the sentence anew, for what no broadcast tells. */
     fun refresh() {
@@ -263,10 +302,6 @@ class TodayVM : ViewModel(), KoinComponent {
         }
 
         BriefTarget.Alarm -> ::openClock
-    }
-
-    private fun openClock(context: Context) {
-        context.open(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private companion object {

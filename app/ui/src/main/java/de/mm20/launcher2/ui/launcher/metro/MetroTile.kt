@@ -1,8 +1,5 @@
 package de.mm20.launcher2.ui.launcher.metro
 
-import android.content.Intent
-import android.provider.AlarmClock
-import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -18,6 +15,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -35,7 +33,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,17 +57,12 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import de.mm20.launcher2.ktx.tryStartActivity
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalTime
-import de.mm20.launcher2.ui.launcher.today.BriefPart
-import de.mm20.launcher2.ui.launcher.today.BriefStyle
-import de.mm20.launcher2.ui.launcher.today.BriefText
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import de.mm20.launcher2.ui.launcher.today.BriefWeatherIcon
+import de.mm20.launcher2.ui.launcher.today.GlanceWeather
+import de.mm20.launcher2.ui.launcher.today.clockWords
 
 /**
  * The flat surface of a tile: its fill, its corners, and a slight give under the finger. What is on it is
@@ -161,6 +153,7 @@ internal fun BoxScope.MetroAppFace(app: MetroApp, size: MetroTileSize, badge: In
 /** The clock tile. On its own, so that only it follows the seconds of the time it reads out. */
 @Composable
 internal fun MetroClockTile(
+    alarm: String?,
     fill: Color,
     shape: Shape,
     ink: Color,
@@ -173,70 +166,67 @@ internal fun MetroClockTile(
         LocalTime.current,
         DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE,
     )
-    MetroTileSurface(fill, shape, "${stringResource(R.string.metro_clock)}. $now", onClick, modifier) {
-        MetroClockFace(ink, numeral)
+    val label = listOfNotNull(
+        stringResource(R.string.metro_clock), now, alarm?.let { stringResource(R.string.minimal_brief_alarm, it) },
+    ).joinToString(". ")
+    MetroTileSurface(fill, shape, label, onClick, modifier) {
+        MetroClockFace(alarm, ink, numeral)
     }
 }
 
-/** The clock: the time as the big number, as large as its tile takes, the date under it. */
+/** The clock: the time as the big number, as large as its tile takes, the date and the next alarm under it. */
 @Composable
-private fun BoxScope.MetroClockFace(ink: Color, numeral: TextUnit) {
-    val context = LocalContext.current
-    val now = Instant.ofEpochMilli(LocalTime.current).atZone(ZoneId.systemDefault())
-    val locale = Locale.getDefault()
-    val is24Hour = DateFormat.is24HourFormat(context)
-    // Without am and pm, which the big number has no room for
-    val time = remember(is24Hour) { DateTimeFormatter.ofPattern(if (is24Hour) "H:mm" else "h:mm", locale) }
-    val date = remember(locale) {
-        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEMMMd"), locale)
-    }
+private fun BoxScope.MetroClockFace(alarm: String?, ink: Color, numeral: TextUnit) {
+    val words = clockWords()
     Column(Modifier.fillMaxSize().padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
-        BasicText(
-            time.format(now),
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            style = metroNumeralStyle(numeral).copy(color = ink, lineHeight = 1.em),
-            maxLines = 1,
-            softWrap = false,
-            autoSize = TextAutoSize.StepBased(maxFontSize = numeral),
-        )
-        Text(date.format(now), color = ink, style = MetroLineStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        MetroNumeral(words.time, ink, numeral, Modifier.weight(1f).fillMaxWidth())
+        Text(words.date, color = ink, style = MetroLineStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (alarm != null) Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.alarm_24px), null, Modifier.padding(end = 5.dp).size(16.dp), tint = ink)
+            Text(alarm, color = ink, style = MetroLineStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
-/** The sentence about today on its tile. Without one, the tile looks like an app. */
+/** The weather: the temperature as the big number, its icon in the corner. Without any, the tile looks like an app. */
 @Composable
-internal fun BoxScope.MetroTodayFace(brief: List<BriefPart>, fill: Color, ink: Color) {
-    if (brief.isEmpty()) {
+internal fun BoxScope.MetroWeatherFace(weather: GlanceWeather?, fill: Color, ink: Color, numeral: TextUnit) {
+    if (weather == null) {
         Icon(
-            painterResource(R.drawable.today_24px),
+            painterResource(R.drawable.cloud_20px),
             contentDescription = null,
             modifier = Modifier.align(Alignment.Center).size(34.dp),
             tint = ink,
         )
-        MetroTileLine(stringResource(R.string.widget_name_today), ink)
+        MetroTileLine(stringResource(R.string.widget_name_weather), ink)
         return
     }
-    val muted = metroMutedInk(fill)
-    val style = BriefStyle(
-        ink = ink,
-        background = metroSolid(fill),
-        muted = muted,
-        fontFamily = MetroFontFamily,
-        fontWeight = FontWeight.W500,
-        boldWeight = FontWeight.W700,
-        letterSpacing = 0.em,
-        lineHeight = 1.3.em,
-        minSize = 13.sp,
-        maxSize = 22.sp,
-    )
-    Box(Modifier.fillMaxSize().padding(14.dp)) {
-        BriefText(brief, style, rememberUpdatedState(muted), interactive = false)
+    Column(Modifier.fillMaxSize().padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)) {
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            MetroNumeral(weather.temperature, ink, numeral, Modifier.weight(1f).fillMaxHeight())
+            weather.icon?.let {
+                Box(Modifier.padding(top = 6.dp).size(32.dp)) {
+                    BriefWeatherIcon(it, ink, metroMutedInk(fill), metroSolid(fill))
+                }
+            }
+        }
+        weather.detail?.let {
+            Text(it, color = ink, style = MetroLineStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
-/** What a tap on the clock does: the alarms of the clock app */
-internal fun metroOpenClock(context: android.content.Context) {
-    context.tryStartActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+/** A big number that shrinks to the room it has. */
+@Composable
+private fun MetroNumeral(text: String, ink: Color, numeral: TextUnit, modifier: Modifier) {
+    BasicText(
+        text,
+        modifier = modifier,
+        style = metroNumeralStyle(numeral).copy(color = ink, lineHeight = 1.em),
+        maxLines = 1,
+        softWrap = false,
+        autoSize = TextAutoSize.StepBased(maxFontSize = numeral),
+    )
 }
 
 @Composable

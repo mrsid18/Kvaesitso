@@ -14,6 +14,7 @@ import de.mm20.launcher2.preferences.MinimalColors
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.ListPreference
+import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
@@ -26,6 +27,11 @@ internal class MinimalAppearanceVM : ViewModel(), KoinComponent {
     val look = combine(uiSettings.homeScreenMinimalBackground, uiSettings.homeScreenMinimalColors, ::MinimalLook)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
+    val weather = uiSettings.homeScreenMinimalWeather
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
+
+    fun setWeather(weather: Boolean) = uiSettings.setHomeScreenMinimalWeather(weather)
+
     fun setBackground(background: MinimalBackground) = uiSettings.setHomeScreenMinimalBackground(background)
 
     fun setColors(colors: MinimalColors) = uiSettings.setHomeScreenMinimalColors(colors)
@@ -35,7 +41,14 @@ internal class MinimalAppearanceVM : ViewModel(), KoinComponent {
 internal fun MinimalAppearancePreferences() {
     val viewModel: MinimalAppearanceVM = viewModel()
     val current by viewModel.look.collectAsStateWithLifecycle()
+    val weather by viewModel.weather.collectAsStateWithLifecycle()
     val look = current ?: return
+    SwitchPreference(
+        title = stringResource(R.string.preference_minimal_weather),
+        summary = stringResource(R.string.preference_minimal_weather_summary),
+        value = weather,
+        onValueChanged = { viewModel.setWeather(it) },
+    )
     ListPreference(
         title = stringResource(R.string.preference_minimal_background),
         items = MinimalBackground.entries.map { stringResource(it.label) to it },

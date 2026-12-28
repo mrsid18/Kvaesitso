@@ -19,6 +19,7 @@ import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
 import de.mm20.launcher2.music.MusicService
 import de.mm20.launcher2.music.PlaybackState
+import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
@@ -74,6 +75,10 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
     private val badgeService: BadgeService by inject()
     private val musicService: MusicService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
+    private val uiSettings: UiSettings by inject()
+
+    val showWeather: StateFlow<Boolean> = uiSettings.homeScreenMinimalWeather
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     /** The minute home shows. Each new one also counts the launches again. */
     private val time = MutableStateFlow<ZonedDateTime?>(null)

@@ -107,6 +107,20 @@ class BriefRulesTest {
     }
 
     @Test
+    fun glanceHasTheAlarmAndTheWeatherNow() {
+        val cloudy = BriefIcon(5, night = false)
+        val now = BriefHour(t(10), false, false, 294.15, cloudy, "Partly cloudy")
+        val i = input(t(10)) { it.copy(hours = listOf(now), alarm = t(17)) }
+        assertEquals(Glance("5:00 pm", GlanceWeather("21°", "Partly cloudy", cloudy)), buildGlance(i, English))
+        // Rain on the way matters more than the condition, but the icon stays that of now
+        val rain = i.copy(hours = i.hours + BriefHour(t(16), true, false, 290.0, BriefIcon(12, false), "Rain"))
+        assertEquals(GlanceWeather("21°", "Rain from 4:00 pm", cloudy), buildGlance(rain, English).weather)
+        // Too far off, and too old
+        val later = input(t(18)) { it.copy(hours = listOf(now), alarm = t(19, 0, 1)) }
+        assertEquals(Glance(), buildGlance(later, English))
+    }
+
+    @Test
     fun tasksUseWordsForSmallNumbers() {
         val one = listOf(BriefTask("Book dentist", t(17)))
         assertEquals("[Book dentist] is due today.", render(input(t(10)) { it.copy(tasks = one) }))

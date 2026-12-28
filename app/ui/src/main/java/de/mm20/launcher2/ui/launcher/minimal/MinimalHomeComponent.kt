@@ -96,13 +96,12 @@ import de.mm20.launcher2.ui.launcher.pages.PageIcons
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
-import de.mm20.launcher2.ui.launcher.pages.SentenceText
 import de.mm20.launcher2.ui.launcher.pages.StripHeight
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.DayPart
-import de.mm20.launcher2.ui.launcher.today.rememberBrief
+import de.mm20.launcher2.ui.launcher.today.rememberGlance
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -117,8 +116,8 @@ import kotlin.math.sign
 /** First appearance only, kept for the process so coming back from an app never replays it. */
 internal var minimalIntroPlayed = false
 
-/** The least the sentence may get beside the strip below the apps. */
-private val ReadableSentence = 96.dp
+/** The least the clock may get beside the strip below the apps. */
+private val ReadableClock = 160.dp
 
 /** What the strip between the apps and the icons shows: [text], or the media row. */
 private data class Strip(val text: String, val media: Boolean)
@@ -146,7 +145,8 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         val haptics = LocalHapticFeedback.current
         val launcher = remember { PageLauncher() }
 
-        val brief = rememberBrief()
+        val glance = rememberGlance()
+        val showWeather by vm.showWeather.collectAsStateWithLifecycle()
         val apps by vm.apps.collectAsStateWithLifecycle()
         val badges by vm.badges.collectAsStateWithLifecycle()
         val nowPlaying by vm.nowPlaying.collectAsStateWithLifecycle()
@@ -169,8 +169,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
         val tone = MinimalThemes.current.tone(part)
         SideEffect { MinimalThemes.part = part }
         val ink by animateColorAsState(tone.ink, out(300))
-        val mutedState = animateColorAsState(tone.muted, out(300))
-        val muted by mutedState
+        val muted by animateColorAsState(tone.muted, out(300))
 
         // Content fades in once when the first data arrives, never again on returning from an app.
         val reveal = remember { Animatable(if (minimalIntroPlayed) 1f else 0f) }
@@ -242,14 +241,10 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
             BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = reveal.value }) {
                 val listHeight = HomeRowHeight * appList.size
                 // The strip counts whether or not it shows something, so that the apps never move
-                val showStrip = maxHeight >= listHeight + StripHeight + IconBarHeight + ReadableSentence
+                val showStrip = maxHeight >= listHeight + StripHeight + IconBarHeight + ReadableClock
                 Column(Modifier.fillMaxSize()) {
-                    // Sentence
-                    val sentenceBox = Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)
-                    Box(sentenceBox) {
-                        Crossfade(brief, animationSpec = out(PageMotion.SentenceMs), label = "brief") {
-                            SentenceText(it, tone, mutedState)
-                        }
+                    Box(Modifier.weight(1f).fillMaxWidth().padding(top = 16.dp)) {
+                        MinimalClock(glance, showWeather, ink, muted, tone.background)
                     }
 
                     val music = nowPlaying
@@ -258,7 +253,7 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                     val togglePause = { close(); vm.togglePause() }
                     val skipToNext = { close(); vm.skipToNext() }
                     // Without the strip there is no place for it below. It takes its room from the
-                    // sentence, so the apps never move.
+                    // clock, so the apps never move.
                     if (!showStrip) FadingMediaRow(music, note, vm.progress, ink, muted, openPlayer, togglePause, skipToNext)
 
                     // App list

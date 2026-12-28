@@ -292,6 +292,17 @@ class UiSettings internal constructor(
         }
     }
 
+    val homeScreenMinimalWeather
+        get() = launcherDataStore.data.map {
+            it.homeScreenMinimalWeather
+        }.distinctUntilChanged()
+
+    fun setHomeScreenMinimalWeather(weather: Boolean) {
+        launcherDataStore.update {
+            it.copy(homeScreenMinimalWeather = weather)
+        }
+    }
+
     val homeScreenMetroLook
         get() = launcherDataStore.data.map {
             it.homeScreenMetroLook
