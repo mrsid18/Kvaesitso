@@ -3,7 +3,6 @@ package de.mm20.launcher2.preferences
 import android.content.Context
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import de.mm20.launcher2.preferences.migrations.Migration10
-import de.mm20.launcher2.preferences.migrations.Migration3
 import de.mm20.launcher2.preferences.migrations.Migration4
 import de.mm20.launcher2.preferences.migrations.Migration5
 import de.mm20.launcher2.preferences.migrations.Migration7
@@ -20,7 +19,6 @@ internal class LauncherDataStore(
     fileName = "settings.json",
     serializer = LauncherSettingsDataSerializer(context),
     migrations = listOf(
-        Migration3(),
         Migration4(),
         Migration5(),
         Migration7(),

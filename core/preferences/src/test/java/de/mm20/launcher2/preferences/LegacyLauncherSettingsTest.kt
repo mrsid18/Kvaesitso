@@ -18,6 +18,7 @@ class LegacyLauncherSettingsTest {
               "iconsShape": "EasterEgg",
               "wikipediaSearchEnabled": true,
               "locationSearchEnabled": true,
+              "locationSearchProviders": ["openstreetmaps"],
               "locationSearchShowMap": true,
               "gesturesSwipeLeft": {"type": "feed"},
               "favoritesEditButton": false,
@@ -41,7 +42,6 @@ class LegacyLauncherSettingsTest {
         )
 
         assertEquals(2, settings.schemaVersion)
-        assertTrue(settings.locationSearchEnabled)
         assertFalse(settings.wallpaperBlur)
         assertFalse(settings.searchFilter.files)
         assertEquals(GestureAction.Feed, settings.gesturesSwipeLeft)

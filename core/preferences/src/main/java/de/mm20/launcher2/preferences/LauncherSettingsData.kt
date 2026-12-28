@@ -140,10 +140,6 @@ data class LauncherSettingsData internal constructor(
     val weatherLastUpdate: Long = 0L,
     val weatherProviderSettings: Map<String, ProviderSettings> = emptyMap(),
 
-    @Deprecated("Use locationSearchProviders instead")
-    val locationSearchEnabled: Boolean = false,
-    val locationSearchProviders: Set<String> = setOf("openstreetmaps"),
-
     val searchFilter: SearchFilters = SearchFilters(),
 
 
