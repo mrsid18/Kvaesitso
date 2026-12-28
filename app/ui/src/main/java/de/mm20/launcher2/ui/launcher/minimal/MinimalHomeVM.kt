@@ -5,33 +5,23 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Process
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.provider.Telephony
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.font.FontWeight
-import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import de.mm20.launcher2.applications.AppRepository
-import de.mm20.launcher2.badges.BadgeService
 import de.mm20.launcher2.ktx.sendWithBackgroundPermission
 import de.mm20.launcher2.music.MusicService
 import de.mm20.launcher2.music.PlaybackState
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.Application
-import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
-import de.mm20.launcher2.searchable.VisibilityLevel
-import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.launcher.pages.HomeApps
 import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
-import de.mm20.launcher2.ui.launcher.pages.arrangeSlots
-import de.mm20.launcher2.ui.launcher.pages.canSkipSuggestions
+import de.mm20.launcher2.ui.launcher.pages.keyOfPackage
 import de.mm20.launcher2.ui.launcher.pages.likelihood
-import de.mm20.launcher2.ui.launcher.pages.refreshPeriod
-import de.mm20.launcher2.ui.launcher.pages.shareHomeOrdering
-import de.mm20.launcher2.ui.launcher.pages.suggestApps
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -42,10 +32,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -55,7 +42,6 @@ import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.delay
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import java.time.LocalDateTime
 import java.time.ZonedDateTime
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -70,9 +56,6 @@ data class MinimalApp(val app: Application, val label: String, val weight: FontW
 @OptIn(ExperimentalCoroutinesApi::class)
 class MinimalHomeVM : ViewModel(), KoinComponent {
     private val context: Context by inject()
-    private val appRepository: AppRepository by inject()
-    private val favoritesService: FavoritesService by inject()
-    private val badgeService: BadgeService by inject()
     private val musicService: MusicService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val uiSettings: UiSettings by inject()
@@ -85,71 +68,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
     // ---- Apps ----
 
-    private fun favorites(level: PinnedLevel, limit: Int) = favoritesService.getFavorites(
-        includeTypes = listOf(APP_DOMAIN),
-        minPinnedLevel = level,
-        maxPinnedLevel = level,
-        limit = limit,
-    ).map { it.filterIsInstance<Application>() }
-
-    /**
-     * Pinned apps, then suggestions from usage and the phone app, then the other device defaults.
-     * Suggestions only change three times a day, so that apps don't move around under the user's thumb.
-     */
-    private val orderedApps: Flow<List<Application>> = combine(
-        favorites(PinnedLevel.ManuallySorted, SLOTS),
-        favorites(PinnedLevel.AutomaticallySorted, SLOTS),
-        favorites(PinnedLevel.FrequentlyUsed, SLOTS * 4),
-        appRepository.findMany().filter { it.isNotEmpty() },
-        searchableRepository.getKeys(
-            includeTypes = listOf(APP_DOMAIN),
-            maxVisibility = VisibilityLevel.Hidden,
-        ).map { it.toSet() }.distinctUntilChanged(),
-    ) { manual, automatic, frequent, installed, hidden ->
-        val user = Process.myUserHandle()
-        val apps = installed.filter { it.user == user && !it.isPrivate && it.key !in hidden }.associateBy { it.key }
-        fun keyOf(pkg: String) = apps.values.firstOrNull { it.componentName.packageName == pkg }?.key
-        val period = refreshPeriod(LocalDateTime.now())
-        val refresh = slots.getString("period", null) != period
-        val previous = slots.getString("keys", null)?.takeIf { it.isNotEmpty() }?.split('\n').orEmpty()
-        // Sorted by label, because Kvaesitso's own order changes with usage
-        val pinned = (manual + automatic.sortedBy { (it.labelOverride ?: it.label).lowercase() }).map { it.key }
-        val skip = canSkipSuggestions(previous, pinned, apps.keys, SLOTS, refresh)
-        val phone = if (skip) null else phonePackage?.let(::keyOf)
-        val suggested = if (skip) emptyList() else {
-            val ranked = frequent.map { it.key }.filter { it in apps }
-            suggestApps(
-                ranked = ranked,
-                weights = searchableRepository.getWeights(ranked).first(),
-                launches = searchableRepository.getLaunchCounts(ranked).first(),
-                phone = phone,
-            )
-        }
-        val keys = arrangeSlots(
-            previous = previous,
-            pinned = pinned,
-            suggested = suggested,
-            defaults = if (skip) emptyList() else defaultPackages.mapNotNull(::keyOf),
-            eligible = apps.keys,
-            size = SLOTS,
-            refresh = refresh,
-        )
-        // Let the first suggestions after a restore appear without waiting for a refresh.
-        val savePeriod = refresh && suggested.any { it != phone }
-        if (keys != previous || savePeriod) slots.edit {
-            if (keys != previous) putString("keys", keys.joinToString("\n"))
-            if (savePeriod) putString("period", period)
-        }
-        keys.mapNotNull { apps[it] }
-    }.flowOn(Dispatchers.Default).distinctUntilChanged().shareHomeOrdering(viewModelScope)
-
-    private val slots by lazy { context.getSharedPreferences("minimal_slots", Context.MODE_PRIVATE) }
-
-    private val phonePackage: String? by lazy {
-        context.packageManager.resolveActivity(Intent(Intent.ACTION_DIAL), PackageManager.MATCH_DEFAULT_ONLY)
-            ?.activityInfo?.packageName
-    }
-
     /** Device defaults in display order. Unresolved ones and the system chooser are skipped. */
     private val defaultPackages: List<String> by lazy {
         val pm = context.packageManager
@@ -158,7 +76,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
         fun main(category: String) = resolve(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, category), 0)
         listOf(
-            phonePackage,
+            homeApps.phonePackage,
             Telephony.Sms.getDefaultSmsPackage(context),
             resolve(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q="))),
             main(Intent.CATEGORY_APP_CALENDAR),
@@ -168,9 +86,17 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         ).filterNotNull().filter { it != "android" }.distinct()
     }
 
+    /** Pinned apps, then suggestions from usage and the phone app, then the other device defaults. */
+    private val homeApps = HomeApps(
+        scope = viewModelScope,
+        slotsName = "minimal_slots",
+        size = SLOTS,
+        defaults = { apps, _ -> defaultPackages.mapNotNull(apps::keyOfPackage) },
+    )
+
     /** Up to six apps in a fixed order. Null until loaded. */
     val apps: StateFlow<List<MinimalApp>?> = combine(
-        orderedApps.flatMapLatest { list ->
+        homeApps.ordered.flatMapLatest { list ->
             searchableRepository.getWeights(list.map { it.key }).map { list to it }
         },
         time.filterNotNull(),
@@ -183,7 +109,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
         val weights = MutableList(list.size) { if (scores.all { it == 0.0 }) FontWeight.W400 else FontWeight.W300 }
         list.indices.filter { scores[it] > 0.0 }.sortedByDescending { scores[it] }
             .forEachIndexed { rank, i -> weights[i] = RANK_WEIGHTS[rank] }
-        list.mapIndexed { i, app -> MinimalApp(app, app.labelOverride ?: app.label, weights[i]) }
+        list.mapIndexed { i, app -> MinimalApp(app, homeApps.label(app), weights[i]) }
     }.flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
@@ -191,12 +117,7 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
      * Notification badges by app key, following Kvaesitso's badge setting. Apart from [apps], so that
      * a new notification doesn't interrupt a hold.
      */
-    val badges: StateFlow<Map<String, Int>> = orderedApps.flatMapLatest { list ->
-        if (list.isEmpty()) flowOf(emptyMap())
-        else combine(list.map { app -> badgeService.getBadge(app).map { app.key to it?.number } }) { all ->
-            buildMap { for ((key, number) in all) if (number != null) put(key, number) }
-        }
-    }.safe(emptyMap()).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+    val badges: StateFlow<Map<String, Int>> = homeApps.badges
 
     private fun <T> Flow<T>.safe(default: T): Flow<T> = catch { emit(default) }.onStart { emit(default) }
 
@@ -267,9 +188,6 @@ class MinimalHomeVM : ViewModel(), KoinComponent {
 
         /** How long paused media stays on home. */
         const val PAUSED_MEDIA_MS = 60_000L
-
-        /** LauncherApp.Domain, which is internal to :data:applications. */
-        const val APP_DOMAIN = "app"
         val RANK_WEIGHTS = listOf(
             FontWeight.W800, FontWeight.W700, FontWeight.W500,
             FontWeight.W400, FontWeight.W400, FontWeight.W300,
