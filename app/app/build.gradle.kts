@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.androidx.baselineprofile)
 }
 
 android {
@@ -91,6 +92,8 @@ android {
 
 
 dependencies {
+    implementation(libs.androidx.profileinstaller)
+
     implementation(libs.bundles.kotlin)
 
     //Android Jetpack
