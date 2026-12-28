@@ -42,8 +42,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
@@ -126,6 +129,14 @@ class SearchVM : ViewModel(), KoinComponent {
 
     init {
         search("", forceRestart = true)
+        viewModelScope.launch {
+            // Matches by tag or label and the lock action are only read when a search starts, so
+            // run it again, or apps of a locked private space could stay listed
+            profileStates.map { it[Profile.Type.Private]?.locked }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { search(searchQuery.value, forceRestart = true) }
+        }
     }
 
     fun setFilters(filters: SearchFilters) {
