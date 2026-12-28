@@ -73,7 +73,6 @@ fun SearchSettingsScreen() {
     val hasCalendarPermission by viewModel.hasCalendarPermission.collectAsStateWithLifecycle(null)
 
     val favorites by viewModel.favorites.collectAsStateWithLifecycle(null)
-    val allApps by viewModel.allApps.collectAsStateWithLifecycle(null)
     val appShortcuts by viewModel.appShortcuts.collectAsStateWithLifecycle(null)
     val calendar by viewModel.calendarSearch.collectAsStateWithLifecycle(null)
     val contacts by viewModel.contacts.collectAsStateWithLifecycle(null)
@@ -101,14 +100,10 @@ fun SearchSettingsScreen() {
                         backStack.add(FavoritesSettingsRoute)
                     }
                 )
-                PreferenceWithSwitch(
+                Preference(
                     title = stringResource(R.string.preference_search_apps),
                     summary = stringResource(R.string.preference_search_apps_summary),
                     icon = R.drawable.apps_24px,
-                    switchValue = allApps == true,
-                    onSwitchChanged = {
-                        viewModel.setAllApps(it)
-                    },
                     onClick = {
                         backStack.add(AppSearchSettingsRoute)
                     }

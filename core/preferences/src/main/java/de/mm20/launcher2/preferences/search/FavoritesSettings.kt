@@ -21,13 +21,6 @@ class FavoritesSettings internal constructor(
     )
 }.distinctUntilChanged()) {
 
-    val showEditButton
-        get() = dataStore.data.map { it.favoritesEditButton }.distinctUntilChanged()
-
-    fun setShowEditButton(showEditButton: Boolean) {
-        dataStore.update { it.copy(favoritesEditButton = showEditButton) }
-    }
-
     val frequentlyUsed: Flow<Boolean>
         get() = dataStore.data.map { it.favoritesFrequentlyUsed }.distinctUntilChanged()
 
@@ -40,12 +33,5 @@ class FavoritesSettings internal constructor(
 
     fun setFrequentlyUsedRows(frequentlyUsedRows: Int) {
         dataStore.update { it.copy(favoritesFrequentlyUsedRows = frequentlyUsedRows) }
-    }
-
-    val compactTags: Flow<Boolean>
-        get() = dataStore.data.map { it.favoritesCompactTags }.distinctUntilChanged()
-
-    fun setCompactTags(compactTags: Boolean) {
-        dataStore.update { it.copy(favoritesCompactTags = compactTags) }
     }
 }

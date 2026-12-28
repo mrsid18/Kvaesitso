@@ -35,15 +35,6 @@ class SearchUiSettings internal constructor(
         }
     }
 
-    val allApps
-        get() = launcherDataStore.data.map { it.searchAllApps }.distinctUntilChanged()
-
-    fun setAllApps(allAppsGrid: Boolean) {
-        launcherDataStore.update {
-            it.copy(searchAllApps = allAppsGrid)
-        }
-    }
-
     val openKeyboard
         get() = launcherDataStore.data.map { it.searchBarKeyboard }.distinctUntilChanged()
 
@@ -52,9 +43,6 @@ class SearchUiSettings internal constructor(
             it.copy(searchBarKeyboard = openKeyboard)
         }
     }
-
-    val separateWorkProfile
-        get() = launcherDataStore.data.map { it.separateWorkProfile }.distinctUntilChanged()
 
     val showAppDetails
         get() = launcherDataStore.data.map { it.appsShowDetails }.distinctUntilChanged()

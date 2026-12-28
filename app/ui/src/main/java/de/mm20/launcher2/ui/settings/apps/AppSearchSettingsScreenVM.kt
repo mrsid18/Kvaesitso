@@ -14,15 +14,8 @@ class AppSearchSettingsScreenVM: ViewModel(), KoinComponent {
     private val searchUiSettings: SearchUiSettings by inject()
     private val uiSettings: UiSettings by inject()
 
-    val allApps = searchUiSettings.allApps
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
     val showAppDetails = searchUiSettings.showAppDetails
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setAllApps(allApps: Boolean) {
-        searchUiSettings.setAllApps(allApps)
-    }
 
     fun setHideAppDetails(hideAppDetails: Boolean) {
         searchUiSettings.setShowAppDetails(hideAppDetails)

@@ -28,21 +28,9 @@ class FavoritesSettingsScreenVM: ViewModel(), KoinComponent {
         favoritesSettings.setFrequentlyUsedRows(frequentlyUsedRows)
     }
 
-    val editButton = favoritesSettings.showEditButton
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-    fun setEditButton(editButton: Boolean) {
-        favoritesSettings.setShowEditButton(editButton)
-    }
-
     val searchResultWeightFactor = rankingSettings.weightFactor
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), WeightFactor.Default)
     fun setSearchResultWeightFactor(searchResultWeightFactor: WeightFactor) {
         rankingSettings.setWeightFactor(searchResultWeightFactor)
-    }
-
-    val compactTags = favoritesSettings.compactTags
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-    fun setCompactTags(compactTags: Boolean) {
-        favoritesSettings.setCompactTags(compactTags)
     }
 }
