@@ -16,11 +16,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
-data class CardStyle(
-    val opacity: Float = 1f,
-    val borderWidth: Int = 0,
-)
-
 data class GridSettings(
     val columnCount: Int = 5,
     val iconSize: Int = 48,

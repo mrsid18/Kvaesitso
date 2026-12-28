@@ -49,11 +49,6 @@ private val settingsJson = Json {
 internal fun decodeLauncherSettings(input: InputStream): LauncherSettingsData {
     val settings = settingsJson.decodeFromStream<JsonObject>(input).toMutableMap()
     // Unknown enum values inside a JSON array cannot be coerced to a default.
-    (settings["searchFilterBarItems"] as? JsonArray)?.let { filters ->
-        settings["searchFilterBarItems"] = JsonArray(
-            filters.filterNot { it == JsonPrimitive("articles") || it == JsonPrimitive("places") }
-        )
-    }
     (settings["fileSearchProviders"] as? JsonArray)?.let { providers ->
         settings["fileSearchProviders"] = JsonArray(
             providers.filterNot { it == JsonPrimitive("nextcloud") || it == JsonPrimitive("owncloud") }

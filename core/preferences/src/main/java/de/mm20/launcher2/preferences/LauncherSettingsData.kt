@@ -53,10 +53,7 @@ data class LauncherSettingsData internal constructor(
     val favoritesEnabled: Boolean = true,
     val favoritesFrequentlyUsed: Boolean = true,
     val favoritesFrequentlyUsedRows: Int = 1,
-    val favoritesEditButton: Boolean = true,
-    val favoritesCompactTags: Boolean = false,
 
-    val searchAllApps: Boolean = true,
     val appsShowDetails: Boolean = true,
 
     val fileSearchProviders: Set<String> = setOf("local"),
@@ -101,15 +98,8 @@ data class LauncherSettingsData internal constructor(
     val searchBarKeyboard: Boolean = true,
     val searchLaunchOnEnter: Boolean = true,
     val searchWebWithSift: Boolean = true,
-    val searchBarBottom: Boolean = false,
-    val searchBarFixed: Boolean = false,
-
-    val searchResultsReversed: Boolean = false,
-    val separateWorkProfile: Boolean = true,
 
     val rankingWeightFactor: WeightFactor = WeightFactor.Default,
-
-    val hiddenItemsShowButton: Boolean = false,
 
     val iconsShape: IconShape = IconShape.PlatformDefault,
     val iconsAdaptify: Boolean = false,
@@ -125,15 +115,12 @@ data class LauncherSettingsData internal constructor(
     val systemBarsStatusColors: SystemBarColors = SystemBarColors.Auto,
     val systemBarsNavColors: SystemBarColors = SystemBarColors.Auto,
 
-    val surfacesOpacity: Float = 1f,
     @Deprecated("Replaces with shape schemes")
     val surfacesRadius: Int = 24,
-    val surfacesBorderWidth: Int = 0,
     @Deprecated("Replaces with shape schemes")
     val surfacesShape: SurfaceShape = SurfaceShape.Rounded,
 
     val widgetsEditButton: Boolean = true,
-    val widgetScreenCount: Int = 1,
 
     val gesturesSwipeDown: GestureAction = GestureAction.Search,
     val gesturesSwipeLeft: GestureAction = GestureAction.Plans,
@@ -158,18 +145,6 @@ data class LauncherSettingsData internal constructor(
     val locationSearchProviders: Set<String> = setOf("openstreetmaps"),
 
     val searchFilter: SearchFilters = SearchFilters(),
-    val searchFilterBar: Boolean = true,
-    val searchFilterBarItems: List<KeyboardFilterBarItem> = listOf(
-        KeyboardFilterBarItem.OnlineResults,
-        KeyboardFilterBarItem.Apps,
-        KeyboardFilterBarItem.Shortcuts,
-        KeyboardFilterBarItem.Events,
-        KeyboardFilterBarItem.Contacts,
-        KeyboardFilterBarItem.Files,
-        KeyboardFilterBarItem.Websites,
-        KeyboardFilterBarItem.Tools,
-        KeyboardFilterBarItem.HiddenResults,
-    ),
 
 
     @JsonNames("clockWidgetTimeFormat")
@@ -397,19 +372,6 @@ data class ProviderSettings(
     val locationName: String? = null,
     val managedLocation: Boolean = false,
 )
-
-@Serializable
-enum class KeyboardFilterBarItem {
-    @SerialName("online") OnlineResults,
-    @SerialName("apps") Apps,
-    @SerialName("websites") Websites,
-    @SerialName("files") Files,
-    @SerialName("shortcuts") Shortcuts,
-    @SerialName("contacts") Contacts,
-    @SerialName("events") Events,
-    @SerialName("tools") Tools,
-    @SerialName("hidden") HiddenResults,
-}
 
 @Serializable
 enum class TimeFormat {
