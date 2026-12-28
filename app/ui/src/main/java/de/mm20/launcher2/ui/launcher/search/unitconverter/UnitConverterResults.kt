@@ -43,7 +43,6 @@ fun LazyListScope.UnitConverterResults(
     converters: List<UnitConverter>,
     truncate: Boolean,
     onShowAll: () -> Unit,
-    reverse: Boolean,
 ) {
     if (converters.isNotEmpty()) {
         val converter = converters.first()
@@ -52,7 +51,6 @@ fun LazyListScope.UnitConverterResults(
         ) {
             ListItemSurface(
                 isFirst = true,
-                reverse = reverse,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
@@ -134,7 +132,6 @@ fun LazyListScope.UnitConverterResults(
             val value = converter.values[it]
             ListItemSurface(
                 isLast = it == converter.values.lastIndex,
-                reverse = reverse,
             ) {
                 Column {
                     val clipboardManager = LocalClipboardManager.current
@@ -197,7 +194,6 @@ fun LazyListScope.UnitConverterResults(
             ) {
                 ListItemSurface(
                     isLast = true,
-                    reverse = reverse,
                 ) {
                     ShowAllButton(onShowAll = onShowAll)
                 }

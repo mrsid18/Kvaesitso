@@ -39,14 +39,6 @@ internal class DismissComponent(private val activity: Activity) : ScaffoldCompon
         )
     }
 
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier.alpha(1f - state.currentProgress)
-    }
-
     override suspend fun onActivate(state: LauncherScaffoldState) {
         super.onActivate(state)
         activity.finish()

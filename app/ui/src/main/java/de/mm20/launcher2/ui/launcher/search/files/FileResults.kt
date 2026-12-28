@@ -24,14 +24,12 @@ fun LazyListScope.FileResults(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     highlightedItem: File? = null,
-    reverse: Boolean,
     truncate: Boolean,
     onShowAll: () -> Unit,
 ) {
     ListResults(
         items = files.subList(0, if (truncate) min(5, files.size) else files.size),
         key = "file",
-        reverse = reverse,
         selectedIndex = selectedIndex,
         itemContent = { file, showDetails, index ->
             ListItem(

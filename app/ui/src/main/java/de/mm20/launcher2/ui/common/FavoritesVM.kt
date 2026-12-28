@@ -34,11 +34,6 @@ abstract class FavoritesVM : ViewModel(), KoinComponent {
 
     val selectedTag = MutableStateFlow<String?>(null)
 
-    val showEditButton =
-        settings.showEditButton.stateIn(viewModelScope, SharingStarted.Lazily, false)
-    abstract val tagsExpanded: Flow<Boolean>
-    abstract val compactTags: Flow<Boolean>
-
     val pinnedTags = favoritesService.getFavorites(
         includeTypes = listOf("tag"),
         minPinnedLevel = PinnedLevel.AutomaticallySorted,

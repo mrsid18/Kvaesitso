@@ -10,7 +10,6 @@ fun LazyListScope.WebsiteResults(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     highlightedItem: Website?,
-    reverse: Boolean,
 ) {
     ListResults(
         key = "website",
@@ -24,6 +23,5 @@ fun LazyListScope.WebsiteResults(
             )
         },
         selectedIndex = selectedIndex,
-        reverse = reverse,
     )
 }

@@ -16,7 +16,6 @@ class LauncherBottomSheetManager(registryOwner: SavedStateRegistryOwner) :
     SavedStateRegistry.SavedStateProvider {
     val customizeSearchableSheetShown = mutableStateOf<SavableSearchable?>(null)
     val editFavoritesSheetShown = mutableStateOf(false)
-    val hiddenItemsSheetShown = mutableStateOf(false)
     val editTagSheetShown = mutableStateOf<String?>(null)
     val failedGestureSheetShown = mutableStateOf<FailedGesture?>(null)
 
@@ -30,7 +29,6 @@ class LauncherBottomSheetManager(registryOwner: SavedStateRegistryOwner) :
                 val state = registry.consumeRestoredStateForKey(PROVIDER)
 
                 editFavoritesSheetShown.value = state?.getBoolean(FAVORITES) == true
-                hiddenItemsSheetShown.value = state?.getBoolean(HIDDEN) == true
                 editTagSheetShown.value = state?.getString(TAG)
             }
         })
@@ -39,7 +37,6 @@ class LauncherBottomSheetManager(registryOwner: SavedStateRegistryOwner) :
     override fun saveState(): Bundle {
         return bundleOf(
             FAVORITES to editFavoritesSheetShown.value,
-            HIDDEN to hiddenItemsSheetShown.value,
             TAG to editTagSheetShown.value,
         )
     }
@@ -60,14 +57,6 @@ class LauncherBottomSheetManager(registryOwner: SavedStateRegistryOwner) :
         editFavoritesSheetShown.value = false
     }
 
-    fun showHiddenItemsSheet() {
-        hiddenItemsSheetShown.value = true
-    }
-
-    fun dismissHiddenItemsSheet() {
-        hiddenItemsSheetShown.value = false
-    }
-
     fun showEditTagSheet(tagName: String) {
         editTagSheetShown.value = tagName
     }
@@ -86,7 +75,6 @@ class LauncherBottomSheetManager(registryOwner: SavedStateRegistryOwner) :
     companion object {
         private const val PROVIDER = "bottom_sheet_manager"
         private const val FAVORITES = "favorites"
-        private const val HIDDEN = "hidden"
         private const val TAG = "tag"
         private const val WIDGETS = "widgets"
 

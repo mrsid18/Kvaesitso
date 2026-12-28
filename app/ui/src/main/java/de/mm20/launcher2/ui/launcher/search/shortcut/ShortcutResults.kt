@@ -24,14 +24,12 @@ fun LazyListScope.ShortcutResults(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     highlightedItem: AppShortcut?,
-    reverse: Boolean,
     truncate: Boolean,
     onShowAll: () -> Unit,
 ) {
     ListResults(
         items = shortcuts.subList(0, if (truncate) min(5, shortcuts.size) else shortcuts.size),
         key = "shortcut",
-        reverse = reverse,
         selectedIndex = selectedIndex,
         itemContent = { shortcut, showDetails, index ->
             ListItem(

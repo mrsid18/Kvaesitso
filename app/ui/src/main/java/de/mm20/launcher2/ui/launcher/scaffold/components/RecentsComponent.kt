@@ -119,12 +119,4 @@ internal object RecentsComponent : ScaffoldComponent(), KoinComponent {
                 }
             }
     }
-
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier.scale(1f - state.currentProgress * 0.3f)
-    }
 }

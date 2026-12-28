@@ -1,9 +1,7 @@
 package de.mm20.launcher2.ui.launcher.scaffold.components
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -13,7 +11,6 @@ import androidx.compose.ui.zIndex
 import androidx.core.app.ActivityOptionsCompat
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.component.FakeSplashScreen
-import de.mm20.launcher2.ui.ktx.toIntOffset
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -62,13 +59,4 @@ internal class LaunchComponent(
     ): Modifier {
         return defaultModifier.alpha(1f - state.currentProgress)
     }
-
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier.offset{ state.currentOffset.toIntOffset() }.alpha(1f - state.currentProgress)
-    }
-
 }

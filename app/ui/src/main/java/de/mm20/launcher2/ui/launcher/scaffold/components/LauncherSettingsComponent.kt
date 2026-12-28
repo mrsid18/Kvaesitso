@@ -1,12 +1,10 @@
 package de.mm20.launcher2.ui.launcher.scaffold.components
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,7 +28,6 @@ import androidx.core.app.ActivityOptionsCompat
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
-import de.mm20.launcher2.ui.ktx.toIntOffset
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.settings.SettingsActivity
 import kotlinx.coroutines.delay
@@ -120,15 +117,4 @@ internal class LauncherSettingsComponent(
     ): Modifier {
         return defaultModifier.alpha(1f - state.currentProgress)
     }
-
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier
-            .offset { state.currentOffset.toIntOffset() }
-            .alpha(1f - state.currentProgress)
-    }
-
 }

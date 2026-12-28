@@ -145,8 +145,6 @@ data class LauncherSettingsData internal constructor(
 
     val animationsCharging: Boolean = true,
 
-    val stateTagsMultiline: Boolean = false,
-
     val weatherProvider: String = "metno",
     val weatherAutoLocation: Boolean = true,
     val weatherLocation: LatLon? = null,

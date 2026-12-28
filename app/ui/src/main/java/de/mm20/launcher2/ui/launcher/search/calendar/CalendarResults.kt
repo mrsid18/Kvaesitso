@@ -24,14 +24,12 @@ fun LazyListScope.CalendarResults(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     highlightedItem: CalendarEvent?,
-    reverse: Boolean,
     truncate: Boolean,
     onShowAll: () -> Unit,
 ) {
     ListResults(
         items = events.subList(0, if (truncate) min(5, events.size) else events.size),
         key = "calendar",
-        reverse = reverse,
         selectedIndex = selectedIndex,
         itemContent = { calendar, showDetails, index ->
             ListItem(

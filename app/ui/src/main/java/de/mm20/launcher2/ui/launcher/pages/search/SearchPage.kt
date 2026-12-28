@@ -373,8 +373,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         val related = rememberRelated(typedText, isActive, others.map { it.item } + listOfNotNull(best?.item))
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
-                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > limit ||
-                        searchVM.privateSpaceAppResults.isNotEmpty())
+                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > limit)
 
         val actions = searchVM.searchActionResults
         val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }

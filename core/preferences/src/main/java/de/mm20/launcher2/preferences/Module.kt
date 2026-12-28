@@ -20,7 +20,6 @@ import de.mm20.launcher2.preferences.ui.IconSettings
 import de.mm20.launcher2.preferences.ui.LocaleSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
-import de.mm20.launcher2.preferences.ui.UiState
 import de.mm20.launcher2.preferences.weather.WeatherSettings
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
@@ -42,7 +41,6 @@ val preferencesModule = module {
     factory { RankingSettings(get()) }
     factory { CalendarSearchSettings(get()) }
     factory { WebsiteSearchSettings(get()) }
-    factory { UiState(get()) }
     factory { SearchUiSettings(get()) }
     factory { WeatherSettings(get()) }
     factory { GestureSettings(get()) }

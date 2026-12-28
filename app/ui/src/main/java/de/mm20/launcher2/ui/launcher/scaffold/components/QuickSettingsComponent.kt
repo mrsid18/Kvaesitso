@@ -18,8 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
@@ -99,21 +97,5 @@ internal object QuickSettingsComponent : ScaffoldComponent(), KoinComponent {
         defaultModifier: Modifier
     ): Modifier {
         return Modifier
-    }
-
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier.composed {
-            val color = MaterialTheme.colorScheme.scrim
-            Modifier.drawWithContent {
-                drawContent()
-                drawRect(
-                    color = color.copy(alpha = 0.5f * (state.currentProgress * 2f).coerceAtMost(1f))
-                )
-            }
-        }
     }
 }

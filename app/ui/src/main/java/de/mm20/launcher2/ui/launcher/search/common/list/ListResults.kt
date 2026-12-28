@@ -4,7 +4,6 @@ import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +20,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.ktx.animateShapeAsState
-import de.mm20.launcher2.ui.layout.BottomReversed
 import de.mm20.launcher2.ui.theme.transparency.transparency
 
 fun <T : SavableSearchable> LazyListScope.ListResults(
@@ -30,7 +28,6 @@ fun <T : SavableSearchable> LazyListScope.ListResults(
     itemContent: @Composable ColumnScope.(T, Boolean, Int) -> Unit,
     before: @Composable (ColumnScope.() -> Unit)? = null,
     after: @Composable (ColumnScope.() -> Unit)? = null,
-    reverse: Boolean = false,
     selectedIndex: Int = -1,
 ) {
     if (before != null) {
@@ -41,7 +38,6 @@ fun <T : SavableSearchable> LazyListScope.ListResults(
             ListItemSurface(
                 isFirst = true,
                 isLast = after == null && items.isEmpty(),
-                reverse = reverse,
                 isBeforeExpanded = selectedIndex == 0,
             ) {
                 before()
@@ -62,7 +58,6 @@ fun <T : SavableSearchable> LazyListScope.ListResults(
         ListItemSurface(
             isFirst = it == 0 && before == null,
             isLast = it == rows - 1 && after == null,
-            reverse = reverse,
             isExpanded = showDetails,
             isBeforeExpanded = selectedIndex - 1 == it,
             isAfterExpanded = selectedIndex >= 0 && selectedIndex + 1 == it,
@@ -78,7 +73,6 @@ fun <T : SavableSearchable> LazyListScope.ListResults(
             ListItemSurface(
                 isFirst = before == null && items.isEmpty(),
                 isLast = true,
-                reverse = reverse,
                 isAfterExpanded = selectedIndex == items.lastIndex,
             ) {
                 after()
@@ -91,7 +85,6 @@ fun <T : SavableSearchable> LazyListScope.ListResults(
 fun LazyItemScope.ListItemSurface(
     isFirst: Boolean = false,
     isLast: Boolean = false,
-    reverse: Boolean = false,
     isExpanded: Boolean = false,
     isBeforeExpanded: Boolean = false,
     isAfterExpanded: Boolean = false,
@@ -116,54 +109,31 @@ fun LazyItemScope.ListItemSurface(
         else {
             val xs = MaterialTheme.shapes.extraSmall
             val md = MaterialTheme.shapes.medium
-            if (reverse) {
-                xs.copy(
-                    topStart = if (isLast || isBeforeExpanded) md.topStart else xs.topStart,
-                    topEnd = if (isLast || isBeforeExpanded) md.topEnd else xs.topEnd,
-                    bottomEnd = if (isFirst || isAfterExpanded) md.bottomEnd else xs.bottomEnd,
-                    bottomStart = if (isFirst || isAfterExpanded) md.bottomStart else xs.bottomStart,
-                )
-            } else {
-                xs.copy(
-                    topStart = if (isFirst || isAfterExpanded) md.topStart else xs.topStart,
-                    topEnd = if (isFirst || isAfterExpanded) md.topEnd else xs.topEnd,
-                    bottomEnd = if (isLast || isBeforeExpanded) md.bottomEnd else xs.bottomEnd,
-                    bottomStart = if (isLast || isBeforeExpanded) md.bottomStart else xs.bottomStart,
-                )
-            }
+            xs.copy(
+                topStart = if (isFirst || isAfterExpanded) md.topStart else xs.topStart,
+                topEnd = if (isFirst || isAfterExpanded) md.topEnd else xs.topEnd,
+                bottomEnd = if (isLast || isBeforeExpanded) md.bottomEnd else xs.bottomEnd,
+                bottomStart = if (isLast || isBeforeExpanded) md.bottomStart else xs.bottomStart,
+            )
         }
     )
 
-    val modifier = if (reverse) {
-        Modifier
-            .padding(
-                bottom = if (!isFirst) padding else 0.dp,
-                top = if (!isLast) padding else 8.dp
-            )
-            .shadow(
-                elevation = elevation,
-                shape,
-                true,
-            )
-    } else {
-        Modifier
-            .padding(
-                top = if (!isFirst) padding else 0.dp,
-                bottom = if (!isLast) padding else 8.dp
-            )
-            .shadow(
-                elevation = elevation,
-                shape,
-                true,
-            )
-    }
+    val modifier = Modifier
+        .padding(
+            top = if (!isFirst) padding else 0.dp,
+            bottom = if (!isLast) padding else 8.dp
+        )
+        .shadow(
+            elevation = elevation,
+            shape,
+            true,
+        )
 
     Column(
         modifier = modifier
             .animateItem()
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surface.copy(backgroundAlpha)),
-        verticalArrangement = if (reverse) Arrangement.BottomReversed else Arrangement.Top
     ) {
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
             content()

@@ -88,10 +88,6 @@ internal abstract class ScaffoldComponent {
     open fun homePageModifier(state: LauncherScaffoldState, defaultModifier: Modifier): Modifier =
         defaultModifier
 
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    open fun searchBarModifier(state: LauncherScaffoldState, defaultModifier: Modifier): Modifier =
-        defaultModifier
-
     protected var isActive by mutableStateOf(false)
 
     /**

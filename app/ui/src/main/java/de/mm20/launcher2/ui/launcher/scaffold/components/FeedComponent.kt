@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +30,6 @@ import de.mm20.launcher2.feed.FeedConnection
 import de.mm20.launcher2.feed.FeedService
 import de.mm20.launcher2.preferences.feed.FeedSettings
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.ktx.toIntOffset
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import kotlinx.coroutines.flow.flowOf
 import org.koin.core.component.KoinComponent
@@ -172,16 +170,6 @@ internal object FeedComponent : ScaffoldComponent(), KoinComponent {
         defaultModifier: Modifier
     ): Modifier {
         return defaultModifier.alpha(1f - state.currentProgress)
-    }
-
-    @SuppressLint("ModifierFactoryExtensionFunction")
-    override fun searchBarModifier(
-        state: LauncherScaffoldState,
-        defaultModifier: Modifier
-    ): Modifier {
-        return defaultModifier
-            .offset { state.currentOffset.toIntOffset() }
-            .alpha(1f - state.currentProgress)
     }
 
     override fun onPreActivate(state: LauncherScaffoldState) {

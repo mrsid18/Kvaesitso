@@ -1,13 +1,11 @@
 package de.mm20.launcher2.ui.launcher.search
 
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.preferences.search.CalendarSearchSettings
@@ -79,24 +77,8 @@ class SearchVM : ViewModel(), KoinComponent {
 
     val expandedCategory = mutableStateOf<SearchCategory?>(null)
 
-    val profiles = profileManager.profiles
-    val profileStates = profileManager.profileStates
-
-    val hasProfilesPermission = permissionsManager.hasPermission(PermissionGroup.ManageProfiles)
-
-    fun setProfileLock(profile: Profile?, locked: Boolean) {
-        if (isAtLeastApiLevel(28) && profile != null) {
-            if (locked) {
-                profileManager.lockProfile(profile)
-            } else {
-                profileManager.unlockProfile(profile)
-            }
-        }
-    }
-
     val appResults = mutableStateListOf<Application>()
     val workAppResults = mutableStateListOf<Application>()
-    val privateSpaceAppResults = mutableStateListOf<Application>()
 
     val appShortcutResults = mutableStateListOf<AppShortcut>()
     val fileResults = mutableStateListOf<File>()
@@ -109,21 +91,12 @@ class SearchVM : ViewModel(), KoinComponent {
 
     var previousResults: SearchResults? = null
 
-    val hiddenResults = mutableStateListOf<SavableSearchable>()
-
-    val favoritesEnabled = searchUiSettings.favorites
-    val hideFavorites = mutableStateOf(false)
-
-    val allAppsEnabled = searchUiSettings.allApps
-
-    val showFilters = mutableStateOf(false)
-
     private val defaultFilters = searchFilterSettings.defaultFilter.stateIn(
         viewModelScope,
         SharingStarted.Eagerly,
         SearchFilters()
     )
-    val filters = mutableStateOf(defaultFilters.value)
+    private val filters = mutableStateOf(defaultFilters.value)
 
     val bestMatch = mutableStateOf<Searchable?>(null)
 
@@ -132,24 +105,14 @@ class SearchVM : ViewModel(), KoinComponent {
         viewModelScope.launch {
             // Matches by tag or label and the lock action are only read when a search starts, so
             // run it again, or apps of a locked private space could stay listed
-            profileStates.map { it[Profile.Type.Private]?.locked }
+            profileManager.profileStates.map { it[Profile.Type.Private]?.locked }
                 .distinctUntilChanged()
                 .drop(1)
                 .collect { search(searchQuery.value, forceRestart = true) }
         }
     }
 
-    fun setFilters(filters: SearchFilters) {
-        this.filters.value = filters
-        search(searchQuery.value, forceRestart = true)
-    }
-
-    fun closeFilters() {
-        showFilters.value = false
-    }
-
     fun reset() {
-        closeFilters()
         filters.value = defaultFilters.value
         onlyCategory = null
         search("")
@@ -179,9 +142,6 @@ class SearchVM : ViewModel(), KoinComponent {
     private var searchJob: Job? = null
     fun search(query: String, forceRestart: Boolean = false) {
         if (searchQuery.value == query && !forceRestart) return
-        if (searchQuery.value != query) {
-            showFilters.value = false
-        }
         if (query.isEmpty() && searchQuery.value.isNotEmpty()) {
             filters.value = defaultFilters.value
         }
@@ -210,7 +170,6 @@ class SearchVM : ViewModel(), KoinComponent {
             searchJob?.cancel()
         } catch (_: CancellationException) {
         }
-        hideFavorites.value = query.isNotEmpty()
 
         searchJob = viewModelScope.launch {
             if (query.isEmpty()) {
@@ -227,35 +186,14 @@ class SearchVM : ViewModel(), KoinComponent {
                 allApps
                     .combine(hiddenItemKeys) { results, hiddenKeys -> results to hiddenKeys }
                     .collectLatest { (results, hiddenKeys) ->
-                        val hiddenItems = mutableListOf<SavableSearchable>()
-
-                        val (hiddenApps, apps) = results.standardProfileApps.partition {
-                            hiddenKeys.contains(
-                                it.key
-                            )
-                        }
-                        hiddenItems += hiddenApps
-
-                        val (hiddenWorkApps, workApps) = results.workProfileApps.partition {
-                            hiddenKeys.contains(
-                                it.key
-                            )
-                        }
-                        hiddenItems += hiddenWorkApps
-
-                        val (hiddenPrivateApps, privateApps) = results.privateSpaceApps.partition {
-                            hiddenKeys.contains(
-                                it.key
-                            )
-                        }
-                        hiddenItems += hiddenPrivateApps
+                        val apps = results.standardProfileApps.filterNot { hiddenKeys.contains(it.key) }
                         previousResults = SearchResults(apps = apps)
 
                         searchActionResults.clear()
                         appResults.updateItems(apps)
-                        workAppResults.updateItems(workApps)
-                        privateSpaceAppResults.updateItems(privateApps)
-                        hiddenResults.updateItems(hiddenItems)
+                        workAppResults.updateItems(
+                            results.workProfileApps.filterNot { hiddenKeys.contains(it.key) }
+                        )
                     }
 
             } else {
@@ -271,9 +209,7 @@ class SearchVM : ViewModel(), KoinComponent {
                     .collectLatest { (results, hiddenKeys) ->
                         previousResults = results
 
-                        hiddenResults.clear()
                         workAppResults.clear()
-                        privateSpaceAppResults.clear()
 
                         appResults.updateItems(
                             results.apps

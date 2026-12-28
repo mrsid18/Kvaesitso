@@ -24,14 +24,12 @@ fun LazyListScope.ContactResults(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     highlightedItem: Contact?,
-    reverse: Boolean,
     truncate: Boolean,
     onShowAll: () -> Unit,
 ) {
     ListResults(
         items = contacts.subList(0, if (truncate) min(5, contacts.size) else contacts.size),
         key = "contact",
-        reverse = reverse,
         selectedIndex = selectedIndex,
         itemContent = { contact, showDetails, index ->
             ListItem(
