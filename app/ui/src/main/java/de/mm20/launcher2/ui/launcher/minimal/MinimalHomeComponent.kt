@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -96,8 +95,11 @@ import de.mm20.launcher2.ui.launcher.pages.PageIcons
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
+import de.mm20.launcher2.ui.launcher.pages.Press
 import de.mm20.launcher2.ui.launcher.pages.StripHeight
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsVM
+import de.mm20.launcher2.ui.launcher.pages.awaitHold
+import de.mm20.launcher2.ui.launcher.pages.followHold
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.DayPart
@@ -266,7 +268,6 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                             .fillMaxWidth()
                             .onGloballyPositioned { origin = it.positionInWindow() }
                             .pointerInput(Unit) {
-                                val slop = viewConfiguration.touchSlop
                                 fun rowAt(y: Float) =
                                     (y / rowPx).toInt().coerceIn(0, (currentApps.size - 1).coerceAtLeast(0))
 
@@ -300,54 +301,29 @@ internal object MinimalHomeComponent : ScaffoldComponent() {
                                     if (!sticky) load(start)
                                     if (!sticky) {
                                         pressed = start
-                                        // 0 = pending, 1 = released, 2 = moved or taken over
-                                        var result = 0
-                                        var releasedAt = 0
-                                        withTimeoutOrNull(HoldMillis) {
-                                            while (result == 0) {
-                                                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
-                                                if (change == null || change.isConsumed ||
-                                                    (change.position - down.position).getDistance() > slop
-                                                ) result = 2
-                                                else if (change.changedToUpIgnoreConsumed()) {
-                                                    result = 1; releasedAt = rowAt(change.position.y)
-                                                }
-                                            }
-                                        }
+                                        val result = awaitHold(down, HoldMillis)
                                         pressed = -1
-                                        when (result) {
-                                            1 -> {
-                                                loading?.cancel(); shortcuts = null
-                                                if (releasedAt == start) open(currentApps[start].app, start)
-                                                return@awaitEachGesture
+                                        if (result != Press.Held) {
+                                            loading?.cancel(); shortcuts = null
+                                            if (result is Press.Tap && rowAt(result.up.position.y) == start) {
+                                                open(currentApps[start].app, start)
                                             }
-                                            2 -> { loading?.cancel(); shortcuts = null; return@awaitEachGesture }
+                                            return@awaitEachGesture
                                         }
                                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                         held = start
                                     }
                                     over = start
-                                    var row = start
-                                    var change: PointerInputChange = down
-                                    while (true) {
-                                        val event = awaitPointerEvent()
-                                        change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                        // The system took the gesture over, e.g. for back. This isn't a lift.
-                                        if (!change.pressed && change.isConsumed) {
-                                            close()
-                                            break
-                                        }
-                                        change.consume()
-                                        row = rowAt(change.position.y)
-                                        if (row != over && !change.changedToUpIgnoreConsumed()) {
+                                    val up = followHold(down) {
+                                        val row = rowAt(it.position.y)
+                                        if (row != over) {
                                             over = row
                                             haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                                         }
-                                        if (change.changedToUpIgnoreConsumed()) break
-                                        if (!change.pressed) break
                                     }
-                                    if (held >= 0) {
-                                        if (change.changedToUpIgnoreConsumed()) release(row, sticky) else close()
+                                    when {
+                                        up == null -> close()
+                                        held >= 0 -> release(rowAt(up.position.y), sticky)
                                     }
                                 }
                             }

@@ -34,7 +34,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputChange
-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -71,6 +70,9 @@ import de.mm20.launcher2.ui.launcher.pages.PageBadge
 import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.Press
+import de.mm20.launcher2.ui.launcher.pages.awaitHold
+import de.mm20.launcher2.ui.launcher.pages.followHold
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
@@ -78,7 +80,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.compose.koinInject
 
 internal val HoldRowHeight = 46.dp
@@ -216,28 +217,16 @@ internal fun Modifier.appHold(
                 // Keeps the scaffold's tap and long press out; scrolling doesn't need an unconsumed down.
                 down.consume()
                 press(true)
-                val slop = viewConfiguration.touchSlop
-                var lifted = false
-                // Null once the finger has stayed put long enough
-                val early = try {
-                    withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                        while (true) {
-                            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
-                            if (change == null || change.isConsumed ||
-                                (change.position - down.position).getDistance() > slop
-                            ) return@withTimeoutOrNull
-                            if (change.changedToUpIgnoreConsumed()) {
-                                change.consume()
-                                lifted = true
-                                return@withTimeoutOrNull
-                            }
-                        }
-                    }
+                val result = try {
+                    awaitHold(down, viewConfiguration.longPressTimeoutMillis)
                 } finally {
                     press(false)
                 }
-                if (early != null) {
-                    if (lifted) open(bounds[0])
+                if (result != Press.Held) {
+                    if (result is Press.Tap) {
+                        result.up.consume()
+                        open(bounds[0])
+                    }
                     return@awaitEachGesture
                 }
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -372,27 +361,27 @@ private suspend fun AwaitPointerEventScope.trackHold(
     val startY = yOf(down)
     hold.over = hold.target(startY)
     var moved = sticky
-    while (hold.active) {
-        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-        // The system took the gesture over, e.g. for back. This isn't a lift.
-        if (!change.pressed && change.isConsumed) break
-        change.consume()
-        val y = yOf(change)
-        // The name may shift to fit the actions. A stationary lift must still keep the menu.
+    // The name may shift to fit the actions. A stationary lift must still keep the menu.
+    fun moveTo(y: Float) {
         if (abs(y - startY) > viewConfiguration.touchSlop) moved = true
-        if (change.changedToUpIgnoreConsumed()) {
-            if (moved) hold.release(y, sticky) else hold.over = ON_NOTHING
-            return
-        }
-        if (!change.pressed) break
-        if (!moved) continue
+    }
+    val up = followHold(down, active = { hold.active }) {
+        val y = yOf(it)
+        moveTo(y)
+        if (!moved) return@followHold
         val t = hold.target(y)
         if (t != hold.over) {
             hold.over = t
             haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
     }
-    hold.close()
+    if (up == null) {
+        hold.close()
+        return
+    }
+    val y = yOf(up)
+    moveTo(y)
+    if (moved) hold.release(y, sticky) else hold.over = ON_NOTHING
 }
 
 @Composable
