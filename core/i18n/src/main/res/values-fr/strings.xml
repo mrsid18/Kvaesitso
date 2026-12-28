@@ -301,8 +301,6 @@
     <string name="alert_delete_shortcut">Le raccourci %1$s va être supprimé. Continuer \?</string>
     <string name="menu_customize">Personnaliser</string>
     <string name="icon_picker_search_icon">Rechercher dans les packs d\'icônes</string>
-    <string name="apps_profile_main">Personnel</string>
-    <string name="apps_profile_work">Professionnel</string>
     <string name="preference_grid_labels_summary">Afficher le nom de l\'application sous l\'icône</string>
     <string name="preference_grid_labels">Afficher les noms</string>
     <string name="frequently_used_show_in_favorites">Afficher dans les favoris</string>
@@ -314,7 +312,6 @@
     <string name="preference_edit_favorites_summary">Changer l\'ordre des éléments épinglés</string>
     <string name="preference_favorites_frequently_used_summary">Afficher les éléments fréquemment utilisés dans les favoris</string>
     <string name="preference_edit_button">Bouton d\'édition</string>
-    <string name="preference_favorites_edit_button_summary">Afficher un bouton pour réordonner les favoris</string>
     <string name="favorites_empty_tag">Il n\'y a pas d\'élément avec cette étiquette</string>
     <string name="frequently_used_rows">Nombre de colonnes</string>
     <plurals name="debug_cleanup_database_result">
@@ -517,7 +514,6 @@
     </plurals>
     <string name="preference_calendar_hide_completed">Masquer les tâches terminées</string>
     <string name="weather_widget_no_provider">Aucun fournisseur de services météorologiques n\'a été sélectionné ou le fournisseur sélectionné n\'est pas disponible</string>
-    <string name="preference_compact_tags_summary">Masquer les étiquettes ou les icônes pour réduire l\'espace occupé par les étiquettes</string>
     <plurals name="contact_phone_numbers">
         <item quantity="one">%1$s numéro de téléphone</item>
         <item quantity="many">%1$s numéros de téléphone</item>
@@ -543,7 +539,6 @@
     <string name="music_widget_play">Jouer</string>
     <string name="hint_drag_and_drop_reorder">Maintenir et faire glisser les éléments pour les réorganiser</string>
     <string name="calendar_widget_create_event">Créer un nouvel événement</string>
-    <string name="profile_work_profile_action_unlock">Désactiver la pause</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s liste sélectionnée</item>
         <item quantity="many">%1$s listes sélectionnées</item>
@@ -557,14 +552,11 @@
     <string name="music_widget_pause">Pause</string>
     <string name="music_widget_open_player">Ouvrir le lecteur</string>
     <string name="music_widget_next_track">Titre suivant</string>
-    <string name="profile_private_profile_action_unlock">Déverrouiller</string>
     <string name="task_due_today">À terminer aujourd\'hui</string>
     <string name="profile_private_profile_state_locked">L\'espace privé est verrouillé</string>
     <string name="action_more_actions">Plus d\'actions</string>
     <string name="action_done">Fait</string>
-    <string name="apps_profile_private">Privé</string>
     <string name="app_label_locked_profile">Verrouillé</string>
-    <string name="profile_private_profile_action_lock">Verrouiller l\'espace privé</string>
     <string name="weather_condition_thunder">Tonnerre</string>
     <string name="weather_condition_haze">Brume</string>
     <string name="provider_breezy">Breezy Weather</string>
@@ -590,7 +582,6 @@
     <string name="preference_grid_list_style">Afficher les applications en tant que liste</string>
     <string name="preference_grid_list_icons">Afficher les icônes d\'applications dans la liste</string>
     <string name="preference_contacts_call_on_tap_summary">Démarrer un appel sans confirmation lors d\'un appui sur un numéro de téléphone</string>
-    <string name="profile_work_profile_action_lock">Mettre en pause les applications professionnelles</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="one">+%1$d tâche non terminée</item>
         <item quantity="many"/>
@@ -598,7 +589,6 @@
     </plurals>
     <string name="preference_grid_list_style_summary">Afficher les applications en tant que liste plutôt que grille</string>
     <string name="preference_breezyweather_integration_instructions">Pour ouvrir Breezy Weather comme fournisseur météo :\n\n1. Se rendre dans Breezy Weather &gt; Paramètres &gt; Widgets &amp; Fond d\'écran animé &gt; Envoyer des données Gadgetbridge &gt; Activer %1$s\n\n2. Dans %1$s, sélectionner Breezy Weather comme fournisseur météo</string>
-    <string name="profile_work_profile_state_locked">Les applications professionnelles sont en pause</string>
     <string name="preference_tasks_integration_ready">L\'intégration avec Tasks est entièrement configurée et est prête à l\'usage.</string>
     <string name="preference_contacts_call_on_tap">Appuyer pour appeler</string>
     <string name="preference_gesture_swipe_up">Glisser vers le haut</string>

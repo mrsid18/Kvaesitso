@@ -266,7 +266,6 @@
     <string name="preference_category_favorites_frequently_used">Freqüentment utilitzats</string>
     <string name="preference_favorites_frequently_used_summary">Mostra els elements utilitzats freqüentment als preferits</string>
     <string name="preference_edit_button">Botó \"Edita\"</string>
-    <string name="preference_favorites_edit_button_summary">Mostra un botó per reorganitzar els preferits</string>
     <string name="preference_screen_homescreen">Pantalla inicial</string>
     <string name="preference_screen_homescreen_summary">Barra de cerca, fons de pantalla, barres del sistema</string>
     <string name="preference_screen_icons">Quadrícula i icones</string>
@@ -281,8 +280,6 @@
     <string name="icon_picker_default_icon">Per defecte</string>
     <string name="icon_picker_suggestions">Suggeriments</string>
     <string name="icon_picker_search_icon">Cerca dins els paquets d\'icones</string>
-    <string name="apps_profile_main">Personal</string>
-    <string name="apps_profile_work">Feina</string>
     <string name="favorites">Preferits</string>
     <string name="favorites_empty">Els elements fixats i utilitzats freqüentment apareixeran aquí</string>
     <string name="favorites_empty_tag">No hi ha elements amb aquesta etiqueta</string>
@@ -515,17 +512,14 @@
     <string name="profile_private_profile_state_locked">L\'espai privat està bloquejat</string>
     <string name="music_widget_next_track">Següent títol</string>
     <string name="music_widget_pause">Pausa</string>
-    <string name="profile_work_profile_state_locked">Les aplicacions de treball estan en pausa</string>
     <string name="action_done">Fet</string>
     <string name="action_more_actions">Més accions</string>
-    <string name="preference_compact_tags_summary">Amaga les etiquetes o icones d\'etiquetes per reduir l\'espai que ocupen les etiquetes</string>
     <string name="preference_compact_tags">Etiquetes compactes</string>
     <string name="plugin_type_calendar">Calendari</string>
     <string name="hint_drag_and_drop_reorder">Manteniu premut i arrossegueu els elements per reordenar-los</string>
     <string name="preference_clock_widget_time_format_24h">24h</string>
     <string name="preference_clock_widget_time_format_12h">12h</string>
     <string name="preference_search_supportedunits">Unitats suportades</string>
-    <string name="apps_profile_private">Privat</string>
     <plurals name="app_info_notifications">
         <item quantity="one">%1$s notificació</item>
         <item quantity="many">%1$s notificacions</item>
@@ -538,11 +532,7 @@
     <string name="calendar_widget_next_day">L\'endemà</string>
     <string name="calendar_widget_create_event">Crea un nou esdeveniment</string>
     <string name="calendar_widget_open_calendar">Obre l\'aplicació de calendari</string>
-    <string name="profile_private_profile_action_lock">Tanca l\'espai privat</string>
     <string name="preference_clock_widget_time_format">Format horari</string>
-    <string name="profile_work_profile_action_unlock">Reactivar</string>
-    <string name="profile_work_profile_action_lock">Posa en pausa les aplicacions de treball</string>
-    <string name="profile_private_profile_action_unlock">Desbloqueja</string>
     <string name="app_label_locked_profile">Bloquejat</string>
     <string name="widget_removed">S\'ha eliminat el widget</string>
     <string name="theme_import_title">Importa el tema</string>

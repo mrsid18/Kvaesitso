@@ -384,7 +384,6 @@
     <string name="search_action_timer">Start cronometru</string>
     <string name="app_widget_loading_failed">Widgetul nu s-a putut încărca.</string>
     <string name="search_action_email">Email</string>
-    <string name="preference_favorites_edit_button_summary">Afișează buton pentru rearanjarea favoritelor</string>
     <string name="action_install">Instalează</string>
     <string name="preference_screen_tags_summary">Gestionați etichetele și elementele etichetate</string>
     <string name="preference_category_favorites_frequently_used">Utilizat frecvent</string>

@@ -313,8 +313,6 @@
     <string name="preference_edit_favorites_summary">Alterar ordem dos itens afixados</string>
     <string name="preference_category_favorites_frequently_used">Frequentes</string>
     <string name="preference_edit_button">Botão Editar</string>
-    <string name="apps_profile_main">Pessoal</string>
-    <string name="apps_profile_work">Profissional</string>
     <string name="search_action_call">Ligar</string>
     <string name="search_action_alarm">Definir alarme</string>
     <string name="search_action_timer">Iniciar temporizador</string>
@@ -387,7 +385,6 @@
     <string name="task_due_time">Termina a %1$s</string>
     <string name="task_due_date">Limite a %1$s</string>
     <string name="task_due_today">Termina hoje</string>
-    <string name="preference_favorites_edit_button_summary">Mostrar botão para editar os favoritos</string>
     <string name="preference_search_files_summary">Pesquisar ficheiros locais e na cloud</string>
     <string name="preference_search_contacts">Contactos</string>
     <string name="preference_search_contacts_summary">Pesquisar contactos no dispositivo</string>
@@ -441,7 +438,6 @@
     <string name="confirmation_delete_color_scheme">Tem a certeza de que pretende eliminar o esquema %1$s?</string>
     <string name="theme_color_scheme_autogenerate">Da cor primária</string>
     <string name="theme_color_scheme_custom_color">Personalizada</string>
-    <string name="apps_profile_private">Privado</string>
     <string name="favorites_empty">Os itens frequentes e afixados irão aparecer aqui</string>
     <string name="frequently_used_show_in_favorites">Mostrar nos favoritos</string>
     <string name="frequently_used_rows">Número de linhas</string>
@@ -511,12 +507,7 @@
     <string name="calendar_widget_next_day">Dia seguinte</string>
     <string name="calendar_widget_create_event">Criar evento</string>
     <string name="calendar_widget_open_calendar">Abrir calendário</string>
-    <string name="profile_work_profile_state_locked">Aplicações profissionais em pausa</string>
-    <string name="profile_work_profile_action_unlock">Cancelar pausa</string>
-    <string name="profile_work_profile_action_lock">Pausa nas aplicações profissionais</string>
     <string name="profile_private_profile_state_locked">O espaço privado está bloqueado</string>
-    <string name="profile_private_profile_action_unlock">Desbloquear</string>
-    <string name="profile_private_profile_action_lock">Bloquear espaço privado</string>
     <string name="weather_condition_rainshowersandthunder">Aguaceiros e trovoada</string>
     <string name="weather_condition_heavyrainshowersandthunder">Aguaceiros intensos e trovoada</string>
     <string name="weather_condition_heavyrainshowers">Aguaceiros intensos</string>
@@ -530,7 +521,6 @@
     <string name="preference_grid_list_style_summary">Mostrar aplicações em lista e não em grelha</string>
     <string name="preference_grid_list_icons_summary">Mostrar ícones em lista e não em grelha</string>
     <string name="preference_search_local_calendar_summary">Pesquisar calendários no dispositivo</string>
-    <string name="preference_compact_tags_summary">Ocultar texto ou ícones das etiquetas para reduzir o espaço ocupado</string>
     <string name="preference_clock_widget_time_format">Formato de hora</string>
     <string name="preference_clock_widget_time_format_24h">24 horas</string>
     <string name="preference_clock_widget_time_format_12h">12 horas</string>

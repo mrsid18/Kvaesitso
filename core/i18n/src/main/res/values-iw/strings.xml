@@ -322,7 +322,6 @@
     <string name="preference_screen_tags_summary">ניהול תגיות ופריטים מתוייגים</string>
     <string name="preference_favorites_frequently_used_summary">הצגת פריטים בשימוש תדיר במועדפים</string>
     <string name="preference_edit_button">מקש עריכה</string>
-    <string name="preference_favorites_edit_button_summary">הצגת מקש לסידור מחדש של המועדפים</string>
     <string name="preference_edit_favorites_summary">שינוי סדר הפריטים הנעוצים</string>
     <string name="preference_category_favorites_frequently_used">בשימוש תדיר</string>
     <string name="preference_media_integration">בקרת מדיה</string>
@@ -406,7 +405,6 @@
     <string name="preference_search_bar_auto_focus_summary">הצגת המקלדת באופן אוטומטי בעת פתיחת מגירת היישומים</string>
     <string name="preference_search_bar_launch_on_enter">הפעלה בלחיצה על ENTER</string>
     <string name="preference_compact_tags">תגיות קומפקטיות</string>
-    <string name="preference_compact_tags_summary">הסתרת תוויות או סמלים של תגיות כדי לצמצם את השטח שממלאות התגיות</string>
     <string name="missing_permission_calendar_widget">דרושה הרשאה ללוח השנה כדי להציג כאן אירועים קרובים</string>
     <string name="missing_permission_appshortcuts_create">הגדרת %1$s כיישום הבית המוגדר כברירת מחדל כדי ליצור קיצורי דרך.</string>
     <string name="restore_meta">נוצר ב-%1$s ב-%2$s באמצעות %3$s.</string>
@@ -452,9 +450,6 @@
     <string name="icon_picker_suggestions">הצעות</string>
     <string name="icon_picker_search_icon">חיפוש בחבילות הסמלים</string>
     <string name="icon_picker_filter_all_packs">כל חבילות הסמלים</string>
-    <string name="apps_profile_main">אישי</string>
-    <string name="apps_profile_work">עבודה</string>
-    <string name="apps_profile_private">פרטי</string>
     <string name="favorites">מועדפים</string>
     <string name="preference_search_search_actions_summary">הגדרת פעולות מהירות וחיפוש קיצורי דרך</string>
     <string name="search_action_alarm">הגדרת שעון מעורר</string>
@@ -541,11 +536,6 @@
     <string name="calendar_widget_create_event">יצירת אירוע חדש</string>
     <string name="calendar_widget_open_calendar">פתיחת יישום לוח השנה</string>
     <string name="profile_private_profile_state_locked">המרחב הפרטי נעול</string>
-    <string name="profile_work_profile_state_locked">יישומי העבודה מושהים</string>
-    <string name="profile_private_profile_action_unlock">ביטול הנעילה</string>
-    <string name="profile_work_profile_action_unlock">ביטול ההשהיה</string>
-    <string name="profile_work_profile_action_lock">השהיית יישומי עבודה</string>
-    <string name="profile_private_profile_action_lock">נעילת המרחב הפרטי</string>
     <string name="hint_drag_and_drop_reorder">החזיקו וגררו פריטים כדי לסדר אותם מחדש</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">נבחרה רשימה %1$s</item>

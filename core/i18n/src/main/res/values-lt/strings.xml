@@ -327,7 +327,6 @@
     <string name="preference_hidden_items_summary">Tvarkyti paslėptas programas ir paieškos rezultatus</string>
     <string name="preference_edit_favorites_summary">Pakeisti prisegtų programų eiliškuma</string>
     <string name="preference_edit_button">Keisti mygtukas</string>
-    <string name="preference_favorites_edit_button_summary">Rodyti mygtuką kad pakeist mėgstamų eiliškuma</string>
     <string name="preference_category_favorites_frequently_used">Dažnai naudojama</string>
     <string name="preference_favorites_frequently_used_summary">Rodyti dažnai naudojamus mėgstamiausiose</string>
     <string name="preference_widgets_edit_button_summary">Rodyti mygtuką pridėti ,pašalinti ir perstatyti valdiklius</string>
@@ -397,8 +396,6 @@
     <string name="icon_picker_suggestions">Pasiūlymai</string>
     <string name="icon_picker_search_icon">Ieškoti ikonų paketuose</string>
     <string name="icon_picker_filter_all_packs">Visi paketai</string>
-    <string name="apps_profile_main">Personalus</string>
-    <string name="apps_profile_work">Darbo</string>
     <string name="frequently_used_show_in_favorites">Rodyti mėgstamuose</string>
     <string name="frequently_used_rows">Eilučių skaičius</string>
     <string name="preference_screen_search_actions">Greiti veiksmai</string>

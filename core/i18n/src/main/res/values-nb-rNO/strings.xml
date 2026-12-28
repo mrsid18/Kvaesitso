@@ -239,7 +239,6 @@
     <string name="preference_calendar_calendars">Kalendere</string>
     <string name="preference_screen_buildinfo">Bygg-informasjon</string>
     <string name="preference_screen_buildinfo_summary">Mer informasjon on dette bygget av denne appen</string>
-    <string name="preference_favorites_edit_button_summary">Vis en knapp for å omrokkere favorittene</string>
     <string name="preference_weather_integration">Vær</string>
     <string name="preference_media_integration">Mediakontroll</string>
     <string name="restore_meta">Opprettet %1$s på %2$s med %3$s.</string>
@@ -382,7 +381,6 @@
     <string name="preference_screen_tags_summary">Administrer etiketter og merkede oppføringer</string>
     <string name="preference_favorites_frequently_used_summary">Vis ofte brukte oppføringer i favoritter</string>
     <string name="preference_screen_icons">Rutenett og ikoner</string>
-    <string name="apps_profile_main">Personlig</string>
     <string name="preference_layout_fixed_rotation">Festet skjermrotasjon</string>
     <string name="preference_gesture_swipe_right">Sveip til høyre</string>
     <string name="widget_config_appwidget_borderless">Uten kanter</string>
@@ -421,7 +419,6 @@
     <string name="search_filter_tools">Verktøy</string>
     <string name="search_filter_apps">Apper</string>
     <string name="confirmation_delete_color_scheme">Er du sikker på at du vil slette fargeskjemaet %1$s?</string>
-    <string name="profile_work_profile_state_locked">Jobb-apper er satt på pause.</string>
     <string name="preference_notification_badges_summary">Vis en prikk for applikasjoner med uleste varsler</string>
     <string name="preference_screen_search_summary">Søk, etiketter, skjulte oppføringer</string>
     <string name="preference_search_calendar_summary">Søk i kommende avtaler og hendelser</string>
@@ -438,7 +435,6 @@
     <string name="preference_search_bar_launch_on_enter">Start med enter</string>
     <string name="create_search_action_pick_app">Velg en app å søke i:</string>
     <string name="search_action_websearch_url_hint">URL-malen som brukes til å konstruere nettsøks-URLen. Bruk «${1}» som stedfortreder for søkestrengen</string>
-    <string name="apps_profile_work">Jobb</string>
     <string name="favorites_empty">Festede og ofte brukte oppføringer vises her</string>
     <string name="search_action_share">Del</string>
     <string name="restore_invalid_file">Den valgte filen ser ikke ut til å være en sikkerhetskopi. Har du valgt riktig fil?</string>
@@ -463,9 +459,6 @@
     <string name="calendar_widget_previous_day">Forrige dag</string>
     <string name="calendar_widget_next_day">Neste dag</string>
     <string name="calendar_widget_create_event">Opprett ny hendelse</string>
-    <string name="profile_work_profile_action_unlock">Slå av pause</string>
-    <string name="profile_work_profile_action_lock">Sett jobb-apper på pause</string>
-    <string name="profile_private_profile_action_unlock">Lås opp</string>
     <string name="item_visibility_calendar_default">Kalenderwidget og søkeresultater</string>
     <string name="item_visibility_hidden">Aldri</string>
     <string name="customize_item_visibility">Vis i</string>
@@ -512,7 +505,6 @@
     <string name="no_feed_providers">Ingen feed-leverandører installert</string>
     <string name="preference_contacts_call_on_tap">Trykk for å ringe</string>
     <string name="preference_contacts_call_on_tap_summary">Start et anrop uten bekreftelse når man trykker på et telefonnummer</string>
-    <string name="apps_profile_private">Privat</string>
     <string name="search_action_timer">Start timer</string>
     <string name="search_query_private_space">Privat område</string>
     <string name="search_action_private_space_lock">Lås det private området</string>

@@ -198,7 +198,6 @@
     <string name="preference_screen_tags_summary">Halda silte ja sildistatud kirjeid</string>
     <string name="preference_category_favorites_frequently_used">Sageli kasutatud</string>
     <string name="preference_edit_button">Muutmise nupp</string>
-    <string name="preference_favorites_edit_button_summary">Näita lemmikute muutmise nuppu</string>
     <string name="preference_compact_tags">Kompaktsed sildid</string>
     <string name="preference_screen_icons">Võrgustik ja ikoonid</string>
     <string name="preference_screen_icons_summary">Võrgustik, ikooni suurus, ikoonipakid, embleemid</string>
@@ -210,9 +209,6 @@
     <string name="icon_picker_suggestions">Soovitused</string>
     <string name="icon_picker_search_icon">Otsi ikoonipakke</string>
     <string name="icon_picker_filter_all_packs">Kõik ikoonipakid</string>
-    <string name="apps_profile_main">Isiklik</string>
-    <string name="apps_profile_work">Töö</string>
-    <string name="apps_profile_private">Privaatne</string>
     <string name="favorites">Lemmikud</string>
     <string name="preference_screen_search_actions">Kiirtoimingud</string>
     <string name="search_action_call">Helista</string>
@@ -294,8 +290,6 @@
     <string name="calendar_widget_next_day">Järgmine päev</string>
     <string name="calendar_widget_create_event">Loo uus sündmus</string>
     <string name="calendar_widget_open_calendar">Ava kalendri rakendus</string>
-    <string name="profile_work_profile_state_locked">Töö rakendused on pausil.</string>
-    <string name="profile_work_profile_action_lock">Peata töörakendused</string>
     <string name="theme_import_title">Impordi teema</string>
     <string name="theme_bundle_name">Nimi</string>
     <string name="theme_bundle_author">Autor</string>

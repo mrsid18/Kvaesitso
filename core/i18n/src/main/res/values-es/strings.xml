@@ -155,7 +155,6 @@
     <string name="preference_force_themed_icons">Forzar iconos tematizados</string>
     <string name="preference_favorites_frequently_used_summary">Mostrar elementos frecuentemente usados en favoritos</string>
     <string name="preference_category_favorites_frequently_used">Frecuentemente usado</string>
-    <string name="preference_favorites_edit_button_summary">Mostrar botón para reordenar los favoritos</string>
     <string name="preference_edit_button">Botón de edición</string>
     <string name="preference_widgets_edit_button_summary">Mostar botón para añadir, eliminar y reordenar widgets</string>
     <string name="preference_icon_pack">Paquete de iconos</string>
@@ -233,8 +232,6 @@
     <string name="restore_meta">Creado %1$s en %2$s con %3$s.</string>
     <string name="icon_picker_default_icon">Por defecto</string>
     <string name="icon_picker_search_icon">Buscar en paquetes de iconos</string>
-    <string name="apps_profile_main">Personal</string>
-    <string name="apps_profile_work">Trabajo</string>
     <string name="favorites_empty">Los elementos fijados y frecuentemente usados aparecerán aquí</string>
     <string name="favorites_empty_tag">No hay elementos con esta etiqueta</string>
     <string name="frequently_used_show_in_favorites">Mostar en favoritos</string>
@@ -511,7 +508,6 @@
         <item quantity="other">%1$s notificaciones</item>
     </plurals>
     <string name="calendar_widget_open_calendar">Abrir app de calendario</string>
-    <string name="profile_work_profile_action_lock">Pausar apps de trabajo</string>
     <string name="customize_item_label">Título</string>
     <string name="calendar_widget_create_event">Crear nuevo evento</string>
     <string name="provider_breezy">Breezy Weather</string>
@@ -520,8 +516,6 @@
     <string name="calendar_widget_previous_day">Día anterior</string>
     <string name="missing_permission_tasks_search_settings">Se requiere permiso de Tasks para buscar tareas en la aplicación Tasks</string>
     <string name="missing_permission_tasks_integration">Se requiere permiso de Tasks para utilizar la integración con Tasks</string>
-    <string name="profile_private_profile_action_unlock">Desbloquear</string>
-    <string name="profile_private_profile_action_lock">Bloquear espacio privado</string>
     <string name="contact_info_mobile">Móvil</string>
     <string name="contact_info_work">Trabajo</string>
     <plurals name="calendar_search_enabled_lists">
@@ -550,9 +544,7 @@
         <item quantity="many">%1$s números de teléfono</item>
         <item quantity="other">%1$s números de teléfono</item>
     </plurals>
-    <string name="profile_work_profile_state_locked">Las aplicaciones de trabajo están pausadas</string>
     <string name="hint_drag_and_drop_reorder">Mantén presionado y arrastra los elementos para reorganizarlos</string>
-    <string name="apps_profile_private">Espacio privado</string>
     <string name="music_widget_open_player">Abrir reproductor</string>
     <string name="calendar_widget_next_day">Siguiente día</string>
     <string name="profile_private_profile_state_locked">El espacio privado está bloqueado</string>
@@ -566,12 +558,10 @@
     <string name="contact_info_home">Casa</string>
     <string name="music_widget_previous_track">Pista anterior</string>
     <string name="music_widget_next_track">Pista siguiente</string>
-    <string name="profile_work_profile_action_unlock">Reanudar</string>
     <string name="plugin_type_contacts">Contactos</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather es una aplicación meteorológica gratuita y de código abierto. Si está instalada, %1$s puede usar Breezy Weather como una fuente de datos para información meteorológica.</string>
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_tasks_integration_description">Tasks es una aplicación de listas de tareas y recordatorios gratuita y de código abierto. Si está instalada, %1$s puede mostrar y buscar tus tareas de la aplicación Tasks.</string>
-    <string name="preference_compact_tags_summary">Ocultar nombres de etiquetas o iconos para reducir el espacio ocupado por las etiquetas</string>
     <string name="plugin_type_calendar">Calendario</string>
     <string name="preference_launch_breezyweather_app">Abrir Breezy Weather</string>
     <string name="preference_contacts_call_on_tap_summary">Llamar inmediatamente al presionar el número telefónico</string>

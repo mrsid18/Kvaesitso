@@ -346,7 +346,6 @@
     <string name="preference_calendar_hide_completed">إخفاء المهام المكتملة</string>
     <string name="preference_search_bar_launch_on_enter_summary">تشغيل التطابق المميز أو الإجراء السريع عند النقر فوق انتقال</string>
     <string name="preference_hidden_items_summary">إدارة التطبيقات المستبعدة ونتائج البحث</string>
-    <string name="preference_compact_tags_summary">إخفاء تسميات العلامات أو الرموز لتقليل المساحة التي تشغلها العلامات</string>
     <string name="preference_screen_icons">الشبكة والأيقونات</string>
     <string name="preference_screen_icons_summary">حجم الشبكة، والأيقونات، والشارات</string>
     <string name="backup_complete">اكتمل النسخ الاحتياطي.</string>
@@ -356,8 +355,6 @@
     <string name="icon_picker_default_icon">افتراضي</string>
     <string name="icon_picker_suggestions">اقتراحات</string>
     <string name="icon_picker_filter_all_packs">جميع حزم الرموز</string>
-    <string name="apps_profile_work">عمل</string>
-    <string name="apps_profile_private">خاص</string>
     <string name="favorites">المفضلة</string>
     <string name="frequently_used_show_in_favorites">إظهار في المفضلة</string>
     <string name="frequently_used_rows">عدد الصفوف</string>
@@ -416,7 +413,6 @@
     <string name="preference_screen_buildinfo_summary">مزيد من المعلومات حول هذا الإصدار من هذا التطبيق</string>
     <string name="preference_hidden_items">نتائج البحث المستبعدة</string>
     <string name="preference_favorites_frequently_used_summary">إظهار العناصر المستخدمة بشكل متكرر في المفضلة</string>
-    <string name="preference_favorites_edit_button_summary">إظهار زر لإعادة ترتيب المفضلة</string>
     <string name="create_search_action_pick_app">اختر تطبيقًا للبحث فيه:</string>
     <string name="search_action_app">التطبيق</string>
     <string name="tag_select_items">تحديد العناصر</string>
@@ -463,7 +459,6 @@
     <string name="preference_search_localfiles_summary">البحث عن المستندات والصور والملفات الأخرى المخزنة على هذا الجهاز</string>
     <string name="preference_search_bar_auto_focus_summary">إظهار لوحة المفاتيح تلقائيًا عند فتح درج التطبيقات</string>
     <string name="preference_category_favorites_frequently_used">مستخدم بشكل متكرر</string>
-    <string name="apps_profile_main">شخصي</string>
     <string name="preference_compact_tags">علامات مضغوطة</string>
     <string name="preference_screen_homescreen_summary">شريط البحث، خلفية الشاشة، أشرطة النظام</string>
     <string name="create_search_action_type_web">البحث في موقع ويب</string>
@@ -521,8 +516,6 @@
     <string name="music_widget_open_player">فتح المشغل</string>
     <string name="calendar_widget_previous_day">اليوم السابق</string>
     <string name="calendar_widget_next_day">اليوم التالي</string>
-    <string name="profile_work_profile_action_lock">إيقاف تطبيقات العمل مؤقتًا</string>
-    <string name="profile_private_profile_action_lock">قفل المساحة الخاصة</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="zero">تمت إزالة %1$d مُدخل</item>
         <item quantity="one">تمت إزالة %1$d مدخلات.</item>
@@ -547,8 +540,6 @@
     <string name="preference_grid_column_count">عدد الأعمدة</string>
     <string name="restore_different_minor_version">تم إنشاء هذه النسخة الاحتياطية بإصدار مختلف من %1$s. قد لا يتم استعادة بعض البيانات بشكل صحيح.</string>
     <string name="restore_complete">تمت استعادة النسخة الاحتياطية.</string>
-    <string name="profile_work_profile_state_locked">تطبيقات العمل متوقفة مؤقتًا</string>
-    <string name="profile_work_profile_action_unlock">إلغاء الإيقاف المؤقت</string>
     <string name="preference_search_websites_summary">إظهار معاينة لموقع ويب إذا كان استعلام البحث عبارة عن عنوان URL</string>
     <string name="gesture_action_power_menu">قائمة الطاقة</string>
     <string name="preference_search_result_ordering_weight_factor_low">مستقر</string>
@@ -577,7 +568,6 @@
     <string name="theme_color_scheme_autogenerate">من اللون الأساسي</string>
     <string name="app_label_locked_profile">مقفل</string>
     <string name="profile_private_profile_state_locked">المساحة الخاصة مقفلة</string>
-    <string name="profile_private_profile_action_unlock">إلغاء القفل</string>
     <string name="plugin_type_contacts">جهات الاتصال</string>
     <string name="preference_search_local_calendar_summary">البحث في التقويمات على هذا الجهاز</string>
     <string name="preference_grid_list_style">عرض التطبيقات في قائمة</string>

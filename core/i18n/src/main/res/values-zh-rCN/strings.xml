@@ -278,12 +278,10 @@
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="websearch_dialog_query_encoding_none">无</string>
     <string name="websearch_dialog_query_encoding_url">百分比编码</string>
-    <string name="apps_profile_main">个人</string>
     <string name="preference_edit_favorites_summary">改变固定项目的顺序</string>
     <string name="preference_category_favorites_frequently_used">常用的</string>
     <string name="preference_favorites_frequently_used_summary">在收藏夹显示常用的项目</string>
     <string name="preference_edit_button">编辑按钮</string>
-    <string name="preference_favorites_edit_button_summary">显示一个按钮以重新排列收藏夹</string>
     <string name="preference_widgets_edit_button_summary">显示一个按钮以添加、移除和重新排列组件</string>
     <string name="frequently_used_show_in_favorites">显示在收藏夹</string>
     <string name="edit_favorites_dialog_tags">标签</string>
@@ -299,7 +297,6 @@
     <string name="frequently_used_rows">行数</string>
     <string name="edit_favorites_dialog_new_tag">创建标签</string>
     <string name="preference_category_debug_tools">工具</string>
-    <string name="apps_profile_work">工作</string>
     <string name="preference_icon_shape_teardrop">泪滴形</string>
     <string name="edit_favorites_dialog_empty_section">拖动项目到此</string>
     <string name="websearch_dialog_advanced">高级</string>
@@ -478,7 +475,6 @@
     <string name="task_due_date">到期日%1$s</string>
     <string name="task_due_today">今天到期</string>
     <string name="preference_location_managed_summary">此提供商的位置由插件应用管理</string>
-    <string name="apps_profile_private">私人</string>
     <string name="preference_gesture_home_button">首页建/手势</string>
     <string name="shortcut_unavailable_description">此快捷方式不可用，因为 %1$s 不是默认启动器</string>
     <string name="contact_info_home">家</string>
@@ -487,9 +483,7 @@
     <plurals name="app_info_notifications">
         <item quantity="other">%1$s个通知</item>
     </plurals>
-    <string name="profile_private_profile_action_unlock">解锁</string>
     <string name="plugin_type_contacts">联系人</string>
-    <string name="profile_work_profile_state_locked">工作应用已暂停</string>
     <string name="music_widget_open_player">打开播放器</string>
     <string name="customize_item_tags">类别</string>
     <string name="customize_item_visibility">显示在</string>
@@ -503,7 +497,6 @@
     <string name="preference_grid_list_icons">显示应用图标在列表</string>
     <string name="preference_grid_list_style_summary">以列表而非网格形式显示应用程序</string>
     <string name="preference_grid_list_icons_summary">在列表视图中显示图标</string>
-    <string name="preference_compact_tags_summary">隐藏标签标签或图标以减少标签占用的空间</string>
     <string name="item_visibility_calendar_default">日历工具与搜索结果</string>
     <string name="item_visibility_search_only">搜索结果</string>
     <string name="item_visibility_hidden">永不</string>
@@ -520,8 +513,6 @@
     <string name="weather_widget_no_provider">未选择天气提供商或所选提供商不可用</string>
     <string name="preference_contacts_call_on_tap">点击呼叫</string>
     <string name="preference_contacts_call_on_tap_summary">点击电话号码即可立即拨打电话，无需确认</string>
-    <string name="profile_work_profile_action_unlock">未暂停</string>
-    <string name="profile_work_profile_action_lock">暂停工作应用</string>
     <string name="profile_private_profile_state_locked">私密空间已锁定</string>
     <string name="music_widget_next_track">下一个标题</string>
     <string name="music_widget_play">播放</string>
@@ -530,7 +521,6 @@
         <item quantity="other">%1$s个列表已选择</item>
     </plurals>
     <string name="calendar_widget_previous_day">上一天</string>
-    <string name="profile_private_profile_action_lock">锁定私人空间</string>
     <string name="preference_compact_tags">紧凑型标签</string>
     <string name="customize_item_label">标签</string>
     <string name="preference_clock_widget_time_format">时间格式</string>

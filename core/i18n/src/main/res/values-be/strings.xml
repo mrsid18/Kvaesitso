@@ -359,7 +359,6 @@
     <string name="preference_favorites_frequently_used_summary">Паказваць нядаўна выкарыстаныя ярлыкі ў панэлі абранага</string>
     <string name="backup_complete">Рэзервовае капіяванне скончана.</string>
     <string name="restore_invalid_file">Здаецца, выбраны файл не з\'яўляецца рэзервовай копіяй. Вы ўпэўнены, што выбралі правільны файл?</string>
-    <string name="preference_favorites_edit_button_summary">Паказваць кнопку рэдагавання абраных</string>
     <string name="restore_different_minor_version">Гэта рэзервовая копія была створана з іншай версіі %1$s. Некаторыя дадзеныя могуць не аднавіцца пэўна.</string>
     <string name="restore_incompatible_file">Гэта рэзервовая копія была створана з іншай версіяй %1$s і не можа быць адноўлены з гэтай версіяй.</string>
     <string name="preference_edit_button">Кнопка рэдагавання</string>
@@ -386,8 +385,6 @@
     <string name="create_search_action_pick_app">Выберыце праграму, дзе шукаць:</string>
     <string name="create_search_action_website_invalid_url">Дадзены вэб-сайт не можа быць аўтаматычна імпартаваны як сродак пошуку. Вы можаце паспрабаваць іншы сайт або ўвесці ўсе патрэбныя даныя ў наступным кроку</string>
     <string name="search_action_websearch_url_hint">Шаблон URL-адраса, які выкарыстоўваецца для стварэння спасылкі пошуку. Выкарыстоўвайце ‘${1}’ у якасці пошукавага запыту</string>
-    <string name="apps_profile_main">Персанальны</string>
-    <string name="apps_profile_work">Працоўны</string>
     <string name="frequently_used_show_in_favorites">Паказваць у абраных</string>
     <string name="frequently_used_rows">Колькасць радкоў</string>
     <string name="search_action_email">Напісаць на эл. пошту</string>
@@ -397,7 +394,6 @@
     <string name="search_action_contact">Стварыць кантакт</string>
     <string name="create_search_action_type_intent">Наладжвальны намер</string>
     <string name="search_action_app">Праграма</string>
-    <string name="apps_profile_private">Прыватны</string>
     <string name="favorites">Абраныя</string>
     <string name="favorites_empty">Замацаваныя ярлыкі і ярлыкі, якія часта выкарыстоўваюцца, будуць з\'яўляцца тут</string>
     <string name="favorites_empty_tag">Няма ярлыкоў з гэтым цэтлікам</string>
@@ -413,7 +409,6 @@
         <item quantity="other">Выбраныя %1$d ярлыкоў</item>
     </plurals>
     <string name="preference_compact_tags">Кампактныя цэтлікі</string>
-    <string name="preference_compact_tags_summary">Схаваць назвы або значкі цэтлікаў, каб паменшыць месца, якое яны займаюць</string>
     <string name="preference_layout_fixed_rotation_summary">Зафіксаваць арыентацыю экрана на кніжную</string>
     <string name="gesture_action_notifications">Апавяшчэнні</string>
     <string name="missing_permission_accessibility_gesture_failed">Сэрвісы спецыяльных магчымасцяў для праграмы запуску павінны быць уключаны, каб выканаць гэтае дзеянне.</string>
@@ -515,8 +510,6 @@
     <string name="calendar_widget_create_event">Стварыць новую падзею</string>
     <string name="calendar_widget_open_calendar">Адкрыць праграму календара</string>
     <string name="profile_private_profile_state_locked">Прыватная прастора замкнута</string>
-    <string name="profile_private_profile_action_unlock">Разблакіраваць</string>
-    <string name="profile_private_profile_action_lock">Заблакіраваць прыватную прастору</string>
     <string name="hint_drag_and_drop_reorder">Утрымлівайце і перацягвайце элементы, каб змяніць іх парадак</string>
     <string name="customize_item_visibility">Адлюстроўваць у</string>
     <string name="item_visibility_app_default">Сетцы праграм і ў пошукавых выніках</string>
@@ -527,9 +520,6 @@
     <string name="contact_info_work">Працоўны</string>
     <string name="calendar_widget_previous_day">Мінулы дзень</string>
     <string name="calendar_widget_next_day">Наступны дзень</string>
-    <string name="profile_work_profile_state_locked">Працоўныя праграмы прыпыненыя</string>
-    <string name="profile_work_profile_action_lock">Прыпыніць працоўныя праграмы</string>
-    <string name="profile_work_profile_action_unlock">Зняць</string>
     <string name="item_visibility_calendar_default">Віджэце календара і ў пошукавых выніках</string>
     <string name="item_visibility_search_only">Пошукавых выніках</string>
     <string name="item_visibility_hidden">Нідзе</string>

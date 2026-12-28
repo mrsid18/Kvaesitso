@@ -329,13 +329,11 @@
     <string name="preference_about_license_summary">Licenseret under GNU General Public License 3.0</string>
     <string name="preference_search_favorites_summary">Vis fastgjorte og ofte brugte elementer over app-gitter</string>
     <string name="preference_search_unitconverter_summary">Anvendelse: 1,5 kg eller 4 cm &gt;&gt; in</string>
-    <string name="preference_favorites_edit_button_summary">Vis en knap for at omarrangere favoritterne</string>
     <string name="preference_search_currencyconverter_summary">Hent jævnligt valutakurser for at konvertere valutaer</string>
     <string name="preference_screen_homescreen_summary">Søgefelt, baggrund, systemslinjer</string>
     <string name="preference_screen_buildinfo_summary">Flere oplysninger om denne udgave af denne app</string>
     <string name="preference_search_bar_launch_on_enter_summary">Start fremhævet match eller hurtig handling, når du trykker gå</string>
     <string name="search_action_message">Send besked</string>
-    <string name="apps_profile_work">Arbejde</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d igangværende begivenhed fra de sidste dage</item>
         <item quantity="other">+%1$d igangværende begivenheder fra de sidste dage</item>
@@ -347,7 +345,6 @@
     <string name="restore_meta">Oprettet %1$s på %2$s med %3$s.</string>
     <string name="icon_picker_suggestions">Forslag</string>
     <string name="icon_picker_filter_all_packs">Alle ikonpakker</string>
-    <string name="apps_profile_main">Personlig</string>
     <string name="favorites">Favoritter</string>
     <string name="favorites_empty_tag">Der er ingen elementer med dette tag</string>
     <string name="frequently_used_show_in_favorites">Vis i favoritter</string>
@@ -488,8 +485,6 @@
     <string name="music_widget_open_player">Åbn afspiller</string>
     <string name="calendar_widget_previous_day">Forrige dag</string>
     <string name="calendar_widget_create_event">Opret ny begivenhed</string>
-    <string name="profile_work_profile_action_lock">Sæt arbejdsapps på pause</string>
-    <string name="profile_private_profile_action_unlock">Oplås</string>
     <plurals name="app_info_notifications">
         <item quantity="one">%1$s notifikation</item>
         <item quantity="other">%1$s notifikationer</item>
@@ -502,7 +497,6 @@
     <string name="customize_item_tags">Tags</string>
     <string name="customize_item_visibility">Vis i</string>
     <string name="music_widget_next_track">Næste sang</string>
-    <string name="profile_work_profile_state_locked">Arbejdsapps er sat på pause.</string>
     <string name="hint_drag_and_drop_reorder">Hold og træk elementer for at omarrangere dem</string>
     <string name="preference_clock_widget_time_format">Tidsformat</string>
     <string name="preference_clock_widget_time_format_24h">24 timer</string>
@@ -526,12 +520,9 @@
     </plurals>
     <string name="calendar_widget_next_day">Næste dag</string>
     <string name="calendar_widget_open_calendar">Åbn kalenderapp</string>
-    <string name="profile_work_profile_action_unlock">Fjern pause</string>
     <string name="app_label_locked_profile">Låst</string>
     <string name="widget_removed">Widget fjernet</string>
     <string name="preference_compact_tags">Kompakte tags</string>
-    <string name="preference_compact_tags_summary">Skjul tag-mærkater eller -ikoner for at spare plads</string>
-    <string name="apps_profile_private">Privat</string>
     <string name="preference_default_filter">Standardfilter</string>
     <string name="preference_default_filter_summary">Tilpas standardfilteret for søgninger</string>
     <string name="preference_search_local_calendar_summary">Søg i kalendere på denne enhed</string>

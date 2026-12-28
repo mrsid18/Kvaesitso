@@ -229,12 +229,7 @@
     <string name="calendar_widget_next_day">翌日</string>
     <string name="calendar_widget_create_event">新イベント作成</string>
     <string name="calendar_widget_open_calendar">カレンダーアプリを開く</string>
-    <string name="profile_work_profile_state_locked">仕事用アプリは一時停止されています。</string>
     <string name="profile_private_profile_state_locked">プライベートスペースはロックされています。</string>
-    <string name="profile_private_profile_action_unlock">ロック解除</string>
-    <string name="profile_work_profile_action_unlock">一時停止を解除</string>
-    <string name="profile_work_profile_action_lock">仕事用アプリを停止</string>
-    <string name="profile_private_profile_action_lock">プライベートスペースをロック</string>
     <string name="hint_drag_and_drop_reorder">アイテムを押しながらドラッグして並べ替えてください</string>
     <string name="action_done">完了</string>
     <string name="action_install">インストール</string>

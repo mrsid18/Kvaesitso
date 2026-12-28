@@ -297,7 +297,6 @@
     <string name="preference_category_favorites_frequently_used">Maiz erabiliak</string>
     <string name="preference_favorites_frequently_used_summary">Maiz erabiltzen diren elementuak gogokoetan erakutsi</string>
     <string name="preference_edit_button">Edizio botoia</string>
-    <string name="preference_favorites_edit_button_summary">Gogokoak berrantolatzeko botoi bat erakutsi</string>
     <string name="preference_widgets_edit_button_summary">Trepetak gehitzeko, kentzeko eta berrantolatzeko botoi bat erakutsi</string>
     <string name="preference_screen_homescreen">Hasierako pantaila</string>
     <string name="preference_screen_homescreen_summary">Bilaketa-barra, horma-papera, sistema-barrak</string>
@@ -425,14 +424,11 @@
     <string name="calendar_widget_create_event">Gertaera berria sortu</string>
     <string name="calendar_widget_next_day">Hurrengo eguna</string>
     <string name="profile_private_profile_state_locked">Eremu pribatua blokeatua dago</string>
-    <string name="profile_private_profile_action_unlock">Desblokeatu</string>
-    <string name="profile_private_profile_action_lock">Eremu pribatua blokeatu</string>
     <string name="search_filter_online">Lineako emaitzak</string>
     <string name="plugin_type_calendar">Egutegia</string>
     <string name="search_filter_apps">Aplikazioak</string>
     <string name="action_more_actions">Ekintza gehiago</string>
     <string name="disclaimer">Erantzukizun-deskargua</string>
-    <string name="apps_profile_main">Pertsonala</string>
     <string name="search_action_share">Partekatu</string>
     <string name="widget_pick_widget">Trepeta hautatu</string>
     <string name="plugin_state_error">Gehigarri honek ez du ongi funtzionatzen</string>
@@ -444,7 +440,6 @@
     <string name="music_widget_next_track">Hurrengo abestia</string>
     <string name="calendar_widget_open_calendar">Egutegi aplikazioa ireki</string>
     <string name="hint_drag_and_drop_reorder">Eutsi eta arrastatu elementuak berrantolatzeko</string>
-    <string name="apps_profile_private">Pribatua</string>
     <string name="shortcut_label_unavailable">Eskuraezina</string>
     <string name="app_label_locked_profile">Blokeatua</string>
     <string name="preference_plugin_enable">Gehigarria baimendu</string>
@@ -457,7 +452,6 @@
     <string name="preference_debug_dump_heap">Memoriaren argazkia</string>
     <string name="file_type_launchertheme">%1$s-(r)en gaia</string>
     <string name="preference_compact_tags">Etiketa trinkoak</string>
-    <string name="preference_compact_tags_summary">Ezkutatu etiketen testua edo ikonoak etiketen lekua murrizteko</string>
     <string name="icon_picker_search_icon">Ikono paketeetan bilatu</string>
     <string name="search_action_websearch">Web bilaketa</string>
     <string name="import_theme_apply">Gaia ezarri</string>
@@ -566,9 +560,6 @@
         <item quantity="other">%1$s jakinarazpen</item>
     </plurals>
     <string name="music_widget_open_player">Ireki erreproduzitzailea</string>
-    <string name="profile_work_profile_action_unlock">Berrekin</string>
-    <string name="profile_work_profile_state_locked">Laneko aplikazioak pausatuta daude</string>
-    <string name="profile_work_profile_action_lock">Laneko aplikazioak pausatu</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">Lista %1$s hautatuta</item>
         <item quantity="other">%1$s lista hautatuta</item>

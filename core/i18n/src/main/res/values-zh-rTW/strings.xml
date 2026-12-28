@@ -307,7 +307,6 @@
     <string name="preference_category_favorites_frequently_used">常用</string>
     <string name="preference_favorites_frequently_used_summary">在我的最愛顯示常用的項目</string>
     <string name="preference_edit_button">編輯按鈕</string>
-    <string name="preference_favorites_edit_button_summary">顯示一個按鈕以重新排列我的最愛</string>
     <string name="preference_widgets_edit_button_summary">顯示一個按鈕以新增、移除與重新排列小工具</string>
     <string name="backup_complete">備份已完成。</string>
     <string name="restore_invalid_file">您選擇的檔案似乎不是備份檔。確定這是正確的檔案嗎？</string>
@@ -318,8 +317,6 @@
     <string name="icon_picker_default_icon">預設</string>
     <string name="icon_picker_suggestions">建議</string>
     <string name="icon_picker_search_icon">搜尋圖示包</string>
-    <string name="apps_profile_main">個人</string>
-    <string name="apps_profile_work">工作</string>
     <string name="favorites">我的最愛</string>
     <string name="favorites_empty">被釘選的與常用的項目會出現在這裡</string>
     <string name="favorites_empty_tag">此標籤裡沒有項目</string>
@@ -466,8 +463,6 @@
     <string name="search_filter_apps">應用程式</string>
     <string name="plugin_type_calendar">日曆</string>
     <string name="action_import">匯入</string>
-    <string name="profile_work_profile_action_unlock">解除暫停</string>
-    <string name="profile_work_profile_state_locked">工作應用程式被暫停</string>
     <string name="hint_drag_and_drop_reorder">按住並拖曳項目以重新排列它們</string>
     <string name="preference_restore_default">還原預設</string>
     <string name="shortcut_label_unavailable">無法使用</string>
@@ -476,14 +471,11 @@
     <string name="plugin_state_error">此外掛程式未正常運作</string>
     <string name="plugin_state_setup_required">請先設定此外掛程式</string>
     <string name="preference_default_filter">預設篩選器</string>
-    <string name="profile_private_profile_action_unlock">解鎖</string>
     <string name="music_widget_play">播放</string>
     <string name="profile_private_profile_state_locked">私人空間被鎖定</string>
-    <string name="profile_work_profile_action_lock">暫停工作應用程式</string>
     <plurals name="contact_phone_numbers">
         <item quantity="other">%1$s 個電話號碼</item>
     </plurals>
-    <string name="apps_profile_private">私人</string>
     <string name="search_action_share">分享</string>
     <string name="item_visibility_calendar_default">日曆小工具與搜尋結果</string>
     <string name="item_visibility_search_only">搜尋結果</string>
@@ -500,8 +492,6 @@
     <string name="preference_calendar_hide_completed">隱藏完成的任務</string>
     <string name="preference_location_managed_summary">此供應商的位置由外掛應用程式管理</string>
     <string name="preference_compact_tags">緊湊標籤</string>
-    <string name="preference_compact_tags_summary">隱藏標籤文字或圖示以減少標籤佔用空間</string>
-    <string name="profile_private_profile_action_lock">鎖定私人空間</string>
     <string name="item_visibility_app_default">應用程式網格與搜尋結果</string>
     <string name="calendar_widget_open_calendar">開啟日曆應用程式</string>
     <plurals name="contact_email_addresses">

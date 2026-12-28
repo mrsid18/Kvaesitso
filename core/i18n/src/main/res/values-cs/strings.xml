@@ -282,7 +282,6 @@
     <string name="preference_edit_button">Tlačítko k upravení</string>
     <string name="preference_widgets_edit_button_summary">Zobrazit tlačítko k přidání, odebrání a uspořádání widgetů</string>
     <string name="icon_picker_suggestions">Návrhy</string>
-    <string name="apps_profile_main">Osobní</string>
     <string name="icon_picker_default_icon">Výchozí</string>
     <string name="icon_picker_search_icon">Hledat v balíčcích ikon</string>
     <string name="preference_search_search_actions_summary">Nastavit rychlé akce a zkratky vyhledávání</string>
@@ -342,8 +341,6 @@
     <string name="preference_screen_tags">Štítky</string>
     <string name="preference_screen_tags_summary">Spravovat štítky a označené položky</string>
     <string name="preference_category_favorites_frequently_used">Často používané</string>
-    <string name="preference_favorites_edit_button_summary">Zobrazit tlačítko k uspořádání oblíbených</string>
-    <string name="apps_profile_work">Práce</string>
     <string name="preference_screen_search_actions">Rychlé akce</string>
     <string name="search_action_app">Aplikace</string>
     <string name="edit_favorites_dialog_empty_section">Sem přesuňte položky</string>
@@ -507,7 +504,6 @@
         <item quantity="other">%1$s oznámení</item>
     </plurals>
     <string name="weather_widget_no_provider">Nebyl vybrán poskytovatel počasí nebo vybraný poskytovatel není dostupný</string>
-    <string name="apps_profile_private">Soukromé</string>
     <string name="action_more_actions">Další akce</string>
     <string name="action_done">Hotovo</string>
     <string name="music_widget_previous_track">Předchozí titul</string>
@@ -520,15 +516,10 @@
     <string name="calendar_widget_create_event">Vytvořit novou událost</string>
     <string name="calendar_widget_open_calendar">Otevřít aplikaci kalendáře</string>
     <string name="plugin_type_calendar">Kalendář</string>
-    <string name="profile_work_profile_action_unlock">Zrušit pozastavení</string>
     <string name="hint_drag_and_drop_reorder">Přeskládejte položky jejich podržením a přesunutím</string>
     <string name="preference_search_supportedunits">Podporované jednotky</string>
     <string name="app_label_locked_profile">Uzamčeno</string>
-    <string name="profile_work_profile_state_locked">Pracovní aplikace jsou pozastaveny</string>
-    <string name="profile_work_profile_action_lock">Pozastavit pracovní aplikace</string>
     <string name="profile_private_profile_state_locked">Soukromý prostor je uzamčen</string>
-    <string name="profile_private_profile_action_unlock">Odemknout</string>
-    <string name="profile_private_profile_action_lock">Zamknout soukromý prostor</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">Vybrán %1$s seznam</item>
         <item quantity="few">Vybrány %1$s seznamy</item>
@@ -539,7 +530,6 @@
     <string name="task_due_today">Dokončit dnes</string>
     <string name="preference_calendar_hide_completed">Skrýt dokončené úkoly</string>
     <string name="preference_compact_tags">Kompaktní štítky</string>
-    <string name="preference_compact_tags_summary">Skrýt popisky nebo ikony štítků, aby se zmenšilo místo jimi zabrané</string>
     <string name="widget_removed">Widget odstraněn</string>
     <string name="preference_clock_widget_time_format">Formát času</string>
     <string name="preference_clock_widget_time_format_24h">24hodinový</string>

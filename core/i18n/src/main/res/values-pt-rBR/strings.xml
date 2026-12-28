@@ -321,16 +321,13 @@
     <string name="preference_category_favorites_frequently_used">Usado frequentemente</string>
     <string name="preference_favorites_frequently_used_summary">Mostra itens usados com frequência nos favoritos</string>
     <string name="preference_edit_button">Botão editar</string>
-    <string name="preference_favorites_edit_button_summary">Mostra um botão para reorganizar os favoritos</string>
     <string name="preference_widgets_edit_button_summary">Mostra um botão para adicionar, remover e reorganizar widgets</string>
     <string name="backup_complete">O backup foi concluído.</string>
     <string name="restore_invalid_file">O arquivo selecionado não parece ser um backup. Tem certeza de que selecionou o arquivo correto\?</string>
     <string name="restore_incompatible_file">Este backup foi criado com uma versão diferente de %1$s e não pode ser restaurado com esta versão.</string>
-    <string name="apps_profile_work">Trabalho</string>
     <string name="restore_different_minor_version">Este backup foi criado com uma versão diferente de %1$s. Alguns dados podem não ser restaurados corretamente.</string>
     <string name="restore_meta">Criado %1$s em %2$s com %3$s.</string>
     <string name="restore_complete">O backup foi restaurado.</string>
-    <string name="apps_profile_main">Pessoal</string>
     <string name="favorites">Favoritos</string>
     <string name="search_action_email">Email</string>
     <string name="preference_search_search_actions_summary">Configurar ações rápidas e atalhos de pesquisa</string>
@@ -464,9 +461,7 @@
     <string name="customize_item_label">Etiqueta</string>
     <string name="plugin_type_filesearch">Arquivos</string>
     <string name="plugin_action_setup">Configurar</string>
-    <string name="apps_profile_private">Privado</string>
     <string name="preference_compact_tags">Tags compactas</string>
-    <string name="preference_compact_tags_summary">Esconde etiquetas ou ícones para reduzir o espaço ocupado pelas tags</string>
     <string name="customize_item_tags">Tags</string>
     <string name="widget_pick_widget">Escolher widget</string>
     <string name="widget_use_theme_colors">Use a cor do tema</string>
@@ -517,7 +512,6 @@
     <string name="preference_location_breezy">Gerenciar localização no Breezy Weather</string>
     <string name="confirmation_delete_shapes_scheme">Tem certeza que quer apagar o esquema de forma %1$s?</string>
     <string name="contact_info_home">Residencial</string>
-    <string name="profile_work_profile_action_lock">Pausar aplicativos de trabalho</string>
     <string name="music_widget_previous_track">Faixa anterior</string>
     <string name="preference_launch_breezyweather_app">Abrir Breezy Weather</string>
     <string name="contact_info_work">Trabalho</string>
@@ -544,14 +538,11 @@
     <string name="contact_info_mobile">Celular</string>
     <string name="music_widget_play">Reproduzir</string>
     <string name="calendar_widget_open_calendar">Abrir aplicativo de calendário</string>
-    <string name="profile_work_profile_action_unlock">Despausar</string>
-    <string name="profile_private_profile_action_unlock">Desbloquear</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">Lista %1$s selecionada</item>
         <item quantity="many">Listas %1$s selecionadas</item>
         <item quantity="other">Listas %1$s selecionadas</item>
     </plurals>
-    <string name="profile_work_profile_state_locked">Aplicativos de trabalho estão pausados.</string>
     <string name="hint_drag_and_drop_reorder">Segure e arraste itens para reordená-los</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="one">+%1$d tarefa inacabada</item>
@@ -565,7 +556,6 @@
     <string name="preference_search_tasks">Tarefas</string>
     <string name="item_visibility_calendar_default">Widget de calendário e resultado de busca</string>
     <string name="item_visibility_app_default">Grade de apps e resultados de busca</string>
-    <string name="profile_private_profile_action_lock">Bloquear Espaço Privado</string>
     <string name="preference_gesture_swipe_up">Deslize para cima</string>
     <string name="calendar_widget_next_day">Próximo dia</string>
     <string name="preference_launch_tasks_app">Abrir aplicativo Tasks</string>

@@ -272,7 +272,6 @@
     <string name="preference_category_favorites_frequently_used">Vaak gebruikt</string>
     <string name="preference_favorites_frequently_used_summary">Vaak gebruikte items tonen in de favorieten</string>
     <string name="preference_edit_button">Bewerkknop</string>
-    <string name="preference_favorites_edit_button_summary">Knop tonen om de volgorde van de favorieten te bewerken</string>
     <string name="preference_search_websites">Websites</string>
     <string name="preference_search_websites_summary">Voorbeeld van een website tonen als de zoekterm een URL is</string>
     <string name="preference_search_calculator">Rekenmachine</string>
@@ -295,14 +294,12 @@
     <string name="preference_search_localfiles">Lokale bestanden</string>
     <string name="preference_search_localfiles_summary">Documenten, foto\'s en andere bestanden op dit apparaat doorzoeken</string>
     <string name="preference_search_bar_auto_focus_summary">Altijd het toetsenbord tonen wanneer applicatielijst geopend wordt</string>
-    <string name="apps_profile_main">Persoonlijk</string>
     <string name="preference_calendar_calendars">Kalenders</string>
     <string name="restore_complete">De back-up is teruggezet.</string>
     <string name="preference_search_unitconverter_summary">Gebruik: 1.5 kg of 4cm &gt;&gt; in</string>
     <string name="backup_complete">De back-up is afgerond.</string>
     <string name="restore_invalid_file">Het geselecteerde bestand wordt niet herkend als een back-up. Ben je zeker dat je het juiste bestand heb gekozen\?</string>
     <string name="icon_picker_search_icon">Pictogrammenpaketten doorzoeken</string>
-    <string name="apps_profile_work">Werk</string>
     <string name="favorites">Favorieten</string>
     <string name="favorites_empty">Vastgezette en vaak gebruikte items zullen hier verschijnen</string>
     <string name="favorites_empty_tag">Er zijn geen items met dit label</string>
@@ -513,9 +510,6 @@
     <string name="calendar_widget_open_calendar">Kalender-app openen</string>
     <string name="calendar_widget_create_event">Nieuwe afspraak aanmaken</string>
     <string name="preference_search_supportedunits">Ondersteunde eenheden</string>
-    <string name="profile_work_profile_action_lock">Werk-apps pauzeren</string>
-    <string name="profile_private_profile_action_unlock">Ontgrendelen</string>
-    <string name="profile_work_profile_state_locked">Werk-apps zijn onderbroken</string>
     <string name="hint_drag_and_drop_reorder">Houd items vast en sleep ze om ze opnieuw te rangschikken</string>
     <string name="task_due_time">Gepland voor %1$s</string>
     <plurals name="calendar_search_enabled_lists">
@@ -523,14 +517,10 @@
         <item quantity="other">%1$s lijsten geselecteerd</item>
     </plurals>
     <string name="preference_calendar_hide_completed">Voltooide taken verbergen</string>
-    <string name="profile_work_profile_action_unlock">Pauze onderbreken</string>
     <string name="task_due_date">Gepland voor %1$s</string>
     <string name="task_due_today">Voor vandaag</string>
-    <string name="apps_profile_private">Privé</string>
     <string name="app_label_locked_profile">Vergrendeld</string>
-    <string name="profile_private_profile_action_lock">Privégedeelte vergrendelen</string>
     <string name="profile_private_profile_state_locked">Privégedeelte is vergrendeld</string>
-    <string name="preference_compact_tags_summary">Labels of pictogrammen verbergen om de ruimte die door labels wordt ingenomen te verkleinen</string>
     <string name="preference_compact_tags">Compacte labels</string>
     <string name="widget_removed">Widget verwijderd</string>
     <string name="preference_clock_widget_time_format">Tijdformaat</string>

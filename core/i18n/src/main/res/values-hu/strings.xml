@@ -270,7 +270,6 @@
     <string name="preference_search_bar_launch_on_enter">Keresés enterrel</string>
     <string name="preference_hidden_items_summary">Kizárt alkalmazások és keresési eredmények kezelése</string>
     <string name="preference_screen_icons_summary">Rácsméret, ikonok, jelvények</string>
-    <string name="apps_profile_main">Személyes</string>
     <string name="favorites_empty">A kitűzött és gyakran használt elemek itt jelennek meg</string>
     <string name="frequently_used_show_in_favorites">Megjelenítés a kedvencekben</string>
     <string name="search_action_timer">Időzítő indítása</string>
@@ -355,7 +354,6 @@
     <string name="preference_enforce_icon_shape">Kényszerített alakzat</string>
     <string name="preference_search_contacts">Névjegyek</string>
     <string name="preference_edit_button">Szerkesztésgomb</string>
-    <string name="preference_favorites_edit_button_summary">Egy gomb megjelenítése a kedvencek átrendezéséhez</string>
     <string name="preference_screen_icons">Rács és ikonok</string>
     <string name="icon_picker_search_icon">Keresés az ikoncsomagok között</string>
     <string name="preference_screen_gestures">Gesztusok</string>
@@ -363,7 +361,6 @@
     <string name="preference_gesture_swipe_left">Balra húzás</string>
     <string name="preference_gesture_double_tap">Dupla érintés</string>
     <string name="widget_config_appwidget_borderless">Szegély nélküli</string>
-    <string name="apps_profile_work">Munka</string>
     <string name="widget_config_weather_integration_settings">Időjárás-integráció beállításai</string>
     <string name="widget_config_calendar_no_calendars">Nem található naptár</string>
     <string name="widget_config_music_integration_settings">Médiavezérlő-integráció beállításai</string>
@@ -498,7 +495,6 @@
         <item quantity="other">%1$s értesítés</item>
     </plurals>
     <string name="weather_widget_no_provider">Nincs időjárás-szolgáltató kiválasztva vagy a kiválasztott szolgáltató nem érhető el</string>
-    <string name="apps_profile_private">Privát</string>
     <string name="action_done">Kész</string>
     <string name="action_more_actions">További műveletek</string>
     <string name="music_widget_previous_track">Előző cím</string>
@@ -511,11 +507,6 @@
     <string name="calendar_widget_create_event">Új esemény létrehozása</string>
     <string name="calendar_widget_open_calendar">Naptáralkalmazás megnyitása</string>
     <string name="plugin_type_calendar">Naptár</string>
-    <string name="profile_work_profile_state_locked">A munka-alkalmazások szünetelnek</string>
-    <string name="profile_work_profile_action_unlock">Szüneteltetés feloldása</string>
-    <string name="profile_work_profile_action_lock">Munkaalkalmazások szüneteltetése</string>
-    <string name="profile_private_profile_action_unlock">Feloldás</string>
-    <string name="profile_private_profile_action_lock">Privát szféra lezárása</string>
     <string name="profile_private_profile_state_locked">Privát szféra lezárva</string>
     <string name="hint_drag_and_drop_reorder">Tartsa lenyomva és húzza az elemeket az átrendezésükhöz</string>
     <string name="preference_search_supportedunits">Támogatott mértékegységek</string>
@@ -529,7 +520,6 @@
     <string name="task_due_today">Ekkor esedékes: Ma</string>
     <string name="preference_calendar_hide_completed">Befejezett események elrejtése</string>
     <string name="preference_compact_tags">Kompakt címkék</string>
-    <string name="preference_compact_tags_summary">Címkenevek vagy ikonok elrejtése a címkék által elfoglalt hely csökkentése érdekében</string>
     <string name="widget_removed">Modul törölve</string>
     <string name="preference_clock_widget_time_format">Időformátum</string>
     <string name="preference_clock_widget_time_format_24h">24 órás</string>

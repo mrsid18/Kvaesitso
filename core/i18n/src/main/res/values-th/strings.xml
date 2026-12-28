@@ -198,8 +198,6 @@
     <string name="icon_picker_default_icon">ค่าเริ่มต้น</string>
     <string name="icon_picker_suggestions">คำแนะนำ</string>
     <string name="icon_picker_filter_all_packs">ชุดไอคอนทั้งหมด</string>
-    <string name="apps_profile_main">ส่วนตัว</string>
-    <string name="apps_profile_work">งาน</string>
     <string name="favorites_empty_tag">ไม่มีสิ่งที่มีแท็กนี้</string>
     <string name="frequently_used_rows">จำนวนแถว</string>
     <string name="preference_screen_search_actions">ควิกแอกชัน</string>
@@ -371,7 +369,6 @@
     <string name="preference_widgets_edit_button_summary">แสดงปุ่มสำหรับการเพิ่ม ลบ และจัดเรียงวิดเจ็ต</string>
     <string name="missing_permission_file_search_settings">คุณต้องอนุญาตให้แอปเข้าถึงพื้นที่จัดเก็บข้อมูลภายนอกเพื่อค้นหาไฟล์บนอุปกรณ์นี้</string>
     <string name="preference_search_files_summary">ค้นหาไฟล์บนเครื่องและบนคลาวด์</string>
-    <string name="preference_favorites_edit_button_summary">แสดงปุ่มจัดเรียงรายการโปรด</string>
     <string name="missing_permission_file_search_settings_android10">คุณต้องอนุญาตให้แอปจัดการไฟล์ทั้งหมดเพื่อค้นหาไฟล์</string>
     <string name="preference_search_contacts">รายชื่อผู้ติดต่อ</string>
     <string name="preference_screen_homescreen">หน้าจอหลัก</string>
@@ -494,16 +491,10 @@
     <string name="unavailable_searchable">ไม่มีสิ่งนี้อยู่แล้ว</string>
     <string name="preference_default_filter">ตัวกรองเริ่มต้น</string>
     <string name="plugin_type_calendar">ปฏิทิน</string>
-    <string name="profile_work_profile_state_locked">แอปในโปรไฟล์งานถูกพักอยู่</string>
-    <string name="profile_work_profile_action_unlock">เลิกพัก</string>
-    <string name="profile_work_profile_action_lock">พักแอปในโปรไฟล์งาน</string>
     <string name="profile_private_profile_state_locked">Private space ถูกล็อกอยู่</string>
-    <string name="profile_private_profile_action_unlock">ปลดล็อก</string>
-    <string name="profile_private_profile_action_lock">ล็อก private space</string>
     <string name="task_due_time">ครบกำหนดเวลา %1$s</string>
     <string name="task_due_date">ครบกำหนดวันที่ %1$s</string>
     <string name="task_due_today">ครบกำหนดวันนี้</string>
-    <string name="apps_profile_private">ส่วนตัว</string>
     <string name="app_label_locked_profile">ล็อกอยู่</string>
     <string name="contact_info_home">บ้าน</string>
     <string name="contact_info_mobile">มือถือ</string>
@@ -523,7 +514,6 @@
     <string name="calendar_widget_next_day">วันถัดไป</string>
     <string name="calendar_widget_create_event">สร้างกิจกรรมใหม่</string>
     <string name="preference_compact_tags">แท็กขนาดกะทัดรัด</string>
-    <string name="preference_compact_tags_summary">ซ่อนชื่อหรือไอคอนของแท็กเพื่อทำให้แท็กใช้พื้นที่น้อยลง</string>
     <string name="preference_clock_widget_time_format">รูปแบบเวลา</string>
     <string name="preference_clock_widget_time_format_24h">24 ชั่วโมง</string>
     <string name="widget_removed">ลบวิดเจ็ตแล้ว</string>

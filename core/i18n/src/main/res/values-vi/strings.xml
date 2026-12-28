@@ -364,7 +364,6 @@
     <string name="preference_category_favorites_frequently_used">Được sử dụng thường xuyên</string>
     <string name="preference_favorites_frequently_used_summary">Hiển thị các mục được sử dụng thường xuyên trong mục yêu thích</string>
     <string name="preference_edit_button">Nút chỉnh sửa</string>
-    <string name="preference_favorites_edit_button_summary">Hiển thị nút để sắp xếp lại các mục yêu thích</string>
     <string name="preference_widgets_edit_button_summary">Hiển thị nút để thêm, xóa và sắp xếp lại các tiện ích</string>
     <string name="preference_screen_homescreen">Màn hình chính</string>
     <string name="preference_screen_homescreen_summary">Thanh tìm kiếm, hình nền, thanh hệ thống</string>
@@ -379,8 +378,6 @@
     <string name="icon_picker_suggestions">Đề xuất</string>
     <string name="icon_picker_search_icon">Tìm kiếm trong gói biểu tượng</string>
     <string name="icon_picker_filter_all_packs">Tất cả các gói biểu tượng</string>
-    <string name="apps_profile_main">Cá nhân</string>
-    <string name="apps_profile_work">Công việc</string>
     <string name="favorites">Yêu thích</string>
     <string name="favorites_empty">Các mục được ghim và sử dụng thường xuyên sẽ xuất hiện ở đây</string>
     <string name="favorites_empty_tag">Không có mục nào có thẻ này</string>

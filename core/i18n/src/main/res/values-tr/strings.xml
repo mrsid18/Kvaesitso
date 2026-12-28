@@ -542,9 +542,7 @@
     <string name="preference_category_favorites_frequently_used">Sık kullanılanlar</string>
     <string name="preference_favorites_frequently_used_summary">Sık kullanılan öğeleri favorilerde göster</string>
     <string name="preference_edit_button">Düzenle düğmesi</string>
-    <string name="preference_favorites_edit_button_summary">Favorileri yeniden düzenlemek için bir düğme göster</string>
     <string name="preference_compact_tags">Kompakt etiketler</string>
-    <string name="preference_compact_tags_summary">Etiketlerin kapladığı alanı azaltmak için etiket etiketlerini veya simgelerini gizleyin</string>
     <string name="preference_widgets_edit_button_summary">Araç eklemek, kaldırmak ve yeniden düzenlemek için bir düğme göster</string>
     <string name="preference_screen_homescreen">Ana ekran</string>
     <string name="preference_screen_homescreen_summary">Arama çubuğu, duvar kağıdı, sistem çubukları</string>
@@ -577,9 +575,6 @@
     <string name="icon_picker_suggestions">Öneriler</string>
     <string name="icon_picker_search_icon">Simge paketlerinde ara</string>
     <string name="icon_picker_filter_all_packs">Tüm simge paketleri</string>
-    <string name="apps_profile_main">Kişisel</string>
-    <string name="apps_profile_work">İş</string>
-    <string name="apps_profile_private">Özel</string>
     <string name="favorites">Favoriler</string>
     <string name="favorites_empty">Sabitlenmiş ve sık kullanılan öğeler burada görünecek</string>
     <string name="favorites_empty_tag">Bu etikete sahip öğe yok</string>
@@ -738,12 +733,7 @@
     <string name="calendar_widget_next_day">Sonraki gün</string>
     <string name="calendar_widget_create_event">Yeni etkinlik oluştur</string>
     <string name="calendar_widget_open_calendar">Takvim uygulamasını aç</string>
-    <string name="profile_work_profile_state_locked">İş uygulamaları duraklatıldı</string>
-    <string name="profile_work_profile_action_unlock">Devam ettir</string>
-    <string name="profile_work_profile_action_lock">İş uygulamalarını duraklat</string>
     <string name="profile_private_profile_state_locked">Özel alan kilitli</string>
-    <string name="profile_private_profile_action_unlock">Kilidi aç</string>
-    <string name="profile_private_profile_action_lock">Özel alanı kilitle</string>
     <string name="hint_drag_and_drop_reorder">Yeniden düzenlemek için öğeleri basılı tutun ve sürükleyin</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s liste seçildi</item>

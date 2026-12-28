@@ -44,7 +44,6 @@
     <string name="file_type_generic">%1$s αρχείο</string>
     <string name="preference_edit_favorites_summary">Αλλαγή της σειράς των καρφιτσωμένων στοιχείων</string>
     <string name="preference_favorites_frequently_used_summary">Εμφάνιση στοιχείων που χρησιμοποιούνται συχνά στα αγαπημένα</string>
-    <string name="preference_favorites_edit_button_summary">Εμφάνιση ενός πλήκτρου για την αναδιάταξη των αγαπημένων</string>
     <string name="websearch_dialog_replace_icon">Αντικατάσταση εικονιδίου</string>
     <string name="websearch_dialog_delete_icon">Διαγραφή εικονιδίου</string>
     <string name="websearch_dialog_advanced">Προχωρημένο</string>
@@ -188,8 +187,6 @@
     <string name="restore_different_minor_version">Αυτό το αντίγραφο ασφαλείας έχει δημιουργηθεί με διαφορετική έκδοση του %1$s. Κάποια δεδομένα μπορεί να μην έχουν επαναφερθεί σωστά.</string>
     <string name="icon_picker_default_icon">Προεπιλογή</string>
     <string name="icon_picker_suggestions">Προτάσεις</string>
-    <string name="apps_profile_main">Προσωπικό</string>
-    <string name="apps_profile_work">Εργασίας</string>
     <string name="favorites">Αγαπημένα</string>
     <string name="favorites_empty_tag">Δεν υπάρχουν στοιχεία με αυτήν την ετικέτα</string>
     <string name="frequently_used_show_in_favorites">Εμφάνιση στα αγαπημένα</string>

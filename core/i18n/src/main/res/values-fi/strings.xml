@@ -177,7 +177,6 @@
     <string name="preference_media_integration">Mediasäätimet</string>
     <string name="icon_picker_search_icon">Hae kuvakepaketeista</string>
     <string name="icon_picker_filter_all_packs">Kaikki kuvakepaketit</string>
-    <string name="apps_profile_main">Henkilökohtainen</string>
     <string name="search_action_call">Soita</string>
     <string name="search_action_email">Sähköposti</string>
     <string name="search_action_open_url">Näytä verkkosivu</string>
@@ -308,7 +307,6 @@
     <string name="preference_search_bar_auto_focus">Avaa näppäimistö</string>
     <string name="preference_screen_tags_summary">Hallitse avainsanoja ja merkittyjä kohteita</string>
     <string name="preference_edit_button">Muokkauspainike</string>
-    <string name="preference_favorites_edit_button_summary">Näytä painike suosikkien järjestelemiseksi</string>
     <string name="preference_screen_homescreen">Kotinäyttö</string>
     <string name="preference_screen_homescreen_summary">Hakupalkki, taustakuva, järjestelmän palkit</string>
     <string name="preference_screen_icons">Ruudukko ja kuvakkeet</string>
@@ -319,7 +317,6 @@
     <string name="restore_meta">%3$s loi %1$s laitteella %2$s.</string>
     <string name="restore_complete">Varmuuskopio on palautettu.</string>
     <string name="icon_picker_suggestions">Ehdotukset</string>
-    <string name="apps_profile_work">Työ</string>
     <string name="favorites">Suosikit</string>
     <string name="favorites_empty">Kiinnitetyt ja usein käytetyt kohteet ilmestyvät tähän</string>
     <string name="favorites_empty_tag">Avainsana ei ole käytössä missään kohteessa</string>

@@ -217,7 +217,6 @@
     <string name="preference_search_bar_auto_focus_summary">검색을 열 때 자동으로 키보드 표시</string>
     <string name="preference_screen_tags">태그</string>
     <string name="preference_edit_button">버튼 편집</string>
-    <string name="preference_favorites_edit_button_summary">즐겨찾기를 정렬할 수 있는 버튼 표시</string>
     <string name="weather_condition_heavysnow">많은 눈</string>
     <string name="weather_condition_lightrainshowers">소나기 조금</string>
     <string name="preference_screen_about">정보</string>

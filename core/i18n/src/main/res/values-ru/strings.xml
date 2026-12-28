@@ -329,7 +329,6 @@
     <string name="preference_logs_summary">Просмотр и экспорт журналов приложения</string>
     <string name="preference_search_favorites">Избранные</string>
     <string name="preference_search_favorites_summary">Закрепленные и часто используемые элементы над сеткой приложений</string>
-    <string name="preference_favorites_edit_button_summary">Показывать кнопку для изменения порядка избранного</string>
     <string name="preference_widgets_edit_button_summary">Показывать кнопку для добавления, удаления и изменения порядка виджетов</string>
     <string name="restore_meta">Создано %1$s на %2$s в %3$s.</string>
     <string name="backup_complete">Резервная копия создана.</string>
@@ -385,7 +384,6 @@
     <string name="note_widget_action_unlink_file">Отвязать</string>
     <string name="icon_picker_default_icon">По умолчанию</string>
     <string name="note_widget_linked_file_summary">Связано с %1$s</string>
-    <string name="apps_profile_work">Рабочие</string>
     <string name="note_widget_file_read_error">Ошибка при чтении заметки</string>
     <string name="favorites_empty_tag">Нет элементов с данным тегом</string>
     <string name="notes_widget_export_filename">Заметка_%1$s</string>
@@ -405,7 +403,6 @@
     <string name="widget_config_appwidget_borderless">Без рамок</string>
     <string name="widget_config_appwidget_configure">Настроить виджет</string>
     <string name="icon_picker_filter_all_packs">Все наборы иконок</string>
-    <string name="apps_profile_main">Личные</string>
     <string name="notes_widget_placeholder">Написать заметку</string>
     <string name="notes_widget_action_new">Новая заметка</string>
     <string name="notes_widget_action_save">Сохранить</string>
@@ -514,7 +511,6 @@
         <item quantity="many">%1$s уведомлений</item>
         <item quantity="other">%1$s уведомлений</item>
     </plurals>
-    <string name="apps_profile_private">Личное пространство</string>
     <string name="music_widget_previous_track">Предыдущий трек</string>
     <string name="calendar_widget_next_day">Следующий день</string>
     <string name="calendar_widget_create_event">Создать новое событие</string>
@@ -524,8 +520,6 @@
     <string name="music_widget_next_track">Следующий трек</string>
     <string name="music_widget_open_player">Открыть плеер</string>
     <string name="plugin_type_calendar">Календарь</string>
-    <string name="profile_work_profile_state_locked">Рабочие приложения приостановлены</string>
-    <string name="profile_work_profile_action_lock">Приостановить рабочие приложения</string>
     <string name="task_due_time">Выполнить до %1$s</string>
     <string name="task_due_date">Выполнить до %1$s</string>
     <string name="task_due_today">Выполнить до конца сегодняшнего дня</string>
@@ -539,7 +533,6 @@
     <string name="preference_contacts_call_on_tap_summary">Совершить вызов не подтверждая при нажатии на номер телефона</string>
     <string name="plugin_type_contacts">Контакты</string>
     <string name="profile_private_profile_state_locked">Личное пространство заблокировано</string>
-    <string name="profile_private_profile_action_unlock">Разблокировать</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s список выбран</item>
         <item quantity="few">%1$s списка выбрано</item>
@@ -553,11 +546,8 @@
     <string name="preference_grid_list_style_summary">Отображать приложения в виде списка, а не сетки</string>
     <string name="preference_grid_list_icons_summary">Отображать иконки в виде списка</string>
     <string name="preference_search_local_calendar_summary">Поиск календарей на этом устройстве</string>
-    <string name="profile_work_profile_action_unlock">Убрать приостановку</string>
     <string name="hint_drag_and_drop_reorder">Удерживайте и перетаскивайте элементы, чтобы изменить их порядок</string>
-    <string name="profile_private_profile_action_lock">Заблокировать личное пространство</string>
     <string name="preference_compact_tags">Компактные теги</string>
-    <string name="preference_compact_tags_summary">Скрыть метки тегов или иконки, чтобы уменьшить пространство, занимаемое тегами</string>
     <string name="preference_clock_widget_time_format">Формат времени</string>
     <string name="preference_clock_widget_time_format_24h">24-часовой</string>
     <string name="preference_clock_widget_time_format_12h">12-часовой</string>

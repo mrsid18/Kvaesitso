@@ -173,7 +173,6 @@
     <string name="file_type_drawing">Малюнок</string>
     <string name="file_type_form">Форма</string>
     <string name="preference_mdy_color_source_wallpaper">Шпалери</string>
-    <string name="preference_favorites_edit_button_summary">Показувати кнопку для перегрупування улюблених</string>
     <string name="favorites">Улюблені</string>
     <string name="preference_search_favorites">Улюблені</string>
     <string name="preference_colors_high_contrast">Висока контрастність</string>

@@ -221,7 +221,6 @@
     <string name="missing_permission_calendar_search_settings">Dostęp do kalendarza jest wymagany do przeszukiwania kalendarza</string>
     <string name="missing_permission_contact_search_settings">Dostęp do kontaktów jest wymagany do wyszukiwania kontaktów</string>
     <string name="frequently_used_show_in_favorites">Pokaż w ulubionych</string>
-    <string name="apps_profile_main">Osobisty</string>
     <string name="menu_customize">Dostosuj</string>
     <string name="action_next">Dalej</string>
     <string name="missing_permission_contact_search">Zezwól na przeszukiwanie kontaktów.</string>
@@ -337,10 +336,8 @@
     <string name="preference_category_favorites_frequently_used">Często używane</string>
     <string name="preference_favorites_frequently_used_summary">Pokaż często używane elementy w ulubionych</string>
     <string name="preference_edit_button">Przycisk \"Edytuj\"</string>
-    <string name="preference_favorites_edit_button_summary">Pokaż przycisk, aby zmienić układ ulubionych</string>
     <string name="restore_meta">Utworzono %1$s na %2$s przez %3$s.</string>
     <string name="icon_picker_suggestions">Sugestie</string>
-    <string name="apps_profile_work">Praca</string>
     <string name="favorites">Ulubione</string>
     <string name="favorites_empty">Tutaj pojawią się przypięte i często używane elementy</string>
     <string name="favorites_empty_tag">Nie ma przedmiotów z tym tagiem</string>

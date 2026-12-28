@@ -397,9 +397,7 @@
     <string name="preference_category_favorites_frequently_used">De uso frecuente</string>
     <string name="preference_favorites_frequently_used_summary">Amosar os elementos usados con frecuencia nos favoritos</string>
     <string name="preference_edit_button">Botón de edición</string>
-    <string name="preference_favorites_edit_button_summary">Amosar un botón para reordenar os favoritos</string>
     <string name="preference_compact_tags">Etiquetas compactas</string>
-    <string name="preference_compact_tags_summary">Oculta as etiquetas ou as iconas para reducir o espazo que ocupan</string>
     <string name="preference_widgets_edit_button_summary">Amosar un botón para engadir, eliminar e reorganizar os widgets</string>
     <string name="preference_screen_homescreen">Pantalla de inicio</string>
     <string name="preference_screen_homescreen_summary">Barra de busca, fondo da pantalla, barras do sistema</string>
@@ -431,9 +429,6 @@
     <string name="icon_picker_suggestions">Suxestións</string>
     <string name="icon_picker_search_icon">Busca nos paquetes de iconas</string>
     <string name="icon_picker_filter_all_packs">Todos os paquetes de iconas</string>
-    <string name="apps_profile_main">Persoal</string>
-    <string name="apps_profile_work">Traballo</string>
-    <string name="apps_profile_private">Privado</string>
     <string name="favorites">Favoritos</string>
     <string name="favorites_empty">Aquí aparecerán os elementos fixados e os usados con frecuencia</string>
     <string name="favorites_empty_tag">Non hai elementos con esta etiqueta</string>
@@ -607,12 +602,7 @@
     <string name="calendar_widget_next_day">O día seguinte</string>
     <string name="calendar_widget_create_event">Crear novo evento</string>
     <string name="calendar_widget_open_calendar">Abrir a aplicación de calendario</string>
-    <string name="profile_work_profile_state_locked">As aplicacións de traballo están en pausa</string>
-    <string name="profile_work_profile_action_unlock">Reanudar</string>
-    <string name="profile_work_profile_action_lock">Pausar as aplicacións do traballo</string>
     <string name="profile_private_profile_state_locked">O espazo privado está bloqueado</string>
-    <string name="profile_private_profile_action_unlock">Desbloquear</string>
-    <string name="profile_private_profile_action_lock">Bloquear espazo privado</string>
     <string name="hint_drag_and_drop_reorder">Mantén e arrastra os elementos para reorganizalos</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s lista seleccionada</item>
