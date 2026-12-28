@@ -196,12 +196,6 @@ interface SearchableDao {
     @Query("UPDATE Searchable SET `pinPosition` = 0")
     suspend fun unpinAll()
 
-    @Query("SELECT `key` FROM Searchable WHERE `key` IN (:keys) AND launchCount > 0 ORDER BY launchCount DESC, pinPosition DESC")
-    fun sortByRelevance(keys: List<String>): Flow<List<String>>
-
-    @Query("SELECT `key` FROM Searchable WHERE `key` IN (:keys) ORDER BY `weight` DESC, pinPosition DESC")
-    fun sortByWeight(keys: List<String>): Flow<List<String>>
-
     @Query("SELECT `key`, `weight` FROM Searchable WHERE `key` IN (:keys)")
     fun getWeights(keys: List<String>): Flow<Map<@MapColumn(columnName = "key") String, @MapColumn(columnName = "weight") Double>>
 

@@ -22,9 +22,7 @@ import de.mm20.launcher2.ui.locals.LocalWallpaperColors
 import dynamiccolor.ColorSpec
 import hct.Hct
 import org.koin.compose.koinInject
-import scheme.SchemeContent
 import scheme.SchemeExpressive
-import scheme.SchemeNeutral
 import scheme.SchemeTonalSpot
 
 @Composable
