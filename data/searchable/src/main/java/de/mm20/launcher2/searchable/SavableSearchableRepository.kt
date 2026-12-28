@@ -106,15 +106,6 @@ interface SavableSearchableRepository : Backupable {
         automaticallySorted: List<SavableSearchable>,
     )
 
-    /**
-     * Returns the given keys sorted by relevance.
-     * The first item in the list is the most relevant.
-     * Unknown keys will not be included in the result.
-     */
-    fun sortByRelevance(keys: List<String>): Flow<List<String>>
-
-    fun sortByWeight(keys: List<String>): Flow<List<String>>
-
     fun getWeights(keys: List<String>): Flow<Map<String, Double>>
 
     fun getLaunchCounts(keys: List<String>): Flow<Map<String, Int>>
@@ -387,16 +378,6 @@ internal class SavableSearchableRepositoryImpl(
                 )
             }
         }
-    }
-
-    override fun sortByRelevance(keys: List<String>): Flow<List<String>> {
-        if (keys.size > 999) return flowOf(emptyList())
-        return database.searchableDao().sortByRelevance(keys)
-    }
-
-    override fun sortByWeight(keys: List<String>): Flow<List<String>> {
-        if (keys.size > 999) return flowOf(emptyList())
-        return database.searchableDao().sortByWeight(keys)
     }
 
     override fun getWeights(keys: List<String>): Flow<Map<String, Double>> {

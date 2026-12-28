@@ -61,7 +61,6 @@ interface PluginService {
 
     suspend fun getPluginPackageIcon(plugin: PluginPackage): Drawable?
 
-    suspend fun getPluginIcon(plugin: Plugin): Drawable?
     fun uninstallPluginPackage(context: Context, plugin: PluginPackage)
 }
 
@@ -176,23 +175,6 @@ internal class PluginServiceImpl(
                 return PluginState.Error
             }
         return PluginState.fromBundle(bundle) ?: PluginState.Error
-    }
-
-    override suspend fun getPluginIcon(plugin: Plugin): Drawable? {
-        return withContext(Dispatchers.IO) {
-            val info = try {
-                context.packageManager.getProviderInfo(
-                    ComponentName(
-                        plugin.packageName,
-                        plugin.className
-                    ), 0
-                )
-            } catch (e: PackageManager.NameNotFoundException) {
-                return@withContext null
-            }
-            info.loadIcon(context.packageManager)
-                ?: info.applicationInfo?.loadIcon(context.packageManager)
-        }
     }
 
     override suspend fun getPluginPackageIcon(plugin: PluginPackage): Drawable? {
