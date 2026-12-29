@@ -58,6 +58,53 @@ class ResultScoreTest {
     }
 
     @Test
+    fun toleratesTyposInOneWordOfAName() {
+        Assert.assertTrue(matches("calender", "google calendar"))
+        Assert.assertTrue(matches("smiht", "john smith"))
+        Assert.assertTrue(matches("jhon smiht", "john smith"))
+        Assert.assertTrue(matches("mpas", "google maps"))
+    }
+
+    @Test
+    fun findsWordsInAnyOrder() {
+        Assert.assertTrue(matches("maps google", "google maps"))
+        Assert.assertTrue(matches("smith jo", "john smith"))
+    }
+
+    @Test
+    fun wordMatchesStayInTheTypoBand() {
+        // Even words that are all typed correctly are a guess when they are out of order
+        listOf("maps google" to "google maps", "calender" to "google calendar").forEach { (q, t) ->
+            val score = score(q, t)
+            Assert.assertTrue("$q $score", score >= ResultScore.MatchThreshold && score < 0.9f)
+        }
+    }
+
+    @Test
+    fun everyWordHasToMatch() {
+        Assert.assertFalse(matches("maps amazon", "google maps"))
+        Assert.assertFalse(matches("calender work", "google calendar"))
+    }
+
+    @Test
+    fun rejectsUnrelatedNames() {
+        listOf(
+            "sams" to "rosamund",
+            "calender" to "google calculator",
+            "maps" to "paris pass",
+            "note" to "notification",
+            "mail" to "google maps",
+            "mail" to "mall of america",
+            "work" to "microsoft word",
+            "smith" to "john smythe-jones",
+            "photos" to "phone",
+            "clock" to "cloud drive",
+        ).forEach { (query, term) ->
+            Assert.assertEquals("$query in $term", 0f, score(query, term), 0f)
+        }
+    }
+
+    @Test
     fun rejectsUnrelatedLabels() {
         Assert.assertFalse(matches("chrome", "calendar"))
         Assert.assertFalse(matches("maps", "settings"))

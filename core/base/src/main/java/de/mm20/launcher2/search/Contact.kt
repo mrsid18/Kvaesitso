@@ -18,6 +18,10 @@ interface Contact : SavableSearchable {
     val postalAddresses: List<PostalAddress>
     val customActions: List<CustomContactAction>
 
+    /** Other names it can be found by, such as a nickname */
+    val otherNames: List<String>
+        get() = emptyList()
+
     override val label: String
         get() = name
 

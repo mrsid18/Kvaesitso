@@ -86,8 +86,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Festede merkelapper dukker opp her</string>
     <string name="edit_favorites_dialog_new_tag">Opprett merkelapp…</string>
     <string name="notes_widget_dismissed">Notat avvist</string>
-    <string name="disclaimer">Ansvarsfraskrivelse</string>
-    <string name="show_all">Vis alle</string>
     <string name="date_today">I dag</string>
     <string name="date_tomorrow">I morgen</string>
     <string name="calendar_widget_pinned_events">Kommende</string>
@@ -145,9 +143,6 @@
     <string name="missing_permission_calendar_search_settings">Kalendertilgang kreves for å søke i kalender</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="alert_delete_directory">Katalogen %1$s og all dens innhold vil bli slettet permanent. Vil du fortsette?</string>
-    <string name="disclaimer_currency_converter">Valutakurser publiseres en gang om dagen av den europeiske sentralbanken. All informasjon gis «som den er» uten noen form for garanti. Vi fraskriver oss alt ansvar for denne informasjonen.
-\n
-\nSist oppdatert: %1$s</string>
     <string name="preference_category_links">Lenker</string>
     <string name="search_bar_placeholder">Søk</string>
     <string name="file_meta_artist">Artist: %1$s</string>
@@ -339,7 +334,6 @@
     <string name="preference_screen_debug">Feilsøking</string>
     <string name="plugin_type_weather">Værtilbyder</string>
     <string name="app_label_locked_profile">Låst</string>
-    <string name="preference_search_favorites_summary">Vis festede og ofte brukte oppføringer over app-rutenettet</string>
     <string name="customize_item_label">Etikett</string>
     <string name="preference_search_websites_summary">Vis en forhåndsvisning av en nettside dersom søkestrengen er en URL</string>
     <plurals name="calendar_search_enabled_lists">
@@ -366,7 +360,6 @@
     <string name="preference_screen_tags">Etiketter</string>
     <string name="preference_hidden_items">Skjulte søkeresultater</string>
     <string name="preference_hidden_items_summary">Administrer skjulte apper og søkeresultater</string>
-    <string name="preference_search_bar_auto_focus_summary">Vis tastatur automatisk når app-skuff åpnes</string>
     <string name="preference_screen_tags_summary">Administrer etiketter og merkede oppføringer</string>
     <string name="preference_favorites_frequently_used_summary">Vis ofte brukte oppføringer i favoritter</string>
     <string name="preference_screen_icons">Rutenett og ikoner</string>
@@ -403,8 +396,6 @@
     <string name="plugin_weather_provider_enable">Sett som værtilbyder</string>
     <string name="preference_search_websites">Nettsider</string>
     <string name="missing_permission_file_search_settings_android10">Tilgang til alle filer kreves for å kunne søke i lokale filer</string>
-    <string name="search_filter_tools">Verktøy</string>
-    <string name="search_filter_apps">Apper</string>
     <string name="preference_notification_badges_summary">Vis en prikk for applikasjoner med uleste varsler</string>
     <string name="preference_screen_search_summary">Søk, etiketter, skjulte oppføringer</string>
     <string name="preference_search_calendar_summary">Søk i kommende avtaler og hendelser</string>

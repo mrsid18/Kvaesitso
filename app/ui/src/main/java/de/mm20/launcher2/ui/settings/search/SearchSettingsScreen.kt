@@ -1,30 +1,18 @@
 package de.mm20.launcher2.ui.settings.search
 
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.plugin.PluginType
 import de.mm20.launcher2.ui.R
-import de.mm20.launcher2.ui.component.DismissableBottomSheet
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
-import de.mm20.launcher2.ui.component.SmallMessage
 import de.mm20.launcher2.ui.component.preferences.GuardedPreference
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
@@ -32,7 +20,6 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.PreferenceWithSwitch
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
-import de.mm20.launcher2.ui.launcher.search.filters.SearchFilters
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsRoute
@@ -59,8 +46,6 @@ fun SearchSettingsScreen() {
 
     val backStack = LocalBackStack.current
 
-    var showFilterEditor by remember { mutableStateOf(false) }
-
     val plugins by viewModel.plugins.collectAsStateWithLifecycle(null)
     val hasCalendarPlugins by remember { derivedStateOf { plugins?.any { it.plugin.type == PluginType.Calendar } } }
     val hasContactPlugins by remember { derivedStateOf { plugins?.any { it.plugin.type == PluginType.ContactSearch } } }
@@ -79,6 +64,7 @@ fun SearchSettingsScreen() {
     val calculator by viewModel.calculator.collectAsStateWithLifecycle(null)
     val unitConverter by viewModel.unitConverter.collectAsStateWithLifecycle(null)
     val websites by viewModel.websites.collectAsStateWithLifecycle(null)
+    val allowNetwork by viewModel.allowNetwork.collectAsStateWithLifecycle()
 
 
     val autoFocus by viewModel.autoFocus.collectAsStateWithLifecycle(null)
@@ -90,7 +76,7 @@ fun SearchSettingsScreen() {
             PreferenceCategory {
                 PreferenceWithSwitch(
                     title = stringResource(R.string.preference_search_favorites),
-                    summary = stringResource(R.string.preference_search_favorites_summary),
+                    summary = stringResource(R.string.preference_search_favorites_pin_summary),
                     icon = R.drawable.star_24px,
                     switchValue = favorites == true,
                     onSwitchChanged = {
@@ -102,7 +88,7 @@ fun SearchSettingsScreen() {
                 )
                 Preference(
                     title = stringResource(R.string.preference_search_apps),
-                    summary = stringResource(R.string.preference_search_apps_summary),
+                    summary = stringResource(R.string.preference_search_apps_list_summary),
                     icon = R.drawable.apps_24px,
                     onClick = {
                         backStack.add(AppSearchSettingsRoute)
@@ -249,10 +235,21 @@ fun SearchSettingsScreen() {
                 )
 
                 SwitchPreference(
+                    title = stringResource(R.string.search_filter_online),
+                    summary = stringResource(R.string.preference_search_online_summary),
+                    icon = R.drawable.language_24px,
+                    value = allowNetwork == true,
+                    onValueChanged = {
+                        viewModel.setAllowNetwork(it)
+                    }
+                )
+
+                SwitchPreference(
                     title = stringResource(R.string.preference_search_websites),
                     summary = stringResource(R.string.preference_search_websites_summary),
                     icon = R.drawable.public_24px,
-                    value = websites == true,
+                    value = websites == true && allowNetwork == true,
+                    enabled = allowNetwork == true,
                     onValueChanged = {
                         viewModel.setWebsites(it)
                     }
@@ -302,21 +299,9 @@ fun SearchSettingsScreen() {
         }
         item {
             PreferenceCategory {
-                Preference(
-                    title = stringResource(R.string.preference_default_filter),
-                    summary = stringResource(R.string.preference_default_filter_summary),
-                    icon = R.drawable.filter_alt_24px,
-                    onClick = {
-                        showFilterEditor = true
-                    },
-                )
-            }
-        }
-        item {
-            PreferenceCategory {
                 SwitchPreference(
                     title = stringResource(R.string.preference_search_bar_auto_focus),
-                    summary = stringResource(R.string.preference_search_bar_auto_focus_summary),
+                    summary = stringResource(R.string.preference_search_open_keyboard_summary),
                     icon = R.drawable.keyboard_24px,
                     value = autoFocus == true,
                     onValueChanged = {
@@ -333,33 +318,6 @@ fun SearchSettingsScreen() {
                     }
                 )
             }
-        }
-    }
-
-    DismissableBottomSheet(
-        expanded = showFilterEditor,
-        onDismissRequest = { showFilterEditor = false }) {
-        val filters by viewModel.searchFilters.collectAsStateWithLifecycle()
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp)
-                .navigationBarsPadding()
-        ) {
-            AnimatedVisibility(filters.allowNetwork) {
-                SmallMessage(
-                    modifier = Modifier.padding(bottom = 16.dp),
-                    icon = R.drawable.warning_24px,
-                    text = stringResource(R.string.filter_settings_network_warning)
-                )
-            }
-            SearchFilters(
-                filters = filters,
-                onFiltersChange = {
-                    viewModel.setSearchFilters(it)
-                },
-                settings = true,
-            )
         }
     }
 }

@@ -333,6 +333,7 @@ fun AppShortcutItem(
                 TextButton(onClick = {
                     viewModel.delete(context)
                     requestDelete = false
+                    onBack()
                 }) {
                     Text(stringResource(android.R.string.ok))
                 }

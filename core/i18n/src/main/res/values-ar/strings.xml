@@ -112,8 +112,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">ستظهر العلامات المثبتة هنا</string>
     <string name="edit_favorites_dialog_new_tag">إنشاء علامة</string>
     <string name="date_today">اليوم</string>
-    <string name="disclaimer">اخلاء المسؤولية</string>
-    <string name="show_all">عرض الكل</string>
     <string name="calendar_widget_no_events">لا توجد أحداث اليوم</string>
     <string name="music_widget_no_data">لم يتم تشغيل أي وسائط حتى الآن</string>
     <string name="music_widget_default_title">%1$s يقوم بتشغيل الوسائط</string>
@@ -150,9 +148,6 @@
         <item quantity="many">+%1$d حدث جاري من الأيام السابقة</item>
         <item quantity="other">+%1$d حدث جاري من الأيام السابقة</item>
     </plurals>
-    <string name="disclaimer_currency_converter">أسعار الصرف كما ينشرها البنك المركزي الأوروبي مرة واحدة في اليوم. يتم توفير جميع المعلومات \"كما هي\" دون أي نوع من الضمان. لا نتحمل أي مسؤولية عن هذه المعلومات.
-\n
-\nاخر تحديث: %1$s</string>
     <string name="file_type_launchertheme">سمة %1$s</string>
     <string name="weather_condition_lightrainshowersandthunder">زخات مطر خفيفة ورعد</string>
     <string name="weather_condition_heavyrain">أمطار غزيرة</string>
@@ -186,7 +181,6 @@
     <string name="missing_permission_contact_search_settings">أذونات جهات الاتصال مطلوبة للبحث في قائمة الاتصالات</string>
     <string name="missing_permission_calendar_widget">منح اذن الوصول الى التقويم لعرض المواعيد و الأحداث القادمة</string>
     <string name="missing_permission_contact_search">يلزم الحصول على إذن الوصول إلى جهات الاتصال للبحث فيها</string>
-    <string name="missing_permission_appshortcuts_search">عين %1$s كتطبيق الشاشة الرئيسية الافتراضي للبحث في اختصارات التطبيقات.</string>
     <string name="preference_screen_about">حول</string>
     <string name="open_webpage">فتح الموقع</string>
     <string name="preference_screen_about_summary">معلومات حول التطبيق والرخصة</string>
@@ -282,7 +276,6 @@
     <string name="missing_permission_accessibility_gesture_settings">يتطلب هذا الإجراء تمكين خدمة إمكانية الوصول الخاصة بالمشغل.</string>
     <string name="note_widget_conflict_keep_selected">الاحتفاظ بالمحدد</string>
     <string name="note_widget_conflict_file_version">المحتوى الحالي للملف:</string>
-    <string name="search_filter_tools">أدوات</string>
     <string name="search_filter_online">النتائج عبر الإنترنت</string>
     <string name="item_visibility_app_default">شبكة التطبيقات ونتائج البحث</string>
     <string name="preference_grid_icon_size">حجم الرمز</string>
@@ -363,8 +356,6 @@
     <string name="plugin_type_weather">مقدم خدمة الطقس</string>
     <string name="plugin_weather_provider_enable">تعيين كموفر للطقس</string>
     <string name="preference_screen_tags_summary">إدارة العلامات والعناصر الموسومة</string>
-    <string name="preference_default_filter_summary">تخصيص المرشح الافتراضي لعمليات البحث</string>
-    <string name="filter_settings_network_warning">يمكّن المرشح الحالي النتائج عبر الإنترنت بشكل افتراضي. قد يتم إرسال استعلامات البحث الخاصة بك عن غير قصد إلى خدمات الويب الخارجية. لأسباب تتعلق بالخصوصية، لا يوصى بذلك.</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="zero">تم تحديد %1$s قائمة</item>
         <item quantity="one">تم تحديد %1$s قائمة</item>
@@ -408,7 +399,6 @@
     <string name="preference_notification_badges">شارات الإشعارات</string>
     <string name="preference_screen_search_summary">البحث، والوسوم، والنتائج المستبعدة</string>
     <string name="preference_search_favorites">المفضلة</string>
-    <string name="preference_search_favorites_summary">إظهار العناصر المثبتة والمستخدمة بشكل متكرر أعلى شبكة التطبيقات</string>
     <string name="preference_search_files">الملفات</string>
     <string name="preference_search_files_summary">البحث في الملفات المحلية وملفات السحابة</string>
     <string name="preference_search_currencyconverter">محول العملات</string>
@@ -434,7 +424,6 @@
     <string name="preference_suspended_badges">تطبيقات معلقة</string>
     <string name="preference_search_localfiles">الملفات المحلية</string>
     <string name="preference_search_localfiles_summary">البحث عن المستندات والصور والملفات الأخرى المخزنة على هذا الجهاز</string>
-    <string name="preference_search_bar_auto_focus_summary">إظهار لوحة المفاتيح تلقائيًا عند فتح درج التطبيقات</string>
     <string name="preference_category_favorites_frequently_used">مستخدم بشكل متكرر</string>
     <string name="preference_compact_tags">علامات مضغوطة</string>
     <string name="create_search_action_type_web">البحث في موقع ويب</string>
@@ -506,8 +495,6 @@
         <item quantity="other"/>
     </plurals>
     <string name="preference_category_badges">الشارات</string>
-    <string name="search_filter_apps">التطبيقات</string>
-    <string name="preference_default_filter">المرشح الافتراضي</string>
     <string name="preference_grid_column_count">عدد الأعمدة</string>
     <string name="restore_different_minor_version">تم إنشاء هذه النسخة الاحتياطية بإصدار مختلف من %1$s. قد لا يتم استعادة بعض البيانات بشكل صحيح.</string>
     <string name="restore_complete">تمت استعادة النسخة الاحتياطية.</string>
@@ -588,7 +575,6 @@
     <string name="preference_screen_locale">اللغة والتنسيق</string>
     <string name="preference_screen_locale_summary">اللغة، الوحدات، وتنسيق الوقت</string>
     <string name="preference_search_apps">تطبيقات</string>
-    <string name="preference_search_apps_summary">عرض التطبيقات عند فتح البحث</string>
     <string name="preference_search_tasks">البحث في المهام</string>
     <string name="preference_search_tasks_summary">إظهار المهام من تطبيق المهام</string>
     <string name="preference_tasks_integration">تطبيق المهام</string>

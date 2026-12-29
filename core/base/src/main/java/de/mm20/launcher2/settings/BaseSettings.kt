@@ -20,7 +20,7 @@ abstract class BaseSettings<T>(
     internal val context: Context,
     protected val fileName: String,
     protected val serializer: Serializer<T>,
-    migrations: List<DataMigration<T>>,
+    private val migrations: List<DataMigration<T>>,
     corruptionHandler: ReplaceFileCorruptionHandler<T>? = null,
 ): Backupable {
 
@@ -57,7 +57,10 @@ abstract class BaseSettings<T>(
         }
         try {
             file.inputStream().use {
-                val data = serializer.readFrom(it)
+                // The store itself only migrates when it is first loaded, and the backup may be old
+                val data = migrations.fold(serializer.readFrom(it)) { data, migration ->
+                    if (migration.shouldMigrate(data)) migration.migrate(data) else data
+                }
                 context.dataStore.updateData {
                     data
                 }

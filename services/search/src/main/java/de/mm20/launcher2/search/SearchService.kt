@@ -66,12 +66,17 @@ internal class SearchServiceImpl(
                         calculators = if (filters.tools) it.calculators else null,
                         unitConverters = if (filters.tools) it.unitConverters else null,
                         websites = if (filters.websites) it.websites else null,
+                        keysByAttribute = emptySet(),
                     )
                 }
                     ?: SearchResults())
 
             val customAttrResults = customAttributesRepository.search(query)
                 .map { items ->
+                    // Set before the items join their lists, so they are never there without it
+                    val keys = items.mapTo(mutableSetOf()) { it.key }
+                    results.update { it.copy(keysByAttribute = keys) }
+
                     val apps = mutableListOf<Application>()
                     val shortcuts = mutableListOf<AppShortcut>()
                     val contacts = mutableListOf<Contact>()
@@ -282,6 +287,8 @@ data class SearchResults(
     val unitConverters: List<UnitConverter>? = null,
     val websites: List<Website>? = null,
     val searchActions: List<SearchAction>? = null,
+    /** Keys of the items found by a tag or a custom label */
+    val keysByAttribute: Set<String> = emptySet(),
 )
 
 data class AllAppsResults(

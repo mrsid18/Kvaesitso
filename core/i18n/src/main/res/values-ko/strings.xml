@@ -107,7 +107,6 @@
     <string name="edit_favorites_dialog_pinned_unsorted">고정됨 – 자동 정렬됨</string>
     <string name="edit_favorites_dialog_empty_section">여기에 항목 끌어다 놓기</string>
     <string name="preference_about_telegram">텔레그램 그룹</string>
-    <string name="show_all">모두 표시</string>
     <string name="preference_screen_debug">디버그</string>
     <string name="preference_screen_weatherwidget">날씨</string>
     <string name="weather_condition_sleet">진눈깨비</string>
@@ -172,7 +171,6 @@
     <string name="tag_name">태그 이름</string>
     <string name="preference_screen_gestures">제스처</string>
     <string name="gesture_action_notifications">알림 서랍 열기</string>
-    <string name="disclaimer">면책 조항</string>
     <string name="preference_screen_debug_summary">문제 해결 도구</string>
     <string name="calendar_widget_no_events">오늘 일정 없음</string>
     <string name="weather_condition_lightsnow">눈 조금</string>
@@ -194,7 +192,6 @@
     <string name="preference_logs_summary">애플리케이션 로그 보기 및 내보내기</string>
     <string name="preference_search_files">파일</string>
     <string name="preference_search_files_summary">로컬 및 클라우드 파일 검색</string>
-    <string name="preference_search_favorites_summary">앱 격자 위에 고정한 항목 및 자주 사용한 항목 표시</string>
     <string name="preference_search_unitconverter_summary">사용법: \'1.5 kg\' 또는 \'4 cm &gt;&gt; in\'</string>
     <string name="preference_search_currencyconverter">환율 변환</string>
     <string name="preference_search_websites_summary">검색어가 URL이면 해당 웹사이트의 미리보기 표시</string>
@@ -212,7 +209,6 @@
     <string name="favorites_empty">고정된 항목과 자주 사용한 항목이 여기에 나타납니다.</string>
     <string name="preference_screen_search_actions">빠른 동작</string>
     <string name="preference_search_bar_auto_focus">키보드 열기</string>
-    <string name="preference_search_bar_auto_focus_summary">검색을 열 때 자동으로 키보드 표시</string>
     <string name="preference_screen_tags">태그</string>
     <string name="preference_edit_button">버튼 편집</string>
     <string name="weather_condition_heavysnow">많은 눈</string>
@@ -255,9 +251,6 @@
     <string name="preference_wallpaper_summary">배경화면 선택</string>
     <string name="gesture_action_recents">최근 앱 화면 열기</string>
     <string name="widget_config_weather_integration_settings">날씨 통합 설정</string>
-    <string name="disclaimer_currency_converter">European Central Bank(유럽중앙은행)에서 하루에 한 번 게시하는 환율입니다. 모든 정보는 어떠한 종류나 성격의 보증도 제공하지 않고 \"있는 그대로\" 제공합니다. 이 정보에 대해서는 어떠한 책임도 지지 않습니다.
-\n
-\n마지막 업데이트: %1$s</string>
     <string name="preference_search_currencyconverter_summary">주기적으로 현재 환율을 다운로드하여 환율 변환</string>
     <string name="preference_search_localfiles_summary">이 기기에 저장된 문서, 사진 및 기타 파일 검색</string>
     <string name="calendar_widget_pinned_events">다가올 일정</string>
@@ -270,7 +263,6 @@
     <string name="missing_permission_music_widget">미디어 재생을 제어하기 위해 알림 권한이 필요합니다.</string>
     <string name="preference_widgets_edit_button_summary">위젯을 추가, 제거하거나 정렬할 수 있는 버튼 표시</string>
     <string name="missing_permission_contact_search_settings">연락처를 검색하기 위해 연락처 권한이 필요합니다.</string>
-    <string name="missing_permission_appshortcuts_search">앱 바로 가기를 검색하려면 %1$s 앱을 기본 홈 앱으로 지정해야 합니다.</string>
     <string name="icon_picker_filter_all_packs">모든 아이콘 팩</string>
     <string name="search_action_contact">연락처에 추가</string>
     <string name="open_webpage">웹사이트 열기</string>
@@ -328,10 +320,7 @@
     <string name="preference_icon_shape_pentagon">오각형</string>
     <string name="edit">편집</string>
     <string name="file_type_launchertheme">%1$s 테마</string>
-    <string name="search_filter_tools">도구</string>
     <string name="search_filter_online">온라인 검색 결과</string>
-    <string name="preference_default_filter">기본 필터</string>
-    <string name="search_filter_apps">앱</string>
     <string name="preference_hidden_items_summary">숨긴 앱 및 검색 결과 관리</string>
     <string name="preference_hidden_items">숨긴 검색 결과</string>
     <string name="missing_permission_call_contacts_settings">전화를 걸기 위해 전화 권한이 필요합니다.</string>

@@ -221,12 +221,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Sabitlenmiş etiketler burada görünecek</string>
     <string name="edit_favorites_dialog_new_tag">Etiket oluştur</string>
     <!-- Nextcloud/Owncloud login flow, empty URL-->
-    <string name="disclaimer">Sorumluluk Reddi</string>
-    <!-- Info and disclaimer for currency conversions. %1$s: formatted date of last currency data update  -->
-    <string name="disclaimer_currency_converter">Döviz kurları Avrupa Merkez Bankası tarafından günde bir kez yayınlandığı gibidir. Tüm bilgiler herhangi bir garanti olmaksızın \"olduğu gibi\" sağlanır. Bu bilgiler için hiçbir sorumluluk kabul edilmez.
-\n
-\nSon güncelleme: %1$s</string>
-    <string name="show_all">Tümünü göster</string>
     <!-- Used in calendar widget date selector. -->
     <string name="date_today">Bugün</string>
     <!-- Used in calendar widget date selector. -->
@@ -346,8 +340,6 @@
     <string name="missing_permission_files_search">Bu cihazdaki dosyaları aramak için depolama izni verin</string>
     <!-- Missing files permission, used in contact search results -->
     <string name="missing_permission_contact_search">Kişilerinizi aramak için kişiler izni gereklidir</string>
-    <!-- Missing permission app shortcuts permission, used in app shortcut search results. %1$s: app name -->
-    <string name="missing_permission_appshortcuts_search">Uygulama kısayollarını aramak için %1$s uygulamasını varsayılan ana ekran olarak ayarlayın.</string>
     <!-- Missing permission app shortcuts permission, used when creating a shortcut in the edit favorites sheet -->
     <string name="missing_permission_appshortcuts_create">Kısayol oluşturmak için %1$s uygulamasını varsayılan ana ekran olarak ayarlayın.</string>
     <!-- Grant a permission, shown in permission banners -->
@@ -480,7 +472,6 @@
     <string name="preference_screen_search">Arama</string>
     <string name="preference_screen_search_summary">Arama, etiketler, hariç tutulan sonuçlar</string>
     <string name="preference_search_favorites">Favoriler</string>
-    <string name="preference_search_favorites_summary">Sabitlenmiş ve sık kullanılan öğeleri uygulama ızgarasının üzerinde göster</string>
     <string name="preference_search_files">Dosyalar</string>
     <string name="preference_search_files_summary">Yerel dosyaları ve bulut dosyalarını ara</string>
     <string name="preference_search_contacts">Kişiler</string>
@@ -508,7 +499,6 @@
     <string name="preference_screen_buildinfo">Yapı bilgisi</string>
     <string name="preference_screen_buildinfo_summary">Bu uygulamanın bu yapısı hakkında daha fazla bilgi</string>
     <string name="preference_search_bar_auto_focus">Klavyeyi aç</string>
-    <string name="preference_search_bar_auto_focus_summary">Uygulama çekmecesini açarken klavyeyi otomatik olarak göster</string>
     <string name="preference_search_bar_launch_on_enter">Enter ile başlat</string>
     <string name="preference_search_bar_launch_on_enter_summary">Git\'e dokunduğunuzda vurgulanan eşleşmeyi veya hızlı eylemi başlatın</string>
     <string name="preference_hidden_items">Hariç tutulan arama sonuçları</string>
@@ -654,13 +644,8 @@
     <string name="plugin_weather_provider_enable">Hava durumu sağlayıcısı olarak ayarla</string>
     <string name="plugin_weather_provider_enabled">Şu anda hava durumu sağlayıcısı olarak ayarlı</string>
     <string name="unavailable_searchable">Bu öğe artık mevcut değil</string>
-    <string name="search_filter_tools">Araçlar</string>
     <string name="search_filter_online">Çevrimiçi sonuçlar</string>
-    <string name="search_filter_apps">Uygulamalar</string>
     <string name="plugin_type_calendar">Takvim</string>
-    <string name="preference_default_filter">Varsayılan filtre</string>
-    <string name="preference_default_filter_summary">Aramalar için varsayılan filtreyi özelleştir</string>
-    <string name="filter_settings_network_warning">Mevcut filtre varsayılan olarak çevrimiçi sonuçları etkinleştirir. Arama sorgularınız istemeden harici web hizmetlerine gönderilebilir. Gizlilik nedenleriyle bu önerilmez.</string>
     <string name="customize_item_label">Etiket</string>
     <string name="customize_item_tags">Etiketler</string>
     <string name="customize_item_visibility">Gösterim yeri</string>
@@ -708,7 +693,6 @@
     <string name="preference_category_enabled_plugins">Etkin</string>
     <string name="preference_category_installed_plugins">Yüklendi</string>
     <string name="preference_search_apps">Uygulamalar</string>
-    <string name="preference_search_apps_summary">Arama kutusu boşken tüm uygulamaları göster</string>
     <string name="preference_feed_integration">Akış</string>
     <string name="preference_category_feed_provider">Akış sağlayıcısı</string>
     <string name="preference_feed_enable_summary">Akışı açmak için ana ekranda sağa kaydırın</string>

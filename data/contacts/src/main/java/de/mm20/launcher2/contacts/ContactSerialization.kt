@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.net.toUri
 import de.mm20.launcher2.contacts.providers.AndroidContact
 import de.mm20.launcher2.contacts.providers.AndroidContactProvider
+import de.mm20.launcher2.contacts.providers.ContactIndex
 import de.mm20.launcher2.contacts.providers.PluginContact
 import de.mm20.launcher2.contacts.providers.PluginContactProvider
 import de.mm20.launcher2.ktx.jsonObjectOf
@@ -89,14 +90,15 @@ internal class PluginContactSerializer : SearchableSerializer {
 
 internal class AndroidContactDeserializer(
     private val context: Context,
-    private val permissionsManager: PermissionsManager
+    private val permissionsManager: PermissionsManager,
+    private val index: ContactIndex,
 ) : SearchableDeserializer {
 
     override suspend fun deserialize(serialized: String): SavableSearchable? {
         if (!permissionsManager.checkPermissionOnce(PermissionGroup.Contacts)) return null
         val id = JSONObject(serialized).getLong("id")
 
-        val androidContactProvider = AndroidContactProvider(context)
+        val androidContactProvider = AndroidContactProvider(context, index)
 
         return androidContactProvider.get(id)
     }

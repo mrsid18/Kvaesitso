@@ -145,11 +145,6 @@
     <string name="edit_favorites_dialog_unpinned">Pas épinglé – fréquemment utilisé</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Épinglé – trié automatiquement</string>
     <string name="edit_favorites_dialog_pinned_sorted">Épinglé – trié manuellement</string>
-    <string name="disclaimer">Clause de non-responsabilité</string>
-    <string name="disclaimer_currency_converter">Les taux de change sont publiés une fois par jour par la Banque Centrale Européenne. Toutes les informations sont fournies \"en l\'état\", sans aucune sorte de garantie. Aucune responsabilité n\'est assumée pour ces informations
-\n
-\nDernière mise-à-jour : %1$s</string>
-    <string name="show_all">Tout afficher</string>
     <string name="date_today">Aujourd\'hui</string>
     <string name="date_tomorrow">Demain</string>
     <string name="calendar_widget_pinned_events">À venir</string>
@@ -228,7 +223,6 @@
     <string name="preference_screen_search">Rechercher</string>
     <string name="preference_screen_search_summary">Recherche, étiquettes, résultats exclus</string>
     <string name="preference_search_favorites">Favoris</string>
-    <string name="preference_search_favorites_summary">Afficher les applications épinglées et fréquemment utilisées au-dessus de la grille</string>
     <string name="preference_search_files">Fichiers</string>
     <string name="preference_search_files_summary">Rechercher les fichiers locaux et les fichiers du cloud</string>
     <string name="preference_search_contacts">Contacts</string>
@@ -256,9 +250,7 @@
     <string name="menu_launch">Lancer</string>
     <string name="menu_open_file">Ouvrir</string>
     <string name="preference_search_bar_auto_focus">Ouvrir le clavier</string>
-    <string name="preference_search_bar_auto_focus_summary">Lancer automatiquement le clavier lors de l\'ouverture du tiroir d\'applications</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s doit être défini comme appli d\'accueil par défaut pour rechercher les raccourcis des applications</string>
-    <string name="missing_permission_appshortcuts_search">Définissez %1$s comme appli d\'accueil par défaut pour recherche les raccourcis d\'applications.</string>
     <string name="preference_search_appshortcuts">Raccourcis d\'applications</string>
     <string name="preference_search_appshortcuts_summary">Rechercher les raccourcis d\'applications</string>
     <string name="restore_different_minor_version">Cette sauvegarde a été créée depuis une version différente de %1$s. Certaines données pourraient ne pas être restaurées correctement.</string>
@@ -474,15 +466,10 @@
     <string name="widget_use_theme_colors">Utiliser les couleurs du thème</string>
     <string name="weather_condition_thunderstorm">Orage</string>
     <string name="search_action_share">Partager</string>
-    <string name="search_filter_tools">Outils</string>
-    <string name="preference_default_filter">Filtres par défaut</string>
-    <string name="preference_default_filter_summary">Personnaliser les filtres de recherche par défaut</string>
-    <string name="filter_settings_network_warning">Le filtre actuel active les résultats web par défaut. Vos recherches pourraient être involontairement envoyées à des services web externes. Pour des raisons de vie privée, ceci n\'est pas recommandé.</string>
     <string name="preference_location_managed_summary">La localisation pour ce fournisseur est géré par un plugin</string>
     <string name="unavailable_searchable">Cet élément n\'existe plus</string>
     <string name="preference_location_managed">Géré par un plugin</string>
     <string name="search_filter_online">Résultat web</string>
-    <string name="search_filter_apps">Applications</string>
     <string name="item_visibility_app_default">Grille d\'applications et résultats de recherche</string>
     <string name="customize_item_label">Libellé</string>
     <string name="customize_item_tags">Étiquette</string>
@@ -580,7 +567,6 @@
     <string name="preference_category_enabled_plugins">Activé</string>
     <string name="preference_category_installed_plugins">Installé</string>
     <string name="preference_search_apps">Applications</string>
-    <string name="preference_search_apps_summary">Afficher toutes les applications lorsque le champs est vide</string>
     <string name="preference_feed_integration">Fils</string>
     <string name="create_search_action_title">Nouvelle action rapide</string>
     <string name="edit_search_action_title">Éditer l\'action rapide</string>

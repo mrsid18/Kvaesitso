@@ -16,7 +16,6 @@ import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.search.UnitConverterSettings
 import de.mm20.launcher2.preferences.search.WebsiteSearchSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
-import de.mm20.launcher2.search.SearchFilters
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -125,11 +124,11 @@ class SearchSettingsScreenVM : ViewModel(), KoinComponent {
         permissionsManager.requestPermission(activity, PermissionGroup.AppShortcuts)
     }
 
-    val searchFilters = searchFilterSettings.defaultFilter
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchFilters())
+    val allowNetwork = searchFilterSettings.defaultFilter.map { it.allowNetwork }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    fun setSearchFilters(searchFilters: SearchFilters) {
-        searchFilterSettings.setDefaultFilter(searchFilters)
+    fun setAllowNetwork(allowNetwork: Boolean) {
+        searchFilterSettings.setAllowNetwork(allowNetwork)
     }
 
     val plugins = pluginService.getPluginsWithState(enabled = true)

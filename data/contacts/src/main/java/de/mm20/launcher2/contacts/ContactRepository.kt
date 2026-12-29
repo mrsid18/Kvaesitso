@@ -2,6 +2,7 @@ package de.mm20.launcher2.contacts
 
 import android.content.Context
 import de.mm20.launcher2.contacts.providers.AndroidContactProvider
+import de.mm20.launcher2.contacts.providers.ContactIndex
 import de.mm20.launcher2.contacts.providers.PluginContactProvider
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
@@ -22,6 +23,7 @@ internal class ContactRepository(
     private val context: Context,
     private val permissionsManager: PermissionsManager,
     private val settings: ContactSearchSettings,
+    private val index: ContactIndex,
 ) : SearchableRepository<Contact> {
 
     override fun search(query: String, allowNetwork: Boolean): Flow<List<Contact>> {
@@ -36,7 +38,7 @@ internal class ContactRepository(
         return hasPermission.combineTransform(settings.enabledProviders) { perm, providerIds ->
             val providers = providerIds.mapNotNull {
                 when (it) {
-                    "local" -> if (perm) AndroidContactProvider(context) else null
+                    "local" -> if (perm) AndroidContactProvider(context, index) else null
                     else -> PluginContactProvider(context, it)
                 }
             }

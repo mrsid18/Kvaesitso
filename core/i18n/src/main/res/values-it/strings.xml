@@ -2,9 +2,6 @@
 <resources>
     <string name="menu_share_store_link">Collegamento a %1$s</string>
     <string name="menu_contacts_open_externally">Apri nell\'app contatti</string>
-    <string name="disclaimer_currency_converter">Tassi di cambio pubblicati una volta al giorno dalla Banca Centrale Europea. Tutte le informazioni sono fornite \"così come sono\" senza alcun tipo di garanzia. Non si assume alcuna responsabilità per queste informazioni.
-\n
-\nUltimo aggiornamento: %1$s</string>
     <string name="weather_condition_sleet">Nevischio</string>
     <string name="file_meta_dimensions">Dimensioni: %1$s</string>
     <string name="file_type_source_code">File codice sorgente</string>
@@ -19,7 +16,6 @@
     <string name="preference_automatic_location_summary">Usa i servizi di localizzazione per determinare la posizione automaticamente</string>
     <string name="preference_screen_buildinfo_summary">Maggiori informazioni sulla build di questa app</string>
     <string name="preference_themed_icons_summary">Icone colorate con la combinazione di colori dell\'applicazione</string>
-    <string name="preference_search_bar_auto_focus_summary">Mostra automaticamente la tastiera all\'apertura del cassetto</string>
     <string name="preference_hide_status_bar">Nascondi barra di stato</string>
     <string name="preference_notification_badges_summary">Mostra un indicatore per le applicazioni con notifiche non lette</string>
     <string name="preference_shortcut_badges_summary">Mostra un indicatore che indichi a quale app appartiene una scorciatoia</string>
@@ -95,7 +91,6 @@
     <string name="widget_action_remove">Rimuovi</string>
     <string name="menu_item_edit_favs">Modifica preferiti</string>
     <string name="edit_favorites_dialog_pinned_sorted">Appuntati: ordinati manualmente</string>
-    <string name="show_all">Mostra tutti</string>
     <string name="date_today">Oggi</string>
     <string name="date_tomorrow">Domani</string>
     <string name="calendar_widget_pinned_events">In arrivo</string>
@@ -114,7 +109,6 @@
     <string name="weather_condition_lightsnow">Neve leggera</string>
     <string name="weather_condition_cloudy">Nuvoloso</string>
     <string name="weather_condition_lightrainandthunder">Pioggia leggera e tuoni</string>
-    <string name="disclaimer">Esclusione di responsabilità</string>
     <string name="weather_condition_heavyrain">Pioggia intensa</string>
     <string name="weather_condition_lightsnowandthunder">Neve leggera e tuoni</string>
     <string name="weather_condition_lightrain">Pioggia leggera</string>
@@ -210,7 +204,6 @@
     <string name="preference_search_websites_summary">Mostra un\'anteprima dei siti web se la ricerca è un URL</string>
     <string name="preference_search_localfiles">File locali</string>
     <string name="preference_search_localfiles_summary">Cerca documenti, foto e altri file salvati su questo dispositivo</string>
-    <string name="preference_search_favorites_summary">Mostra elementi appuntati e usati frequentemente sopra la griglia delle app</string>
     <string name="preference_search_calculator_summary">Calcola i termini matematici</string>
     <string name="preference_crash_reporter_summary">Segnalazioni di errori e arresti anomali</string>
     <string name="preference_calendar_calendars">Calendari</string>
@@ -265,7 +258,6 @@
     <string name="weather_condition_lightsleetshowers">Deboli rovesci di nevischio</string>
     <string name="weather_condition_heavyrainshowersandthunder">Forti rovesci di pioggia e tuoni</string>
     <string name="weather_condition_rainshowers">Piogge a catinelle</string>
-    <string name="missing_permission_appshortcuts_search">Imposta %1$s come app Home predefinita per cercare le scorciatoie delle app.</string>
     <string name="preference_enforce_icon_shape_summary">Applica la forma a tutte le icone comprese quelle che normalmente non la supporterebbero</string>
     <string name="alert_delete_shortcut">La scorciatoia %1$s verrà rimossa in modo permanente. Procedere\?</string>
     <string name="preference_grid_labels">Mostra etichette</string>
@@ -448,11 +440,6 @@
     <string name="widget_pick_widget">Scegli widget</string>
     <string name="search_action_share">Condividi</string>
     <string name="search_filter_online">Risultati in linea</string>
-    <string name="search_filter_apps">App</string>
-    <string name="preference_default_filter_summary">Personalizza filtro predefinito per ricerche</string>
-    <string name="search_filter_tools">Strumenti</string>
-    <string name="preference_default_filter">Filtro predefinito</string>
-    <string name="filter_settings_network_warning">Il filtro attuale abilita i risultati in linea per impostazione predefinita. Le tue query di ricerca potrebbero essere inviate involontariamente a servizi web esterni. Per motivi di privacy, questo non è raccomandato.</string>
     <string name="preference_location_managed">Gestito dal plugin</string>
     <string name="preference_location_managed_summary">La posizione di questo provider è gestita dall\'app plugin</string>
     <string name="weather_condition_thunderstorm">Temporale</string>
@@ -550,7 +537,6 @@
     <string name="gesture_action_widgets">Widget</string>
     <string name="music_widget_interactive_progress_bar">Barra di avanzamento interattiva</string>
     <string name="preference_search_apps">App</string>
-    <string name="preference_search_apps_summary">Mostra tutte le app quando il campo di ricerca è vuoto</string>
     <string name="preference_screen_locale">Lingua e regione</string>
     <string name="preference_screen_locale_summary">Lingua, unità, formato ora</string>
     <string name="preference_language">Lingua</string>

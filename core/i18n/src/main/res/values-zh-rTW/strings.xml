@@ -3,7 +3,6 @@
     <string name="help">說明</string>
     <string name="file_meta_year">年份：%1$s</string>
     <string name="file_type_directory">目錄</string>
-    <string name="show_all">顯示所有</string>
     <string name="weather_condition_lightsnowshowers">輕度陣雪</string>
     <string name="missing_permission_calendar_widget_settings">這個小工具需要日曆權限</string>
     <string name="preference_suspended_badges_summary">為已暫停的應用程式顯示標記</string>
@@ -113,8 +112,6 @@
     <string name="edit_favorites_dialog_tags">標籤</string>
     <string name="edit_favorites_dialog_tag_section_empty">被釘選的標籤將出現在這裡</string>
     <string name="edit_favorites_dialog_new_tag">建立標籤</string>
-    <string name="disclaimer">宣告</string>
-    <string name="disclaimer_currency_converter">歐洲中央銀行每日公佈一次的匯率。所有資訊均按「原樣」提供，不提供任何保證。對於這些資訊，我們不承擔任何責任。 \n \n最後更新：%1$s</string>
     <string name="date_today">今日</string>
     <string name="date_tomorrow">明日</string>
     <string name="calendar_widget_pinned_events">即將來臨</string>
@@ -181,7 +178,6 @@
     <string name="missing_permission_calendar_search">需要日曆權限以存取日曆</string>
     <string name="missing_permission_files_search">需要檔案權限以在此裝置上搜尋檔案</string>
     <string name="missing_permission_contact_search">需要聯絡人權限以搜尋您的聯絡人</string>
-    <string name="missing_permission_appshortcuts_search">將 %1$s 設為預設主畫面應用程式以搜尋應用程式捷徑。</string>
     <string name="missing_permission_appshortcuts_create">將 %1$s 設為預設主畫面應用程式以建立捷徑。</string>
     <string name="grant_permission">授權</string>
     <string name="preference_screen_appearance">外觀</string>
@@ -270,7 +266,6 @@
     <string name="preference_crash_reporter_summary">錯誤與當機報告</string>
     <string name="preference_logs">日誌</string>
     <string name="preference_logs_summary">檢視與匯出應用程式日誌</string>
-    <string name="preference_search_favorites_summary">在應用程式抽屜上方顯示釘選與常用項目</string>
     <string name="preference_search_files">檔案</string>
     <string name="preference_search_files_summary">搜尋本機檔案與雲端伺服器檔案</string>
     <string name="preference_search_contacts">聯絡人</string>
@@ -292,7 +287,6 @@
     <string name="preference_calendar_calendars">日曆</string>
     <string name="preference_screen_buildinfo_summary">有關此版本應用程式的更多資訊</string>
     <string name="preference_search_bar_auto_focus">開啟鍵盤</string>
-    <string name="preference_search_bar_auto_focus_summary">開啟應用程式抽屜時自動顯示鍵盤</string>
     <string name="preference_hidden_items">已排除的搜尋結果</string>
     <string name="preference_hidden_items_summary">管理已排除的應用程式與搜尋結果</string>
     <string name="preference_screen_tags">標籤</string>
@@ -408,13 +402,11 @@
     <string name="widget_action_replace">替換</string>
     <string name="customize_item_tags">標籤</string>
     <string name="file_type_launchertheme">%1$s 主題</string>
-    <string name="preference_default_filter_summary">自訂搜尋的預設篩選器</string>
     <string name="preference_mdy_color_source">動態色彩來源</string>
     <string name="preference_debug_dump_heap_in_progress">正在擷取快照…</string>
     <string name="plugin_type_filesearch">檔案</string>
     <string name="preference_use_system_default">使用系統預設</string>
     <string name="unavailable_searchable">此項目已不存在</string>
-    <string name="filter_settings_network_warning">目前的篩選器設定預設啟用網路結果。您的搜尋字串可能會不經注意傳送到外部網路服務上。由於隱私問題，我們不推薦這樣設定。</string>
     <string name="preference_debug_dump_heap_summary">擷取快照以分析記憶體使用情形。該應用程式將會凍結至處理完成為止。</string>
     <string name="customize_item_label">名稱</string>
     <string name="preference_location_managed">由外掛程式管理</string>
@@ -444,9 +436,7 @@
     <string name="preference_charging_animation_summary">在裝置充電時播放泡泡動畫</string>
     <string name="preference_search_supportedunits">支援的單位</string>
     <string name="plugin_type_weather">天氣資訊提供者</string>
-    <string name="search_filter_tools">工具</string>
     <string name="search_filter_online">線上結果</string>
-    <string name="search_filter_apps">應用程式</string>
     <string name="plugin_type_calendar">日曆</string>
     <string name="hint_drag_and_drop_reorder">按住並拖曳項目以重新排列它們</string>
     <string name="shortcut_label_unavailable">無法使用</string>
@@ -454,7 +444,6 @@
     <string name="plugin_action_setup">設定</string>
     <string name="plugin_state_error">此外掛程式未正常運作</string>
     <string name="plugin_state_setup_required">請先設定此外掛程式</string>
-    <string name="preference_default_filter">預設篩選器</string>
     <string name="music_widget_play">播放</string>
     <string name="profile_private_profile_state_locked">私人空間被鎖定</string>
     <plurals name="contact_phone_numbers">
@@ -530,7 +519,6 @@
     <string name="preference_launch_tasks_app">開啟 Tasks 應用程式</string>
     <string name="music_widget_interactive_progress_bar">互動式播放器進度條</string>
     <string name="preference_search_apps">應用程式</string>
-    <string name="preference_search_apps_summary">搜尋欄沒有文字時顯示所有應用程式</string>
     <string name="preference_screen_locale">語言與地區</string>
     <string name="preference_screen_locale_summary">語言、單位、時間格式</string>
     <string name="preference_language">語言</string>

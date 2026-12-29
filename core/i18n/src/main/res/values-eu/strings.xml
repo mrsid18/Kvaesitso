@@ -101,7 +101,6 @@
     <string name="calendar_widget_no_events">Ez dago gertaerarik gaur</string>
     <string name="calendar_widget_next_events">Hurrengo gertaera</string>
     <string name="calendar_widget_pinned_events">Hurrengoak</string>
-    <string name="show_all">Guztia erakutsi</string>
     <string name="music_widget_default_title">%1$s multimedia erreproduzitzen ari da</string>
     <string name="music_widget_no_data">Oraindik ez da multimediarik erreproduzitu</string>
     <string name="weather_condition_snow">Elurra</string>
@@ -258,7 +257,6 @@
     <string name="missing_permission_files_search">Biltegiratzeko sarbidea eman gailu honetan fitxategiak bilatzeko.</string>
     <string name="missing_permission_contact_search">Kontaktuak erabiltzeko baimena behar da zure kontaktuak bilatzeko</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s hasierako aplikazio gisa ezarri behar da lasterbideak bilatzeko</string>
-    <string name="missing_permission_appshortcuts_search">%1$s hasierako aplikazio gisa ezarri lasterbideak bilatzeko.</string>
     <string name="missing_permission_appshortcuts_create">%1$s hasierako aplikazio gisa ezarri lasterbideak sortzeko.</string>
     <string name="preference_debug_cleanup_database_summary">Kendu hautsitako eta erabili gabeko sarrerak abiarazlearen datu-basetik</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Garbitu eta berreraiki ikono paketearen cachea</string>
@@ -269,7 +267,6 @@
     <string name="preference_logs">Erregistroak</string>
     <string name="preference_logs_summary">Aplikazioaren erregistroak ikusi eta esportatu</string>
     <string name="preference_screen_search_summary">Bilaketa, etiketak, elementu ezkutuak</string>
-    <string name="preference_search_favorites_summary">Ainguratutako eta maiz erabiltzen diren elementuak aplikazioen saretaren gainean erakutsi</string>
     <string name="preference_search_appshortcuts">Aplikazio-lasterbideak</string>
     <string name="preference_search_appshortcuts_summary">Aplikazio-lasterbideak bilatu</string>
     <string name="preference_search_calculator_summary">Termino matematikoak ebaluatu</string>
@@ -281,7 +278,6 @@
     <string name="preference_screen_buildinfo">Konpilazioaren informazioa</string>
     <string name="preference_screen_buildinfo_summary">Aplikazio honen konpilazioari buruzko informazio gehiago</string>
     <string name="preference_search_bar_auto_focus">Teklatua ireki</string>
-    <string name="preference_search_bar_auto_focus_summary">Aplikazioen tiradera irekitzean teklatua automatikoki erakutsi</string>
     <string name="preference_search_bar_launch_on_enter">Enter sakatzean abiarazi</string>
     <string name="preference_hidden_items">Bilaketa-emaitza ezkutuak</string>
     <string name="preference_hidden_items_summary">Ezkutuko aplikazioak eta bilaketa-emaitzak kudeatu</string>
@@ -414,9 +410,7 @@
     <string name="profile_private_profile_state_locked">Eremu pribatua blokeatua dago</string>
     <string name="search_filter_online">Lineako emaitzak</string>
     <string name="plugin_type_calendar">Egutegia</string>
-    <string name="search_filter_apps">Aplikazioak</string>
     <string name="action_more_actions">Ekintza gehiago</string>
-    <string name="disclaimer">Erantzukizun-deskargua</string>
     <string name="search_action_share">Partekatu</string>
     <string name="widget_pick_widget">Trepeta hautatu</string>
     <string name="plugin_state_error">Gehigarri honek ez du ongi funtzionatzen</string>
@@ -470,7 +464,6 @@
     <string name="preference_plugin_badges_summary">Adierazi zein pluginak sortu den bilaketa-emaitza</string>
     <string name="preference_launch_tasks_app">Ireki Tasks aplikazioa</string>
     <string name="widget_name_apps">Aplikazioak</string>
-    <string name="disclaimer_currency_converter">Europako Banku Zentralak egunean behin argitaratzen dituen truke-tasak. Informazio guztia \"dagoen bezala\" ematen da, inolako bermerik gabe. Ez da inolako erantzukizunik hartzen informazio honengatik.\n\nAzken eguneraketa: %1$s</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="one">Amaitu gabeko +%1$d zeregin</item>
         <item quantity="other">Amaitu gabeko +%1$d zeregin</item>
@@ -486,7 +479,6 @@
     <string name="preference_category_enabled_plugins">Gaituta</string>
     <string name="preference_category_installed_plugins">Instalatua</string>
     <string name="preference_search_apps">Aplikazioak</string>
-    <string name="preference_search_apps_summary">Aplikazio guztiak erakutsi bilaketa-eremua hutsik dagoenean</string>
     <string name="preference_tasks_integration">Zereginak</string>
     <string name="preference_tasks_integration_description">Zereginak egitekoen zerrenden eta abisuen doako eta kode irekiko aplikazioa da. Instalatuta badago, %1$s-ek zure zereginak bistara eta bilatu ditzake Zereginak aplikaziotik.</string>
     <string name="preference_tasks_integration_ready">Zereginen integrazioa guztiz konfiguratuta eta erabiltzeko prest dago.</string>
@@ -501,10 +493,6 @@
     <string name="plugin_weather_provider_enable">Eguraldi hornitzaile gisa ezarri</string>
     <string name="plugin_weather_provider_enabled">Une honetan eguraldi hornitzaile gisa ezarrita</string>
     <string name="unavailable_searchable">Elementu hau ez da gehiago existitzen</string>
-    <string name="search_filter_tools">Tresnak</string>
-    <string name="preference_default_filter">Iragazki lehenetsia</string>
-    <string name="preference_default_filter_summary">Bilaketen iragazki lehenetsia pertsonalizatu</string>
-    <string name="filter_settings_network_warning">Uneko iragazkiak online emaitzak lehenespenez gaitzen ditu. Baliteke zure bilaketa-kontsultak nahi gabe kanpoko web zerbitzuetara bidaltzea. Pribatutasun arrazoiengatik, ez da gomendagarria.</string>
     <string name="item_visibility_app_default">Aplikazioen sareta eta bilaketaren emaitzak</string>
     <string name="item_visibility_calendar_default">Egutegiaren trepeta eta bilaketa-emaitzak</string>
     <plurals name="contact_phone_numbers">

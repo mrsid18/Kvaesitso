@@ -57,12 +57,13 @@ class PageLauncher : KoinComponent {
         return true
     }
 
-    /** Calls [number] right away if [direct] and permitted, else opens the dialer with it. */
-    fun call(context: Context, contact: Contact, number: String, direct: Boolean) {
+    /** Calls [number] right away if [direct] and permitted, else opens the dialer with it. False if nothing opened. */
+    fun call(context: Context, contact: Contact, number: String, direct: Boolean): Boolean {
         val uri = Uri.fromParts("tel", number, null)
         val started = direct && context.open(Intent(Intent.ACTION_CALL, uri)) ||
                 context.open(Intent(Intent.ACTION_DIAL, uri))
         if (started) reportLaunch(context, contact, SearchPrefix.Phone)
+        return started
     }
 
     /** Like the above for a number from the call log. [video] asks for a video call. False if nothing opened. */
@@ -74,18 +75,22 @@ class PageLauncher : KoinComponent {
         return direct && context.open(call) || context.open(Intent(Intent.ACTION_DIAL, uri))
     }
 
-    fun message(context: Context, contact: Contact, number: String) {
+    fun message(context: Context, contact: Contact, number: String): Boolean {
         val intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null))
-        if (context.open(intent)) reportLaunch(context, contact, SearchPrefix.Message)
+        if (!context.open(intent)) return false
+        reportLaunch(context, contact, SearchPrefix.Message)
+        return true
     }
 
     /** WhatsApp needs the country code. Numbers saved without one are taken to be from the SIM's country. */
-    fun whatsApp(context: Context, contact: Contact, number: String) {
+    fun whatsApp(context: Context, contact: Contact, number: String): Boolean {
         val country = context.getSystemService<TelephonyManager>()?.simCountryIso?.ifEmpty { null }
             ?: Locale.getDefault().country
         val international = PhoneNumberUtils.formatNumberToE164(number, country.uppercase(Locale.ROOT)) ?: number
         val uri = Uri.parse("whatsapp://send?phone=" + international.filter { it.isDigit() })
-        if (context.open(Intent(Intent.ACTION_VIEW, uri))) reportLaunch(context, contact, SearchPrefix.WhatsApp)
+        if (!context.open(Intent(Intent.ACTION_VIEW, uri))) return false
+        reportLaunch(context, contact, SearchPrefix.WhatsApp)
+        return true
     }
 
     fun openMaps(context: Context, query: String) {

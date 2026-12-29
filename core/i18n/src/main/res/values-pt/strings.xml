@@ -99,8 +99,6 @@
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="edit_favorites_dialog_unpinned">Não afixados - usados frequentemente</string>
     <string name="edit_favorites_dialog_pinned_sorted">Afixados - ordenados manualmente</string>
-    <string name="disclaimer">Aviso</string>
-    <string name="show_all">Mostrar tudo</string>
     <string name="date_today">Hoje</string>
     <string name="date_tomorrow">Amanhã</string>
     <string name="calendar_widget_pinned_events">Brevemente</string>
@@ -130,9 +128,6 @@
     <string name="missing_permission_contact_search_settings">Requer acesso aos contactos para poder pesquisar</string>
     <string name="missing_permission_calendar_search_settings">Requer acesso ao calendário para o pesquisar</string>
     <string name="widget_config_calendar_missing_calendars_hint">Não encontra os seus calendários?</string>
-    <string name="disclaimer_currency_converter">As taxas de câmbio são publicadas diariamente pelo Banco Central Europeu. Todas as informações são dadas \"as is\" e sem qualquer garantia. Não assumimos a responsabilidade pela veracidade da informação.
-\n
-\nAtualizadas em: %1$s</string>
     <string name="weather_condition_heavyrain">Chuva intensa</string>
     <string name="weather_condition_rainshowers">Aguaceiros</string>
     <string name="weather_condition_heavyrainandthunder">Chuva intensa e trovoada</string>
@@ -252,7 +247,6 @@
     <string name="preference_restore">Restaurar</string>
     <string name="weather_condition_thunderstorm">Trovoada</string>
     <string name="missing_permission_files_search">Requer acesso ao armazenamento para pesquisar ficheiros no dispositivo</string>
-    <string name="missing_permission_appshortcuts_search">Defina %1$s como a aplicação padrão para pesquisar atalhos de aplicações.</string>
     <string name="preference_notification_badges_summary">Mostra um indicador nas aplicações com notificações por ler</string>
     <string name="preference_suspended_badges">Aplicações suspensas</string>
     <string name="preference_about_telegram">Grupo no Telegram</string>
@@ -316,7 +310,6 @@
     <string name="preference_search_localfiles">Ficheiros locais</string>
     <string name="preference_weather_integration">Meteorologia</string>
     <string name="preference_search_bar_launch_on_enter">Abrir ao entrar</string>
-    <string name="preference_search_bar_auto_focus_summary">Mostrar teclado ao abrir o menu de aplicações</string>
     <string name="more_information">Mais informação</string>
     <string name="gesture_action_recents">Abrir aplicações recentes</string>
     <string name="widget_config_weather_integration_settings">Definições de integração</string>
@@ -366,7 +359,6 @@
     <string name="search_action_email">Enviar e-mail</string>
     <string name="preference_search_result_ordering_weight_factor_high">Variável</string>
     <string name="plugin_type_calendar">Calendário</string>
-    <string name="preference_search_favorites_summary">Mostrar itens afixados e frequentes por cima da grelha de aplicações</string>
     <string name="preference_search_files">Ficheiros</string>
     <string name="preference_shortcut_badges">Indicadores de atalhos</string>
     <string name="preference_shortcut_badges_summary">Mostra um indicador para identificar a que aplicação o atalho pertence</string>
@@ -434,11 +426,6 @@
     <string name="action_more_actions">Mais ações</string>
     <string name="shortcut_label_unavailable">Indisponível</string>
     <string name="create_search_action_website_invalid_url">O site indicado não pode ser importado como uma pesquisa web. Pode experimentar com outro site ou introduzir manualmente os dados no próximo passo.</string>
-    <string name="search_filter_tools">Ferramentas</string>
-    <string name="search_filter_apps">Aplicações</string>
-    <string name="preference_default_filter">Filtro padrão</string>
-    <string name="preference_default_filter_summary">Personalizar filtro padrão para pesquisas</string>
-    <string name="filter_settings_network_warning">O filtro atual ativa os resultados online por omissão. As suas pesquisas poderão ser envidas para serviços web. Por precaução, não recomendamos ativar esta opção.</string>
     <string name="search_action_websearch_url_hint">O modelo que será utilizado para construir o URL da pesquisa web. Utilize ‘${1}’ como marcador de posição para o termo de pesquisa.</string>
     <string name="shortcut_unavailable_description">Esta atalho não está disponível porque %1$s não é a aplicação padrão</string>
     <string name="app_label_locked_profile">Bloqueada</string>
@@ -533,7 +520,6 @@
     <string name="preference_category_enabled_plugins">Ativo</string>
     <string name="preference_category_installed_plugins">Instalado</string>
     <string name="preference_search_apps">Aplicações</string>
-    <string name="preference_search_apps_summary">Mostrar todas as aplicações se o campo de pesquisa estiver vazio</string>
     <string name="tag_icon_customicon">Ícone</string>
     <string name="tag_icon_emoji">Emoji</string>
     <string name="preference_screen_locale">Idioma e região</string>

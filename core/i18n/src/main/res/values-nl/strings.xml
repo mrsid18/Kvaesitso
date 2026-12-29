@@ -60,7 +60,6 @@
     <string name="widget_action_remove">Verwijderen</string>
     <string name="menu_item_edit_favs">Favorieten bewerken</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Vastgezet - automatisch gesorteerd</string>
-    <string name="disclaimer">Disclaimer</string>
     <string name="menu_share">Delen</string>
     <string name="menu_share_apk_file">Installatiebestand</string>
     <string name="alert_delete_directory">De map %1$s en al haar inhoud worden definitief verwijderd. Doorgaan\?</string>
@@ -76,7 +75,6 @@
     <string name="edit_favorites_dialog_unpinned">Niet vastgezet - regelmatig gebruikt</string>
     <string name="file_type_drawing">Tekening</string>
     <string name="edit_favorites_dialog_pinned_sorted">Vastgezet - manueel gesorteerd</string>
-    <string name="show_all">Alles tonen</string>
     <string name="date_today">Vandaag</string>
     <string name="date_tomorrow">Morgen</string>
     <string name="calendar_widget_pinned_events">Toekomstig</string>
@@ -137,9 +135,6 @@
     <string name="calendar_widget_next_events">Volgende afspraak</string>
     <string name="weather_condition_lightrainshowers">Lichte regenbuien</string>
     <string name="preference_screen_appearance">Weergave</string>
-    <string name="disclaimer_currency_converter">Wisselkoersen worden een keer per dag gepubliceerd door de Europese Centrale Bank. Alle informatie wordt verschaft zoals ze is, zonder enige vorm van garantie. Er wordt geen verantwoordelijkheid genomen voor deze informatie.
-\n
-\nLaatste update: %1$s</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d actieve afspraak uit het verleden</item>
         <item quantity="other">+%1$d actieve afspraken uit het verleden</item>
@@ -170,7 +165,6 @@
     <string name="menu_remove">Verwijderen</string>
     <string name="missing_permission_calendar_search">Geef toegang tot de kalender om afspraken te doorzoeken</string>
     <string name="missing_permission_files_search">Geef toegang tot bestanden en media om bestanden op dit apparaat te doorzoeken</string>
-    <string name="missing_permission_appshortcuts_search">Stel %1$s in als standaard startschermapplicatie om applicatiesnelkoppelingen te doorzoeken.</string>
     <string name="missing_permission_appshortcuts_create">Stel %1$s in als standaard startschermapplicatie om applicatiesnelkoppelingen te maken.</string>
     <string name="preference_screen_about_summary">Applicatie- en licentie-informatie</string>
     <string name="preference_weather_provider">Aanbieder</string>
@@ -254,7 +248,6 @@
     <string name="edit_favorites_dialog_tags">Labels</string>
     <string name="edit_favorites_dialog_tag_section_empty">Vastgezette labels zullen hier getoond worden</string>
     <string name="preference_search_favorites">Favorieten</string>
-    <string name="preference_search_favorites_summary">Vastgezette en vaak gebruikte items tonen boven het applicatieraster</string>
     <string name="preference_search_files">Bestanden</string>
     <string name="preference_search_files_summary">Lokale en cloudbestanden doorzoeken</string>
     <string name="preference_search_contacts">Contacten</string>
@@ -287,7 +280,6 @@
     <string name="preference_search_unitconverter">Eenhedenconversie</string>
     <string name="preference_search_localfiles">Lokale bestanden</string>
     <string name="preference_search_localfiles_summary">Documenten, foto\'s en andere bestanden op dit apparaat doorzoeken</string>
-    <string name="preference_search_bar_auto_focus_summary">Altijd het toetsenbord tonen wanneer applicatielijst geopend wordt</string>
     <string name="preference_calendar_calendars">Kalenders</string>
     <string name="restore_complete">De back-up is teruggezet.</string>
     <string name="preference_search_unitconverter_summary">Gebruik: 1.5 kg of 4cm &gt;&gt; in</string>
@@ -434,7 +426,6 @@
     <string name="preference_mdy_color_source_wallpaper">Material You kleuren uit de achtergrond halen. Dit is de standaardinstelling op Android 11 en lager, maar kan ook aangezet worden op Android 12 en hoger voor compatibiliteit</string>
     <string name="widget_use_theme_colors">Themakleur gebruiken</string>
     <string name="unavailable_searchable">Dit item bestaat niet meer</string>
-    <string name="search_filter_tools">Hulpmiddelen</string>
     <string name="search_filter_online">Onlineresultaten</string>
     <string name="plugin_state_error">Deze plug-in werkt niet correct</string>
     <string name="plugin_state_setup_required">Je moet eerst deze plug-in instellen</string>
@@ -443,10 +434,6 @@
     <string name="plugin_type_weather">Aanbieder van weergegevens</string>
     <string name="plugin_weather_provider_enable">Instellen als aanbieder van weer</string>
     <string name="plugin_weather_provider_enabled">Momenteel ingesteld als aanbieder van weer</string>
-    <string name="search_filter_apps">Applicaties</string>
-    <string name="preference_default_filter">Standaardfilter</string>
-    <string name="preference_default_filter_summary">Standaardfilter voor zoeken aanpassen</string>
-    <string name="filter_settings_network_warning">De huidige filters staan onlineresultaten toe. Je zoektermen kunnen per ongeluk naar externe webdiensten gestuurd worden. Dit is niet aanbevolen voor jouw privacy.</string>
     <string name="preference_location_managed">Door plug-in beheerd</string>
     <string name="preference_location_managed_summary">De locatie voor deze aanbieder wordt beheerd door de app van de plug-in</string>
     <string name="preference_plugin_enable">Plug-in activeren</string>
@@ -540,7 +527,6 @@
     <string name="preference_gesture_swipe_up">Naar boven vegen</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Interactieve voortgangsbalk</string>
-    <string name="preference_search_apps_summary">Alle apps tonen als het zoekveld leeg is</string>
     <string name="preference_search_apps">Apps</string>
     <string name="preference_screen_locale">Taal en regio</string>
     <string name="preference_screen_locale_summary">Taal, eenheden, tijdformaat</string>

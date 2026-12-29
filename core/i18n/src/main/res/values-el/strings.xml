@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="preference_search_bar_auto_focus_summary">Αυτόματη εμφάνιση του πληκτρολογίου κατά το άνοιγμα του μενού εφαρμογών</string>
     <string name="menu_uninstall">Απεγκατάσταση</string>
     <string name="menu_favorites_pin">Καρφίτσωμα στα αγαπημένα</string>
     <string name="menu_favorites_unpin">Ξεκαρφίτσωμα</string>
@@ -61,8 +60,6 @@
     <string name="edit_favorites_dialog_tags">Ετικέτες</string>
     <string name="edit_favorites_dialog_tag_section_empty">Οι καρφιτσωμένες ετικέτες θα εμφανίζονται εδώ</string>
     <string name="edit_favorites_dialog_new_tag">Δημιουργία ετικέτας</string>
-    <string name="disclaimer">Αποποίηση ευθυνών</string>
-    <string name="show_all">Εμφάνιση όλων</string>
     <string name="date_today">Σήμερα</string>
     <string name="calendar_widget_pinned_events">Επερχόμενα</string>
     <string name="calendar_event_allday">Όλη ημέρα</string>
@@ -203,9 +200,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Καρφιτσωμένο - χειροκίνητα ταξινομημένο</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="wallpaper">Φόντο</string>
-    <string name="disclaimer_currency_converter">Συναλλαγματικές ισοτιμίες όπως δημοσιεύονται μία φορά την ημέρα από την Ευρωπαϊκή Κεντρική Τράπεζα. Όλες οι πληροφορίες παρέχονται «ως έχουν» χωρίς κανενός είδους εγγύηση. Δεν αναλαμβάνεται καμία ευθύνη για αυτές τις πληροφορίες.
-\n
-\nΤελευταία ενημέρωση: %1$s</string>
     <string name="file_meta_album">Άλμπουμ: %1$s</string>
     <string name="date_tomorrow">Αύριο</string>
     <string name="file_meta_type">Τύπος: %1$s</string>
@@ -228,7 +222,6 @@
     <string name="missing_permission_contact_search">Απαιτείται άδεια πρόσβασης στις επαφές για αναζήτηση των επαφών σας</string>
     <string name="weather_condition_heavysnowshowers">Έντονες χιονοπτώσεις</string>
     <string name="weather_condition_sleetandthunder">Χιονόνερο και κεραυνοί</string>
-    <string name="missing_permission_appshortcuts_search">Ορίστε το %1$s ως προεπιλεγμένη εφαρμογή αρχικής οθόνης, για αναζήτηση συντομεύσεων εφαρμογών.</string>
     <string name="weather_condition_heavyrainshowersandthunder">Έντονες βροχοπτώσεις και κεραυνοί</string>
     <string name="grant_permission">Παραχώρηση</string>
     <string name="weather_condition_rainandthunder">Βροχές και κεραυνοί</string>
@@ -277,7 +270,6 @@
     <string name="preference_screen_weatherwidget">Καιρός</string>
     <string name="preference_screen_search_summary">Αναζήτηση, ετικέτες, εξαιρούμενα αποτελέσματα</string>
     <string name="preference_hide_status_bar">Απόκρυψη γραμμής κατάστασης</string>
-    <string name="preference_search_favorites_summary">Εμφάνιση καρφιτσωμένων και συχνά χρησιμοποιούμενων στοιχείων πάνω από το πλέγμα εφαρμογών</string>
     <string name="restore_meta">Δημιουργήθηκε %1$s στις %2$s με το %3$s.</string>
     <string name="preference_search_files">Αρχεία</string>
     <string name="backup_complete">Το αντίγραφο ασφαλείας έχει ολοκληρωθεί.</string>
@@ -404,7 +396,6 @@
     <string name="preference_clock_widget_time_format_12h">12ωρο</string>
     <string name="widget_use_theme_colors">Χρήση χρώματος θέματος</string>
     <string name="preference_search_apps">Εφαρμογές</string>
-    <string name="preference_search_apps_summary">Εμφάνιση όλων των εφαρμογών όταν το πεδίο αναζήτησης είναι κενό</string>
     <string name="preference_search_apps_show_details">Εμφάνιση πληροφοριών εφαρμογής</string>
     <string name="preference_search_apps_show_details_summary">Εμφάνιση έκδοσης και ονόματος πακέτου μιας εφαρμογής στο μενού περιβάλλοντός του</string>
     <string name="preference_search_local_calendar_summary">Αναζήτηση ημερολογίων σε αυτήν τη συσκευή</string>

@@ -7,4 +7,6 @@
     <exclude domain="sharedpref" path="nextcloud.xml" />
     <exclude domain="sharedpref" path="owncloud.xml" />
     <exclude domain="sharedpref" path="semantic_search_key.xml" />
+    <!-- What was typed to open things stays on the device. -->
+    <exclude domain="sharedpref" path="search_choices.xml" />
 </full-backup-content>

@@ -6,9 +6,12 @@ import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,14 +28,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -56,6 +60,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -78,6 +83,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
@@ -107,20 +113,21 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.ktx.getApplicationInfoOrNull
 import de.mm20.launcher2.preferences.search.ContactSearchSettings
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.File
-import de.mm20.launcher2.search.ResultScore
 import de.mm20.launcher2.search.SavableSearchable
-import de.mm20.launcher2.search.isUnspecified
+import de.mm20.launcher2.search.Website
 import de.mm20.launcher2.searchactions.actions.PrivateSpaceLockAction
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.component.DismissableBottomSheet
 import de.mm20.launcher2.ui.component.SearchActionIcon
 import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.pages.LaunchUsage
@@ -137,13 +144,15 @@ import de.mm20.launcher2.ui.launcher.pages.apps.appHold
 import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.search.RankedResult
 import de.mm20.launcher2.ui.launcher.search.SearchCategory
-import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
+import de.mm20.launcher2.ui.launcher.search.common.list.ListItem
 import de.mm20.launcher2.ui.settings.SettingsActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.compose.koinInject
 import java.util.concurrent.atomic.AtomicLong
 
@@ -152,6 +161,9 @@ private const val MaxMatches = 8
 
 /** Typed matches and people go in one column, so they stay short; favourites wrap and may be more. */
 private const val MaxListed = 8
+
+/** Rows under "All results", weak matches included. */
+private const val MaxExpanded = 50
 
 /** Stands in for the name while the translated note is formatted, to find where the name lands. */
 private const val NameMark = "@@name@@"
@@ -162,9 +174,12 @@ private const val SettleMs = 150L
 /** Actions like web search arrive before apps do, so they have to wait longer to win. */
 private const val ActionSettleMs = 500L
 
+/** Enter gives up when there are still no results to act on after this long. */
+private const val EnterTimeoutMs = 2000L
+
 /**
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
- * Enter opens the best match; "All results" switches to the classic result list.
+ * Enter opens the best match; "All results" lists more of what was found, in the same place.
  */
 internal class SearchPage(private val look: PageLook, private val openKeyboard: Boolean) : ScaffoldComponent() {
     override val drawBackground = false
@@ -179,7 +194,8 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
 
     private val launcher = PageLauncher()
 
-    private var showAll by mutableStateOf(false)
+    /** "All results" was asked for. */
+    private var expanded by mutableStateOf(false)
 
     // Not remembered in the composition, which would restore the old query when opened again
     private val fieldState = TextFieldState()
@@ -215,7 +231,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
 
     override suspend fun onDismiss(state: LauncherScaffoldState) {
         super.onDismiss(state)
-        showAll = false
+        expanded = false
         fieldState.clearText()
     }
 
@@ -232,7 +248,6 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         val focusManager = LocalFocusManager.current
         val focusRequester = remember { FocusRequester() }
         val scroll = rememberScrollState()
-        val lazyListState = rememberLazyListState()
         val clipboard = LocalClipboardManager.current
         val favoritesService: FavoritesService = koinInject()
         val searchableRepository: SavableSearchableRepository = koinInject()
@@ -243,7 +258,6 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         SideEffect(isActive) {
             if (!isActive) {
                 searchVM.reset()
-                lazyListState.requestScrollToItem(0, 0)
             }
         }
         // Coming back from an app means going home, not back to the old search. After a lock it stays.
@@ -262,13 +276,19 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 searchVM.searchOnly(query, if (query.isEmpty()) null else prefix?.category)
             }
         }
+        // The engine also forgets the query after a while in the background, while the text stays
+        LaunchedEffect(searchVM) {
+            snapshotFlow { isActive && searchVM.isSearchEmpty.value }.collect { forgotten ->
+                if (!forgotten) return@collect
+                val (prefix, query) = splitPrefix(fieldState.text.toString())
+                if (query.isNotBlank()) searchVM.searchOnly(query, prefix?.category)
+            }
+        }
         // Results arrive asynchronously, so remember when they last changed.
         DisposableEffect(searchVM) {
             val lists = listOf<Any>(
-                searchVM.appResults, searchVM.workAppResults, searchVM.appShortcutResults,
-                searchVM.contactResults, searchVM.calendarResults, searchVM.fileResults,
-                searchVM.websiteResults,
-                searchVM.calculatorResults, searchVM.unitConverterResults, searchVM.searchActionResults,
+                searchVM.rankedResults, searchVM.calculatorResults, searchVM.unitConverterResults,
+                searchVM.searchActionResults,
             )
             val handle = Snapshot.registerApplyObserver { changed, _ ->
                 if (changed.any { c -> lists.any { it === c } }) lastChange.set(SystemClock.uptimeMillis())
@@ -290,29 +310,31 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             }
         }
 
-        LaunchedEffect(showAll) {
-            if (showAll) {
+        // The longer list needs the room of the keyboard. Either list starts at the best match.
+        LaunchedEffect(expanded, isActive) {
+            if (expanded) {
                 focusManager.clearFocus()
                 keyboard?.hide()
-                snapshotFlow { lazyListState.canScrollBackward to lazyListState.canScrollForward }
-                    .collect { (back, forward) ->
-                        isAtTop.value = !back
-                        isAtBottom.value = !forward
-                    }
-            } else {
-                snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
-                    isAtBottom.value = value == 0 // reversed: 0 is the bottom
-                    isAtTop.value = value >= max
-                }
+            }
+            scroll.scrollTo(0)
+        }
+        LaunchedEffect(scroll) {
+            snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
+                isAtBottom.value = value == 0 // reversed: 0 is the bottom
+                isAtTop.value = value >= max
             }
         }
-        BackHandler(enabled = showAll && isActive) { showAll = false }
+        BackHandler(enabled = expanded && isActive) { expanded = false }
 
         val typedText = fieldState.text.toString()
         val hold = rememberAppHold(launcher, isActive)
         BackHandler(enabled = hold.active && isActive) { hold.close() }
         // Whatever the menu was for is gone when these change
-        LaunchedEffect(typedText, showAll, isActive) { hold.close() }
+        LaunchedEffect(typedText, expanded, isActive) { hold.close() }
+        LaunchedEffect(typedText) { expanded = false }
+        // What a long press on anything but an app opens: its card, with what can be done with it
+        var details by remember { mutableStateOf<SavableSearchable?>(null) }
+        LaunchedEffect(typedText, isActive) { details = null }
         val (prefix, query) = splitPrefix(typedText)
         val favorites by produceState<List<SavableSearchable>>(emptyList(), isActive) {
             favoritesService.getFavorites(includeTypes = listOf("app"), limit = MaxMatches)
@@ -333,34 +355,44 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 .collect { value = it }
         }
 
-        // Candidates in display priority; the query decides which one is best.
+        // What was found, best first
         val candidates by remember(searchVM) {
             derivedStateOf {
                 // Filtered here too: until the engine catches up, its results are for the last query
                 val (only, term) = splitPrefix(fieldState.text.toString())
-                if (term.isBlank()) return@derivedStateOf emptyList<Match>()
-                buildList {
-                    searchVM.appResults.forEach { add(Match(it, null, false)) }
-                    searchVM.workAppResults.forEach { add(Match(it, null, true)) }
-                    searchVM.appShortcutResults.forEach { add(Match(it, R.string.minimal_search_kind_shortcut, false)) }
-                    searchVM.contactResults.forEach { add(Match(it, R.string.minimal_search_kind_contact, false)) }
-                    searchVM.calendarResults.forEach { add(Match(it, R.string.minimal_search_kind_event, false)) }
-                    searchVM.fileResults.forEach { add(Match(it, R.string.minimal_search_kind_file, false)) }
-                    searchVM.websiteResults.forEach { add(Match(it, R.string.minimal_search_kind_website, false)) }
-                }.filter { only == null || only.accepts(it.item) }
+                if (term.isBlank()) emptyList()
+                else searchVM.rankedResults.value.results.filter { only == null || only.accepts(it.item) }
             }
         }
-        val scores = candidates.map { m ->
-            (m.item.score.takeUnless { it.isUnspecified }
-                ?: ResultScore.from(query.trim(), listOf(m.label))).score
+        val rankedQuery = searchVM.rankedResults.value.query
+        val bestRanked = bestOf(candidates.map { it.ranked })
+        val bestResult = candidates.find { it.ranked === bestRanked }
+        val best = bestResult?.let(::Match)
+        // Weak matches are only in "All results"
+        val strong = strongOf(candidates.map { it.ranked }).toSet()
+        val matches = candidates.filter { it.ranked in strong }
+        val actions = searchVM.searchActionResults
+        val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
+        // "e" and "pi" are constants, but more likely the start of a name
+        // and "555-1234" is no subtraction if it is someone's number
+        val isNumberOfBest = (best?.item as? Contact)?.let { contact ->
+            matchesPhoneNumber(query, contact.phoneNumbers.map { it.number })
+        } == true
+        val result = if (prefix != null || isPlainNumber(query) || isNumberOfBest || query.none { it.isDigit() }) null
+        else searchVM.calculatorResults.firstOrNull()?.let {
+            ResultLine("= ${it.formattedString}", it.solution.toString())
+        } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
+            ResultLine("= ${it.formattedValue} ${it.symbol}", "${it.value} ${it.symbol}")
         }
-        val strong = if (query.isBlank()) emptyList() else withoutWeakMatches(query, candidates.map { it.label })
-        val matches = strong.map { candidates[it] }
-        val bestIndex = if (query.isBlank()) null
-        else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] }) {
-            matches[it].item is Application
-        }
-        val best = bestIndex?.let { matches[it] }
+        val launchOnEnter by searchVM.launchOnEnter.collectAsStateWithLifecycle()
+        // Nothing is ranked before the first results, which isn't the same as no matches
+        val note = if (rankedQuery.isEmpty() && query.isNotBlank()) SearchNote.Silent else searchNote(
+            query, best?.label, enterAction?.label, enterAction is WebsearchAction,
+            result?.display, launchOnEnter,
+        )
+
+        // The note names the best match, unless it says something else. Then it's in the list.
+        val named = bestResult.takeIf { note is SearchNote.Opens }
         // Favourites are for browsing and wrap; everything else is a column above the field
         val listed = query.isNotBlank() || prefix != null
         val limit = if (listed) MaxListed else MaxMatches
@@ -368,27 +400,46 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             (if (prefix == null) favorites else people.filter { prefix.accepts(it) })
                 .take(limit).map { Match(it, null, false) }
         }
-        else matches.filterIndexed { i, _ -> i != bestIndex }.take(limit)
+        else (if (expanded) candidates else matches).filter { it !== named }
+            .take(if (expanded) MaxExpanded else limit).map(::Match)
         // Found by meaning. Never the best match, so it can arrive late without changing what Enter does.
         val related = rememberRelated(typedText, isActive, others.map { it.item } + listOfNotNull(best?.item))
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
                 // "All results" also has the weak matches left out here
-                matches.size < candidates.size || matches.size - (if (best != null) 1 else 0) > limit)
+                matches.size < candidates.size || matches.size - (if (named != null) 1 else 0) > limit)
 
-        val actions = searchVM.searchActionResults
-        val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
-        // "e" and "pi" are constants, but more likely the start of a name
-        val result = if (prefix != null || query.none { it.isDigit() }) null
-        else searchVM.calculatorResults.firstOrNull()?.let {
-            ResultLine("= ${it.formattedString}", it.solution.toString())
-        } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
-            ResultLine("= ${it.formattedValue} ${it.symbol}", "${it.value} ${it.symbol}")
+        val missingContacts by searchVM.missingContactsPermission.collectAsStateWithLifecycle(false)
+        val missingCalendar by searchVM.missingCalendarPermission.collectAsStateWithLifecycle(false)
+        val missingFiles by searchVM.missingFilesPermission.collectAsStateWithLifecycle(false)
+        // A missing permission may be why nothing matches. Waited for, as some sources take longer.
+        val nothing = prefix == null && query.isNotBlank() && rankedQuery == query.trim() &&
+                candidates.isEmpty() && result == null
+        val stillNothing by produceState(false, typedText, nothing) {
+            value = false
+            if (nothing) {
+                delay(ActionSettleMs)
+                value = true
+            }
         }
-        val launchOnEnter by searchVM.launchOnEnter.collectAsStateWithLifecycle()
-        val note = searchNote(
-            query, best?.label, enterAction?.label, enterAction is WebsearchAction,
-            result?.display, launchOnEnter,
-        )
+        // One letter isn't enough for any of these to search
+        fun asksFor(category: SearchCategory) =
+            if (prefix != null) prefix.category == category
+            else nothing && stillNothing && query.trim().length >= 2
+        val permission = when {
+            missingContacts && asksFor(SearchCategory.Contacts) -> MissingPermission(
+                R.string.missing_permission_contact_search,
+                searchVM::requestContactsPermission, searchVM::disableContactsSearch,
+            )
+            missingCalendar && asksFor(SearchCategory.Calendar) -> MissingPermission(
+                R.string.missing_permission_calendar_search,
+                searchVM::requestCalendarPermission, searchVM::disableCalendarSearch,
+            )
+            missingFiles && asksFor(SearchCategory.Files) -> MissingPermission(
+                R.string.missing_permission_files_search,
+                searchVM::requestFilesPermission, searchVM::disableFilesSearch,
+            )
+            else -> null
+        }
 
         // With several numbers, the dialer shows which one it is
         val callFirst = { contact: Contact ->
@@ -406,8 +457,15 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 else -> launcher.launch(context, item, bounds)
             }
         }
+        // Called once a match is open. Without a typed name there is nothing to learn.
+        val learn = { item: SavableSearchable ->
+            val (typedPrefix, term) = splitPrefix(fieldState.text.toString())
+            searchVM.recordChoice(typedPrefix?.category, term, item)
+        }
         val latestOpen by rememberUpdatedState(open)
         val latestBest by rememberUpdatedState(best)
+        // From the same composition as the best match, so the two belong together
+        val latestRankedQuery by rememberUpdatedState(rankedQuery)
         val latestAction by rememberUpdatedState(enterAction)
         val latestResult by rememberUpdatedState(result)
         val latestLaunchOnEnter by rememberUpdatedState(launchOnEnter)
@@ -421,49 +479,26 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                     else WebsearchAction("", term.trim(), searchVM.webWithSift.value).start(context)
                 }
             } else scope.launch {
-                // A name that starts with what was typed is right, even if more results are on their way.
-                // Otherwise, wait until the results belong to what was typed.
-                while (latestBest?.label?.startsWith(term.trim(), ignoreCase = true) != true) {
-                    val settle = if (latestBest != null) SettleMs else ActionSettleMs
-                    val wait = settle - (SystemClock.uptimeMillis() - lastChange.get())
-                    if (wait <= 0) break
-                    delay(wait.coerceAtMost(16))
-                }
+                // Only results for what was typed count. The exact name and what was chosen before are
+                // right, even if more results are on their way. Otherwise, wait until they settle.
+                val wanted = term.trim()
+                withTimeoutOrNull(EnterTimeoutMs) {
+                    while (true) {
+                        if (latestRankedQuery == wanted) {
+                            if (latestBest?.isChosen == true || latestBest?.label.equals(wanted, ignoreCase = true)) break
+                            val settle = if (latestBest != null) SettleMs else ActionSettleMs
+                            if (SystemClock.uptimeMillis() - lastChange.get() >= settle) break
+                        }
+                        delay(16)
+                    }
+                } ?: return@launch
                 if (fieldState.text.toString() != typed) return@launch
                 when (enterTarget(term, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
-                    EnterTarget.Match -> latestOpen(latestBest!!.item, null)
+                    EnterTarget.Match -> latestBest!!.item.let { if (latestOpen(it, null)) learn(it) }
                     EnterTarget.Action -> latestAction!!.start(context)
                     EnterTarget.None -> {}
                 }
             }
-        }
-
-        if (showAll) {
-            Column(
-                modifier
-                    .fillMaxSize()
-                    .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
-            ) {
-                Box(
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button) { showAll = false }
-                        .padding(horizontal = SidePadding),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    Text(
-                        stringResource(R.string.minimal_search_back),
-                        color = tone.ink,
-                        style = searchStyle(17.sp, FontWeight.W500),
-                    )
-                }
-                SearchColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    state = lazyListState,
-                    userScrollEnabled = !state.isDragged,
-                )
-            }
-            return
         }
 
         val size = fieldTextSizeSp(
@@ -515,7 +550,9 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             }
 
             HoldArea(hold, tone, Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
-                Column(Modifier.verticalScroll(scroll, reverseScrolling = true)) {
+                Column(
+                    Modifier.verticalScroll(scroll, enabled = !state.isDragged, reverseScrolling = true)
+                ) {
                     // Above the matches, so that arriving late it doesn't move them
                     RelatedRows(related, tone) { app ->
                         MatchText(Match(app, null, false), tone, hold) { bounds -> open(app, bounds) }
@@ -526,14 +563,17 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                         val row: @Composable (Match) -> Unit = { match ->
                             val contact = match.item as? Contact
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                MatchText(match, tone, hold, Modifier.weight(1f, fill = false)) { bounds ->
-                                    open(match.item, bounds)
+                                MatchText(
+                                    match, tone, hold, Modifier.weight(1f, fill = false),
+                                    onLongClick = { details = match.item },
+                                ) { bounds ->
+                                    if (open(match.item, bounds)) learn(match.item)
                                 }
                                 if (contact != null && contact.phoneNumbers.isNotEmpty() &&
                                     prefix != SearchPrefix.Message && prefix != SearchPrefix.WhatsApp
                                 ) {
                                     val description = stringResource(R.string.minimal_search_call, match.label)
-                                    IconButton(onClick = { callFirst(contact) }) {
+                                    IconButton(onClick = { if (callFirst(contact)) learn(contact) }) {
                                         Icon(painterResource(R.drawable.call_24px), description, tint = tone.ink)
                                     }
                                 }
@@ -545,6 +585,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                             horizontalArrangement = Arrangement.spacedBy(24.dp),
                         ) { shown.forEach { row(it) } }
                     }
+                    if (permission != null) PermissionNote(permission, tone)
                 }
             }
 
@@ -565,6 +606,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                     .fillMaxWidth()
                     .height(96.dp)
                     .focusRequester(focusRequester)
+                    .onFocusChanged { if (it.isFocused) expanded = false }
                     .semantics { contentDescription = fieldLabel },
                 textStyle = fieldStyle,
                 cursorBrush = SolidColor(tone.ink),
@@ -628,6 +670,8 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             val isResult = note is SearchNote.Result && !direct
             val copyLabel = stringResource(R.string.minimal_search_copy)
             val bestApp = best?.rememberEntry()
+            val bestItem = best?.item
+            val moreLabel = stringResource(R.string.action_more_actions)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Row(
                     Modifier
@@ -640,7 +684,12 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                                 }
                                 is SearchNote.Opens ->
                                     if (bestApp != null) Modifier.appHold(bestApp, hold, null, onPress = {}) { onEnter() }
-                                    else Modifier.clickable(role = Role.Button, onClick = onEnter)
+                                    else Modifier.combinedClickable(
+                                        role = Role.Button,
+                                        onLongClickLabel = moreLabel,
+                                        onLongClick = { details = bestItem },
+                                        onClick = onEnter,
+                                    )
                                 else -> Modifier
                             }
                         )
@@ -662,23 +711,42 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                     )
                 }
                 // After the note, not between the matches and the field
-                if (hasMore) TextButton(
-                    stringResource(R.string.minimal_search_all_results),
+                if (expanded || hasMore) TextButton(
+                    stringResource(
+                        if (expanded) R.string.minimal_search_fewer_results
+                        else R.string.minimal_search_all_results
+                    ),
                     tone,
                     Modifier.padding(start = 8.dp),
-                ) { showAll = true }
+                ) { expanded = !expanded }
             }
 
             val bestContact = best?.item as? Contact
             val numbers = bestContact?.phoneNumbers.orEmpty()
-            if (actions.isNotEmpty() || numbers.isNotEmpty()) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp, bottom = 16.dp)
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
+            val hasWhatsApp = remember(isActive) {
+                context.packageManager.getApplicationInfoOrNull("com.whatsapp") != null
+            }
+            // Prefixes while nothing is typed, actions after. Always as high, so the field stays put.
+            val rowScroll = key(typedText.isEmpty()) { rememberScrollState() }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, bottom = 16.dp)
+                    .height(48.dp)
+                    .horizontalScroll(rowScroll),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (typedText.isEmpty()) {
+                    SearchPrefix.entries.filter { it != SearchPrefix.WhatsApp || hasWhatsApp }.forEach {
+                        ActionChip(stringResource(it.label), tone, {
+                            Icon(painterResource(it.icon), null, Modifier.size(20.dp), tint = tone.ink)
+                        }, hint = it.letter.toString()) {
+                            fieldState.setTextAndPlaceCursorAtEnd("${it.letter} ")
+                            wantFocus = true
+                            focusTick++
+                        }
+                    }
+                } else {
                     val (short, long) = when (prefix) {
                         SearchPrefix.Message -> R.string.search_action_message to R.string.minimal_search_message
                         SearchPrefix.WhatsApp -> R.string.minimal_search_prefix_whatsapp to R.string.minimal_search_whatsapp
@@ -695,11 +763,12 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                         ActionChip(label, tone, {
                             Icon(painterResource(icon), null, Modifier.size(20.dp), tint = tone.ink)
                         }) {
-                            when (prefix) {
+                            val opened = when (prefix) {
                                 SearchPrefix.Message -> launcher.message(context, bestContact!!, number)
                                 SearchPrefix.WhatsApp -> launcher.whatsApp(context, bestContact!!, number)
                                 else -> launcher.call(context, bestContact!!, number, callOnTap)
                             }
+                            if (opened) learn(bestContact!!)
                         }
                     }
                     actions.forEach { action ->
@@ -710,10 +779,25 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                         }) { action.start(context) }
                     }
                 }
-            } else {
-                Box(Modifier.height(16.dp))
             }
             HiddenRow(hold, tone)
+        }
+
+        DismissableBottomSheet(
+            state = details,
+            expanded = { it != null },
+            onDismissRequest = { details = null },
+        ) { item ->
+            if (item != null) Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+                ListItem(
+                    modifier = Modifier.fillMaxWidth(),
+                    // As it is now: it may have been renamed from this card
+                    item = (candidates.map { it.item } + people).find { it.key == item.key } ?: item,
+                    showDetails = true,
+                    // The card's own back button, or something it does that ends it
+                    onShowDetails = { if (!it) details = null },
+                )
+            }
         }
     }
 }
@@ -739,6 +823,18 @@ private val SearchPrefix.label
         SearchPrefix.Maps -> R.string.minimal_search_prefix_maps
     }
 
+private val SearchPrefix.icon
+    get() = when (this) {
+        SearchPrefix.Contact -> R.drawable.person_24px
+        SearchPrefix.Phone -> R.drawable.call_24px
+        SearchPrefix.Message -> R.drawable.sms_24px
+        SearchPrefix.WhatsApp -> R.drawable.open_in_new_24px
+        SearchPrefix.File -> R.drawable.description_24px
+        SearchPrefix.Event -> R.drawable.event_24px
+        SearchPrefix.Web -> R.drawable.language_24px
+        SearchPrefix.Maps -> R.drawable.location_on_24px
+    }
+
 private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
     SearchPrefix.Contact -> item is Contact
     SearchPrefix.Phone, SearchPrefix.Message, SearchPrefix.WhatsApp ->
@@ -748,7 +844,15 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
     SearchPrefix.Web, SearchPrefix.Maps -> false
 }
 
-private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
+private class Match(
+    val item: SavableSearchable,
+    val kind: Int?,
+    val work: Boolean,
+    val isChosen: Boolean = false,
+) {
+    constructor(result: RankedResult) :
+            this(result.item, kindOf(result.item), result.isWork, result.ranked.isChosen)
+
     val label: String = item.labelOverride ?: item.label
 
     /** For the hold menu, which only apps have. */
@@ -756,6 +860,16 @@ private class Match(val item: SavableSearchable, val kind: Int?, val work: Boole
     fun rememberEntry(): AppEntry? = remember(item, label, work) {
         (item as? Application)?.let { AppEntry(it, label, work, label) }
     }
+}
+
+/** The word for what [item] is; apps need none. */
+private fun kindOf(item: SavableSearchable): Int? = when (item) {
+    is Application -> null
+    is Contact -> R.string.minimal_search_kind_contact
+    is CalendarEvent -> R.string.minimal_search_kind_event
+    is File -> R.string.minimal_search_kind_file
+    is Website -> R.string.minimal_search_kind_website
+    else -> R.string.minimal_search_kind_shortcut
 }
 
 private fun kindIcon(kind: Int) = when (kind) {
@@ -767,6 +881,29 @@ private fun kindIcon(kind: Int) = when (kind) {
 }
 
 private class ResultLine(val display: String, val copyText: String)
+
+/** A kind of thing that can't be searched without a permission. */
+private class MissingPermission(
+    @StringRes val message: Int,
+    val grant: (AppCompatActivity) -> Unit,
+    val turnOff: () -> Unit,
+)
+
+@Composable
+private fun PermissionNote(permission: MissingPermission, tone: PageTone) {
+    val context = LocalContext.current
+    Text(
+        stringResource(permission.message),
+        color = tone.muted,
+        style = searchStyle(16.sp, FontWeight.W400),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        TextButton(stringResource(R.string.grant_permission), tone, Modifier.widthIn(min = 48.dp)) {
+            permission.grant(context as AppCompatActivity)
+        }
+        TextButton(stringResource(R.string.turn_off), tone, Modifier.widthIn(min = 48.dp), permission.turnOff)
+    }
+}
 
 internal fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
     fontFamily = PageFontFamily,
@@ -791,8 +928,15 @@ private fun TextButton(
     }
 }
 
+/** [hint] is shown muted after the label and not read aloud. */
 @Composable
-private fun ActionChip(label: String, tone: PageTone, icon: @Composable () -> Unit, onClick: () -> Unit) {
+private fun ActionChip(
+    label: String,
+    tone: PageTone,
+    icon: @Composable () -> Unit,
+    hint: String? = null,
+    onClick: () -> Unit,
+) {
     Row(
         Modifier
             .height(48.dp)
@@ -805,6 +949,12 @@ private fun ActionChip(label: String, tone: PageTone, icon: @Composable () -> Un
         icon()
         Spacer(Modifier.width(8.dp))
         Text(label, color = tone.ink, maxLines = 1, style = searchStyle(17.sp, FontWeight.W500))
+        if (hint != null) Text(
+            hint,
+            Modifier.padding(start = 8.dp).clearAndSetSemantics { },
+            color = tone.muted,
+            style = searchStyle(17.sp, FontWeight.W400),
+        )
     }
 }
 
@@ -814,12 +964,15 @@ private fun MatchText(
     tone: PageTone,
     hold: AppHold,
     modifier: Modifier = Modifier,
+    /** Not for apps, which have the hold menu. */
+    onLongClick: (() -> Unit)? = null,
     onClick: (IntRect?) -> Unit,
 ) {
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val suffix = if (match.work) stringResource(R.string.minimal_work_suffix) else null
     val kindDescription = match.kind?.let { stringResource(it) }
     val app = match.rememberEntry()
+    val moreLabel = stringResource(R.string.action_more_actions)
     var pressed by remember { mutableStateOf(false) }
     val press by animateFloatAsState(if (pressed) PageMotion.PressScale else 1f, PageMotion.Snappy, label = "press")
     Row(
@@ -837,7 +990,11 @@ private fun MatchText(
                     }
                 else Modifier
                     .onGloballyPositioned { coordinates[0] = it }
-                    .clickable(role = Role.Button) {
+                    .combinedClickable(
+                        role = Role.Button,
+                        onLongClickLabel = moreLabel,
+                        onLongClick = onLongClick,
+                    ) {
                         onClick(coordinates[0]?.takeIf { it.isAttached }?.boundsInWindow()?.roundToIntRect())
                     }
             ),

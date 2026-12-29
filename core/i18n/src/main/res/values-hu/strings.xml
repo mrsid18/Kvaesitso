@@ -92,7 +92,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">A kitűzött címkék itt fognak megjelenni</string>
     <string name="calendar_widget_pinned_events">Közelgő</string>
     <string name="calendar_widget_next_events">Következő esemény</string>
-    <string name="show_all">Összes megjelenítése</string>
     <string name="date_today">Ma</string>
     <string name="weather_condition_lightrain">Enyhe eső</string>
     <string name="weather_condition_lightrainshowers">Enyhe eső záporok</string>
@@ -104,7 +103,6 @@
     <string name="notes_widget_action_dismiss">Elvetés</string>
     <string name="notes_widget_dismissed">Jegyzet elvetve</string>
     <string name="widget_action_replace">Csere</string>
-    <string name="disclaimer">Jogi nyilatkozat</string>
     <string name="edit_favorites_dialog_tags">Címkék</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d folyamatban lévő esemény az elmúlt napokból</item>
@@ -112,7 +110,6 @@
     </plurals>
     <string name="edit">Szerkesztés</string>
     <string name="edit_favorites_dialog_empty_section">Húzza ide az elemeket</string>
-    <string name="disclaimer_currency_converter">Az Európai Központi Bank által naponta egyszer közzétett árfolyamok. Az összes adat „úgy, ahogy van”, mindenféle garancia nélkül. Ezen adakoért semmilyen felelősséget nem vállalunk. \n \nUtoljára frissítve: %1$s</string>
     <string name="music_widget_no_data">Még nem játszott le média tartalmat</string>
     <string name="weather_condition_sleetshowers">Havas eső záporok</string>
     <string name="weather_condition_heavysleet">Heves havas eső</string>
@@ -134,7 +131,6 @@
     <string name="weather_condition_heavysnowandthunder">Heves havazás és mennydörgés</string>
     <string name="weather_widget_set_location">Hely kiválasztása</string>
     <string name="weather_location_search_no_result">A hely nem található</string>
-    <string name="missing_permission_appshortcuts_search">Állítsa be a(z) %1$s alkalmazást alapértelmezett indítóként a telepített alkalmazások kereséséhez.</string>
     <string name="preference_force_themed_icons">Ikonok kényszerítése a témához</string>
     <string name="missing_permission_music_widget">A médialejátszás vezérléséhez értesítési hozzáférés szükséges</string>
     <string name="missing_permission_calendar_search">A naptárban való kereséshez naptárengedély szükséges</string>
@@ -299,7 +295,6 @@
     <string name="preference_crash_reporter_summary">Hiba- és összeomlási jelentések</string>
     <string name="preference_search_result_ordering_weight_factor_high">Változtatható</string>
     <string name="preference_search_currencyconverter">Valutaváltó</string>
-    <string name="preference_search_bar_auto_focus_summary">Billentyűzet automatikus megjelenítése az alkalmazásfiók megnyitásakor</string>
     <string name="note_widget_link_file_summary">Szinkronizálja a modul tartalmát egy külső fájllal</string>
     <string name="plugin_weather_provider_enabled">Jelenleg időjáráselőrejelzési szolgáltatóként van beállítva</string>
     <string name="preference_search_websites">Weboldalak</string>
@@ -388,7 +383,6 @@
     <string name="preference_restore_summary">Egy korábban létrehozott biztonsági mentés importálása</string>
     <string name="preference_crash_reporter">Összeomlásjelentő</string>
     <string name="preference_search_favorites">Kedvencek</string>
-    <string name="preference_search_favorites_summary">Kitűzött és gyakran használt elemek megjelenítése az alkalmazásrács felett</string>
     <string name="preference_search_files">Fájlok</string>
     <string name="preference_search_calendar">Naptár</string>
     <string name="preference_search_calendar_summary">Keresés a naptárban a közelgő találkozók és események között</string>
@@ -443,11 +437,6 @@
     <string name="widget_pick_widget">Modul kiválasztása</string>
     <string name="search_action_share">Megosztás</string>
     <string name="search_filter_online">Internetes keresési találat</string>
-    <string name="search_filter_tools">Eszközök</string>
-    <string name="search_filter_apps">Alkalmazások</string>
-    <string name="preference_default_filter">Alapértelmezett szűrő</string>
-    <string name="preference_default_filter_summary">Keresések alapértelmezett szűrőjének testreszabása</string>
-    <string name="filter_settings_network_warning">A jelenlegi szűrő alapértelmezés szerint lehetővé teszi az internetes keresési találatokat. A keresési lekérdezések véletlenül külső webes szolgáltatásokra kerülhetnek. Adatvédelmi okokból ez nem ajánlott.</string>
     <string name="preference_location_managed">Bővítmény által kezelt</string>
     <string name="preference_location_managed_summary">A helyet ehhez a szolgáltatóhoz a bővítmény-alkalmazás kezeli</string>
     <string name="weather_condition_thunderstorm">Zivatar</string>
@@ -539,7 +528,6 @@
     <string name="gesture_action_widgets">Modulok</string>
     <string name="music_widget_interactive_progress_bar">Interaktív folyamatsáv</string>
     <string name="preference_search_apps">Alkalmazások</string>
-    <string name="preference_search_apps_summary">Összes alkalmazás megjelenítése, ha a keresőmező üres</string>
     <string name="preference_screen_locale">Nyelv és régió</string>
     <string name="preference_screen_locale_summary">Nyelv, mértékegységek, időformátum</string>
     <string name="preference_language">Nyelv</string>

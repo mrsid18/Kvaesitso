@@ -108,11 +108,9 @@
     <string name="weather_widget_set_location">Обрати локацію</string>
     <string name="weather_location_search_no_result">Локацію не знайдено</string>
     <string name="missing_permission_auto_location">Для автоматичного визначення місцезнаходження потрібен дозвіл</string>
-    <string name="show_all">Показати все</string>
     <string name="notes_widget_export_filename">Нотатка_%1$s</string>
     <string name="edit_favorites_dialog_pinned_sorted">Закріплені – відсортовані вручну</string>
     <string name="date_today">Сьогодні</string>
-    <string name="disclaimer">Застереження</string>
     <string name="weather_condition_lightssleetshowersandthunder">Легкі зливи з мокрим снігом з грозою</string>
     <string name="date_tomorrow">Завтра</string>
     <string name="notes_widget_action_dismiss">Відхилити</string>
@@ -122,7 +120,6 @@
     <string name="edit_favorites_dialog_pinned_unsorted">Закріплені – відсортовані автоматично</string>
     <string name="edit_favorites_dialog_tag_section_empty">Закріплені теги з’являться тут</string>
     <string name="task_due_time">Виконати до %1$s</string>
-    <string name="disclaimer_currency_converter">Курси валют публікуються один раз на день Європейським центральним банком. Вся інформація надається «як є», без будь-яких гарантій. Ми не несемо відповідальності за цю інформацію.\n\nОстаннє оновлення: %1$s</string>
     <string name="weather_condition_heavysnowandthunder">Сильний сніг із грозою</string>
     <string name="weather_condition_lightsleetandthunder">Легкий мокрий сніг із грозою</string>
     <string name="weather_condition_snowshowersandthunder">Сніжні зливи з грозою</string>
@@ -199,7 +196,6 @@
     <string name="widget_removed">Віджет видалено</string>
     <string name="preference_screen_appearance">Зовнішній вигляд</string>
     <string name="missing_permission_files_search">Для пошуку локальних файлів потрібен доступ</string>
-    <string name="missing_permission_appshortcuts_search">Встановіть %1$s як застосунок головного екрана, щоби шукати застосунки.</string>
     <string name="missing_permission_tasks_search_settings">Для пошуку завдань у Tasks потрібен дозвіл</string>
     <string name="missing_permission_calendar_widget">Для відображення майбутніх подій потрібен доступ до календаря</string>
     <string name="missing_permission_tasks_integration">Для інтеграції Tasks потрібен дозвіл</string>
@@ -209,7 +205,6 @@
     <string name="preference_favorites_frequently_used_summary">Показувати часто використовувані значки в улюблених</string>
     <string name="preference_edit_favorites_summary">Змінити порядок закріплених значків</string>
     <string name="missing_permission_calendar_search_settings">Для пошуку в календарі потрібен дозвіл</string>
-    <string name="preference_search_favorites_summary">Показувати закріплені та часто використовувані значки над усіма застосунками</string>
     <string name="missing_permission_call_contacts_settings">Для здійснення дзвінків потрібен дозвіл</string>
     <string name="missing_permission_calendar_widget_settings">Цьому віджету потрібен доступ до календаря</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s має бути встановлено як застосунок головного екрана за замовчуванням</string>

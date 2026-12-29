@@ -64,8 +64,6 @@
     <string name="edit_favorites_dialog_tags">แท็ก</string>
     <string name="edit_favorites_dialog_new_tag">สร้างแท็ก</string>
     <string name="edit_favorites_dialog_empty_section">ลากรายการต่างๆมาที่นี่</string>
-    <string name="disclaimer">ข้อจำกัดความรับผิดชอบ</string>
-    <string name="show_all">แสดงทั้งหมด</string>
     <string name="date_today">วันนี้</string>
     <string name="date_tomorrow">พรุ่งนี้</string>
     <string name="music_widget_no_data">ยังไม่มีสื่อใดที่ถูกเล่น</string>
@@ -98,7 +96,6 @@
     <string name="widget_config_calendar_missing_calendars_hint">หาปฏิทินไม่เจอหรือ\?</string>
     <string name="missing_permission_calendar_widget">คุณต้องอนุญาตให้แอปเข้าถึงปฏิทินเพื่อแสดงนัดหมายและกิจกรรมที่นี่</string>
     <string name="missing_permission_contact_search">คุณต้องอนุญาตให้แอปเข้าถึงรายชื่อผู้ติดต่อเพื่อค้นหาในรายชื่อผู้ติดต่อ</string>
-    <string name="missing_permission_appshortcuts_search">กำหนดให้แอป %1$s เป็นลอนเชอร์เริ่มต้นเพื่อค้นหาทางลัดแอป</string>
     <string name="grant_permission">อนุญาต</string>
     <string name="preference_screen_appearance">ลักษณะ</string>
     <string name="preference_theme_dark">มืด</string>
@@ -294,9 +291,6 @@
     <string name="menu_contacts_open_externally">เปิดในแอปรายชื่อผู้ติดต่อ</string>
     <string name="search_bar_placeholder">ค้นหา</string>
     <string name="settings">การตั้งค่า</string>
-    <string name="disclaimer_currency_converter">ธนาคารกลางยุโรปทำการประกาศอัตราแรกเปลี่ยนวันละครั้ง ข้อมูลทั้งหมดนี้มีให้ \"ตามสภาพ\" โดยไม่มีการรับประกันใดๆ จะไม่มีความรับผิดชอบใดๆต่อความเสียหายจากข้อมูลเหล่านี้
-\n
-\nอัพเดตครั้งล่าสุด: %1$s</string>
     <string name="edit_favorites_dialog_unpinned">ไม่ได้ปักหมุด - ถูกใช้บ่อย</string>
     <string name="calendar_widget_pinned_events">ที่จะถึง</string>
     <string name="edit_favorites_dialog_pinned_unsorted">ปัดหมุด - เรียงโดยอัตโนมัติ</string>
@@ -355,7 +349,6 @@
     <string name="preference_logs_summary">ดูและส่งออกไฟล์เก็บข้อมูลกิจกรรมแอป</string>
     <string name="missing_permission_calendar_search_settings">คุณต้องอนุญาตให้แอปเข้าถึงปฏิทินเพื่อค้นหาปฏิทิน</string>
     <string name="missing_permission_appshortcuts_search_settings">คุณต้องกำหนดให้แอป %1$s เป็นลอนเชอร์เริ่มต้นจึงจะค้นหาทางลัดแอปได้</string>
-    <string name="preference_search_favorites_summary">แสดงสิ่งที่ถูกปักหมุดและสิ่งที่ถูกใช้งานบ่อยข้างบนลิ้นชักแอป</string>
     <string name="preference_widgets_edit_button_summary">แสดงปุ่มสำหรับการเพิ่ม ลบ และจัดเรียงวิดเจ็ต</string>
     <string name="missing_permission_file_search_settings">คุณต้องอนุญาตให้แอปเข้าถึงพื้นที่จัดเก็บข้อมูลภายนอกเพื่อค้นหาไฟล์บนอุปกรณ์นี้</string>
     <string name="preference_search_files_summary">ค้นหาไฟล์บนเครื่องและบนคลาวด์</string>
@@ -380,7 +373,6 @@
     <string name="preference_screen_buildinfo_summary">ข้อมูลเพิ่มเติมเกี่ยวกับบิลด์นี้ของแอป</string>
     <string name="restore_invalid_file">ไฟล์ที่ถูกเลือกไม่ใช่ไฟล์ข้อมูลสำรอง คุณแน่ใจหรือไม่ว่าคุณเลือกถูกไฟล์\?</string>
     <string name="restore_incompatible_file">ข้อมูลสำรองนี้ถูกสร้างโดย %1$s คนละเวอร์ชั่น จึงไม่สามารถกู้คืนด้วยเวอร์ชั่นปัจจุบันได้</string>
-    <string name="preference_search_bar_auto_focus_summary">แสดงคีย์บอร์ดอัตโนมัติเมื่อเปิดลิ้นชักรวมแอป</string>
     <string name="restore_different_minor_version">ข้อมูลสำรองนี้ถูกสร้างโดย %1$s คนละเวอร์ชั่น ข้อมูลบางส่วนอาจไม่ถูกกู้คืนอย่างถูกต้อง</string>
     <string name="preference_search_bar_launch_on_enter_summary">เปิดสิ่งที่ถูกไฮไลต์หรือควิกแอกชันเมื่อแตะ \"ไป\"</string>
     <string name="favorites">รายการโปรด</string>
@@ -449,8 +441,6 @@
     <string name="action_done">เรียบร้อยแล้ว</string>
     <string name="action_more_actions">เมนูเพิ่มเติม</string>
     <string name="preference_calendar_hide_completed">ซ่อนงานที่ทำเสร็จแล้ว</string>
-    <string name="preference_default_filter_summary">ตั้งค่าตัวกรองเริ่มต้นสำหรับการค้นหา</string>
-    <string name="filter_settings_network_warning">คุณได้เปิดใช้งานผลการค้นหาออนไลน์ในตัวกรองปัจจุบันซึ่งไม่แนะนำให้ใช้ด้วยเหตุผลด้านความเป็นส่วนตัว เนื่องจากคำค้นหาของคุณอาจถูกส่งไปยังบริการค้นหาภายนอก</string>
     <string name="calendar_widget_open_calendar">เปิดแอปปฏิทิน</string>
     <plurals name="contact_postal_addresses">
         <item quantity="other">ที่อยู่ไปรษณีย์ %1$s ที่</item>
@@ -458,7 +448,6 @@
     <string name="hint_drag_and_drop_reorder">แตะค้างไว้และลากเพื่อจัดเรียงสิ่งต่างๆ</string>
     <string name="calendar_widget_previous_day">วันก่อนหน้า</string>
     <string name="preference_search_supportedunits">หน่วยที่รองรับ</string>
-    <string name="search_filter_apps">แอป</string>
     <string name="customize_item_tags">แท็ก</string>
     <string name="item_visibility_app_default">ลิ้นชักรวมแอปและผลการค้นหา</string>
     <string name="item_visibility_calendar_default">วิดเจ็ตปฏิทินและผลการค้นหา</string>
@@ -469,10 +458,8 @@
     </plurals>
     <string name="weather_widget_no_provider">ยังไม่ได้เลือกผู้ให้บริการสภาพอากาศ หรือไม่สามารถติดต่อผู้ให้บริการที่เลือกไว้ได้</string>
     <string name="music_widget_previous_track">เพลงก่อนหน้า</string>
-    <string name="search_filter_tools">เครื่องมือ</string>
     <string name="search_filter_online">ผลการค้นหาออนไลน์</string>
     <string name="unavailable_searchable">ไม่มีสิ่งนี้อยู่แล้ว</string>
-    <string name="preference_default_filter">ตัวกรองเริ่มต้น</string>
     <string name="plugin_type_calendar">ปฏิทิน</string>
     <string name="profile_private_profile_state_locked">Private space ถูกล็อกอยู่</string>
     <string name="task_due_time">ครบกำหนดเวลา %1$s</string>
@@ -537,7 +524,6 @@
     <string name="preference_category_enabled_plugins">เปิดใช้งานแล้ว</string>
     <string name="preference_category_installed_plugins">ติดตั้งแล้ว</string>
     <string name="preference_search_apps">แอป</string>
-    <string name="preference_search_apps_summary">แสดงแอปทั้งหมดเมื่อยังไม่ได้พิมพ์สิ่งใดในแถบการค้นหา</string>
     <string name="preference_search_apps_show_details">แสดงข้อมูลแอป</string>
     <string name="preference_search_apps_show_details_summary">แสดงเวอร์ชันและชื่อแพ็กเกจของแอปในเมนูกดค้าง</string>
     <string name="preference_currency_settings">การตั้งค่าสกุลเงิน</string>

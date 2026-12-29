@@ -228,12 +228,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Pinned tags will appear here</string>
     <string name="edit_favorites_dialog_new_tag">Create tag</string>
     <!-- Nextcloud/Owncloud login flow, empty URL-->
-    <string name="disclaimer">Disclaimer</string>
-    <!-- Info and disclaimer for currency conversions. %1$s: formatted date of last currency data update  -->
-    <string name="disclaimer_currency_converter">Exchange rates as published once per day by the European Central Bank. All information is provided \"as is\" without any kind of guarantee. No liability is assumed for these information.
-\n
-\nLast update: %1$s</string>
-    <string name="show_all">Show all</string>
     <!-- Used in calendar widget date selector. -->
     <string name="date_today">Today</string>
     <!-- Used in calendar widget date selector. -->
@@ -354,8 +348,6 @@
     <string name="missing_permission_files_search">Storage permission is required to search files on this device</string>
     <!-- Missing files permission, used in contact search results -->
     <string name="missing_permission_contact_search">Contacts permission is required to search your contacts</string>
-    <!-- Missing permission app shortcuts permission, used in app shortcut search results. %1$s: app name -->
-    <string name="missing_permission_appshortcuts_search">Set %1$s as default home app to search app shortcuts.</string>
     <!-- Missing permission app shortcuts permission, used when creating a shortcut in the edit favorites sheet -->
     <string name="missing_permission_appshortcuts_create">Set %1$s as default home app to create shortcuts.</string>
     <!-- Grant a permission, shown in permission banners -->
@@ -494,9 +486,9 @@
     <string name="preference_screen_search">Search</string>
     <string name="preference_screen_search_summary">Search, tags, excluded results</string>
     <string name="preference_search_favorites">Favorites</string>
-    <string name="preference_search_favorites_summary">Show pinned and frequently used items above app grid</string>
+    <string name="preference_search_favorites_pin_summary">Pin things from search results</string>
     <string name="preference_search_apps">Apps</string>
-    <string name="preference_search_apps_summary">Show all apps when the search field is empty</string>
+    <string name="preference_search_apps_list_summary">How apps are listed and what their menu shows</string>
     <string name="preference_search_apps_show_details">Show app information</string>
     <string name="preference_search_apps_show_details_summary">Display version and package name of an app in its context menu</string>
     <string name="preference_search_files">Files</string>
@@ -566,7 +558,7 @@
     <string name="preference_screen_buildinfo">Build information</string>
     <string name="preference_screen_buildinfo_summary">More information about this build of this app</string>
     <string name="preference_search_bar_auto_focus">Open keyboard</string>
-    <string name="preference_search_bar_auto_focus_summary">Automatically show the keyboard when opening the app drawer</string>
+    <string name="preference_search_open_keyboard_summary">Show the keyboard when search opens</string>
     <string name="preference_search_bar_launch_on_enter">Launch on enter</string>
     <string name="preference_search_bar_launch_on_enter_summary">Launch highlighted match or quick action upon tapping go</string>
     <string name="preference_hidden_items">Excluded search results</string>
@@ -677,7 +669,7 @@
     <string name="minimal_search_no_matches_web">No matches. Enter searches the web.</string>
     <string name="minimal_search_no_matches_action">No matches. Enter: %1$s</string>
     <string name="minimal_search_all_results">All results</string>
-    <string name="minimal_search_back">Back</string>
+    <string name="minimal_search_fewer_results">Fewer results</string>
     <string name="minimal_search_copy">Copy</string>
     <!-- %1$s: a phone number, or the name of a contact -->
     <string name="minimal_search_call">Call %1$s</string>
@@ -964,13 +956,9 @@
     <string name="plugin_weather_provider_enable">Set as weather provider</string>
     <string name="plugin_weather_provider_enabled">Currently set as weather provider</string>
     <string name="unavailable_searchable">This item does not exist anymore</string>
-    <string name="search_filter_tools">Tools</string>
     <string name="search_filter_online">Online results</string>
-    <string name="search_filter_apps">Apps</string>
+    <string name="preference_search_online_summary">Needed for websites and online plugins. Sends them what you type</string>
     <string name="plugin_type_calendar">Calendar</string>
-    <string name="preference_default_filter">Default filter</string>
-    <string name="preference_default_filter_summary">Customize the default filter for searches</string>
-    <string name="filter_settings_network_warning">The current filter enables online results by default. Your search queries might unintentionally be sent to external web services. For privacy reasons, this is not recommended.</string>
     <string name="customize_item_label">Label</string>
     <string name="customize_item_tags">Tags</string>
     <string name="customize_item_visibility">Show in</string>

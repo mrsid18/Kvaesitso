@@ -147,11 +147,6 @@
     <string name="edit_favorites_dialog_tags">Thẻ</string>
     <string name="edit_favorites_dialog_tag_section_empty">Thẻ được ghim sẽ xuất hiện ở đây</string>
     <string name="edit_favorites_dialog_new_tag">Tạo thẻ</string>
-    <string name="disclaimer">Tuyên bố miễn trừ trách nhiệm</string>
-    <string name="disclaimer_currency_converter">Tỷ giá hối đoái được Ngân hàng Trung ương Châu Âu công bố một lần mỗi ngày. Tất cả thông tin được cung cấp \"nguyên trạng\" mà không có bất kỳ hình thức đảm bảo nào. Không có trách nhiệm pháp lý nào được giả định đối với những thông tin này.
-\n
-\nCập nhật lần cuối: %1$s</string>
-    <string name="show_all">Hiển thị tất cả</string>
     <string name="date_today">Hôm nay</string>
     <string name="date_tomorrow">Ngày mai</string>
     <string name="calendar_widget_pinned_events">Sắp tới</string>
@@ -214,7 +209,6 @@
     <string name="missing_permission_calendar_search">Cần có quyền truy cập lịch để tìm kiếm trong lịch của bạn</string>
     <string name="missing_permission_files_search">Cần có quyền truy cập bộ nhớ để tìm kiếm tệp trên thiết bị này</string>
     <string name="missing_permission_contact_search">Cần có quyền truy cập danh bạ để tìm kiếm trong danh bạ của bạn</string>
-    <string name="missing_permission_appshortcuts_search">Đặt %1$s làm ứng dụng trang chủ mặc định để tìm kiếm các lối tắt ứng dụng.</string>
     <string name="preference_version">Phiên bản</string>
     <string name="preference_category_links">Liên kết</string>
     <string name="preference_category_licenses">Giấy phép nguồn mở</string>
@@ -321,7 +315,6 @@
     <string name="preference_screen_search">Tìm kiếm</string>
     <string name="preference_screen_search_summary">Tìm kiếm, gắn thẻ, mục ẩn</string>
     <string name="preference_search_favorites">Yêu thích</string>
-    <string name="preference_search_favorites_summary">Hiển thị các mục được ghim và sử dụng thường xuyên phía trên lưới ứng dụng</string>
     <string name="preference_search_files">Tệp tin</string>
     <string name="preference_search_files_summary">Tìm kiếm tệp cục bộ và tệp đám mây</string>
     <string name="preference_search_contacts">Danh bạ</string>
@@ -344,7 +337,6 @@
     <string name="preference_screen_buildinfo">Xây dựng thông tin</string>
     <string name="preference_screen_buildinfo_summary">Thông tin thêm về bản dựng của ứng dụng này</string>
     <string name="preference_search_bar_auto_focus">Mở bàn phím</string>
-    <string name="preference_search_bar_auto_focus_summary">Tự động hiển thị bàn phím khi mở ngăn kéo ứng dụng</string>
     <string name="preference_search_bar_launch_on_enter">Khởi chạy khi nhập</string>
     <string name="preference_search_bar_launch_on_enter_summary">Khởi chạy trùng khớp được đánh dấu hoặc hành động nhanh khi nhấn vào</string>
     <string name="preference_hidden_items">Kết quả tìm kiếm bị ẩn</string>
@@ -457,12 +449,7 @@
     <string name="plugin_weather_provider_enable">Đặt làm nhà cung cấp thời tiết</string>
     <string name="plugin_weather_provider_enabled">Hiện được đặt làm nhà cung cấp thời tiết</string>
     <string name="unavailable_searchable">Mục này không còn tồn tại nữa.</string>
-    <string name="search_filter_tools">Công cụ</string>
     <string name="search_filter_online">Kết quả trực tuyến</string>
-    <string name="search_filter_apps">Ứng dụng</string>
-    <string name="preference_default_filter">Bộ lọc mặc định</string>
-    <string name="preference_default_filter_summary">Tùy chỉnh bộ lọc mặc định cho tìm kiếm</string>
-    <string name="filter_settings_network_warning">Bộ lọc hiện tại cho phép kết quả trực tuyến theo mặc định. Truy vấn tìm kiếm của bạn có thể vô tình được gửi đến các dịch vụ web bên ngoài. Vì lý do riêng tư, điều này không được khuyến khích.</string>
     <string name="customize_item_label">Nhãn</string>
     <string name="customize_item_tags">Thẻ</string>
     <string name="customize_item_visibility">Hiển thị trong</string>
