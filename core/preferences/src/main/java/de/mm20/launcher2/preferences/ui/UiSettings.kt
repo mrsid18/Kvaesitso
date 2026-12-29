@@ -15,7 +15,6 @@ import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.preferences.withLayout
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import java.util.UUID
 
 data class GridSettings(
     val columnCount: Int = 5,
@@ -202,51 +201,6 @@ class UiSettings internal constructor(
     fun setOrientation(orientation: ScreenOrientation) {
         launcherDataStore.update {
             it.copy(uiOrientation = orientation)
-        }
-    }
-
-
-    val colorsId
-        get() = launcherDataStore.data.map {
-            it.uiColorsId
-        }.distinctUntilChanged()
-
-    fun setColorsId(colorsId: UUID) {
-        launcherDataStore.update {
-            it.copy(uiColorsId = colorsId)
-        }
-    }
-
-    val shapesId
-        get() = launcherDataStore.data.map {
-            it.uiShapesId
-        }.distinctUntilChanged()
-
-    fun setShapesId(shapesId: UUID) {
-        launcherDataStore.update {
-            it.copy(uiShapesId = shapesId)
-        }
-    }
-
-    val transparenciesId
-        get() = launcherDataStore.data.map {
-            it.uiTransparenciesId
-        }.distinctUntilChanged()
-
-    fun setTransparenciesId(transparenciesId: UUID) {
-        launcherDataStore.update {
-            it.copy(uiTransparenciesId = transparenciesId)
-        }
-    }
-
-    val typographyId
-        get() = launcherDataStore.data.map {
-            it.uiTypographyId
-        }.distinctUntilChanged()
-
-    fun setTypographyId(typographyId: UUID) {
-        launcherDataStore.update {
-            it.copy(uiTypographyId = typographyId)
         }
     }
 

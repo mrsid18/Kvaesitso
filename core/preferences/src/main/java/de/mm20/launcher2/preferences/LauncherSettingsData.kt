@@ -15,6 +15,7 @@ data class LauncherSettingsData internal constructor(
     val schemaVersion: Int = 10,
 
     val uiColorScheme: ColorScheme = ColorScheme.System,
+    // The four theme ids are unused here, but kept so that backups still carry them for Kvaesitso.
     @Serializable(with = UUIDSerializer::class)
     val uiColorsId: UUID = UUID(0L, 0L),
     @Serializable(with = UUIDSerializer::class)

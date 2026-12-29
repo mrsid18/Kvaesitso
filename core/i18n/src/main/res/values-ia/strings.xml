@@ -9,7 +9,6 @@
     <string name="menu_customize">Personalisar</string>
     <string name="menu_open_file">Aperir</string>
     <string name="action_undo">Disfacer</string>
-    <string name="action_import">Importar</string>
     <string name="menu_remove">Remover</string>
     <string name="settings">Parametros</string>
     <string name="help">Adjuta</string>
@@ -32,7 +31,6 @@
     <string name="file_type_generic">File %1$s</string>
     <string name="search_action_message">Message</string>
     <string name="search_action_websearch">Recerca web</string>
-    <string name="import_theme_apply">Applicar le thema</string>
     <string name="menu_launch">Lancear</string>
     <string name="file_meta_album">Album: %1$s</string>
     <string name="file_type_music">File de musica</string>
@@ -78,15 +76,11 @@
     <string name="preference_screen_appearance">Apparentia</string>
     <string name="preference_theme_light">Clar</string>
     <string name="preference_theme_dark">Obscur</string>
-    <string name="preference_screen_colors">Schema de colores</string>
-    <string name="preference_colors_bw">Blanc e nigre</string>
     <string name="preference_mdy_color_source_wallpaper">Fundo de schermo</string>
     <string name="preference_version">Version</string>
     <string name="preference_category_links">Ligamines</string>
     <string name="preference_category_licenses">Licentias de codice aperte</string>
-    <string name="preference_category_advanced">Avantiate</string>
     <string name="open_webpage">Aperir sito web</string>
-    <string name="preference_screen_appearance_summary">Personalisar le apparentia</string>
     <string name="preference_weather_provider">Fornitor</string>
     <string name="provider_metno">MET Norvegia</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (solmente Germania)</string>
@@ -117,7 +111,6 @@
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="show_all">Monstrar toto</string>
     <string name="calendar_widget_next_events">Proxime evento</string>
-    <string name="preference_colors_default">Predefinite</string>
     <string name="preference_mdy_color_source_system">Systema</string>
     <string name="music_widget_default_title">%1$s es in reproduction de medio</string>
     <string name="grant_permission">Conceder</string>

@@ -31,7 +31,6 @@ import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.launcher.sheets.EditTagSheet
-import de.mm20.launcher2.ui.settings.shapes.ShapeSchemeSettingsRoute
 import kotlinx.serialization.Serializable
 
 @Serializable

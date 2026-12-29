@@ -103,13 +103,9 @@
     <string name="preference_theme">Motyw</string>
     <string name="preference_theme_light">Jasny</string>
     <string name="preference_theme_dark">Ciemny</string>
-    <string name="preference_colors_default">Domyślny</string>
-    <string name="preference_colors_bw">Czarno-biały</string>
-    <string name="preference_screen_colors">Kolorystyka</string>
     <string name="preference_screen_about">O aplikacji</string>
     <string name="preference_version">Wersja</string>
     <string name="preference_weather_provider">Dostawca</string>
-    <string name="preference_screen_appearance_summary">Dostosuj wygląd</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (jedynie w Niemczech)</string>
@@ -319,8 +315,6 @@
     <string name="missing_permission_notification_badges">Dostęp do powiadomień jest wymagany do wyświetlania plakietek powiadomień</string>
     <string name="missing_permission_appshortcuts_create">Ustaw %1$s jako domyślną aplikację ekranu głownego aby tworzyć skróty.</string>
     <string name="preference_debug_cleanup_database_summary">Usuń uszkodzone i nieużywane wpisy z bazy danych launchera</string>
-    <string name="preference_cards_shape_rounded">Zaokrąglone</string>
-    <string name="preference_cards_shape_cut">Przycięte</string>
     <string name="preference_icon_shape_squircle">Squircle</string>
     <string name="preference_hide_status_bar">Ukryj pasek stanu</string>
     <string name="preference_hide_nav_bar">Ukryj pasek nawigacji</string>
@@ -383,7 +377,6 @@
     <string name="preference_weather_integration">Pogoda</string>
     <string name="preference_search_result_ordering_weight_factor_default">Zbalansowany</string>
     <string name="widget_use_theme_colors">Użyj koloru motywu</string>
-    <string name="import_theme_apply">Zastosuj motyw</string>
     <string name="shortcut_label_unavailable">Niedostępny</string>
     <string name="widget_config_calendar_no_calendars">Brak kalendarza</string>
     <string name="widget_config_calendar_missing_calendars_hint">Nie możesz znaleźć kalendarza?</string>
@@ -401,9 +394,6 @@
     <string name="note_widget_conflict_keep_selected">Zachowaj wybrane</string>
     <string name="note_widget_file_read_error">Błąd odczytu notatki</string>
     <string name="note_widget_file_write_error">Błąd zapisu notatki</string>
-    <string name="preference_restore_default">Przywróć domyślne</string>
-    <string name="theme_color_scheme_custom_color">Własny</string>
-    <string name="import_theme_error">Nie można odczytać wybranego pliku. Upewnij się, że wybrano prawidłowy plik motywu (*.kvtheme) i że nie jest on uszkodzony.</string>
     <string name="plugin_state_error">Wtyczka nie działa poprawnie</string>
     <string name="preference_blur_wallpaper_radius">Promień rozmycia</string>
     <string name="widget_config_appwidget_background">Tło karty</string>
@@ -415,8 +405,6 @@
     <string name="note_widget_conflict">Konflikt</string>
     <string name="note_widget_conflict_local_version">Ostania zapisana wersja:</string>
     <string name="note_widget_file_write_error_description">Notatka nie mogła zostać zapisana w połączonym pliku. Możliwe, że została przeniesiona lub usunięta. Kopia została zapisana w pamięci wewnętrznej programu uruchamiającego.</string>
-    <string name="confirmation_delete_color_scheme">Czy naprawdę chcesz usunąć schemat kolorów %1$s?</string>
-    <string name="theme_color_scheme_autogenerate">Z koloru podstawowego</string>
     <string name="preference_plugin_enable">Włącz wtyczkę</string>
     <string name="weather_condition_thunderstorm">Burza z piorunami</string>
     <string name="widget_name_notes">Widżet przechowujący pojedynczą notatkę</string>
@@ -424,12 +412,10 @@
     <string name="preference_debug_dump_heap_summary">Przechwytywanie migawki w celu analizy wykorzystania pamięci. Aplikacja zawiesi się do czasu zakończenia tego procesu.</string>
     <string name="preference_category_animations">Animacje</string>
     <string name="preference_screen_homescreen">Ekran domowy</string>
-    <string name="preference_screen_homescreen_summary">Pasek wyszukiwania, tapeta, paski systemowe</string>
     <string name="preference_gesture_home_button">Przycisk strony głównej/gest</string>
     <string name="preference_search_result_ordering_weight_factor_low">Stabilny</string>
     <string name="note_widget_conflict_action_resolve">Rozwiąż</string>
     <string name="note_widget_conflict_description">Połączony plik nie jest pusty, a jego zawartość nie jest zgodna z ostatnio zapisaną wersją tej notatki. Którą wersję chcesz zachować?</string>
-    <string name="theme_color_scheme_palette_color">Paleta</string>
     <string name="preference_debug_reinstall_iconpacks">Ponowna instalacja pakietów ikon</string>
     <string name="note_widget_file_read_error_description">Nie można odczytać połączonego pliku. Prawdopodobnie został przeniesiony lub usunięty. Kopia została przywrócona z pamięci wewnętrznej programu uruchamiającego. Jeśli edytujesz notatkę, połączony plik może zostać nadpisany.</string>
     <string name="widget_config_weather_integration_settings">Ustawienia integracji z pogodą</string>
@@ -451,9 +437,7 @@
     <string name="preference_plugin_badges">Identyfikatory wtyczek</string>
     <string name="preference_default_filter">Domyślny filtr</string>
     <string name="preference_default_filter_summary">Dostosuj domyślny filtr wyszukiwania</string>
-    <string name="action_import">Importuj</string>
     <string name="widget_action_replace">Zamień</string>
-    <string name="preference_category_advanced">Zaawansowane</string>
     <string name="widget_config_weather_compact">Tryb kompaktowy</string>
     <string name="preference_debug_dump_heap">Migawka pamięci</string>
     <string name="preference_screen_plugins">Wtyczki</string>
@@ -461,7 +445,6 @@
     <string name="no_plugins_installed">Brak zainstalowanych wtyczek</string>
     <string name="search_filter_apps">Aplikacje</string>
     <string name="preference_search_result_ordering_weight_factor">Elastyczność rankingu</string>
-    <string name="preference_custom_colors_corepalette">Schemat kolorów</string>
     <string name="preference_location_managed">Zarządzane przez wtyczkę</string>
     <string name="preference_location_managed_summary">Lokalizacja tego dostawcy jest zarządzana przez wtyczkę</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Wyczyść i odbuduj pamięć podręczną pakietów ikon</string>

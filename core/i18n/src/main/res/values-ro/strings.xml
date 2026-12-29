@@ -136,15 +136,11 @@
     <string name="preference_theme">Temă</string>
     <string name="preference_theme_light">Luminat</string>
     <string name="preference_theme_dark">Întunecat</string>
-    <string name="preference_screen_colors">Schema de culori</string>
-    <string name="preference_colors_default">Implicit</string>
-    <string name="preference_colors_bw">Alb-Negru</string>
     <string name="preference_screen_about">Despre</string>
     <string name="preference_version">Versiune</string>
     <string name="preference_category_links">Link-uri</string>
     <string name="open_webpage">Deschide website</string>
     <string name="preference_screen_about_summary">Informații despre aplicație și licențe</string>
-    <string name="preference_screen_appearance_summary">Personalizați aspectul</string>
     <string name="preference_weather_provider">Furnizor</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -249,8 +245,6 @@
     <string name="menu_remove">Înlătură</string>
     <string name="menu_customize">Personalizează</string>
     <string name="help">Ajutor</string>
-    <string name="preference_category_advanced">Avansat</string>
-    <string name="action_import">Importă</string>
     <string name="file_type_launchertheme">Temă %1$s</string>
     <string name="websearch_dialog_query_encoding_url">Codificare URL</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
@@ -260,7 +254,6 @@
     <string name="duplicate">Duplicați</string>
     <string name="save">Salvați</string>
     <string name="missing_permission_appshortcuts_create">Setați %1$s ca aplicația de pornire implicită pentru a crea scurtături.</string>
-    <string name="preference_custom_colors_corepalette">Paleta de culori</string>
     <string name="preference_mdy_color_source">Sursa pentru culori dinamice</string>
     <string name="preference_mdy_color_source_system">Utilizați culorile Material You sugerate de sistem</string>
     <string name="preference_location_managed">Gestionat de plugin</string>
@@ -268,8 +261,6 @@
     <string name="edit_favorites_dialog_new_tag">Creați o etichetă…</string>
     <string name="widget_config_weather_compact">Mod compact</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Eliminați şi reconstruiți cachr-ul pictogramelor</string>
-    <string name="preference_cards_shape_cut">Tăiată</string>
-    <string name="preference_cards_shape_rounded">Rotunjită</string>
     <string name="preference_screen_plugins_summary">Gestionați extensiile instalate</string>
     <string name="no_plugins_installed">Nu sunt instalate plugin-uri</string>
     <string name="preference_force_themed_icons">Forțați pictogramele tematice</string>
@@ -333,7 +324,6 @@
     <string name="preference_blur_wallpaper">Încețoșează fundalul</string>
     <string name="preference_blur_wallpaper_summary">Folosește un efect de ceață asupra fundalului</string>
     <string name="preference_blur_wallpaper_unsupported">Nesuportat de acest dispozitiv</string>
-    <string name="preference_screen_homescreen_summary">Bară de căutare, fundal, bare de sistem</string>
     <string name="widget_use_theme_colors">Folosește temă colorată</string>
     <string name="preference_plugin_badges">Plugin \"badges\"</string>
     <string name="preference_blur_wallpaper_radius">Raza de vedere burată</string>
@@ -355,11 +345,6 @@
     <string name="preference_gesture_swipe_left">Glisează stânga</string>
     <string name="preference_gesture_swipe_right">Glisează dreapta</string>
     <string name="gesture_action_none">Nu face nimic</string>
-    <string name="preference_colors_high_contrast">contrast ridicat</string>
-    <string name="preference_shapes_default">Default</string>
-    <string name="preference_screen_shapes">Forme</string>
-    <string name="preference_shapes_extra_round">Mai rotund</string>
-    <string name="preference_shapes_rect">Dreptunghiular</string>
     <string name="preference_clock_widget_time_format">Formatul orei</string>
     <string name="preference_contacts_call_on_tap">Atinge pentru a apela</string>
     <string name="search_action_label">Nume</string>
@@ -371,15 +356,11 @@
     <string name="preference_search_result_ordering_weight_factor_high">Variabilă</string>
     <string name="weather_condition_thunder">Fulger</string>
     <string name="weather_condition_haze">ceaţă</string>
-    <string name="preference_screen_transparencies">Transparenţă</string>
-    <string name="preference_transparencies_default">Default</string>
-    <string name="preference_transparencies_semi_transparent">Semitransparent</string>
     <string name="search_action_message">Mesaj</string>
     <string name="missing_permission_accessibility_gesture_settings">Această acțiune necesită activarea serviciului de accesibilitate al lansatorului.</string>
     <string name="widget_config_appwidget_configure">Configurați widgetul</string>
     <string name="widget_pick_widget">Alege widgetul</string>
     <string name="widget_removed">Widget eliminat</string>
-    <string name="no_selection">Nicio selecție</string>
     <string name="music_widget_interactive_progress_bar">Bară de progres interactivă</string>
     <string name="search_action_timer">Start cronometru</string>
     <string name="app_widget_loading_failed">Widgetul nu s-a putut încărca.</string>
@@ -401,7 +382,6 @@
     <string name="widget_config_calendar_no_calendars">Niciun calendar gasit</string>
     <string name="create_search_action_type">Ce fel de acțiune vrei să creezi?</string>
     <string name="missing_permission_accessibility_gesture_failed">Serviciul de accesibilitate al lansatorului trebuie să fie activat pentru a efectua această acțiune.</string>
-    <string name="preference_screen_typography">Tipografie</string>
     <string name="create_search_action_type_app">Căutare cu aplicație</string>
     <string name="preference_contacts_call_on_tap_summary">Inițiați imediat un apel când atingeți un număr de telefon</string>
     <string name="preference_search_bar_launch_on_enter">Lansare la intrare</string>

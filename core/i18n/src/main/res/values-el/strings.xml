@@ -109,9 +109,6 @@
     <string name="preference_screen_appearance">Εμφάνιση</string>
     <string name="preference_theme">Θέμα</string>
     <string name="preference_theme_dark">Σκοτεινό</string>
-    <string name="preference_screen_colors">Χρωματικός συνδυασμός</string>
-    <string name="preference_colors_default">Προεπιλεγμένο</string>
-    <string name="preference_colors_bw">Ασπρόμαυρο</string>
     <string name="preference_screen_about">Περί</string>
     <string name="preference_version">Έκδοση</string>
     <string name="preference_category_links">Σύνδεσμοι</string>
@@ -127,8 +124,6 @@
         <item quantity="one">%1$d καταχώριση έχει αφαιρεθεί</item>
         <item quantity="other">%1$d καταχωρίσεις έχουν αφαιρεθεί</item>
     </plurals>
-    <string name="preference_cards_shape_rounded">Στρογγυλεμένη</string>
-    <string name="preference_cards_shape_cut">Κομμένη</string>
     <string name="preference_icon_shape_square">Τετράγωνο</string>
     <string name="preference_icon_shape_circle">Κύκλος</string>
     <string name="preference_icon_shape_teardrop">Δάκρυ</string>
@@ -251,7 +246,6 @@
     <string name="missing_permission_calendar_widget_settings">Αυτό το widget απαιτεί άδεια πρόσβασης στο ημερολόγιο</string>
     <string name="missing_permission_file_search_settings">Απαιτείται άδεια πρόσβασης στον εξωτερικό χώρο αποθήκευσης για αναζήτηση αρχείων στη συσκευή σας</string>
     <string name="preference_screen_about_summary">Πληροφορίες εφαρμογής και άδειας χρήσης</string>
-    <string name="preference_screen_appearance_summary">Προσαρμογή εμφάνισης και αίσθησης</string>
     <string name="missing_permission_file_search_settings_android10">Απαιτείται άδεια πρόσβασης σε όλα τα αρχέια για αναζήτηση αρχείων στη συσκευή σας</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="preference_category_location">Τοποθεσία</string>
@@ -351,16 +345,13 @@
     <string name="search_action_call">Κλήση</string>
     <string name="preference_debug_dump_heap">Στιγμιότυπο μνήμης</string>
     <string name="preference_debug_dump_heap_in_progress">Λήψη στιγμιότυπου…</string>
-    <string name="action_import">Εισαγωγή</string>
     <string name="file_type_launchertheme">%1$s θέμα</string>
     <string name="notes_widget_dismissed">Η σημείωση απορρίφθηκε</string>
     <string name="widget_action_replace">Αντικατάσταση</string>
     <string name="widget_config_calendar_missing_calendars_hint">Δεν μπορείτε να βρείτε τα ημερολόγια σας;</string>
     <string name="preference_screen_homescreen">Αρχική οθόνη</string>
     <string name="preference_weather_integration">Καιρός</string>
-    <string name="preference_custom_colors_corepalette">Παλέτα χρωμάτων</string>
     <string name="preference_screen_tags">Ετικέτες</string>
-    <string name="preference_screen_homescreen_summary">Γραμμή αναζήτησης, ταπετσαρία, γραμμές συστήματος</string>
     <string name="preference_screen_icons">Πλέγμα και εικονίδια</string>
     <string name="preference_media_integration">Έλεγχος πολυμέσων</string>
     <string name="search_action_alarm">Βάζω ξυπνητήρι</string>
@@ -381,8 +372,6 @@
     <string name="uv_index">UV %1$d</string>
     <string name="widget_name_apps">Εφαρμογές</string>
     <string name="widget_removed">Το Widget αφαιρέθηκε</string>
-    <string name="no_selection">Καμία επιλογή</string>
-    <string name="save_as_file">Αποθήκευση ως αρχείο</string>
     <plurals name="calendar_widget_running_tasks">
         <item quantity="one">%1$d μη ολοκληρωμένη εργασία</item>
         <item quantity="other">%1$d μη ολοκληρωμένες εργασίες</item>
@@ -396,23 +385,9 @@
     <string name="weather_condition_haze">Ομίχλη</string>
     <string name="missing_permission_call_contacts_settings">Απαιτείται άδεια πρόσβασης στο τηλέφωνο για πραγματοποίηση κλήσεων</string>
     <string name="missing_permission_tasks_search_settings">Απαιτείται άδεια πρόσβασης στις εργασίες για την αναζήτησή τους στην εφαρμογή Εργασίες</string>
-    <string name="preference_create_colors">Νέος συνδυασμός χρωμάτων</string>
-    <string name="preference_colors_high_contrast">Υψηλή αντίθεση</string>
     <string name="preference_mdy_color_source">Πηγή για δυναμικά χρώματα</string>
     <string name="preference_mdy_color_source_system">Σύστημα</string>
     <string name="preference_mdy_color_source_wallpaper">Ταπετσαρία</string>
-    <string name="preference_screen_shapes">Σχήματα</string>
-    <string name="preference_create_shapes">Νέος συνδυασμός σχημάτων</string>
-    <string name="preference_shapes_default">Προεπιλογή</string>
-    <string name="preference_shapes_rect">Ορθογώνιο</string>
-    <string name="preference_shapes_base">Βασικό σχήμα</string>
-    <string name="preference_screen_typography">Τυπογραφία</string>
-    <string name="preference_create_typography">Νέος συνδυασμός τυπογραφίας</string>
-    <string name="preference_screen_transparencies">Διαφάνεια</string>
-    <string name="preference_create_transparency">Νέος συνδυασμός διαφάνειας</string>
-    <string name="preference_transparencies_default">Προεπιλογή</string>
-    <string name="preference_transparencies_semi_transparent">Ημιδιαφανές</string>
-    <string name="preference_category_advanced">Για προχωρημένους</string>
     <string name="provider_breezy">Breezy Weather</string>
     <string name="preference_location_managed">Διαχειρίζεται από το πρόσθετο</string>
     <string name="preference_location_managed_summary">Η τοποθεσία για αυτόν τον πάροχο διαχειρίζεται από την εφαρμογή πρόσθετου</string>

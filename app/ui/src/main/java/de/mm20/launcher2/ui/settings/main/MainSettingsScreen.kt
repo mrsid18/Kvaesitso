@@ -35,7 +35,7 @@ fun MainSettingsScreen() {
                 Preference(
                     icon = R.drawable.palette_24px,
                     title = stringResource(id = R.string.preference_screen_appearance),
-                    summary = stringResource(id = R.string.preference_screen_appearance_summary),
+                    summary = stringResource(id = R.string.preference_screen_appearance_contents_summary),
                     onClick = {
                         backStack.add(AppearanceSettingsRoute)
                     }
@@ -43,7 +43,7 @@ fun MainSettingsScreen() {
                 Preference(
                     icon = R.drawable.home_24px,
                     title = stringResource(id = R.string.preference_screen_homescreen),
-                    summary = stringResource(id = R.string.preference_screen_homescreen_summary),
+                    summary = stringResource(id = R.string.preference_screen_homescreen_layout_summary),
                     onClick = {
                         backStack.add(HomescreenSettingsRoute)
                     }

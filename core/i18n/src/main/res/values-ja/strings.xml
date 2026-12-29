@@ -24,7 +24,6 @@
     <string name="date_today">今日</string>
     <string name="date_tomorrow">明日</string>
     <string name="preference_screen_appearance">外観</string>
-    <string name="preference_colors_bw">黒と白</string>
     <string name="preference_category_links">リンク</string>
     <string name="preference_category_icons">アイコン</string>
     <string name="preference_icon_shape_teardrop">ティアドロップ</string>
@@ -144,7 +143,6 @@
     <string name="notes_widget_action_save">保存</string>
     <string name="notes_widget_export_filename">メモ_%1$s</string>
     <string name="edit">編集</string>
-    <string name="action_import">インポート</string>
     <string name="notes_widget_action_dismiss">閉じる</string>
     <string name="notes_widget_dismissed">メモは閉じられました。</string>
     <string name="widget_action_replace">置き換え</string>
@@ -153,7 +151,6 @@
     <string name="weather_condition_clearsky">快晴</string>
     <string name="weather_condition_hail">雹</string>
     <string name="preference_backup_summary">設定とランチャーのデータをエクスポートします</string>
-    <string name="preference_screen_appearance_summary">外観のカスタマイズ</string>
     <string name="preference_screen_tags">タグ</string>
     <string name="preference_theme_system">システムに従う</string>
     <string name="preference_screen_integrations_summary">接続されたアカウントとサービスを管理</string>
@@ -162,14 +159,11 @@
     <string name="preference_screen_plugins">プラグイン</string>
     <string name="preference_screen_homescreen">ホーム画面</string>
     <string name="preference_restore_summary">以前に作成されたバックアップをインポートします</string>
-    <string name="preference_screen_homescreen_summary">検索バー、壁紙、システムバー</string>
     <string name="preference_screen_icons">グリッド、アイコン</string>
     <string name="preference_screen_about_summary">アプリ情報、ライセンス情報</string>
     <string name="preference_theme">テーマ</string>
     <string name="preference_theme_light">ライト</string>
-    <string name="preference_screen_colors">配色</string>
     <string name="preference_theme_dark">ダーク</string>
-    <string name="preference_colors_default">デフォルト</string>
     <string name="preference_category_licenses">オープンソースライセンス</string>
     <string name="preference_screen_icons_summary">グリッド、アイコンのサイズ、アイコンパック、バッジ</string>
     <string name="preference_about_fdroid">F-Droid リポジトリ</string>
@@ -193,7 +187,6 @@
     <string name="preference_about_license_summary">GNU 一般公衆ライセンス 3.0 のもとでライセンスされています</string>
     <string name="backup_complete">バックアップが完了しました。</string>
     <string name="preference_screen_search_actions">クイックアクション</string>
-    <string name="preference_restore_default">デフォルトに復元</string>
     <string name="preference_screen_about">このアプリについて</string>
     <string name="preference_version">バージョン</string>
     <string name="weather_condition_heavysleetshowersandthunder">激しいみぞれと雷</string>

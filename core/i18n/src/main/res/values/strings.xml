@@ -23,7 +23,6 @@
     <string name="menu_open_file">Open</string>
     <!-- Shown in a snackbar after an item has been hidden. %1$s: label of the item -->
     <string name="action_undo">Undo</string>
-    <string name="action_import">Import</string>
     <string name="action_done">Done</string>
     <string name="action_more_actions">More actions</string>
     <string name="action_install">Install</string>
@@ -208,9 +207,7 @@
     <string name="shortcut_summary">By %1$s</string>
     <!-- Close a dialog -->
     <string name="close">Close</string>
-    <string name="no_selection">No selection</string>
     <string name="save">Save</string>
-    <string name="save_as_file">Save as file</string>
     <string name="duplicate">Duplicate</string>
     <string name="edit">Edit</string>
     <string name="skip">Skip</string>
@@ -368,36 +365,17 @@
     <string name="preference_theme">Theme</string>
     <string name="preference_theme_light">Light</string>
     <string name="preference_theme_dark">Dark</string>
-    <string name="preference_screen_colors">Color scheme</string>
-    <string name="preference_create_colors">New color scheme</string>
-    <string name="preference_colors_default">Default</string>
-    <string name="preference_colors_high_contrast">High contrast</string>
-    <string name="preference_colors_bw">Black and white</string>
-    <string name="preference_custom_colors_corepalette">Color palette</string>
     <string name="preference_mdy_color_source">Source for dynamic colors</string>
     <string name="preference_mdy_color_source_system">System</string>
     <string name="preference_mdy_color_source_wallpaper">Wallpaper</string>
-    <string name="preference_screen_shapes">Shapes</string>
-    <string name="preference_create_shapes">New shapes scheme</string>
-    <string name="preference_shapes_default">Default</string>
-    <string name="preference_shapes_extra_round">Extra round</string>
-    <string name="preference_shapes_rect">Rectangular</string>
-    <string name="preference_shapes_base">Base shape</string>
-    <string name="preference_screen_typography">Typography</string>
-    <string name="preference_create_typography">New typography scheme</string>
-    <string name="preference_screen_transparencies">Transparency</string>
-    <string name="preference_create_transparency">New transparency scheme</string>
-    <string name="preference_transparencies_default">Default</string>
-    <string name="preference_transparencies_semi_transparent">Semi-transparent</string>
     <string name="preference_screen_about">About</string>
     <string name="preference_version">Version</string>
     <string name="preference_category_links">Links</string>
     <string name="preference_category_licenses">Open source licenses</string>
-    <string name="preference_category_advanced">Advanced</string>
     <!-- Open website of an open source library -->
     <string name="open_webpage">Open website</string>
     <string name="preference_screen_about_summary">App and license information</string>
-    <string name="preference_screen_appearance_summary">Customize the look and feel</string>
+    <string name="preference_screen_appearance_contents_summary">Theme, wallpaper, system bars</string>
     <string name="preference_weather_provider">Provider</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -425,8 +403,6 @@
         <item quantity="other">%1$d entries have been removed</item>
     </plurals>
     <string name="preference_category_icons">Icons</string>
-    <string name="preference_cards_shape_rounded">Rounded</string>
-    <string name="preference_cards_shape_cut">Cut</string>
     <string name="preference_icon_shape">Shape</string>
     <string name="preference_icon_shape_square">Square</string>
     <string name="preference_icon_shape_rounded_square">Rounded square</string>
@@ -442,6 +418,7 @@
     <string name="preference_category_enabled_plugins">Enabled</string>
     <string name="preference_category_installed_plugins">Installed</string>
     <string name="no_plugins_installed">No plugins installed</string>
+    <string name="preference_theme_scope">For settings, All results, widgets and pop-up sheets. Minimal and Metro use the colors of their own look.</string>
     <string name="preference_theme_system">Follow system</string>
     <string name="preference_themed_icons">Themed icons</string>
     <string name="preference_themed_icons_summary">Color icons with the application\'s color scheme</string>
@@ -827,7 +804,7 @@
     <string name="minimal_allow_calendar">Allow access to your calendar</string>
     <string name="minimal_allow_tasks">Allow access to your tasks</string>
     <string name="preference_screen_homescreen">Home screen</string>
-    <string name="preference_screen_homescreen_summary">Layout, wallpaper, system bars</string>
+    <string name="preference_screen_homescreen_layout_summary">Layout, home apps, widgets</string>
     <string name="preference_screen_icons">Grid and icons</string>
     <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>
@@ -972,19 +949,7 @@
     <string name="note_widget_file_read_error_description">The linked file could not be read. A copy has been restored from the launcher\'s internal storage. If you edit the note, the linked file will possibly be overwritten</string>
     <string name="note_widget_file_write_error">Error saving note</string>
     <string name="note_widget_file_write_error_description">The note could not be written to the linked file. A copy has been saved to the launcher\'s internal storage</string>
-    <string name="confirmation_delete_color_scheme">Do you really want to delete the color scheme %1$s\?</string>
-    <string name="confirmation_delete_shapes_scheme">Do you really want to delete the shape scheme %1$s?</string>
-    <string name="confirmation_delete_transparencies_scheme">Do you really want to delete the transparency scheme %1$s?</string>
-    <string name="new_theme_name">(untitled)</string>
     <string name="preference_use_system_default">Use system default</string>
-    <string name="theme_color_scheme_autogenerate">From primary color</string>
-    <string name="theme_color_scheme_palette_color">Palette</string>
-    <string name="theme_color_scheme_custom_color">Custom</string>
-    <string name="preference_restore_default">Restore default</string>
-    <string name="import_theme_contents">Contents</string>
-    <string name="import_theme_apply">Apply theme</string>
-    <string name="import_theme_exists">Theme already exists and will be updated</string>
-    <string name="import_theme_error">The selected file could not be read. Please make sure that you selected a valid theme file (*.kvtheme), and that the file is not corrupt.</string>
     <string name="shortcut_label_unavailable">Unavailable</string>
     <string name="app_label_locked_profile">Locked</string>
     <!-- %1$s: app name -->
@@ -1048,17 +1013,6 @@
         <item quantity="one">%1$s list selected</item>
         <item quantity="other">%1$s lists selected</item>
     </plurals>
-    <string name="theme_export_title">Export theme</string>
-    <string name="theme_import_title">Import theme</string>
-    <string name="theme_bundle_name">Name</string>
-    <string name="theme_bundle_author">Author</string>
-    <string name="preference_typography_fonts">Font styles</string>
-    <string name="add_font_style">Add font style</string>
-    <string name="remove_font_style">Remove this font style</string>
-    <string name="font_category_device_default">Device default</string>
-    <string name="font_name_device_headline">Default headline font</string>
-    <string name="font_name_device_body">Device text font</string>
-    <string name="font_category_generic">Generic</string>
     <string name="preference_screen_locale">Language and region</string>
     <string name="preference_screen_locale_summary">Language, units, time format</string>
     <string name="preference_language">Language</string>
@@ -1084,12 +1038,6 @@
     <string name="create_tag_title">New tag</string>
     <string name="edit_tag_title">Edit tag</string>
     <string name="dialog_discard_unsaved">Quit without saving?</string>
-    <string name="typo_preview_extra_short">Aa</string>
-    <string name="typo_preview_short1">Ava</string>
-    <string name="typo_preview_short2">Typ</string>
-    <string name="typo_preview_medium1">Hamburg</string>
-    <string name="typo_preview_medium2">Preview</string>
-    <string name="typo_preview_long">The quick brown fox\njumps over 1234790</string>
     <string name="preference_category_donate">Support the development</string>
     <string name="hold_to_close">Hold to close</string>
     <string name="release_to_close">Release to close</string>

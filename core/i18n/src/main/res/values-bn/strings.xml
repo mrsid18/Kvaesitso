@@ -22,7 +22,6 @@
     <string name="edit_favorites_dialog_unpinned">পিন করা নয় কিন্তু প্রায়শই ব্যবহৃত</string>
     <string name="weather_condition_sleet">তুষার ও বৃষ্টি</string>
     <string name="weather_condition_lightssnowshowersandthunder">হালকা তুষার এবং বজ্রপাত</string>
-    <string name="action_import">ইমপোর্ট করুন</string>
     <string name="menu_remove">সরান</string>
     <string name="menu_contacts_open_externally">ফোন নাম্বারের অ্যাপে খুলুন</string>
     <string name="search_bar_placeholder">খুঁজুন</string>
@@ -195,7 +194,6 @@
     <string name="preference_screen_appearance">রূপসজ্জা</string>
     <string name="preference_theme_light">হালকা</string>
     <string name="preference_theme_dark">গাঢ়</string>
-    <string name="preference_screen_colors">রঙের বিন্যাস</string>
     <string name="widget_config_weather_compact">সংক্ষিপ্ত মোড</string>
     <string name="preference_category_debug">ত্রুটি সংশোধন</string>
     <string name="preference_category_debug_tools">সরঞ্জাম</string>
@@ -209,12 +207,9 @@
     <string name="preference_themed_icons">থিমযুক্ত আইকন</string>
     <string name="preference_themed_icons_summary">অ্যাপ্লিকেশনের রঙের স্কিম অনুসারে আইকন রঙিন করুন</string>
     <string name="preference_force_themed_icons_summary">সমস্ত আইকনে, সমর্থিত না হওয়া আইকনসহ, অ্যাপ্লিকেশনের রঙের স্কিম প্রয়োগ করুন (প্রস্তাবিত নয়)</string>
-    <string name="preference_colors_bw">সাদা-কালো</string>
     <string name="missing_permission_contact_search">আপনার কন্টাক্ট খোঁজার জন্য কন্টাক্ট অনুমতি দিন।</string>
     <string name="missing_permission_files_search">এই ডিভাইসে ছবি, মিডিয়া এবং ডকুমেন্ট খোঁজার জন্য স্টোরেজের অনুমতি দিন</string>
     <string name="preference_theme">থিম</string>
-    <string name="preference_colors_default">পূর্বনির্ধারিত</string>
-    <string name="preference_custom_colors_corepalette">রঙের প্যালেট</string>
     <string name="preference_mdy_color_source">ডাইনামিক রঙের উৎস</string>
     <string name="preference_mdy_color_source_system">সিস্টেম</string>
     <string name="preference_mdy_color_source_wallpaper">ওয়ালপেপার</string>
@@ -223,8 +218,6 @@
     <string name="preference_debug_cleanup_database_summary">লঞ্চার ডেটাবেস থেকে ভাঙা এবং ব্যবহৃত না হওয়া এন্ট্রি মুছে ফেলুন</string>
     <string name="preference_category_icons">আইকনস</string>
     <string name="preference_debug_cleanup_database">ডেটাবেস পরিষ্কার করুন</string>
-    <string name="preference_cards_shape_rounded">গোলাকার</string>
-    <string name="preference_cards_shape_cut">কাটা</string>
     <string name="preference_icon_shape">আকৃতি</string>
     <string name="preference_icon_shape_square">বর্গাকার</string>
     <string name="preference_icon_shape_rounded_square">গোলাকার বর্গ</string>

@@ -14,7 +14,6 @@
     <string name="menu_customize">Prispôsobiť</string>
     <string name="menu_open_file">Otvoriť</string>
     <string name="action_undo">Vrátiť späť</string>
-    <string name="action_import">Importovať</string>
     <string name="action_done">Hotovo</string>
     <string name="action_more_actions">Ďalšie možnosti</string>
     <string name="action_install">Inštalovať</string>
@@ -94,9 +93,7 @@
     <string name="notes_widget_dismissed">Poznámka odstránená</string>
     <string name="shortcut_summary">Od %1$s</string>
     <string name="close">Zatvoriť</string>
-    <string name="no_selection">Žiadny výber</string>
     <string name="save">Uložiť</string>
-    <string name="save_as_file">Uložiť ako súbor</string>
     <string name="duplicate">Duplikovať</string>
     <string name="edit">Upraviť</string>
     <string name="skip">Preskočiť</string>
@@ -111,8 +108,4 @@
         <item quantity="other">%1$d záznamov bolo odstránených</item>
     </plurals>
     <string name="preference_widgets_edit_button_summary">Zobraziť tlačítko na pridávanie, odstraňovanie a usporiadanie widgetov</string>
-    <string name="remove_font_style">Odstrániť tento štýl písma</string>
-    <string name="confirmation_delete_color_scheme">Naozaj chcete odstrániť farebnú schému %1$s?</string>
-    <string name="confirmation_delete_shapes_scheme">Naozaj chcete odstrániť schému tvarov %1$s?</string>
-    <string name="confirmation_delete_transparencies_scheme">Naozaj chcete odstrániť schému priehľadnosti %1$s?</string>
 </resources>

@@ -1,6 +1,6 @@
 # Simplify the Appearance settings
 
-Status: in progress, started on 2026-12-28.
+Status: built on 2026-12-28.
 
 ## Goal
 

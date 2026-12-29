@@ -118,8 +118,6 @@
     <string name="preference_theme">Tema</string>
     <string name="preference_theme_light">Šviesi</string>
     <string name="preference_theme_dark">Tamsi</string>
-    <string name="preference_screen_colors">Spalvų schema</string>
-    <string name="preference_custom_colors_corepalette">Spalvų paletė</string>
     <string name="preference_version">Versija</string>
     <string name="preference_category_links">Nuorodos</string>
     <string name="preference_category_licenses">Atviro šaltinio licensijos</string>
@@ -138,8 +136,6 @@
     <string name="preference_debug_reinstall_iconpacks">Perinstaliuoti ikonas</string>
     <string name="preference_debug_reinstall_iconpacks_summary">Išvalyti ir perkurti ikonų talpyklą</string>
     <string name="preference_category_icons">Ikonos</string>
-    <string name="preference_cards_shape_rounded">Apvalinta</string>
-    <string name="preference_cards_shape_cut">Kirpti</string>
     <string name="preference_icon_shape">Forma</string>
     <string name="preference_icon_shape_rounded_square">Apvalintas kvadratas</string>
     <string name="preference_icon_shape_squircle">Apvalintas kvadratas</string>
@@ -206,7 +202,6 @@
     <string name="widget_add_widget">Pridėti valdiklį</string>
     <string name="save">Išsaugoti</string>
     <string name="turn_off">Išjungti</string>
-    <string name="action_import">Importuoti</string>
     <string name="menu_item_edit_favs">Keisti mėgstamus</string>
     <string name="menu_contacts_open_externally">Atidaryti kontaktus</string>
     <string name="edit_favorites_dialog_unpinned">Ne pridėta - dažnai naudojama</string>
@@ -260,14 +255,11 @@
     <string name="missing_permission_calendar_widget_settings">Šis valdiklis reikalauja kalendoriaus teisės</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="missing_permission_file_search_settings">Išorinės vietos teisė reikalinga ,kad ieškoti vietinius failus</string>
-    <string name="preference_colors_default">Numatyta</string>
     <string name="missing_permission_file_search_settings_android10">Tvarkyti visus failus teisė būtina ,kad ieškoti vietinius failus</string>
-    <string name="preference_colors_bw">Juoda balta</string>
     <string name="preference_screen_about">Apie</string>
     <string name="preference_icon_shape_triangle">Reuleaux trikampis</string>
     <string name="preference_icon_shape_pebble">Akmenėlis</string>
     <string name="preference_screen_integrations">Integracijos</string>
-    <string name="preference_screen_appearance_summary">Tinkinti išvaizda ir jausma</string>
     <string name="preference_theme_system">Sekti sistemą</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (tik Vokietijai)</string>
     <string name="preference_themed_icons">Temuotos ikonos</string>
@@ -331,7 +323,6 @@
     <string name="preference_favorites_frequently_used_summary">Rodyti dažnai naudojamus mėgstamiausiose</string>
     <string name="preference_widgets_edit_button_summary">Rodyti mygtuką pridėti ,pašalinti ir perstatyti valdiklius</string>
     <string name="preference_screen_homescreen">Namų ekranas</string>
-    <string name="preference_screen_homescreen_summary">Paieškos juosta ,fonas ,sistemos juostos</string>
     <string name="preference_weather_integration">Oras</string>
     <string name="restore_different_minor_version">Ši atsarginė kopija buvo sukurta %1$s versijoje. Kažkurie duomenys gali būti neteisingai atstatyti.</string>
     <string name="restore_meta">Sukurta %1$s prietaise %2$s su %3$s.</string>
@@ -368,12 +359,6 @@
     <string name="app_widget_loading_failed">Programos valdiklius nebuvo užkrautas.</string>
     <string name="note_widget_conflict_keep_selected">Keep pasirinkta</string>
     <string name="note_widget_conflict_local_version">Paskutinė išsaugota versija:</string>
-    <string name="preference_restore_default">Atstatyti numatytus</string>
-    <string name="theme_color_scheme_autogenerate">Iš pagrindinės spalvos</string>
-    <string name="theme_color_scheme_palette_color">Paletė</string>
-    <string name="import_theme_apply">Nustatyti tema</string>
-    <string name="theme_color_scheme_custom_color">Neorignali</string>
-    <string name="import_theme_error">Pasirinktas failas neperskaitytais. Įsitikinkite ,kad tai teisingas temos failas (*.kvtheme), ir galimai šis failas pažeistas.</string>
     <string name="preference_screen_plugins">Priedai</string>
     <string name="no_plugins_installed">Nėra priedų</string>
     <string name="preference_search_contacts">Kontaktai</string>
@@ -442,7 +427,6 @@
     <string name="note_widget_file_read_error">Nepavyko perskaityti ūžrašo</string>
     <string name="note_widget_file_write_error">Nepavyko išsaugoti ūžrašo</string>
     <string name="note_widget_file_write_error_description">Ūžrašas buvo neįrašytas į nuorodos failą. Galimai perkeltas at ištrintas. Kopija yra išsaugota į paleidėjo atmintį.</string>
-    <string name="confirmation_delete_color_scheme">Ar tikrai norite ištrinti spalvų schema %1$s\?</string>
     <string name="preference_use_system_default">Naudokite sistemos numatyta spalva</string>
     <string name="shortcut_label_unavailable">Nepasiekemas</string>
     <string name="shortcut_unavailable_description">Nuoroda nepasiekiama ,nes %1$s nėra numatytoji namų programėlė</string>
