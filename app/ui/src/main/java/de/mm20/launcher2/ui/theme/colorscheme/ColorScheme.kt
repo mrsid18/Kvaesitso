@@ -14,10 +14,7 @@ import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.themes.colors.CorePalette
 import de.mm20.launcher2.themes.colors.DefaultDarkColorScheme
 import de.mm20.launcher2.themes.colors.DefaultLightColorScheme
-import de.mm20.launcher2.themes.colors.ColorScheme as ThemeColorScheme
-import de.mm20.launcher2.themes.colors.Colors as ThemeColors
 import de.mm20.launcher2.themes.colors.get
-import de.mm20.launcher2.themes.colors.merge
 import de.mm20.launcher2.ui.locals.LocalWallpaperColors
 import dynamiccolor.ColorSpec
 import hct.Hct
@@ -26,63 +23,53 @@ import scheme.SchemeExpressive
 import scheme.SchemeTonalSpot
 
 @Composable
-fun lightColorSchemeOf(colors: ThemeColors): ColorScheme {
-    return colorSchemeOf(false, colors.lightColorScheme.merge(DefaultLightColorScheme), colors.corePalette)
-}
-
-@Composable
-fun darkColorSchemeOf(colors: ThemeColors): ColorScheme {
-    return colorSchemeOf(true, colors.darkColorScheme.merge(DefaultDarkColorScheme), colors.corePalette)
-}
-
-@Composable
-fun colorSchemeOf(dark: Boolean, colorScheme: ThemeColorScheme, corePalette: CorePalette): ColorScheme {
-    val defaultPalette = systemCorePalette(dark)
-    return remember(colorScheme, corePalette, defaultPalette) {
-        val mergedCorePalette = corePalette.merge(defaultPalette)
+fun colorSchemeOf(dark: Boolean): ColorScheme {
+    val colorScheme = if (dark) DefaultDarkColorScheme else DefaultLightColorScheme
+    val corePalette = systemCorePalette(dark)
+    return remember(colorScheme, corePalette) {
         ColorScheme(
-            primary = Color(colorScheme.primary.get(mergedCorePalette)),
-            onPrimary = Color(colorScheme.onPrimary.get(mergedCorePalette)),
-            primaryContainer = Color(colorScheme.primaryContainer.get(mergedCorePalette)),
-            onPrimaryContainer = Color(colorScheme.onPrimaryContainer.get(mergedCorePalette)),
-            secondary = Color(colorScheme.secondary.get(mergedCorePalette)),
-            onSecondary = Color(colorScheme.onSecondary.get(mergedCorePalette)),
-            secondaryContainer = Color(colorScheme.secondaryContainer.get(mergedCorePalette)),
-            onSecondaryContainer = Color(colorScheme.onSecondaryContainer.get(mergedCorePalette)),
-            tertiary = Color(colorScheme.tertiary.get(mergedCorePalette)),
-            onTertiary = Color(colorScheme.onTertiary.get(mergedCorePalette)),
-            tertiaryContainer = Color(colorScheme.tertiaryContainer.get(mergedCorePalette)),
-            onTertiaryContainer = Color(colorScheme.onTertiaryContainer.get(mergedCorePalette)),
-            error = Color(colorScheme.error.get(mergedCorePalette)),
-            onError = Color(colorScheme.onError.get(mergedCorePalette)),
-            errorContainer = Color(colorScheme.errorContainer.get(mergedCorePalette)),
-            onErrorContainer = Color(colorScheme.onErrorContainer.get(mergedCorePalette)),
-            surface = Color(colorScheme.surface.get(mergedCorePalette)),
-            onSurface = Color(colorScheme.onSurface.get(mergedCorePalette)),
-            onSurfaceVariant = Color(colorScheme.onSurfaceVariant.get(mergedCorePalette)),
-            outline = Color(colorScheme.outline.get(mergedCorePalette)),
-            outlineVariant = Color(colorScheme.outlineVariant.get(mergedCorePalette)),
-            surfaceContainerLowest = Color(colorScheme.surfaceContainerLowest.get(mergedCorePalette)),
-            surfaceContainerLow = Color(colorScheme.surfaceContainerLow.get(mergedCorePalette)),
-            surfaceContainer = Color(colorScheme.surfaceContainer.get(mergedCorePalette)),
-            surfaceContainerHigh = Color(colorScheme.surfaceContainerHigh.get(mergedCorePalette)),
-            surfaceContainerHighest = Color(colorScheme.surfaceContainerHighest.get(mergedCorePalette)),
-            surfaceDim = Color(colorScheme.surfaceDim.get(mergedCorePalette)),
-            surfaceBright = Color(colorScheme.surfaceBright.get(mergedCorePalette)),
-            inverseOnSurface = Color(colorScheme.inverseOnSurface.get(mergedCorePalette)),
-            inverseSurface = Color(colorScheme.inverseSurface.get(mergedCorePalette)),
-            inversePrimary = Color(colorScheme.inversePrimary.get(mergedCorePalette)),
-            surfaceTint = Color(colorScheme.surfaceTint.get(mergedCorePalette)),
-            background = Color(colorScheme.background.get(mergedCorePalette)),
-            onBackground = Color(colorScheme.onBackground.get(mergedCorePalette)),
-            scrim = Color(colorScheme.scrim.get(mergedCorePalette)),
-            surfaceVariant = Color(colorScheme.surfaceVariant.get(mergedCorePalette)),
+            primary = Color(colorScheme.primary.get(corePalette)),
+            onPrimary = Color(colorScheme.onPrimary.get(corePalette)),
+            primaryContainer = Color(colorScheme.primaryContainer.get(corePalette)),
+            onPrimaryContainer = Color(colorScheme.onPrimaryContainer.get(corePalette)),
+            secondary = Color(colorScheme.secondary.get(corePalette)),
+            onSecondary = Color(colorScheme.onSecondary.get(corePalette)),
+            secondaryContainer = Color(colorScheme.secondaryContainer.get(corePalette)),
+            onSecondaryContainer = Color(colorScheme.onSecondaryContainer.get(corePalette)),
+            tertiary = Color(colorScheme.tertiary.get(corePalette)),
+            onTertiary = Color(colorScheme.onTertiary.get(corePalette)),
+            tertiaryContainer = Color(colorScheme.tertiaryContainer.get(corePalette)),
+            onTertiaryContainer = Color(colorScheme.onTertiaryContainer.get(corePalette)),
+            error = Color(colorScheme.error.get(corePalette)),
+            onError = Color(colorScheme.onError.get(corePalette)),
+            errorContainer = Color(colorScheme.errorContainer.get(corePalette)),
+            onErrorContainer = Color(colorScheme.onErrorContainer.get(corePalette)),
+            surface = Color(colorScheme.surface.get(corePalette)),
+            onSurface = Color(colorScheme.onSurface.get(corePalette)),
+            onSurfaceVariant = Color(colorScheme.onSurfaceVariant.get(corePalette)),
+            outline = Color(colorScheme.outline.get(corePalette)),
+            outlineVariant = Color(colorScheme.outlineVariant.get(corePalette)),
+            surfaceContainerLowest = Color(colorScheme.surfaceContainerLowest.get(corePalette)),
+            surfaceContainerLow = Color(colorScheme.surfaceContainerLow.get(corePalette)),
+            surfaceContainer = Color(colorScheme.surfaceContainer.get(corePalette)),
+            surfaceContainerHigh = Color(colorScheme.surfaceContainerHigh.get(corePalette)),
+            surfaceContainerHighest = Color(colorScheme.surfaceContainerHighest.get(corePalette)),
+            surfaceDim = Color(colorScheme.surfaceDim.get(corePalette)),
+            surfaceBright = Color(colorScheme.surfaceBright.get(corePalette)),
+            inverseOnSurface = Color(colorScheme.inverseOnSurface.get(corePalette)),
+            inverseSurface = Color(colorScheme.inverseSurface.get(corePalette)),
+            inversePrimary = Color(colorScheme.inversePrimary.get(corePalette)),
+            surfaceTint = Color(colorScheme.surfaceTint.get(corePalette)),
+            background = Color(colorScheme.background.get(corePalette)),
+            onBackground = Color(colorScheme.onBackground.get(corePalette)),
+            scrim = Color(colorScheme.scrim.get(corePalette)),
+            surfaceVariant = Color(colorScheme.surfaceVariant.get(corePalette)),
         )
     }
 }
 
 @Composable
-fun systemCorePalette(dark: Boolean): CorePalette {
+private fun systemCorePalette(dark: Boolean): CorePalette {
     val uiSettings: UiSettings = koinInject()
     val compatModeColors by remember {
         uiSettings.compatModeColors

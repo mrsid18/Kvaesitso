@@ -136,15 +136,11 @@
     <string name="preference_theme">Tema</string>
     <string name="preference_theme_light">Ljust</string>
     <string name="preference_theme_dark">Mörkt</string>
-    <string name="preference_screen_colors">Färgschema</string>
-    <string name="preference_colors_default">Standard</string>
-    <string name="preference_colors_bw">Svartvitt</string>
     <string name="preference_screen_about">Om</string>
     <string name="preference_version">Version</string>
     <string name="preference_category_links">Länkar</string>
     <string name="preference_category_licenses">Open source-licenser</string>
     <string name="open_webpage">Öppna hemsida</string>
-    <string name="preference_screen_appearance_summary">Anpassa utseendet och känslan</string>
     <string name="preference_weather_provider">Leverantör</string>
     <string name="provider_metno">MET Norway</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -235,7 +231,6 @@
     <string name="preference_search_favorites_summary">Visa fastnålade och ofta använda objekt ovanför apprutan</string>
     <string name="menu_customize">Anpassa</string>
     <string name="action_undo">Ångra</string>
-    <string name="action_import">Importera</string>
     <string name="action_done">Klar</string>
     <string name="action_more_actions">Fler åtgärder</string>
     <string name="action_install">Installera</string>

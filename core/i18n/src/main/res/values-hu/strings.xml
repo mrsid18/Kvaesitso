@@ -112,7 +112,6 @@
     </plurals>
     <string name="edit">Szerkesztés</string>
     <string name="edit_favorites_dialog_empty_section">Húzza ide az elemeket</string>
-    <string name="action_import">Importálás</string>
     <string name="disclaimer_currency_converter">Az Európai Központi Bank által naponta egyszer közzétett árfolyamok. Az összes adat „úgy, ahogy van”, mindenféle garancia nélkül. Ezen adakoért semmilyen felelősséget nem vállalunk. \n \nUtoljára frissítve: %1$s</string>
     <string name="music_widget_no_data">Még nem játszott le média tartalmat</string>
     <string name="weather_condition_sleetshowers">Havas eső záporok</string>
@@ -136,7 +135,6 @@
     <string name="weather_widget_set_location">Hely kiválasztása</string>
     <string name="weather_location_search_no_result">A hely nem található</string>
     <string name="missing_permission_appshortcuts_search">Állítsa be a(z) %1$s alkalmazást alapértelmezett indítóként a telepített alkalmazások kereséséhez.</string>
-    <string name="preference_colors_default">Alapértelmezés</string>
     <string name="preference_force_themed_icons">Ikonok kényszerítése a témához</string>
     <string name="missing_permission_music_widget">A médialejátszás vezérléséhez értesítési hozzáférés szükséges</string>
     <string name="missing_permission_calendar_search">A naptárban való kereséshez naptárengedély szükséges</string>
@@ -149,13 +147,11 @@
     <string name="preference_screen_integrations_summary">Fiókok és szolgáltatások kezelése</string>
     <string name="missing_permission_calendar_widget">A közelgő események megjelenítéséhez naptárengedély szükséges</string>
     <string name="weather_condition_heavysnowshowers">Heves hó záporok</string>
-    <string name="preference_colors_bw">Fekete-fehér</string>
     <string name="preference_force_themed_icons_summary">Alkalmazás színösszeállításának használata az összes ikonra, beleértve a nem támogatottakat is (nem ajánlott)</string>
     <string name="weather_condition_cloudy">Felhős</string>
     <string name="weather_condition_hail">Jégeső</string>
     <string name="weather_condition_snowshowersandthunder">Hó záporok és mennydörgés</string>
     <string name="weather_condition_lightssleetshowersandthunder">Enyhe havas eső záporok és mennydörgés</string>
-    <string name="preference_screen_colors">Színösszeállítás</string>
     <string name="weather_condition_wind">Szél</string>
     <string name="weather_condition_snowshowers">Hó záporok</string>
     <string name="weather_condition_heavyrainandthunder">Heves eső és mennydörgés</string>
@@ -191,7 +187,6 @@
     <string name="preference_themed_icons_summary">Ikonok színezése az alkalmazás színösszeállításával</string>
     <string name="open_webpage">Weboldal megnyitása</string>
     <string name="preference_screen_about_summary">Alkalmazás- és licencadatok</string>
-    <string name="preference_screen_appearance_summary">Megjelenés testreszabása</string>
     <string name="preference_weather_provider">Szolgáltató</string>
     <string name="preference_screen_integrations">Integrációk</string>
     <string name="provider_metno">MET Norway</string>
@@ -203,7 +198,6 @@
     <string name="preference_screen_appearance">Megjelenés</string>
     <string name="preference_theme_light">Világos</string>
     <string name="preference_theme_dark">Sötét</string>
-    <string name="preference_custom_colors_corepalette">Színpaletta</string>
     <string name="preference_debug_dump_heap_in_progress">Pillanatfelvétel készítése…</string>
     <string name="preference_icon_shape_square">Négyzet</string>
     <string name="weather_condition_partlycloudy">Részben felhős</string>
@@ -220,8 +214,6 @@
     <string name="weather_no_data">Az időjárás adatok nem állnak rendelkezésre</string>
     <string name="missing_permission_auto_location">A tartózkodási hely automatikus meghatározásához helyhozzáférés szükséges</string>
     <string name="missing_permission_contact_search_settings">A névjegyek kereséséhez névjegyengedély szükséges</string>
-    <string name="preference_cards_shape_rounded">Kerekített</string>
-    <string name="preference_cards_shape_cut">Csapott</string>
     <string name="preference_icon_shape">Alakzat</string>
     <string name="preference_icon_shape_rounded_square">Lekerekített négyzet</string>
     <string name="preference_icon_shape_squircle">Kerekített négyzet</string>
@@ -253,7 +245,6 @@
     <string name="weather_condition_heavysleetandthunder">Heves havas eső és mennydörgés</string>
     <string name="missing_permission_files_search">A fájlok kereséséhez tárhelyengedély szükséges ezen az eszközön</string>
     <string name="missing_permission_appshortcuts_create">Állítsa be a(z) %1$s alkalmazást alapértelmezett indítóként a parancsikonok létrehozásához.</string>
-    <string name="import_theme_error">A kiválasztott fájlt nem lehetett beolvasni. Győződjön meg arról, hogy érvényes témát (*.kvtheme) választott ki és hogy a fájl nem-e sérült.</string>
     <string name="favorites_empty_tag">Nincsenek elemek ilyen címkével</string>
     <string name="preference_search_unitconverter_summary">Használat: 1,5 kg, vagy 4 cm &gt;&gt; in</string>
     <string name="preference_search_bar_launch_on_enter_summary">Ugrás a kiemelt keresési találatra vagy gyorsműveletre, az „Enter” gomb megérintésekor</string>
@@ -366,7 +357,6 @@
     <string name="widget_config_music_integration_settings">Médiavezérlő-integráció beállításai</string>
     <string name="note_widget_link_file">Hivatkozás a fájlra</string>
     <string name="preference_use_system_default">Rendszer alapértelmezésének használata</string>
-    <string name="theme_color_scheme_autogenerate">Az elsődleges színből</string>
     <string name="shortcut_unavailable_description">Ez a parancsikon nem érhető el, mert a(z) %1$s nem az alapértelmezett indító</string>
     <string name="restore_different_minor_version">Ez a biztonsági mentés a(z) %1$s egy másik verziójával készült. Előfordulhat, hogy egyes adatok nem lesznek helyesen visszaállítva.</string>
     <string name="frequently_used_rows">Sorok száma</string>
@@ -413,7 +403,6 @@
     <string name="preference_screen_tags_summary">Címkék és címkézett elemek kezelése</string>
     <string name="preference_category_favorites_frequently_used">Gyakran használt</string>
     <string name="preference_screen_homescreen">Kezdőképernyő</string>
-    <string name="preference_screen_homescreen_summary">Keresősáv, háttérkép, rendszersávok</string>
     <string name="preference_weather_integration">Időjárás</string>
     <string name="preference_media_integration">Médiavezérlés</string>
     <string name="restore_invalid_file">A kiválasztott fájl nem tűnik biztonsági mentésnek. Biztosan a megfelelő fájlt választotta ki?</string>
@@ -433,11 +422,6 @@
     <string name="note_widget_file_read_error">Hiba a jegyzet olvasásakor</string>
     <string name="note_widget_file_write_error">Hiba a jegyzet mentésekor</string>
     <string name="note_widget_file_write_error_description">A jegyzetet nem lehetett a kapcsolódó fájlba írni. A másolat el lett mentve az indító alkalmazás belső tárolójába</string>
-    <string name="confirmation_delete_color_scheme">Biztosan törölni szeretné a(z) %1$s nevű színösszeállítást?</string>
-    <string name="theme_color_scheme_custom_color">Egyéni</string>
-    <string name="theme_color_scheme_palette_color">Paletta</string>
-    <string name="preference_restore_default">Visszaállítás alapértelmezésre</string>
-    <string name="import_theme_apply">Téma alkalmazása</string>
     <string name="shortcut_label_unavailable">Nem érhető el</string>
     <string name="tag_exists_error">Egy ilyen nevű címke már létezik</string>
     <string name="tag_name">Címkenév</string>
@@ -453,7 +437,6 @@
     <string name="preference_mdy_color_source_system">Rendszer</string>
     <string name="preference_mdy_color_source">Dinamikus színek forrása</string>
     <string name="preference_mdy_color_source_wallpaper">Háttérkép</string>
-    <string name="preference_category_advanced">Haladó</string>
     <string name="preference_plugin_enable">Bővítmény engedélyezése</string>
     <string name="unavailable_searchable">Ez az elem már nem létezik</string>
     <string name="widget_use_theme_colors">Téma színének használata</string>
@@ -554,32 +537,6 @@
     </plurals>
     <string name="preference_gesture_swipe_up">Felfelé húzás</string>
     <string name="gesture_action_widgets">Modulok</string>
-    <string name="preference_screen_shapes">Alakzatok</string>
-    <string name="preference_shapes_default">Alapértelmezés</string>
-    <string name="preference_shapes_extra_round">Nagyon lekerekített</string>
-    <string name="preference_shapes_rect">Négyszögletes</string>
-    <string name="preference_shapes_base">Alap alakzat</string>
-    <string name="confirmation_delete_shapes_scheme">Biztosan törölni szeretné a(z) %1$s nevű alakzatsémát?</string>
-    <string name="no_selection">Nincs kiválasztva semmi</string>
-    <string name="save_as_file">Mentés fájlként</string>
-    <string name="theme_export_title">Téma exportálása</string>
-    <string name="theme_bundle_name">Név</string>
-    <string name="theme_bundle_author">Szerző</string>
-    <string name="import_theme_exists">A téma már létezik, ezért frissítve lesz</string>
-    <string name="theme_import_title">Téma importálása</string>
-    <string name="import_theme_contents">Tartalom</string>
-    <string name="preference_colors_high_contrast">Nagy kontraszt</string>
-    <string name="preference_transparencies_default">Alapértelmezés</string>
-    <string name="preference_screen_transparencies">Átlátszóság</string>
-    <string name="preference_transparencies_semi_transparent">Félig átlátszó</string>
-    <string name="confirmation_delete_transparencies_scheme">Valóban törölni akarja a(z) %1$s átlátszósági sémát?</string>
-    <string name="new_theme_name">(névtelen)</string>
-    <string name="preference_screen_typography">Tipográfia</string>
-    <string name="preference_typography_fonts">Betűtípusok</string>
-    <string name="font_category_device_default">Eszköz alapértelmezése</string>
-    <string name="font_name_device_headline">Címsor alapértelmezett betűtípusa</string>
-    <string name="font_name_device_body">Eszköz szövegének betűtípusa</string>
-    <string name="font_category_generic">Általános</string>
     <string name="music_widget_interactive_progress_bar">Interaktív folyamatsáv</string>
     <string name="preference_search_apps">Alkalmazások</string>
     <string name="preference_search_apps_summary">Összes alkalmazás megjelenítése, ha a keresőmező üres</string>
@@ -616,18 +573,6 @@
     <string name="tag_name_empty_error">A név nem lehet üres</string>
     <string name="create_tag_title">Új címke</string>
     <string name="edit_tag_title">Címke szerkesztése</string>
-    <string name="typo_preview_extra_short">Aa</string>
-    <string name="typo_preview_short1">Éva</string>
-    <string name="typo_preview_short2">Típus</string>
-    <string name="typo_preview_medium1">Budapest</string>
-    <string name="typo_preview_medium2">Előnézet</string>
-    <string name="typo_preview_long">Árvíztűrő tükörfúrógép\n0123456789</string>
-    <string name="preference_create_colors">Új színséma</string>
-    <string name="preference_create_shapes">Új alakzatséma</string>
-    <string name="preference_create_typography">Új tipográfiai séma</string>
-    <string name="preference_create_transparency">Új átlátszósági séma</string>
-    <string name="add_font_style">Betűtípus hozzáadása</string>
-    <string name="remove_font_style">Betűtípus eltávolítása</string>
     <string name="gesture_action_widgets_indexed">Modulok (%1$d)</string>
     <string name="preference_calendar_system">Naptárrendszer</string>
     <string name="preference_calendar_system_primary">Elsődleges naptár</string>

@@ -1,20 +1,13 @@
 package de.mm20.launcher2.ui.settings.homescreen
 
-import android.content.Context
-import android.content.Intent
-import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.core.content.getSystemService
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.preferences.ScreenOrientation
-import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.preferences.ui.UiSettings
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -35,64 +28,6 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHomeScreenLayout(layout)
     }
 
-    val dimWallpaper = uiSettings.dimWallpaper
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
-
-    fun setDimWallpaper(dimWallpaper: Boolean) {
-        uiSettings.setDimWallpaper(dimWallpaper)
-    }
-
-    val blurWallpaper = uiSettings.blurWallpaper
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
-
-    fun setBlurWallpaper(blurWallpaper: Boolean) {
-        uiSettings.setBlurWallpaper(blurWallpaper)
-    }
-
-    val blurWallpaperRadius = uiSettings.wallpaperBlurRadius
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), 32)
-
-    fun setBlurWallpaperRadius(blurWallpaperRadius: Int) {
-        uiSettings.setWallpaperBlurRadius(blurWallpaperRadius)
-    }
-
-    fun openWallpaperChooser(context: AppCompatActivity) {
-        context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null))
-    }
-
-    fun isBlurAvailable(context: Context): Boolean {
-        if (!isAtLeastApiLevel(31)) return false
-        return context.getSystemService<WindowManager>()?.isCrossWindowBlurEnabled == true
-    }
-
-    val statusBarIcons = uiSettings.statusBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setLightStatusBar(statusBarColor: SystemBarColors) {
-        uiSettings.setStatusBarColor(statusBarColor)
-    }
-
-    val navBarIcons = uiSettings.navigationBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setLightNavBar(navBarColors: SystemBarColors) {
-        uiSettings.setNavigationBarColor(navBarColors)
-    }
-
-    val hideStatusBar = uiSettings.hideStatusBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setHideStatusBar(hideStatusBar: Boolean) {
-        uiSettings.setHideStatusBar(hideStatusBar)
-    }
-
-    val hideNavBar = uiSettings.hideNavigationBar
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setHideNavBar(hideNavBar: Boolean) {
-        uiSettings.setHideNavigationBar(hideNavBar)
-    }
-
     val fixedRotation = uiSettings.orientation.map { it != ScreenOrientation.Auto }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
@@ -105,13 +40,6 @@ class HomescreenSettingsScreenVM(
 
     fun setWidgetEditButton(editButton: Boolean) {
         uiSettings.setWidgetEditButton(editButton)
-    }
-
-    val chargingAnimation = uiSettings.chargingAnimation
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setChargingAnimation(chargingAnimation: Boolean) {
-        uiSettings.setChargingAnimation(chargingAnimation)
     }
 
     companion object : KoinComponent {

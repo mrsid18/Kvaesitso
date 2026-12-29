@@ -12,7 +12,6 @@
     <string name="menu_customize">Tilpass</string>
     <string name="menu_open_file">Åpne</string>
     <string name="action_undo">Angre</string>
-    <string name="action_import">Importer</string>
     <string name="menu_remove">Fjern</string>
     <string name="menu_calendar_open_externally">Åpne i kalender-app</string>
     <string name="app_info_version">Versjon %1$s</string>
@@ -112,10 +111,8 @@
     <string name="preference_screen_about">Om</string>
     <string name="preference_version">Versjon</string>
     <string name="preference_category_licenses">Åpen kildekode-lisenser</string>
-    <string name="preference_category_advanced">Avansert</string>
     <string name="open_webpage">Åpne nettside</string>
     <string name="preference_screen_about_summary">App- og lisensinformasjon</string>
-    <string name="preference_screen_appearance_summary">Tilpass utseende</string>
     <string name="preference_weather_provider">Tilbyder</string>
     <string name="provider_metno">Meteorologisk institutt</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (kun Tyskland)</string>
@@ -184,16 +181,11 @@
     <string name="preference_theme">Tema</string>
     <string name="preference_theme_light">Lyst</string>
     <string name="preference_theme_dark">Mørkt</string>
-    <string name="preference_screen_colors">Fargeskjema</string>
-    <string name="preference_colors_default">Standard</string>
-    <string name="preference_colors_bw">Sorthvitt</string>
-    <string name="preference_custom_colors_corepalette">Fargepalett</string>
     <string name="preference_mdy_color_source_system">System</string>
     <string name="preference_mdy_color_source_wallpaper">Bakgrunn</string>
     <string name="preference_debug_dump_heap_summary">Knips et øyeblikksbilde for analysere minnebruk. Appen vil fryse frem til denne prosessen er ferdig.</string>
     <string name="preference_debug_dump_heap_in_progress">Knipser øyeblikksbilde…</string>
     <string name="preference_category_icons">Ikoner</string>
-    <string name="preference_cards_shape_rounded">Avrundet</string>
     <string name="preference_icon_shape">Form</string>
     <string name="preference_icon_shape_square">Firkantet</string>
     <string name="preference_icon_shape_rounded_square">Avrundet firkant</string>
@@ -292,7 +284,6 @@
     <string name="missing_permission_file_search_settings">Tilgang til ekstern lagring kreves for å søke i denne enhetens filer</string>
     <string name="preference_blur_wallpaper">Tilslør bakgrunn</string>
     <string name="missing_permission_files_search">Gi tilgang til lagring for å søke i bilder, media og dokumenter på denne enheten.</string>
-    <string name="preference_screen_homescreen_summary">Søkefelt, bakgrunn, systemlinjer</string>
     <string name="backup_complete">Sikkerhetskopiering fullført.</string>
     <string name="preference_search_localfiles">Lokale filer</string>
     <string name="preference_widgets_edit_button_summary">Vis en knapp for å legge til, fjerne og omrokkere widgeter</string>
@@ -346,9 +337,7 @@
     <string name="preference_search_files_summary">Søk i lokale filer og skylagrede filer</string>
     <string name="preference_grid_labels">Vis merkelapper</string>
     <string name="preference_screen_debug">Feilsøking</string>
-    <string name="preference_cards_shape_cut">Klipp ut</string>
     <string name="plugin_type_weather">Værtilbyder</string>
-    <string name="theme_color_scheme_autogenerate">Fra primærfarge</string>
     <string name="app_label_locked_profile">Låst</string>
     <string name="preference_search_favorites_summary">Vis festede og ofte brukte oppføringer over app-rutenettet</string>
     <string name="customize_item_label">Etikett</string>
@@ -389,8 +378,6 @@
     <string name="note_widget_linked_file_summary">Lenket med %1$s</string>
     <string name="note_widget_conflict_action_resolve">Løs</string>
     <string name="note_widget_conflict_file_version">Nåværende filinnhold:</string>
-    <string name="preference_restore_default">Gjenopprett standard</string>
-    <string name="theme_color_scheme_custom_color">Tilpasset</string>
     <string name="item_visibility_search_only">Søkeresultater</string>
     <string name="customize_item_tags">Etiketter</string>
     <string name="music_widget_previous_track">Forrige tittel</string>
@@ -418,7 +405,6 @@
     <string name="missing_permission_file_search_settings_android10">Tilgang til alle filer kreves for å kunne søke i lokale filer</string>
     <string name="search_filter_tools">Verktøy</string>
     <string name="search_filter_apps">Apper</string>
-    <string name="confirmation_delete_color_scheme">Er du sikker på at du vil slette fargeskjemaet %1$s?</string>
     <string name="preference_notification_badges_summary">Vis en prikk for applikasjoner med uleste varsler</string>
     <string name="preference_screen_search_summary">Søk, etiketter, skjulte oppføringer</string>
     <string name="preference_search_calendar_summary">Søk i kommende avtaler og hendelser</string>
@@ -449,8 +435,6 @@
     <string name="note_widget_conflict_local_version">Seneste lagrede versjon:</string>
     <string name="preference_use_system_default">Bruk systemstandard</string>
     <string name="widget_config_music_integration_settings">Innstillinger for mediakontroll-integrasjon</string>
-    <string name="theme_color_scheme_palette_color">Palett</string>
-    <string name="import_theme_apply">Bruk tema</string>
     <string name="search_filter_online">Nettresultater</string>
     <string name="plugin_type_calendar">Kalender</string>
     <string name="music_widget_next_track">Neste tittel</string>
@@ -475,12 +459,6 @@
     <string name="widget_removed">Widget fjernet</string>
     <string name="weather_condition_thunder">Torden</string>
     <string name="weather_condition_haze">Dis</string>
-    <string name="preference_colors_high_contrast">Høykontrast</string>
-    <string name="preference_screen_shapes">Former</string>
-    <string name="preference_shapes_extra_round">Rundere</string>
-    <string name="preference_shapes_rect">Rektangulært</string>
-    <string name="preference_screen_transparencies">Gjennomsiktighet</string>
-    <string name="preference_transparencies_default">Standard</string>
     <string name="preference_debug_cleanup_database_summary">Fjern ødelagte og ubrukte oppføringer fra launcher-databasen</string>
     <string name="preference_category_enabled_plugins">Skrudd på</string>
     <string name="preference_category_installed_plugins">Installert</string>
@@ -521,9 +499,6 @@
     <string name="note_widget_conflict_description">Den lenkede filen er ikke tom og innholdet stemmer ikke med den seneste lagrede versjonen av dette notatet. Hvilken versjon ønsker du å beholde?</string>
     <string name="note_widget_file_read_error">Noe gikk galt ved å lese notatet</string>
     <string name="note_widget_file_write_error">Noe gikk galt ved å lagre notatet</string>
-    <string name="new_theme_name">(uten tittel)</string>
-    <string name="import_theme_contents">Innhold</string>
-    <string name="import_theme_exists">Temaet eksisterer allerede og vil bli oppdatert</string>
     <string name="shortcut_unavailable_description">Snarveien er utilgjengelig siden %1$s ikke er satt som startapp</string>
     <string name="plugin_action_setup">Konfigurer</string>
     <string name="plugin_type_contacts">Kontakter</string>

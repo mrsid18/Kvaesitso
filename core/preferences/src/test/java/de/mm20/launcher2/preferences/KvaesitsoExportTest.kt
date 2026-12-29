@@ -5,6 +5,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
+import java.util.UUID
 
 class KvaesitsoExportTest {
     private val everywhere = { action: GestureAction ->
@@ -39,6 +40,19 @@ class KvaesitsoExportTest {
         for (style in AppListStyle.entries) {
             val json = LauncherSettingsData(appListStyle = style).toKvaesitsoJson()
             assertEquals(JsonPrimitive(style != AppListStyle.Grid), json["gridList"])
+        }
+    }
+
+    @Test
+    fun savedThemeIdsStayForKvaesitso() {
+        val id = UUID(1L, 2L)
+        val saved = Json.encodeToString(
+            LauncherSettingsData.serializer(),
+            LauncherSettingsData(uiColorsId = id, uiShapesId = id, uiTransparenciesId = id, uiTypographyId = id),
+        )
+        val json = Json.decodeFromString(LauncherSettingsData.serializer(), saved).toKvaesitsoJson()
+        for (key in listOf("uiColorsId", "uiShapesId", "uiTransparenciesId", "uiTypographyId")) {
+            assertEquals(key, JsonPrimitive(id.toString()), json[key])
         }
     }
 }

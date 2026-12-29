@@ -21,7 +21,6 @@
     <string name="menu_open_file">Aç</string>
     <!-- Shown in a snackbar after an item has been hidden. %1$s: label of the item -->
     <string name="action_undo">Geri Al</string>
-    <string name="action_import">İçe Aktar</string>
     <string name="action_done">Bitti</string>
     <string name="action_more_actions">Diğer eylemler</string>
     <string name="action_install">Yükle</string>
@@ -201,9 +200,7 @@
     <string name="shortcut_summary">%1$s tarafından</string>
     <!-- Close a dialog -->
     <string name="close">Kapat</string>
-    <string name="no_selection">Seçim yok</string>
     <string name="save">Kaydet</string>
-    <string name="save_as_file">Dosya olarak kaydet</string>
     <string name="duplicate">Kopyasını oluştur</string>
     <string name="edit">Düzenle</string>
     <string name="skip">Atla</string>
@@ -360,32 +357,16 @@
     <string name="preference_theme">Tema</string>
     <string name="preference_theme_light">Gündüz</string>
     <string name="preference_theme_dark">Gece</string>
-    <string name="preference_screen_colors">Renk şeması</string>
-    <string name="preference_colors_default">Varsayılan</string>
-    <string name="preference_colors_high_contrast">Yüksek kontrast</string>
-    <string name="preference_colors_bw">Siyah ve beyaz</string>
-    <string name="preference_custom_colors_corepalette">Renk paleti</string>
     <string name="preference_mdy_color_source">Dinamik renkler için kaynak</string>
     <string name="preference_mdy_color_source_system">Sistem</string>
     <string name="preference_mdy_color_source_wallpaper">Duvar Kağıdı</string>
-    <string name="preference_screen_shapes">Şekiller</string>
-    <string name="preference_shapes_default">Varsayılan</string>
-    <string name="preference_shapes_extra_round">Ekstra yuvarlak</string>
-    <string name="preference_shapes_rect">Dikdörtgen</string>
-    <string name="preference_shapes_base">Temel şekil</string>
-    <string name="preference_screen_typography">Tipografi</string>
-    <string name="preference_screen_transparencies">Şeffaflık</string>
-    <string name="preference_transparencies_default">Varsayılan</string>
-    <string name="preference_transparencies_semi_transparent">Yarı şeffaf</string>
     <string name="preference_screen_about">Hakkında</string>
     <string name="preference_version">Sürüm</string>
     <string name="preference_category_links">Bağlantılar</string>
     <string name="preference_category_licenses">Açık kaynak lisansları</string>
-    <string name="preference_category_advanced">Gelişmiş</string>
     <!-- Open website of an open source library -->
     <string name="open_webpage">Web sitesini aç</string>
     <string name="preference_screen_about_summary">Uygulama ve lisans bilgileri</string>
-    <string name="preference_screen_appearance_summary">Görünümü ve hissi özelleştirin</string>
     <string name="preference_weather_provider">Sağlayıcı</string>
     <string name="provider_metno">MET Norveç</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -413,8 +394,6 @@
         <item quantity="other">%1$d giriş kaldırıldı</item>
     </plurals>
     <string name="preference_category_icons">Simgeler</string>
-    <string name="preference_cards_shape_rounded">Yuvarlak</string>
-    <string name="preference_cards_shape_cut">Kesik</string>
     <string name="preference_icon_shape">Şekil</string>
     <string name="preference_icon_shape_square">Kare</string>
     <string name="preference_icon_shape_rounded_square">Yuvarlak kare</string>
@@ -543,7 +522,6 @@
     <string name="preference_compact_tags">Kompakt etiketler</string>
     <string name="preference_widgets_edit_button_summary">Araç eklemek, kaldırmak ve yeniden düzenlemek için bir düğme göster</string>
     <string name="preference_screen_homescreen">Ana ekran</string>
-    <string name="preference_screen_homescreen_summary">Arama çubuğu, duvar kağıdı, sistem çubukları</string>
     <string name="preference_screen_icons">Izgara ve simgeler</string>
     <string name="preference_screen_icons_summary">Izgara boyutu, simgeler, rozetler</string>
     <string name="preference_weather_integration">Hava Durumu</string>
@@ -661,19 +639,7 @@
     <string name="note_widget_file_read_error_description">Bağlantılı dosya okunamadı. Başlatıcının dahili depolamasından bir kopya geri yüklendi. Notu düzenlerseniz, bağlantılı dosya muhtemelen üzerine yazılacaktır</string>
     <string name="note_widget_file_write_error">Not kaydedilirken hata oluştu</string>
     <string name="note_widget_file_write_error_description">Not, bağlantılı dosyaya yazılamadı. Başlatıcının dahili depolamasına bir kopya kaydedildi</string>
-    <string name="confirmation_delete_color_scheme">%1$s renk şemasını gerçekten silmek istiyor musunuz?</string>
-    <string name="confirmation_delete_shapes_scheme">%1$s şekil şemasını gerçekten silmek istiyor musunuz?</string>
-    <string name="confirmation_delete_transparencies_scheme">%1$s şeffaflık şemasını gerçekten silmek istiyor musunuz?</string>
-    <string name="new_theme_name">(isimsiz)</string>
     <string name="preference_use_system_default">Sistem varsayılanını kullan</string>
-    <string name="theme_color_scheme_autogenerate">Ana renkten</string>
-    <string name="theme_color_scheme_palette_color">Palet</string>
-    <string name="theme_color_scheme_custom_color">Özel</string>
-    <string name="preference_restore_default">Varsayılana geri yükle</string>
-    <string name="import_theme_contents">İçerikler</string>
-    <string name="import_theme_apply">Temayı uygula</string>
-    <string name="import_theme_exists">Tema zaten mevcut ve güncellenecek</string>
-    <string name="import_theme_error">Seçilen dosya okunamadı. Lütfen geçerli bir tema dosyası (*.kvtheme) seçtiğinizden ve dosyanın bozuk olmadığından emin olun.</string>
     <string name="shortcut_label_unavailable">Kullanılamıyor</string>
     <string name="app_label_locked_profile">Kilitli</string>
     <!-- %1$s: app name -->
@@ -737,15 +703,6 @@
         <item quantity="one">%1$s liste seçildi</item>
         <item quantity="other">%1$s liste seçildi</item>
     </plurals>
-    <string name="theme_export_title">Temayı dışa aktar</string>
-    <string name="theme_import_title">Temayı içe aktar</string>
-    <string name="theme_bundle_name">Ad</string>
-    <string name="theme_bundle_author">Yazar</string>
-    <string name="preference_typography_fonts">Font şekilleri</string>
-    <string name="font_category_device_default">Cihaz varsayılanı</string>
-    <string name="font_name_device_headline">Varsayılan başlık yazı tipi</string>
-    <string name="font_name_device_body">Cihaz metin yazı tipi</string>
-    <string name="font_category_generic">Genel</string>
     <string name="music_widget_interactive_progress_bar">İnteraktif ilerleme barı</string>
     <string name="widget_name_apps">Uygulamalar</string>
     <string name="preference_category_enabled_plugins">Etkin</string>
@@ -776,24 +733,12 @@
     <string name="preference_value_disabled">Devre dışı</string>
     <string name="select_tag">Etiket seçin</string>
     <string name="action_quit">Çık</string>
-    <string name="preference_create_colors">Yeni renk şeması</string>
-    <string name="preference_create_shapes">Yeni şekil temaları</string>
-    <string name="preference_create_typography">Yeni yazım şemaları</string>
-    <string name="preference_create_transparency">Yeni şeffaflık şeması</string>
     <string name="create_search_action_title">Yeni hızlı hareket</string>
     <string name="edit_search_action_title">hızlı hareketi düzenle</string>
     <string name="tag_name_empty_error">İsim bölümü boş kalamaz</string>
-    <string name="add_font_style">yeni bir font ekle</string>
-    <string name="remove_font_style">bu fontu kaldır</string>
     <string name="create_tag_title">Yeni etiket</string>
     <string name="edit_tag_title">Etiketi düzenle</string>
     <string name="dialog_discard_unsaved">Kaydetmeden çıkılsın mı?</string>
-    <string name="typo_preview_extra_short">Aa</string>
-    <string name="typo_preview_short1">Ağaç</string>
-    <string name="typo_preview_short2">Yazı</string>
-    <string name="typo_preview_medium1">İçli köfte</string>
-    <string name="typo_preview_medium2">Önizleme</string>
-    <string name="typo_preview_long">Çevik kahverenkli tilki\n123456789\'un üstünden atlar</string>
     <string name="gesture_action_widgets_indexed">%1$d Widgetları</string>
     <string name="preference_calendar_system">Takvim sistemi</string>
     <string name="preference_calendar_system_primary">Birincil takvim</string>
