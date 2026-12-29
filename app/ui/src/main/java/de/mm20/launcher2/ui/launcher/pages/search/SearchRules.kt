@@ -59,6 +59,24 @@ internal fun isPlainNumber(query: String): Boolean = PlainNumber.matches(query.t
 
 private val PlainNumber = Regex("[+-]?(\\d+([.,]\\d+)*[.,]?|[.,]\\d+)")
 
+/**
+ * Whether [query] is part of a phone number, like "555 12" or "(0170) 12", and one of [numbers] has
+ * its digits, also without the zeros in front, which a country code replaces.
+ */
+internal fun matchesPhoneNumber(query: String, numbers: List<String>): Boolean {
+    if (!PhoneQuery.matches(query)) return false
+    val digits = query.filter { it.isDigit() }
+    if (digits.length < 3) return false
+    // What is left must still be 3 digits, or "007" would find every number with a 7
+    val wanted = listOf(digits, digits.trimStart('0')).filter { it.length >= 3 }
+    return numbers.any { number ->
+        val has = number.filter { it.isDigit() }
+        wanted.any { it in has }
+    }
+}
+
+private val PhoneQuery = Regex("[\\d\\s+().\\-/]+")
+
 internal enum class EnterTarget { Match, Action, None }
 
 internal fun enterTarget(

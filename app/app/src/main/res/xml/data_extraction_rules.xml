@@ -20,6 +20,10 @@
         <exclude
             domain="sharedpref"
             path="semantic_search_key.xml" />
+        <!-- What was typed to open things stays on the device. -->
+        <exclude
+            domain="sharedpref"
+            path="search_choices.xml" />
     </cloud-backup>
     <device-transfer>
         <include
@@ -41,5 +45,9 @@
         <exclude
             domain="sharedpref"
             path="semantic_search_key.xml" />
+        <!-- What was typed to open things stays on the device. -->
+        <exclude
+            domain="sharedpref"
+            path="search_choices.xml" />
     </device-transfer>
 </data-extraction-rules>

@@ -30,6 +30,7 @@ internal data class AndroidContact(
     override val postalAddresses: List<PostalAddress>,
     override val customActions: List<CustomContactAction>, internal val lookupKey: String,
     override val labelOverride: String? = null,
+    override val otherNames: List<String> = emptyList(),
 ) : Contact {
 
 

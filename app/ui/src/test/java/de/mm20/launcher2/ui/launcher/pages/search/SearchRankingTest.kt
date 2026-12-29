@@ -135,7 +135,7 @@ class SearchRankingTest {
 
     @Test
     fun tagHitIsNotWeak() {
-        val inputs = listOf(RankInput("food scanner"), RankInput("zomato", isApp = true, hasTag = true))
+        val inputs = listOf(RankInput("food scanner"), RankInput("zomato", isApp = true, isFoundOtherwise = true))
         val zomato = strongOf(rank("food", inputs)).single { it.index == 1 }
         assertEquals(MatchKind.Contains, zomato.kind)
     }
@@ -149,7 +149,7 @@ class SearchRankingTest {
 
     @Test
     fun tagDoesNotLowerABetterNameMatch() =
-        assertEquals(MatchKind.NamePrefix, rank("food", listOf(RankInput("food scanner", hasTag = true))).single().kind)
+        assertEquals(MatchKind.NamePrefix, rank("food", listOf(RankInput("food scanner", isFoundOtherwise = true))).single().kind)
 
     @Test
     fun usageBreaksTiesWithinAKindOnly() {
@@ -163,6 +163,64 @@ class SearchRankingTest {
     @Test
     fun trailingSpaceIsIgnored() =
         assertEquals(MatchKind.Exact, rank("sam ", listOf(contact("sam"))).single().kind)
+
+    @Test
+    fun whatWasChosenComesFirstEvenBeforeAnExactName() {
+        val inputs = listOf(contact("ma"), app("mail"), RankInput("google maps", isApp = true, isChosen = true))
+        assertEquals("google maps", ranked("ma", inputs).first())
+        assertEquals("google maps", best("ma", inputs))
+    }
+
+    @Test
+    fun aChosenGuessStaysAndMakesNoOtherOneWeak() {
+        fun strong(vararg inputs: RankInput) =
+            strongOf(rank("ytm", inputs.toList())).map { inputs[it.index].label }
+
+        val chosen = RankInput("youtube music", isChosen = true)
+        assertEquals(listOf("youtube music", "ytm desktop"), strong(RankInput("ytm desktop"), chosen))
+        assertEquals("youtube music", best("ytm", listOf(RankInput("ytm desktop"), chosen)))
+        assertEquals(listOf("youtube music", "nytimes"), strong(RankInput("nytimes"), chosen))
+        assertFalse(rank("ytm", listOf(chosen)).single().isReal)
+    }
+
+    @Test
+    fun anotherNameCountsAtBestAsAWord() {
+        fun kind(query: String, vararg otherNames: String) =
+            rank(query, listOf(RankInput("robert smith", otherNames = otherNames.toList()))).single().kind
+        assertEquals(MatchKind.WordPrefix, kind("bob", "bob"))
+        assertEquals(MatchKind.WordPrefix, kind("bo", "bobby"))
+        assertEquals(MatchKind.Contains, kind("obb", "bobby"))
+        // The label's own match is not lowered
+        assertEquals(MatchKind.NamePrefix, kind("rob", "robbie"))
+    }
+
+    @Test
+    fun aNicknameBeatsGuessesButNotAnExactName() {
+        val bob = RankInput("robert smith", otherNames = listOf("bob"))
+        assertEquals("robert smith", best("bob", listOf(app("b o backup"), bob)))
+        assertEquals("bob", best("bob", listOf(bob, contact("bob"))))
+    }
+
+    @Test
+    fun theScoreOfAnotherNameCounts() {
+        // By its label alone, the little usage would not make up for a score of 0
+        val inputs = listOf(
+            contact("anna bobson"),
+            RankInput("robert smith", weight = 0.2f, otherNames = listOf("bob")),
+        )
+        assertEquals(listOf("robert smith", "anna bobson"), ranked("bob", inputs))
+    }
+
+    @Test
+    fun phoneNumbers() {
+        val numbers = listOf("+49 170 555-1234")
+        for (query in listOf("555", "555 12", "(170) 555", "+49170", "0170 555", "1.7.0"))
+            assertTrue(query, matchesPhoneNumber(query, numbers))
+        for (query in listOf("55", "556", "call 555", "007", "000", "+-()", ""))
+            assertFalse(query, matchesPhoneNumber(query, numbers))
+        assertTrue(matchesPhoneNumber("007", listOf("1007")))
+        assertFalse(matchesPhoneNumber("555", emptyList()))
+    }
 
     @Test
     fun plainNumbers() {

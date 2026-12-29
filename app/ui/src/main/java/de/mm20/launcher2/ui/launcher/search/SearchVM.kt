@@ -1,5 +1,6 @@
 package de.mm20.launcher2.ui.launcher.search
 
+import android.content.Context
 import android.os.UserHandle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateListOf
@@ -37,7 +38,9 @@ import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.launcher.pages.search.RankInput
 import de.mm20.launcher2.ui.launcher.pages.search.Ranked
+import de.mm20.launcher2.ui.launcher.pages.search.SearchChoices
 import de.mm20.launcher2.ui.launcher.pages.search.bestOf
+import de.mm20.launcher2.ui.launcher.pages.search.matchesPhoneNumber
 import de.mm20.launcher2.ui.launcher.pages.search.rank
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +68,7 @@ internal class RankedResults(val query: String, val results: List<RankedResult>)
 
 class SearchVM : ViewModel(), KoinComponent {
 
+    private val context: Context by inject()
     private val favoritesService: FavoritesService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
     private val permissionsManager: PermissionsManager by inject()
@@ -203,6 +207,7 @@ class SearchVM : ViewModel(), KoinComponent {
             return
         }
 
+        val category = onlyCategory
         searchJob = viewModelScope.launch {
             val hiddenItemKeys = if (!filters.hiddenItems) searchableRepository.getKeys(
                 maxVisibility = VisibilityLevel.Hidden,
@@ -227,7 +232,7 @@ class SearchVM : ViewModel(), KoinComponent {
                     if (filters.apps && results.apps == null) return@collect
 
                     val ranked = withContext(Dispatchers.Default) {
-                        rankResults(query, results, hiddenKeys, workUser)
+                        rankResults(query, category, results, hiddenKeys, workUser)
                     }
 
                     rankedResults.value = RankedResults(query, ranked)
@@ -249,6 +254,7 @@ class SearchVM : ViewModel(), KoinComponent {
     /** Ranks everything in [results] that can be saved, except for the [hiddenKeys]. */
     private suspend fun rankResults(
         query: String,
+        category: SearchCategory?,
         results: SearchResults,
         hiddenKeys: Set<String>,
         workUser: UserHandle?,
@@ -267,18 +273,31 @@ class SearchVM : ViewModel(), KoinComponent {
         val weights = items.map { it.key }.chunked(999).fold(emptyMap<String, Double>()) { all, keys ->
             all + searchableRepository.getWeights(keys).first()
         }
+        val normalizedQuery = stringNormalizer.normalize(query)
+        val chosen = SearchChoices.learned(context, category, normalizedQuery.trim())
         val inputs = items.map {
+            val contact = it as? Contact
             RankInput(
                 label = normalize(it.labelOverride ?: it.label),
                 isApp = it is Application,
                 weight = weights[it.key]?.toFloat() ?: 0f,
-                hasTag = it.key in results.keysByAttribute,
+                isFoundOtherwise = it.key in results.keysByAttribute || contact != null &&
+                        matchesPhoneNumber(query, contact.phoneNumbers.map { phone -> phone.number }),
+                otherNames = contact?.otherNames.orEmpty().map(::normalize),
+                isChosen = it.key == chosen,
             )
         }
-        return rank(stringNormalizer.normalize(query), inputs).map {
+        return rank(normalizedQuery, inputs).map {
             val item = items[it.index]
             RankedResult(item, it, workUser != null && (item as? Application)?.user == workUser)
         }
+    }
+
+    /** [item] was opened from [query], so it comes first for it from the next search on. */
+    internal fun recordChoice(category: SearchCategory?, query: String, item: SavableSearchable) {
+        // The apps of a private space leave no trace
+        if (query.isBlank() || (item as? Application)?.isPrivate == true) return
+        SearchChoices.record(context, category, stringNormalizer.normalize(query.trim()).trim(), item.key)
     }
 
     private fun normalize(label: String): String =

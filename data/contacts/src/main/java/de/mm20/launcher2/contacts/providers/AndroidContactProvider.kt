@@ -7,6 +7,7 @@ import android.provider.ContactsContract
 import android.telephony.PhoneNumberUtils
 import androidx.core.database.getLongOrNull
 import androidx.core.database.getStringOrNull
+import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.ktx.distinctByEquality
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.contact.ContactInfoType
@@ -22,42 +23,29 @@ import kotlinx.coroutines.withContext
  */
 internal class AndroidContactProvider(
     private val context: Context,
+    private val index: ContactIndex,
 ) : ContactProvider {
     override suspend fun search(
         query: String,
         allowNetwork: Boolean
-    ): List<Contact> {
-        val results = withContext(Dispatchers.IO) {
-            val proj = arrayOf(
-                ContactsContract.RawContacts.CONTACT_ID,
-                ContactsContract.RawContacts._ID
-            )
-            val sel =
-                "${ContactsContract.RawContacts.DISPLAY_NAME_PRIMARY} LIKE ? OR ${ContactsContract.RawContacts.DISPLAY_NAME_ALTERNATIVE} LIKE ? OR ${ContactsContract.RawContacts.PHONETIC_NAME} LIKE ? OR ${ContactsContract.RawContacts.SORT_KEY_PRIMARY} LIKE ?"
-            val selArgs = arrayOf("%$query%", "%$query%", "%$query%", "%$query%")
-            val cursor = context.contentResolver.query(
-                ContactsContract.RawContacts.CONTENT_URI, proj, sel, selArgs, null
-            ) ?: return@withContext mutableListOf()
-            //Maps raw contact ids to contact ids
-            val contactMap = mutableMapOf<Long, MutableSet<Long>>()
-            while (cursor.moveToNext()) {
-                contactMap.getOrPut(cursor.getLong(0)) { mutableSetOf() }.add(cursor.getLong(1))
+    ): List<Contact> = withContext(Dispatchers.IO) {
+        try {
+            index.search(query) { entry ->
+                getWithRawIds(entry.id, entry.rawIds)?.let { contact ->
+                    contact.copy(otherNames = entry.names.filter { it != contact.name })
+                }
             }
-            cursor.close()
-            val results = mutableListOf<Contact>()
-            for ((id, rawIds) in contactMap) {
-                getWithRawIds(id, rawIds)?.let { results.add(it) }
-                if (results.size > 15) break
-            }
-            results
+        } catch (e: SecurityException) {
+            // The permission can be revoked at any time
+            CrashReporter.logException(e)
+            emptyList()
         }
-        return results
     }
 
     /**
      * Combine the given raw contact ids into a single contact.
      */
-    private suspend fun getWithRawIds(id: Long, rawIds: Set<Long>): Contact? =
+    private suspend fun getWithRawIds(id: Long, rawIds: Set<Long>): AndroidContact? =
         withContext(Dispatchers.IO) {
             val s = "${ContactsContract.Data.RAW_CONTACT_ID} IN (${rawIds.joinToString(", ")})"
             val dataCursor = context.contentResolver.query(

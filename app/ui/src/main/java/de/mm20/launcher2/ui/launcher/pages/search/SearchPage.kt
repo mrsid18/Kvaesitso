@@ -381,7 +381,11 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         val actions = searchVM.searchActionResults
         val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
         // "e" and "pi" are constants, but more likely the start of a name
-        val result = if (prefix != null || isPlainNumber(query) || query.none { it.isDigit() }) null
+        // and "555-1234" is no subtraction if it is someone's number
+        val isNumberOfBest = (best?.item as? Contact)?.let { contact ->
+            matchesPhoneNumber(query, contact.phoneNumbers.map { it.number })
+        } == true
+        val result = if (prefix != null || isPlainNumber(query) || isNumberOfBest || query.none { it.isDigit() }) null
         else searchVM.calculatorResults.firstOrNull()?.let {
             ResultLine("= ${it.formattedString}", it.solution.toString())
         } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
@@ -444,6 +448,11 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 else -> launcher.launch(context, item, bounds)
             }
         }
+        // Called once a match is open. Without a typed name there is nothing to learn.
+        val learn = { item: SavableSearchable ->
+            val (typedPrefix, term) = splitPrefix(fieldState.text.toString())
+            searchVM.recordChoice(typedPrefix?.category, term, item)
+        }
         val latestOpen by rememberUpdatedState(open)
         val latestBest by rememberUpdatedState(best)
         // From the same composition as the best match, so the two belong together
@@ -461,13 +470,13 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                     else WebsearchAction("", term.trim(), searchVM.webWithSift.value).start(context)
                 }
             } else scope.launch {
-                // Only results for what was typed count. The exact name is right, even if more results
-                // are on their way. Otherwise, wait until they settle.
+                // Only results for what was typed count. The exact name and what was chosen before are
+                // right, even if more results are on their way. Otherwise, wait until they settle.
                 val wanted = term.trim()
                 withTimeoutOrNull(EnterTimeoutMs) {
                     while (true) {
                         if (latestRankedQuery == wanted) {
-                            if (latestBest?.label.equals(wanted, ignoreCase = true)) break
+                            if (latestBest?.isChosen == true || latestBest?.label.equals(wanted, ignoreCase = true)) break
                             val settle = if (latestBest != null) SettleMs else ActionSettleMs
                             if (SystemClock.uptimeMillis() - lastChange.get() >= settle) break
                         }
@@ -476,7 +485,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 } ?: return@launch
                 if (fieldState.text.toString() != typed) return@launch
                 when (enterTarget(term, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
-                    EnterTarget.Match -> latestOpen(latestBest!!.item, null)
+                    EnterTarget.Match -> latestBest!!.item.let { if (latestOpen(it, null)) learn(it) }
                     EnterTarget.Action -> latestAction!!.start(context)
                     EnterTarget.None -> {}
                 }
@@ -572,13 +581,13 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                             val contact = match.item as? Contact
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 MatchText(match, tone, hold, Modifier.weight(1f, fill = false)) { bounds ->
-                                    open(match.item, bounds)
+                                    if (open(match.item, bounds)) learn(match.item)
                                 }
                                 if (contact != null && contact.phoneNumbers.isNotEmpty() &&
                                     prefix != SearchPrefix.Message && prefix != SearchPrefix.WhatsApp
                                 ) {
                                     val description = stringResource(R.string.minimal_search_call, match.label)
-                                    IconButton(onClick = { callFirst(contact) }) {
+                                    IconButton(onClick = { if (callFirst(contact)) learn(contact) }) {
                                         Icon(painterResource(R.drawable.call_24px), description, tint = tone.ink)
                                     }
                                 }
@@ -741,11 +750,12 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                         ActionChip(label, tone, {
                             Icon(painterResource(icon), null, Modifier.size(20.dp), tint = tone.ink)
                         }) {
-                            when (prefix) {
+                            val opened = when (prefix) {
                                 SearchPrefix.Message -> launcher.message(context, bestContact!!, number)
                                 SearchPrefix.WhatsApp -> launcher.whatsApp(context, bestContact!!, number)
                                 else -> launcher.call(context, bestContact!!, number, callOnTap)
                             }
+                            if (opened) learn(bestContact!!)
                         }
                     }
                     actions.forEach { action ->
@@ -794,8 +804,14 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
     SearchPrefix.Web, SearchPrefix.Maps -> false
 }
 
-private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
-    constructor(result: RankedResult) : this(result.item, kindOf(result.item), result.isWork)
+private class Match(
+    val item: SavableSearchable,
+    val kind: Int?,
+    val work: Boolean,
+    val isChosen: Boolean = false,
+) {
+    constructor(result: RankedResult) :
+            this(result.item, kindOf(result.item), result.isWork, result.ranked.isChosen)
 
     val label: String = item.labelOverride ?: item.label
 
