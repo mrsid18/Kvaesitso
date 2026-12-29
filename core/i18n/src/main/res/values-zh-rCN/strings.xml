@@ -493,9 +493,7 @@
     <string name="calendar_widget_next_day">下一天</string>
     <string name="widget_removed">组件已删除</string>
     <string name="preference_search_local_calendar_summary">在此设备搜索日历</string>
-    <string name="preference_grid_list_style">显示应用为列表</string>
     <string name="preference_grid_list_icons">显示应用图标在列表</string>
-    <string name="preference_grid_list_style_summary">以列表而非网格形式显示应用程序</string>
     <string name="preference_grid_list_icons_summary">在列表视图中显示图标</string>
     <string name="item_visibility_calendar_default">日历工具与搜索结果</string>
     <string name="item_visibility_search_only">搜索结果</string>

@@ -191,12 +191,16 @@ internal fun Modifier.appHold(
     hold: AppHold,
     badge: Int?,
     onPress: (Boolean) -> Unit,
+    /** For rows and cells taller than [HoldRowHeight]: the menu puts the name at their middle. */
+    centerName: Boolean = false,
     onOpen: (IntRect?) -> Unit,
 ): Modifier {
     val haptic = LocalHapticFeedback.current
     val rowPx = with(LocalDensity.current) { HoldRowHeight.roundToPx().toFloat() }
     val bounds = remember { arrayOfNulls<IntRect>(1) }
     val windowTop = remember { FloatArray(1) }
+    val height = remember { IntArray(1) }
+    fun nameTop() = if (centerName) windowTop[0] + (height[0] - rowPx) / 2 else windowTop[0]
     val showShortcuts = stringResource(R.string.minimal_show_shortcuts)
     val open by rememberUpdatedState(onOpen)
     val press by rememberUpdatedState(onPress)
@@ -205,11 +209,12 @@ internal fun Modifier.appHold(
         .onGloballyPositioned {
             bounds[0] = it.boundsInWindow().roundToIntRect()
             windowTop[0] = it.positionInWindow().y
+            height[0] = it.size.height
         }
         .semantics(mergeDescendants = true) {
             role = Role.Button
             onClick { open(bounds[0]); true }
-            onLongClick(showShortcuts) { hold.begin(entry, windowTop[0], rowPx, currentBadge); true }
+            onLongClick(showShortcuts) { hold.begin(entry, nameTop(), rowPx, currentBadge); true }
         }
         .pointerInput(entry, hold) {
             awaitEachGesture {
@@ -230,7 +235,7 @@ internal fun Modifier.appHold(
                     return@awaitEachGesture
                 }
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                hold.begin(entry, windowTop[0], rowPx, currentBadge)
+                hold.begin(entry, nameTop(), rowPx, currentBadge)
                 trackHold(down, sticky = false, hold, haptic) { windowTop[0] - hold.areaTop + it.position.y }
             }
         }

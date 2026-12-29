@@ -479,7 +479,6 @@
     <string name="action_install">Instalar</string>
     <string name="preference_tasks_integration_ready">Integración con Tasks está completamente configurada y lista para usarse.</string>
     <string name="preference_search_local_calendar_summary">Buscar calendarios en este dispositivo</string>
-    <string name="preference_grid_list_style">Mostrar aplicaciones en una lista</string>
     <string name="preference_grid_list_icons">Mostrar íconos de aplicaciones en lista</string>
     <string name="preference_grid_list_icons_summary">Mostrar íconos en la vista de lista</string>
     <string name="preference_compact_tags">Etiquetas compactas</string>
@@ -488,7 +487,6 @@
         <item quantity="many">+%1$d tareas sin terminar</item>
         <item quantity="other">+%1$d tareas sin terminar</item>
     </plurals>
-    <string name="preference_grid_list_style_summary">Mostrar aplicaciones en una lista en lugar de una cuadrícula</string>
     <string name="preference_search_tasks">Tareas</string>
     <string name="preference_calendar_hide_completed">Ocultar tareas completadas</string>
     <string name="action_more_actions">Más acciones</string>

@@ -527,10 +527,8 @@
     <string name="preference_contacts_call_on_tap_summary">Iniciar a chamada imediatamente ao tocar em um número de telefone</string>
     <string name="profile_private_profile_state_locked">Espaço Privado está bloqueado.</string>
     <string name="calendar_widget_previous_day">Dia anterior</string>
-    <string name="preference_grid_list_style">Exibir aplicativos em lista</string>
     <string name="preference_grid_list_icons">Exibir ícones de aplicativos em lista</string>
     <string name="preference_clock_widget_time_format_24h">24-horas</string>
-    <string name="preference_grid_list_style_summary">Exibir aplicativos por lista em vez de grade</string>
     <string name="preference_grid_list_icons_summary">Mostrar ícones na exibição por lista</string>
     <string name="preference_clock_widget_time_format">Formato de horário</string>
     <string name="preference_search_local_calendar_summary">Procurar calendários no dispositivo</string>

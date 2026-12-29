@@ -469,9 +469,7 @@
     <string name="preference_search_local_calendar_summary">Egutegiak gailu honetan bilatu</string>
     <string name="theme_color_scheme_autogenerate">Kolore primariotik</string>
     <string name="import_theme_error">Hautatutako fitxategia ezin izan da irakurri. Ziurtatu baliozko gai-fitxategia hautatu duzula (*.kvtheme), eta fitxategia ez dagoela hondatuta.</string>
-    <string name="preference_grid_list_style">Aplikazioak zerrenda batean erakutsi</string>
     <string name="preference_grid_list_icons">Aplikazio ikonoak zerrenda batean erakutsi</string>
-    <string name="preference_grid_list_style_summary">Aplikazioak zerrenda batean erakutsi sareta batean ordez</string>
     <string name="preference_grid_list_icons_summary">Erakutsi ikonoak zerrenda-ikuspegian</string>
     <string name="shortcut_unavailable_description">Lasterbide hau ez dago erabilgarri %1$s ez delako abiarazle lehenetsia</string>
     <string name="music_widget_play">Erreproduzitu</string>

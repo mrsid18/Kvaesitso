@@ -326,11 +326,9 @@
     <string name="preference_category_grid">Grella</string>
     <string name="preference_grid_icon_size">Tamaño da icona</string>
     <string name="preference_grid_column_count">Número de columnas</string>
-    <string name="preference_grid_list_style">Amosar as aplicacións nunha lista</string>
     <string name="preference_grid_list_icons">Amosar as iconas das aplicacións na lista</string>
     <string name="preference_grid_labels">Amosar etiquetas</string>
     <string name="preference_grid_labels_summary">Amosar o nome da aplicación debaixo da icona</string>
-    <string name="preference_grid_list_style_summary">Amosar as aplicacións nunha lista en lugar dunha grella</string>
     <string name="preference_grid_list_icons_summary">Amosar iconas na vista de lista</string>
     <string name="preference_screen_debug">Depurar</string>
     <string name="preference_screen_debug_summary">Ferramentas de resolución de problemas</string>

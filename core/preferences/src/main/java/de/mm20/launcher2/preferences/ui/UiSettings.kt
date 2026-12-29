@@ -1,5 +1,6 @@
 package de.mm20.launcher2.preferences.ui
 
+import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
@@ -20,8 +21,9 @@ data class GridSettings(
     val columnCount: Int = 5,
     val iconSize: Int = 48,
     val showLabels: Boolean = true,
-    val showList: Boolean = false,
-    val showListIcons: Boolean = true,
+    val appListStyle: AppListStyle = AppListStyle.Minimal,
+    /** Always false in [AppListStyle.Minimal] */
+    val showListIcons: Boolean = false,
 )
 
 class UiSettings internal constructor(
@@ -45,8 +47,8 @@ class UiSettings internal constructor(
         get() = launcherDataStore.data.map {
             GridSettings(
                 showLabels = it.gridLabels,
-                showList = it.gridList,
-                showListIcons = it.gridListIcons,
+                appListStyle = it.appListStyle,
+                showListIcons = it.gridListIcons && it.appListStyle != AppListStyle.Minimal,
                 iconSize = it.gridIconSize,
                 columnCount = it.gridColumnCount,
             )
@@ -70,9 +72,9 @@ class UiSettings internal constructor(
         }
     }
 
-    fun setGridShowList(showList: Boolean) {
+    fun setAppListStyle(style: AppListStyle) {
         launcherDataStore.update {
-            it.copy(gridList = showList)
+            it.copy(appListStyle = style)
         }
     }
 

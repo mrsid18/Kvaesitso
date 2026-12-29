@@ -528,9 +528,7 @@
     <string name="preference_clock_widget_time_format_12h">12-uur</string>
     <string name="plugin_type_contacts">Contactpersonen</string>
     <string name="preference_search_local_calendar_summary">Agenda\'s zoeken op dit apparaat</string>
-    <string name="preference_grid_list_style">Apps in een lijst weergeven</string>
     <string name="preference_grid_list_icons">App-pictogrammen in lijst weergeven</string>
-    <string name="preference_grid_list_style_summary">Apps weergeven in een lijst in plaats van in een raster</string>
     <string name="preference_grid_list_icons_summary">Pictogrammen weergeven in de lijstweergave</string>
     <string name="preference_contacts_call_on_tap">Tik om te bellen</string>
     <string name="preference_contacts_call_on_tap_summary">Start direct, zonder bevestiging, een gesprek bij het tikken op een telefoonnummer</string>

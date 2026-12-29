@@ -4,7 +4,10 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.applications.AppRepository
+import de.mm20.launcher2.badges.Badge
 import de.mm20.launcher2.badges.BadgeService
+import de.mm20.launcher2.icons.IconService
+import de.mm20.launcher2.icons.LauncherIcon
 import de.mm20.launcher2.profiles.Profile
 import de.mm20.launcher2.profiles.ProfileManager
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
@@ -21,6 +24,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
@@ -48,6 +52,7 @@ class AppsVM : ViewModel(), KoinComponent {
     private val badgeService: BadgeService by inject()
     private val stringNormalizer: StringNormalizer by inject()
     private val searchUiSettings: SearchUiSettings by inject()
+    private val iconService: IconService by inject()
 
     /** Kvaesitso's setting for whether Enter opens the best match. */
     val launchOnEnter: StateFlow<Boolean> = searchUiSettings.launchOnEnter
@@ -76,6 +81,18 @@ class AppsVM : ViewModel(), KoinComponent {
 
     /** Number of the notification badge of [app], null for none. Follows Kvaesitso's badge setting. */
     fun badge(app: Application): Flow<Int?> = badgeService.getBadge(app).map { it?.number }
+
+    /** The whole badge, to draw on an icon */
+    fun iconBadge(app: Application): Flow<Badge?> = badgeService.getBadge(app)
+
+    private val icons = HashMap<Pair<String, Int>, StateFlow<LauncherIcon?>>()
+
+    /** Kept, so a row that scrolls back in has its icon at once. */
+    fun icon(app: Application, size: Int): StateFlow<LauncherIcon?> = icons.getOrPut(app.key to size) {
+        iconService.getIcon(app, size)
+            .flowOn(Dispatchers.Default)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+    }
 
     /** The apps whose name matches [query], best first. */
     fun search(query: String): List<AppEntry> {

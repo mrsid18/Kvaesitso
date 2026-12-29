@@ -92,7 +92,7 @@ data class LauncherSettingsData internal constructor(
     val gridColumnCount: Int = 5,
     val gridIconSize: Int = 48,
     val gridLabels: Boolean = true,
-    val gridList: Boolean = false,
+    val appListStyle: AppListStyle = AppListStyle.Minimal,
     val gridListIcons: Boolean = true,
 
     val searchBarKeyboard: Boolean = true,
@@ -178,6 +178,15 @@ data class LauncherSettingsData internal constructor(
     ) : this(
         gridColumnCount = context.resources.getInteger(R.integer.config_columnCount),
     )
+}
+
+/** How apps are shown on the All apps page and in "All results". */
+@Serializable
+enum class AppListStyle {
+    /** Names only */
+    Minimal,
+    List,
+    Grid,
 }
 
 /** What the minimal home screen is painted with. */

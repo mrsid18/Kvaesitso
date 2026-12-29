@@ -520,10 +520,8 @@
     <string name="preference_contacts_call_on_tap_summary">輕觸電話號碼時不經確認立即撥號</string>
     <string name="plugin_type_contacts">聯絡人</string>
     <string name="preference_grid_list_icons">在列表中顯示應用程式圖示</string>
-    <string name="preference_grid_list_style_summary">以列表而不是網格顯示應用程式</string>
     <string name="preference_grid_list_icons_summary">在列表檢視中顯示圖示</string>
     <string name="preference_search_local_calendar_summary">在此裝置上搜尋日曆</string>
-    <string name="preference_grid_list_style">在列表中顯示應用程式</string>
     <string name="missing_permission_call_contacts_settings">需要電話權限以撥號</string>
     <string name="import_theme_exists">即將更新已存在的主題</string>
     <string name="theme_bundle_author">作者</string>

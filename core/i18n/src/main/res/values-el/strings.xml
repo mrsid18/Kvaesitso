@@ -422,9 +422,7 @@
     <string name="preference_category_animations">Κινήσεις</string>
     <string name="preference_charging_animation">Κίνηση φόρτισης</string>
     <string name="preference_charging_animation_summary">Αναπαραγωγή κίνησης φούσκας κατά τη φόρτιση της συσκευής</string>
-    <string name="preference_grid_list_style">Εμφάνιση εφαμογών σε λίστα</string>
     <string name="preference_grid_list_icons">Εμφάνιση εικονιδίων εφαρμογών στη λίστα</string>
-    <string name="preference_grid_list_style_summary">Εμφάνιση εφαρμογών σε λίστα αντί σε πλέγμα</string>
     <string name="preference_grid_list_icons_summary">Εμφάνιση εικονιδίων στην προβολή λίστας</string>
     <string name="preference_clock_widget_time_format">Μορφή ώρας</string>
     <string name="preference_clock_widget_time_format_24h">24ωρο</string>

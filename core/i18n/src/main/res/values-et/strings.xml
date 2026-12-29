@@ -311,7 +311,6 @@
     <string name="preference_screen_typography">Tüpograafia</string>
     <string name="widget_config_weather_compact">Kompaktne režiim</string>
     <string name="preference_screen_plugins_summary">Halda paigaldatud pluginaid</string>
-    <string name="preference_grid_list_style_summary">Näita rakendusi võrgustiku asemel nimekirjana</string>
     <string name="preference_search_calendar_summary">Otsi tulevasi kokkuleppeid ja sündmusi</string>
     <string name="preference_search_bar_launch_on_enter">Käivita sisenemisel</string>
     <string name="preference_hidden_items_summary">Halda peidetud rakendusi ja otsingutulemusi</string>
@@ -332,7 +331,6 @@
     <string name="weather_condition_clearsky">Selge taevas</string>
     <string name="widget_config_calendar_missing_calendars_hint">Ei leidnud oma kalendreid?</string>
     <string name="preference_screen_transparencies">Läbipaistvus</string>
-    <string name="preference_grid_list_style">Näita rakendusi nimekirjana</string>
     <string name="websearch_dialog_delete_icon">Kustuta ikoon</string>
     <string name="widget_name_notes">Märkus</string>
     <string name="edit_favorites_dialog_tags">Sildid</string>

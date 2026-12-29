@@ -13,6 +13,7 @@ import de.mm20.launcher2.icons.IconService
 import de.mm20.launcher2.icons.LauncherIcon
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
+import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.ui.BadgeSettings
 import de.mm20.launcher2.preferences.ui.IconSettings
@@ -53,8 +54,8 @@ class IconsSettingsScreenVM(
         uiSettings.setGridShowLabels(showLabels)
     }
 
-    fun setShowList(showList: Boolean) {
-        uiSettings.setGridShowList(showList)
+    fun setAppListStyle(style: AppListStyle) {
+        uiSettings.setAppListStyle(style)
     }
 
     fun setShowListIcons(showIcons: Boolean) {

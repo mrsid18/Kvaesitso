@@ -5,6 +5,7 @@ import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /*
  * Pure layout maths of the all apps screen. Everything is unit-agnostic: pass px or dp,
@@ -94,6 +95,28 @@ internal fun anchorRow(scroll: Float, height: Float, row: Float, count: Int): In
     val maxScroll = count * row - height
     val line = if (maxScroll <= 0f) 0f else scroll / maxScroll * height
     return floor((scroll + line) / row).toInt().coerceIn(0, count - 1)
+}
+
+/** Row of the app at [index], with [columns] apps next to each other. A list has one column. */
+internal fun gridRow(index: Int, columns: Int): Int = index / columns
+
+/** Rows that [count] apps take, the last one may be partial. */
+internal fun gridRows(count: Int, columns: Int): Int = (count + columns - 1) / columns
+
+/** Group that stands for [row]: that of its first app, or of the very last app in the last row. */
+internal fun groupAtRow(starts: IntArray, row: Int, columns: Int): Int {
+    val count = starts.last()
+    return groupAt(starts, if (row >= gridRows(count, columns) - 1) count - 1 else row * columns)
+}
+
+/** Scroll that puts the rows of [group] next to [center], as far as the ends of the list allow. */
+internal fun jumpScroll(starts: IntArray, group: Int, columns: Int, row: Int, center: Float, height: Int): Int {
+    if (group !in 0 until starts.size - 1) return 0
+    val first = gridRow(starts[group], columns)
+    val rows = gridRow(starts[group + 1] - 1, columns) - first + 1
+    val top = listTop(rows, row.toFloat(), center, height.toFloat())
+    val max = (gridRows(starts.last(), columns) * row - height).coerceAtLeast(0)
+    return (first * row - top.roundToInt()).coerceIn(0, max)
 }
 
 /** How hard a finger at [y] pulls the list: 0 in the middle, up to -1 and 1 within [zone] of an edge. */

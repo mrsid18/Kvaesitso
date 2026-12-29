@@ -380,11 +380,9 @@
     <string name="preference_about_telegram">קבוצת טלגרם</string>
     <string name="preference_about_fdroid">מאגר F-Droid</string>
     <string name="preference_enforce_icon_shape">אכיפת צורה</string>
-    <string name="preference_grid_list_style">הצג יישומים ברשימה</string>
     <string name="preference_grid_list_icons">הצגת סמלי היישומים ברשימה</string>
     <string name="preference_grid_labels">הצגת תוויות</string>
     <string name="preference_grid_labels_summary">הצגת שם היישום מתחת לסמל</string>
-    <string name="preference_grid_list_style_summary">הצגת היישומים ברשימה במקום ברשת</string>
     <string name="preference_grid_list_icons_summary">הצגת הסמלים בתצוגת רשימה</string>
     <string name="preference_screen_debug">ניפוי שגיאות</string>
     <string name="preference_screen_debug_summary">כלים לפתרון בעיות</string>

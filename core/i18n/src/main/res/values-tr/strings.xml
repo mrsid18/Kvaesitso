@@ -476,11 +476,9 @@
     <string name="preference_category_grid">Izgara</string>
     <string name="preference_grid_icon_size">Simge boyutu</string>
     <string name="preference_grid_column_count">Sütun sayısı</string>
-    <string name="preference_grid_list_style">Uygulamaları liste halinde göster</string>
     <string name="preference_grid_list_icons">Listede uygulama simgelerini göster</string>
     <string name="preference_grid_labels">Etiketleri göster</string>
     <string name="preference_grid_labels_summary">Simgenin altında uygulama adını göster</string>
-    <string name="preference_grid_list_style_summary">Uygulamaları ızgara yerine liste halinde göster</string>
     <string name="preference_grid_list_icons_summary">Liste görünümünde simgeleri göster</string>
     <string name="preference_screen_debug">Hata Ayıklama</string>
     <string name="preference_screen_debug_summary">Sorun giderme araçları</string>

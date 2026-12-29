@@ -268,7 +268,6 @@
     <string name="preference_category_license">Ліцензія</string>
     <string name="preference_about_license">Цей застосунок є безкоштовним програмним забезпеченням.</string>
     <string name="preference_grid_column_count">Кількість стовбів</string>
-    <string name="preference_grid_list_style">Показувати застосунки у списку</string>
     <string name="preference_grid_labels">Показувати підписи</string>
     <string name="preference_grid_labels_summary">Показувати знизу назву застосунку</string>
     <string name="preference_category_widgets">Віджети</string>

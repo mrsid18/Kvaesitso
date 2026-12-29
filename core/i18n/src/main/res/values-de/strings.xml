@@ -525,9 +525,7 @@
     <string name="preference_contacts_call_on_tap">Zum Anrufen tippen</string>
     <string name="preference_contacts_call_on_tap_summary">Beim Antippen einer Telefonnummer ohne Bestätigung einen Anruf starten</string>
     <string name="preference_search_local_calendar_summary">Kalender auf diesem Gerät durchsuchen</string>
-    <string name="preference_grid_list_style">Apps als Liste anzeigen</string>
     <string name="preference_grid_list_icons">App-Icons in Liste anzeigen</string>
-    <string name="preference_grid_list_style_summary">Apps als Liste statt als Raster darstellen</string>
     <string name="preference_grid_list_icons_summary">Icons in der App-Liste anzeigen</string>
     <string name="preference_clock_widget_time_format">Zeitformat</string>
     <string name="preference_clock_widget_time_format_24h">24-Stunden</string>

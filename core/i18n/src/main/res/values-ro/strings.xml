@@ -393,7 +393,6 @@
     <string name="gesture_action_quick_settings">Deschide setările rapide</string>
     <string name="frequently_used_rows">Număr de rânduri</string>
     <string name="preference_screen_search_actions">Acțiuni rapide</string>
-    <string name="preference_grid_list_style">Afișează aplicațiile ca și lista</string>
     <string name="search_action_alarm">Setare alarma</string>
     <string name="search_action_event">Programați evenimentul</string>
     <string name="gesture_action_power_menu">Afișează meniu alimentare</string>
@@ -403,7 +402,6 @@
     <string name="create_search_action_type">Ce fel de acțiune vrei să creezi?</string>
     <string name="missing_permission_accessibility_gesture_failed">Serviciul de accesibilitate al lansatorului trebuie să fie activat pentru a efectua această acțiune.</string>
     <string name="preference_screen_typography">Tipografie</string>
-    <string name="preference_grid_list_style_summary">Afișează aplicatii intr-o lista in loc de o grila</string>
     <string name="create_search_action_type_app">Căutare cu aplicație</string>
     <string name="preference_contacts_call_on_tap_summary">Inițiați imediat un apel când atingeți un număr de telefon</string>
     <string name="preference_search_bar_launch_on_enter">Lansare la intrare</string>

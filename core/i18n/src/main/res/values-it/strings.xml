@@ -536,8 +536,6 @@
     <string name="preference_clock_widget_time_format_12h">12 ore</string>
     <string name="preference_search_local_calendar_summary">Cerca calendari su questo dispositivo</string>
     <string name="plugin_type_contacts">Contatti</string>
-    <string name="preference_grid_list_style">Mostra le app come lista</string>
-    <string name="preference_grid_list_style_summary">Sotituisci la griglia delle app con una lista</string>
     <string name="preference_grid_list_icons">Mostra le icone delle app nella lista</string>
     <string name="preference_grid_list_icons_summary">Mostra le icone delle app nella lista</string>
     <string name="preference_contacts_call_on_tap">Clicca per chiamare</string>

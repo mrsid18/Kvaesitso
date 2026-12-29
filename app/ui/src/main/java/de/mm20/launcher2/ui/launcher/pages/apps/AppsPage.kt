@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -32,6 +33,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
@@ -92,6 +94,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -105,8 +108,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import de.mm20.launcher2.badges.Badge
+import de.mm20.launcher2.preferences.AppListStyle
+import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.component.ShapedLauncherIcon
+import de.mm20.launcher2.ui.locals.LocalGridSettings
 import de.mm20.launcher2.ui.launcher.isLocking
 import de.mm20.launcher2.ui.launcher.pages.PageBadge
 import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
@@ -114,6 +122,7 @@ import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageMotion
 import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.badgeDescription
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
@@ -131,7 +140,12 @@ private val EdgePadding = 28.dp
 private val RowPadding = PaddingValues(start = EdgePadding, end = ListEndPadding)
 private val ActiveCell = 60.dp
 private val MinCell = 26.dp
-private val RowHeight = HoldRowHeight
+private val IconGap = 12.dp // between an icon and its name
+private val IconSpacing = 8.dp // above and below an icon together
+private val GridPadding = PaddingValues(start = 16.dp, end = StripWidth) // cells stay clear of the letters
+private val CellPadding = 8.dp // above and below a cell's content
+private val LabelGap = 4.dp
+private val LabelLine = 16.sp
 private const val TitleShare = 0.45f // of the list, so that the first apps are within reach
 private val EdgeZone = 64.dp // near the top and bottom, where a sliding finger pulls the list along
 private val EdgeSpeed = 1100.dp // per second, at the very edge
@@ -329,6 +343,10 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
             }
             return
         }
+        val settings = LocalGridSettings.current
+        // Matches are always rows, also in the grid, which has icons
+        val icons = settings.appListStyle == AppListStyle.Grid || settings.showListIcons
+        val height = listRowHeight(icons)
         val list = rememberLazyListState()
         LaunchedEffect(query) { list.scrollToItem(0) }
         LaunchedEffect(list) {
@@ -342,7 +360,8 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                 AppRow(
                     entry = entry,
                     badge = remember(entry) { vm.badge(entry.app) }.collectAsStateWithLifecycle(null).value,
-                    height = RowHeight,
+                    height = height,
+                    icon = if (icons) ({ AppIcon(entry.app, vm, settings.iconSize.dp) }) else null,
                     selected = i == 0 && launchOnEnter,
                     tone = tone,
                     hold = hold,
@@ -358,7 +377,13 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
         val context = LocalContext.current
         val haptic = LocalHapticFeedback.current
 
+        val settings = LocalGridSettings.current
+        val grid = settings.appListStyle == AppListStyle.Grid
+        val columns = if (grid) settings.columnCount.coerceAtLeast(1) else 1
+        val icons = !grid && settings.showListIcons
+
         var height by remember { mutableIntStateOf(0) }
+        var width by remember { mutableIntStateOf(0) }
         val box = remember { FloatArray(3) } // window x, y and width of this box
         var activeLetter by remember { mutableStateOf<String?>(null) }
         var over by remember { mutableIntStateOf(-1) }
@@ -379,7 +404,16 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                 )
             }
         }
-        val rowPx = with(density) { RowHeight.roundToPx() }
+        // Icons shrink when the columns are too narrow for them
+        val cellIcon = with(density) {
+            val cell = (width.toDp() - GridPadding.calculateLeftPadding(LayoutDirection.Ltr) - StripWidth) / columns
+            settings.iconSize.dp.coerceAtMost((cell - 4.dp).coerceAtLeast(0.dp))
+        }
+        val rowHeight = if (!grid) listRowHeight(icons) else with(density) {
+            val label = if (settings.showLabels) LabelGap + LabelLine.toDp() else 0.dp
+            maxOf(HoldRowHeight, cellIcon + label + CellPadding * 2)
+        }
+        val rowPx = with(density) { rowHeight.roundToPx() }
         val list = rememberLazyListState()
         val titlePx = (height * TitleShare).roundToInt()
         val latestTitlePx by rememberUpdatedState(titlePx)
@@ -407,12 +441,12 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
 
         // The letter follows the list while that is dragged or flung. Jumps from the strip don't
         // count as a scroll in progress, so they keep the letter that was picked.
-        LaunchedEffect(list, rowPx) {
+        LaunchedEffect(list, rowPx, columns) {
             snapshotFlow { if (list.isScrollInProgress) scrolled() else null }.collect {
                 if (it == null) return@collect
                 val (d, all, s) = latest.value
-                val row = anchorRow(it.toFloat(), height.toFloat(), rowPx.toFloat(), all.size)
-                d.letters.getOrNull(groupAt(s, row))?.let { l -> activeLetter = l }
+                val row = anchorRow(it.toFloat(), height.toFloat(), rowPx.toFloat(), gridRows(all.size, columns))
+                d.letters.getOrNull(groupAtRow(s, row, columns))?.let { l -> activeLetter = l }
             }
         }
 
@@ -452,12 +486,10 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
 
         // Puts the apps of a letter next to it, as far as the ends of the list allow
         fun jumpTo(letter: Int) {
-            val (d, all, s) = latest.value
+            val (d, _, s) = latest.value
             val t = latestTops.value[letter]
             val center = stripTop.value + (t[letter] + t[letter + 1]) / 2
-            val top = listTop(d.groups[letter].size, rowPx.toFloat(), center, height.toFloat())
-            val max = (all.size * rowPx - height).coerceAtLeast(0)
-            val target = (s[letter] * rowPx - top.roundToInt()).coerceIn(0, max)
+            val target = jumpScroll(s, letter, columns, rowPx, center, height)
             list.requestScrollToItem(target / rowPx + 1, target % rowPx) // the title is item 0
             activeLetter = d.letters[letter]
         }
@@ -469,6 +501,7 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
         Box(
             Modifier.fillMaxSize().onGloballyPositioned {
                 height = it.size.height
+                width = it.size.width
                 val p = it.positionInWindow()
                 box[0] = p.x
                 box[1] = p.y
@@ -495,11 +528,30 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                         )
                     }
                 }
-                itemsIndexed(entries) { i, entry ->
+                if (grid) items(gridRows(entries.size, columns)) { row ->
+                    Row(Modifier.fillMaxWidth().height(with(density) { rowPx.toDp() }).padding(GridPadding)) {
+                        repeat(columns) { column ->
+                            val entry = entries.getOrNull(row * columns + column)
+                            if (entry == null) Spacer(Modifier.weight(1f))
+                            else AppCell(
+                                entry = entry,
+                                vm = vm,
+                                iconSize = cellIcon,
+                                showLabel = settings.showLabels,
+                                tone = tone,
+                                hold = hold,
+                                onOpen = { bounds -> open(entry, bounds) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
+                    }
+                }
+                else itemsIndexed(entries) { i, entry ->
                     AppRow(
                         entry = entry,
                         badge = remember(entry) { vm.badge(entry.app) }.collectAsStateWithLifecycle(null).value,
                         height = with(density) { rowPx.toDp() },
+                        icon = if (icons) ({ AppIcon(entry.app, vm, settings.iconSize.dp) }) else null,
                         selected = i == over,
                         tone = tone,
                         hold = hold,
@@ -522,7 +574,7 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                         val t = ((c.size.height - h) / 2).coerceAtLeast(0f)
                         Rect(0f, t, c.size.width.toFloat(), t + h)
                     }
-                    .pointerInput(rowPx) {
+                    .pointerInput(rowPx, columns) {
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
                             try {
@@ -542,7 +594,7 @@ internal class AppsPage(private val look: PageLook) : ScaffoldComponent() {
                                             jumpTo(i)
                                             haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
                                         }
-                                    } else {
+                                    } else if (!grid) { // there is no sliding onto the grid
                                         // The list is taller than the strip
                                         val y = pos.y + stripTop.value
                                         fingerY[0] = y
@@ -609,6 +661,7 @@ private fun AppRow(
     entry: AppEntry,
     badge: Int?,
     height: Dp,
+    icon: (@Composable () -> Unit)?,
     selected: Boolean,
     tone: PageTone,
     hold: AppHold,
@@ -622,7 +675,7 @@ private fun AppRow(
         Modifier
             .fillMaxWidth()
             .height(height)
-            .appHold(entry, hold, badge, onPress = { pressed = it }, onOpen = onOpen)
+            .appHold(entry, hold, badge, onPress = { pressed = it }, onOpen = onOpen, centerName = true)
             .padding(RowPadding),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -634,20 +687,98 @@ private fun AppRow(
                 transformOrigin = TransformOrigin(0f, 0.5f)
                 // The menu draws the held app itself, bold and in the same place
                 alpha = if (hold.entry === entry) 0f else 1f
-            }
+            },
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = text,
-                modifier = Modifier.weight(1f, fill = false),
-                color = tone.ink,
-                style = nameStyle(if (selected) FontWeight.W800 else FontWeight.W300),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            badge?.let { PageBadge(it, tone.ink) }
+            if (icon != null) {
+                icon()
+                Spacer(Modifier.width(IconGap))
+            }
+            Row(Modifier.weight(1f, fill = false)) {
+                Text(
+                    text = text,
+                    modifier = Modifier.weight(1f, fill = false),
+                    color = tone.ink,
+                    style = nameStyle(if (selected) FontWeight.W800 else FontWeight.W300),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                badge?.let { PageBadge(it, tone.ink) }
+            }
         }
     }
 }
+
+/** One app of the grid. Taps and holds like [AppRow]. */
+@Composable
+private fun AppCell(
+    entry: AppEntry,
+    vm: AppsVM,
+    iconSize: Dp,
+    showLabel: Boolean,
+    tone: PageTone,
+    hold: AppHold,
+    onOpen: (IntRect?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val badge = remember(entry) { vm.iconBadge(entry.app) }.collectAsStateWithLifecycle(null).value
+    val number = badge?.number
+    var pressed by remember { mutableStateOf(false) }
+    val press by animateFloatAsState(if (pressed) PageMotion.PressScale else 1f, PageMotion.Snappy, label = "press")
+    val workSuffix = stringResource(R.string.minimal_work_suffix)
+    val description = listOfNotNull(
+        entry.label,
+        workSuffix.takeIf { entry.isWork },
+        number?.let { badgeDescription(it) },
+    ).joinToString()
+    Box(
+        modifier
+            .appHold(entry, hold, number, onPress = { pressed = it }, onOpen = onOpen, centerName = true)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .graphicsLayer {
+                    scaleX = press
+                    scaleY = press
+                    alpha = if (hold.entry === entry) 0f else 1f
+                }
+                .clearAndSetSemantics { },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // A work profile's icon badge would take the place of the count
+            AppIcon(entry.app, vm, iconSize) { if (number != null) Badge(number = number) else badge }
+            if (showLabel) Text(
+                text = buildAnnotatedString {
+                    append(entry.label)
+                    if (entry.isWork) withStyle(SpanStyle(color = tone.muted)) { append(" $workSuffix") }
+                },
+                modifier = Modifier.padding(start = 2.dp, top = LabelGap, end = 2.dp),
+                color = tone.ink,
+                style = style(12.sp, FontWeight.W400).copy(lineHeight = LabelLine),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** The icon of [app], loaded while it is on screen. It is rendered at the icon size setting and drawn at [size]. */
+@Composable
+private fun AppIcon(app: Application, vm: AppsVM, size: Dp, badge: () -> Badge? = { null }) {
+    val pixels = with(LocalDensity.current) { LocalGridSettings.current.iconSize.dp.roundToPx() }
+    // A reused row or cell must not show the previous app's bitmap
+    key(app.key) {
+        val icon by remember(pixels) { vm.icon(app, pixels) }.collectAsStateWithLifecycle()
+        ShapedLauncherIcon(Modifier.clearAndSetSemantics { }, size = size, icon = { icon }, badge = badge)
+    }
+}
+
+/** Rows with icons grow to fit them. */
+@Composable
+private fun listRowHeight(icons: Boolean): Dp =
+    if (icons) maxOf(HoldRowHeight, LocalGridSettings.current.iconSize.dp + IconSpacing) else HoldRowHeight
 
 /**
  * The letter strip. Every letter is measured once at the largest size; its cell and size follow

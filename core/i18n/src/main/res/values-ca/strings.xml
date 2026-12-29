@@ -562,11 +562,9 @@
     <string name="preference_grid_list_icons_summary">Mostra les icones a la vista de llista</string>
     <string name="preference_search_tasks">Tasques</string>
     <string name="preference_grid_list_icons">Mostra les icones de les aplicacions a la llista</string>
-    <string name="preference_grid_list_style">Mostrar aplicacions en una llista</string>
     <string name="preference_transparencies_default">Per defecte</string>
     <string name="preference_transparencies_semi_transparent">Semitransparent</string>
     <string name="preference_screen_transparencies">Transparència</string>
-    <string name="preference_grid_list_style_summary">Mostra les aplicacions en una llista en comptes d\'una quadrícula</string>
     <string name="save_as_file">Desa com a fitxer</string>
     <string name="no_selection">Sense selecció</string>
     <string name="preference_search_tasks_summary">Cercar tasques a l\'aplicació Tasques</string>

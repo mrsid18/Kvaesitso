@@ -550,7 +550,6 @@
     <string name="music_widget_interactive_progress_bar">Інтэрактыўная панэль выканання</string>
     <string name="missing_permission_tasks_integration">Для інтэграцыі з задачамі патрэбны доступ да заданняў</string>
     <string name="preference_shapes_default">Прадвызначаныя</string>
-    <string name="preference_grid_list_style">Паказваць праграмы спісам</string>
     <string name="preference_transparencies_default">Прадвызначана</string>
     <string name="preference_transparencies_semi_transparent">Паўпразрыста</string>
     <string name="preference_screen_transparencies">Празрыстасць</string>
@@ -565,7 +564,6 @@
     <string name="missing_permission_tasks_search_settings">Для пошуку праз праграму «Tasks» патрэбны доступ да заданняў</string>
     <string name="preference_screen_typography">Тыпаграфія</string>
     <string name="preference_grid_list_icons">Паказваць значкі праграм спісам</string>
-    <string name="preference_grid_list_style_summary">Паказваць праграмы спісам замест сеткі</string>
     <string name="preference_grid_list_icons_summary">Паказваць значкі пры праглядзе спісам</string>
     <string name="missing_permission_call_contacts_settings">Для выканання выклікаў патрэбны доступ да тэлефону</string>
     <string name="import_theme_contents">Змесціва</string>

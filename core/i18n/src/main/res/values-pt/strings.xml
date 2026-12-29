@@ -516,9 +516,7 @@
     <string name="preference_contacts_call_on_tap">Toque para ligar</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar automaticamente a chamada ao tocar no número de telefone</string>
     <string name="preference_compact_tags">Etiquetas compactas</string>
-    <string name="preference_grid_list_style">Mostrar aplicações em lista</string>
     <string name="preference_grid_list_icons">Mostrar ícones em lista</string>
-    <string name="preference_grid_list_style_summary">Mostrar aplicações em lista e não em grelha</string>
     <string name="preference_grid_list_icons_summary">Mostrar ícones em lista e não em grelha</string>
     <string name="preference_search_local_calendar_summary">Pesquisar calendários no dispositivo</string>
     <string name="preference_clock_widget_time_format">Formato de hora</string>

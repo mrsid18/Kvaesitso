@@ -538,9 +538,7 @@
     <string name="missing_permission_call_contacts_settings">Pro provádění hovorů je vyžadováno oprávnění k telefonu</string>
     <string name="preference_contacts_call_on_tap">Klepněte pro vytočení</string>
     <string name="preference_contacts_call_on_tap_summary">Po klepnutí na telefonní číslo zahájit hovor bez potvrzení</string>
-    <string name="preference_grid_list_style">Zobrazit aplikace v seznamu</string>
     <string name="preference_grid_list_icons">Zobrazit ikony aplikací v seznamu</string>
-    <string name="preference_grid_list_style_summary">Zobrazit aplikace v seznamu namísto mřížky</string>
     <string name="preference_grid_list_icons_summary">Zobrazit ikony v zobrazení seznamu</string>
     <string name="plugin_type_contacts">Kontakty</string>
     <string name="action_install">Instalovat</string>

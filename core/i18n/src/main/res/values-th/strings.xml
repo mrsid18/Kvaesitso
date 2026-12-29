@@ -521,11 +521,9 @@
     <string name="preference_search_local_calendar_summary">ค้นหาปฏิทินบนอุปกรณ์นี้</string>
     <string name="plugin_type_contacts">ผู้ติดต่อ</string>
     <string name="preference_grid_list_icons">แสดงไอคอนแอปในรายการ</string>
-    <string name="preference_grid_list_style_summary">แสดงแอปแบบเรียงรายการ แทนการแสดงแอปแบบเรียงเป็นตาราง</string>
     <string name="preference_grid_list_icons_summary">แสดงไอคอนในรายการแอป</string>
     <string name="preference_contacts_call_on_tap">แตะเพื่อโทรฯ</string>
     <string name="preference_contacts_call_on_tap_summary">เริ่มการโทรฯทันทีที่แตะเบอร์โทรศัพท์โดยไม่ต้องยืนยัน</string>
-    <string name="preference_grid_list_style">แสดงแอปแบบเรียงรายการ</string>
     <string name="missing_permission_call_contacts_settings">คุณต้องอนุญาตให้แอปเข้าถึงโทรศัพท์เพื่อเริ่มการโทรฯ</string>
     <string name="import_theme_exists">ธีมนี้ถูกติดตั้งไว้แล้วและจะถูกอัปเดต</string>
     <string name="import_theme_contents">รายการการปรับแต่ง</string>

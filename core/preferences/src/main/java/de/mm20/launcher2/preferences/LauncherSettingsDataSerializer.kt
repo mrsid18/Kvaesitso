@@ -39,7 +39,7 @@ internal class LauncherSettingsDataSerializer(private val context: Context) : Se
     }
 }
 
-private val settingsJson = Json {
+internal val settingsJson = Json {
     ignoreUnknownKeys = true
     encodeDefaults = true
     coerceInputValues = true

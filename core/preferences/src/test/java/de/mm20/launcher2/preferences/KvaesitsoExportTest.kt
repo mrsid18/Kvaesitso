@@ -1,6 +1,7 @@
 package de.mm20.launcher2.preferences
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -31,5 +32,13 @@ class KvaesitsoExportTest {
     fun sharedGesturesAndSettingsStay() {
         val settings = everywhere(GestureAction.Launch("app://a")).copy(gridColumnCount = 7)
         assertEquals(settings.copy(schemaVersion = 6), settings.forKvaesitso())
+    }
+
+    @Test
+    fun kvaesitsoStillShowsAList() {
+        for (style in AppListStyle.entries) {
+            val json = LauncherSettingsData(appListStyle = style).toKvaesitsoJson()
+            assertEquals(JsonPrimitive(style != AppListStyle.Grid), json["gridList"])
+        }
     }
 }

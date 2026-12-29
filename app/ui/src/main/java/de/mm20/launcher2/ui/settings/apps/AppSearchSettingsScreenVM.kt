@@ -2,6 +2,7 @@ package de.mm20.launcher2.ui.settings.apps
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,11 +22,11 @@ class AppSearchSettingsScreenVM: ViewModel(), KoinComponent {
         searchUiSettings.setShowAppDetails(hideAppDetails)
     }
 
-    val showList = uiSettings.gridSettings.map { it.showList }
+    val appListStyle = uiSettings.gridSettings.map { it.appListStyle }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
-    fun setShowList(showList: Boolean) {
-        uiSettings.setGridShowList(showList)
+    fun setAppListStyle(style: AppListStyle) {
+        uiSettings.setAppListStyle(style)
     }
 
     val showListIcons = uiSettings.gridSettings.map { it.showListIcons }

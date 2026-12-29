@@ -570,9 +570,7 @@
     <string name="profile_private_profile_state_locked">المساحة الخاصة مقفلة</string>
     <string name="plugin_type_contacts">جهات الاتصال</string>
     <string name="preference_search_local_calendar_summary">البحث في التقويمات على هذا الجهاز</string>
-    <string name="preference_grid_list_style">عرض التطبيقات في قائمة</string>
     <string name="preference_grid_list_icons">إظهار أيقونات التطبيقات في القائمة</string>
-    <string name="preference_grid_list_style_summary">عرض التطبيقات في قائمة بدلاً من شبكة</string>
     <string name="preference_grid_list_icons_summary">إظهار الأيقونات في عرض القائمة</string>
     <string name="preference_contacts_call_on_tap_summary">بدء مكالمة بدون تأكيد عند النقر على رقم هاتف</string>
     <string name="widget_removed">تمت إزالة عنصر واجهة المستخدم</string>

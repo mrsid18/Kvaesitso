@@ -39,7 +39,7 @@ internal class LauncherDataStore(
     override suspend fun backup(toDir: File) {
         val settings = data.first()
         File(toDir, FULL_BACKUP_FILE).outputStream().use { serializer.writeTo(settings, it) }
-        File(toDir, fileName).outputStream().use { serializer.writeTo(settings.forKvaesitso(), it) }
+        File(toDir, fileName).writeText(settings.toKvaesitsoJson().toString())
     }
 
     override suspend fun restore(fromDir: File) {

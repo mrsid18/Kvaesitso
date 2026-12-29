@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.CalendarEvent
@@ -42,7 +43,7 @@ fun SearchColumn(
 ) {
 
     val columns = LocalGridSettings.current.columnCount
-    val showList = LocalGridSettings.current.showList
+    val showList = LocalGridSettings.current.appListStyle != AppListStyle.Grid
     val context = LocalContext.current
 
     val viewModel: SearchVM = viewModel()

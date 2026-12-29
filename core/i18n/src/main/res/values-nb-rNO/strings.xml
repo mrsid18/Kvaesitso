@@ -485,9 +485,7 @@
     <string name="preference_category_enabled_plugins">Skrudd på</string>
     <string name="preference_category_installed_plugins">Installert</string>
     <string name="preference_status_bar_icons">Statuslinjeikoner</string>
-    <string name="preference_grid_list_style">Vis apper i en liste</string>
     <string name="preference_grid_list_icons">Vis appikoner i en liste</string>
-    <string name="preference_grid_list_style_summary">Vis applikasjoner i en liste istedenfor et rutenett</string>
     <string name="preference_grid_list_icons_summary">Vis ikoner i listevisningen</string>
     <string name="preference_screen_backup_summary">Eksporter og importer launcher-data</string>
     <string name="preference_search_apps_show_details">Vis appinformasjon</string>

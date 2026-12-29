@@ -46,6 +46,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.icons.IconPack
 import de.mm20.launcher2.icons.LauncherIcon
+import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.ui.GridSettings
 import de.mm20.launcher2.ui.R
@@ -58,6 +59,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
+import de.mm20.launcher2.ui.settings.apps.AppListStylePreference
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 
@@ -108,24 +110,9 @@ fun IconsSettingsScreen() {
                         viewModel.setIconSize(it)
                     }
                 )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_grid_labels),
-                    summary = stringResource(R.string.preference_grid_labels_summary),
-                    value = grid.showLabels,
-                    onValueChanged = {
-                        viewModel.setShowLabels(it)
-                    }
-                )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_grid_list_style),
-                    summary = stringResource(R.string.preference_grid_list_style_summary),
-                    value = grid.showList,
-                    onValueChanged = {
-                        viewModel.setShowList(it)
-                    }
-                )
+                AppListStylePreference(grid.appListStyle) { viewModel.setAppListStyle(it) }
                 AnimatedVisibility(
-                    grid.showList
+                    grid.appListStyle == AppListStyle.List
                 ) {
                     SwitchPreference(
                         title = stringResource(R.string.preference_grid_list_icons),
@@ -133,6 +120,18 @@ fun IconsSettingsScreen() {
                         value = grid.showListIcons,
                         onValueChanged = {
                             viewModel.setShowListIcons(it)
+                        }
+                    )
+                }
+                AnimatedVisibility(
+                    grid.appListStyle == AppListStyle.Grid
+                ) {
+                    SwitchPreference(
+                        title = stringResource(R.string.preference_grid_labels),
+                        summary = stringResource(R.string.preference_grid_labels_summary),
+                        value = grid.showLabels,
+                        onValueChanged = {
+                            viewModel.setShowLabels(it)
                         }
                     )
                 }

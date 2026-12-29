@@ -541,9 +541,7 @@
     </plurals>
     <string name="widget_removed">Виджет удалён</string>
     <string name="missing_permission_call_contacts_settings">Для совершения звонков требуется разрешение на доступ к телефону</string>
-    <string name="preference_grid_list_style">Показывать приложения списком</string>
     <string name="preference_grid_list_icons">Показывать иконки приложений в списке</string>
-    <string name="preference_grid_list_style_summary">Отображать приложения в виде списка, а не сетки</string>
     <string name="preference_grid_list_icons_summary">Отображать иконки в виде списка</string>
     <string name="preference_search_local_calendar_summary">Поиск календарей на этом устройстве</string>
     <string name="hint_drag_and_drop_reorder">Удерживайте и перетаскивайте элементы, чтобы изменить их порядок</string>
