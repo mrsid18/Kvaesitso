@@ -6,6 +6,8 @@ import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +33,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -112,9 +115,8 @@ import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.Contact
 import de.mm20.launcher2.search.File
-import de.mm20.launcher2.search.ResultScore
 import de.mm20.launcher2.search.SavableSearchable
-import de.mm20.launcher2.search.isUnspecified
+import de.mm20.launcher2.search.Website
 import de.mm20.launcher2.searchactions.actions.PrivateSpaceLockAction
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
 import de.mm20.launcher2.searchable.SavableSearchableRepository
@@ -137,6 +139,7 @@ import de.mm20.launcher2.ui.launcher.pages.apps.appHold
 import de.mm20.launcher2.ui.launcher.pages.apps.rememberAppHold
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
+import de.mm20.launcher2.ui.launcher.search.RankedResult
 import de.mm20.launcher2.ui.launcher.search.SearchCategory
 import de.mm20.launcher2.ui.launcher.search.SearchColumn
 import de.mm20.launcher2.ui.launcher.search.SearchVM
@@ -144,6 +147,7 @@ import de.mm20.launcher2.ui.settings.SettingsActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.compose.koinInject
 import java.util.concurrent.atomic.AtomicLong
 
@@ -161,6 +165,9 @@ private const val SettleMs = 150L
 
 /** Actions like web search arrive before apps do, so they have to wait longer to win. */
 private const val ActionSettleMs = 500L
+
+/** Enter gives up when there are still no results to act on after this long. */
+private const val EnterTimeoutMs = 2000L
 
 /**
  * Search with one big text field, on top of Kvaesitso's search. Everything sits above the keyboard.
@@ -262,10 +269,18 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 searchVM.searchOnly(query, if (query.isEmpty()) null else prefix?.category)
             }
         }
+        // The engine also forgets the query after a while in the background, while the text stays
+        LaunchedEffect(searchVM) {
+            snapshotFlow { isActive && searchVM.isSearchEmpty.value }.collect { forgotten ->
+                if (!forgotten) return@collect
+                val (prefix, query) = splitPrefix(fieldState.text.toString())
+                if (query.isNotBlank()) searchVM.searchOnly(query, prefix?.category)
+            }
+        }
         // Results arrive asynchronously, so remember when they last changed.
         DisposableEffect(searchVM) {
             val lists = listOf<Any>(
-                searchVM.appResults, searchVM.workAppResults, searchVM.appShortcutResults,
+                searchVM.rankedResults, searchVM.appResults, searchVM.appShortcutResults,
                 searchVM.contactResults, searchVM.calendarResults, searchVM.fileResults,
                 searchVM.websiteResults,
                 searchVM.calculatorResults, searchVM.unitConverterResults, searchVM.searchActionResults,
@@ -333,34 +348,22 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                 .collect { value = it }
         }
 
-        // Candidates in display priority; the query decides which one is best.
+        // What was found, best first
         val candidates by remember(searchVM) {
             derivedStateOf {
                 // Filtered here too: until the engine catches up, its results are for the last query
                 val (only, term) = splitPrefix(fieldState.text.toString())
-                if (term.isBlank()) return@derivedStateOf emptyList<Match>()
-                buildList {
-                    searchVM.appResults.forEach { add(Match(it, null, false)) }
-                    searchVM.workAppResults.forEach { add(Match(it, null, true)) }
-                    searchVM.appShortcutResults.forEach { add(Match(it, R.string.minimal_search_kind_shortcut, false)) }
-                    searchVM.contactResults.forEach { add(Match(it, R.string.minimal_search_kind_contact, false)) }
-                    searchVM.calendarResults.forEach { add(Match(it, R.string.minimal_search_kind_event, false)) }
-                    searchVM.fileResults.forEach { add(Match(it, R.string.minimal_search_kind_file, false)) }
-                    searchVM.websiteResults.forEach { add(Match(it, R.string.minimal_search_kind_website, false)) }
-                }.filter { only == null || only.accepts(it.item) }
+                if (term.isBlank()) emptyList()
+                else searchVM.rankedResults.value.results.filter { only == null || only.accepts(it.item) }
             }
         }
-        val scores = candidates.map { m ->
-            (m.item.score.takeUnless { it.isUnspecified }
-                ?: ResultScore.from(query.trim(), listOf(m.label))).score
-        }
-        val strong = if (query.isBlank()) emptyList() else withoutWeakMatches(query, candidates.map { it.label })
-        val matches = strong.map { candidates[it] }
-        val bestIndex = if (query.isBlank()) null
-        else bestMatchIndex(query, matches.map { it.label }, strong.map { scores[it] }) {
-            matches[it].item is Application
-        }
-        val best = bestIndex?.let { matches[it] }
+        val rankedQuery = searchVM.rankedResults.value.query
+        val bestRanked = bestOf(candidates.map { it.ranked })
+        val bestResult = candidates.find { it.ranked === bestRanked }
+        val best = bestResult?.let(::Match)
+        // Weak matches are only in "All results"
+        val strong = strongOf(candidates.map { it.ranked }).toSet()
+        val matches = candidates.filter { it.ranked in strong }
         // Favourites are for browsing and wrap; everything else is a column above the field
         val listed = query.isNotBlank() || prefix != null
         val limit = if (listed) MaxListed else MaxMatches
@@ -368,7 +371,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
             (if (prefix == null) favorites else people.filter { prefix.accepts(it) })
                 .take(limit).map { Match(it, null, false) }
         }
-        else matches.filterIndexed { i, _ -> i != bestIndex }.take(limit)
+        else matches.filter { it !== bestResult }.take(limit).map(::Match)
         // Found by meaning. Never the best match, so it can arrive late without changing what Enter does.
         val related = rememberRelated(typedText, isActive, others.map { it.item } + listOfNotNull(best?.item))
         val hasMore = query.isNotBlank() && prefix?.isDirect != true && (
@@ -378,17 +381,52 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         val actions = searchVM.searchActionResults
         val enterAction = actions.firstOrNull { it !is PrivateSpaceLockAction }
         // "e" and "pi" are constants, but more likely the start of a name
-        val result = if (prefix != null || query.none { it.isDigit() }) null
+        val result = if (prefix != null || isPlainNumber(query) || query.none { it.isDigit() }) null
         else searchVM.calculatorResults.firstOrNull()?.let {
             ResultLine("= ${it.formattedString}", it.solution.toString())
         } ?: searchVM.unitConverterResults.firstOrNull()?.values?.firstOrNull()?.let {
             ResultLine("= ${it.formattedValue} ${it.symbol}", "${it.value} ${it.symbol}")
         }
         val launchOnEnter by searchVM.launchOnEnter.collectAsStateWithLifecycle()
-        val note = searchNote(
+        // Nothing is ranked before the first results, which isn't the same as no matches
+        val note = if (rankedQuery.isEmpty() && query.isNotBlank()) SearchNote.Silent else searchNote(
             query, best?.label, enterAction?.label, enterAction is WebsearchAction,
             result?.display, launchOnEnter,
         )
+
+        val missingContacts by searchVM.missingContactsPermission.collectAsStateWithLifecycle(false)
+        val missingCalendar by searchVM.missingCalendarPermission.collectAsStateWithLifecycle(false)
+        val missingFiles by searchVM.missingFilesPermission.collectAsStateWithLifecycle(false)
+        // A missing permission may be why nothing matches. Waited for, as some sources take longer.
+        val nothing = prefix == null && query.isNotBlank() && rankedQuery == query.trim() &&
+                candidates.isEmpty() && result == null
+        val stillNothing by produceState(false, typedText, nothing) {
+            value = false
+            if (nothing) {
+                delay(ActionSettleMs)
+                value = true
+            }
+        }
+        val sources by searchVM.defaultFilters.collectAsStateWithLifecycle()
+        // One letter isn't enough for any of these to search
+        fun asksFor(category: SearchCategory, isSearched: Boolean) =
+            if (prefix != null) prefix.category == category
+            else isSearched && nothing && stillNothing && query.trim().length >= 2
+        val permission = when {
+            missingContacts && asksFor(SearchCategory.Contacts, sources.contacts) -> MissingPermission(
+                R.string.missing_permission_contact_search,
+                searchVM::requestContactsPermission, searchVM::disableContactsSearch,
+            )
+            missingCalendar && asksFor(SearchCategory.Calendar, sources.events) -> MissingPermission(
+                R.string.missing_permission_calendar_search,
+                searchVM::requestCalendarPermission, searchVM::disableCalendarSearch,
+            )
+            missingFiles && asksFor(SearchCategory.Files, sources.files) -> MissingPermission(
+                R.string.missing_permission_files_search,
+                searchVM::requestFilesPermission, searchVM::disableFilesSearch,
+            )
+            else -> null
+        }
 
         // With several numbers, the dialer shows which one it is
         val callFirst = { contact: Contact ->
@@ -408,6 +446,8 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
         }
         val latestOpen by rememberUpdatedState(open)
         val latestBest by rememberUpdatedState(best)
+        // From the same composition as the best match, so the two belong together
+        val latestRankedQuery by rememberUpdatedState(rankedQuery)
         val latestAction by rememberUpdatedState(enterAction)
         val latestResult by rememberUpdatedState(result)
         val latestLaunchOnEnter by rememberUpdatedState(launchOnEnter)
@@ -421,14 +461,19 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                     else WebsearchAction("", term.trim(), searchVM.webWithSift.value).start(context)
                 }
             } else scope.launch {
-                // A name that starts with what was typed is right, even if more results are on their way.
-                // Otherwise, wait until the results belong to what was typed.
-                while (latestBest?.label?.startsWith(term.trim(), ignoreCase = true) != true) {
-                    val settle = if (latestBest != null) SettleMs else ActionSettleMs
-                    val wait = settle - (SystemClock.uptimeMillis() - lastChange.get())
-                    if (wait <= 0) break
-                    delay(wait.coerceAtMost(16))
-                }
+                // Only results for what was typed count. The exact name is right, even if more results
+                // are on their way. Otherwise, wait until they settle.
+                val wanted = term.trim()
+                withTimeoutOrNull(EnterTimeoutMs) {
+                    while (true) {
+                        if (latestRankedQuery == wanted) {
+                            if (latestBest?.label.equals(wanted, ignoreCase = true)) break
+                            val settle = if (latestBest != null) SettleMs else ActionSettleMs
+                            if (SystemClock.uptimeMillis() - lastChange.get() >= settle) break
+                        }
+                        delay(16)
+                    }
+                } ?: return@launch
                 if (fieldState.text.toString() != typed) return@launch
                 when (enterTarget(term, latestBest != null, latestAction != null, latestResult != null, latestLaunchOnEnter)) {
                     EnterTarget.Match -> latestOpen(latestBest!!.item, null)
@@ -545,6 +590,7 @@ internal class SearchPage(private val look: PageLook, private val openKeyboard: 
                             horizontalArrangement = Arrangement.spacedBy(24.dp),
                         ) { shown.forEach { row(it) } }
                     }
+                    if (permission != null) PermissionNote(permission, tone)
                 }
             }
 
@@ -749,6 +795,8 @@ private fun SearchPrefix.accepts(item: SavableSearchable) = when (this) {
 }
 
 private class Match(val item: SavableSearchable, val kind: Int?, val work: Boolean) {
+    constructor(result: RankedResult) : this(result.item, kindOf(result.item), result.isWork)
+
     val label: String = item.labelOverride ?: item.label
 
     /** For the hold menu, which only apps have. */
@@ -756,6 +804,16 @@ private class Match(val item: SavableSearchable, val kind: Int?, val work: Boole
     fun rememberEntry(): AppEntry? = remember(item, label, work) {
         (item as? Application)?.let { AppEntry(it, label, work, label) }
     }
+}
+
+/** The word for what [item] is; apps need none. */
+private fun kindOf(item: SavableSearchable): Int? = when (item) {
+    is Application -> null
+    is Contact -> R.string.minimal_search_kind_contact
+    is CalendarEvent -> R.string.minimal_search_kind_event
+    is File -> R.string.minimal_search_kind_file
+    is Website -> R.string.minimal_search_kind_website
+    else -> R.string.minimal_search_kind_shortcut
 }
 
 private fun kindIcon(kind: Int) = when (kind) {
@@ -767,6 +825,29 @@ private fun kindIcon(kind: Int) = when (kind) {
 }
 
 private class ResultLine(val display: String, val copyText: String)
+
+/** A kind of thing that can't be searched without a permission. */
+private class MissingPermission(
+    @StringRes val message: Int,
+    val grant: (AppCompatActivity) -> Unit,
+    val turnOff: () -> Unit,
+)
+
+@Composable
+private fun PermissionNote(permission: MissingPermission, tone: PageTone) {
+    val context = LocalContext.current
+    Text(
+        stringResource(permission.message),
+        color = tone.muted,
+        style = searchStyle(16.sp, FontWeight.W400),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        TextButton(stringResource(R.string.grant_permission), tone, Modifier.widthIn(min = 48.dp)) {
+            permission.grant(context as AppCompatActivity)
+        }
+        TextButton(stringResource(R.string.turn_off), tone, Modifier.widthIn(min = 48.dp), permission.turnOff)
+    }
+}
 
 internal fun searchStyle(size: TextUnit, weight: FontWeight) = TextStyle(
     fontFamily = PageFontFamily,

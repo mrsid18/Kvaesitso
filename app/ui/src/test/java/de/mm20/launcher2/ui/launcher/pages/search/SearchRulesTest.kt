@@ -6,9 +6,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class SearchRulesTest {
-    private val labels = listOf("Camera Pro", "Maps", "Mail", "Hail Maps")
-    private val scores = listOf(0.9f, 0.96f, 0.97f, 0.98f)
-
     @Test
     fun prefixNeedsASpace() {
         assertEquals(SearchPrefix.Contact to "goli", splitPrefix("c goli"))
@@ -38,49 +35,6 @@ class SearchRulesTest {
     @Test
     fun prefixNamesDontOverlapDayParts() =
         assertEquals(emptySet<String>(), SearchPrefix.entries.map { it.name }.toSet() intersect DayPart.entries.map { it.name }.toSet())
-
-    @Test
-    fun blankQueryHasNoBestMatch() {
-        assertNull(bestMatchIndex("", labels, scores))
-        assertNull(bestMatchIndex("  ", labels, scores))
-    }
-
-    @Test
-    fun noMatchesHasNoBestMatch() = assertNull(bestMatchIndex("x", emptyList(), emptyList()))
-
-    @Test
-    fun prefixBeatsHigherScore() = assertEquals(1, bestMatchIndex("ma", labels, scores))
-
-    @Test
-    fun prefixIsCaseInsensitiveAndFirstWins() = assertEquals(2, bestMatchIndex("MAI", labels, scores))
-
-    @Test
-    fun withoutPrefixBestScoreWinsTiesKeepEngineOrder() {
-        assertEquals(3, bestMatchIndex("ap", labels, scores))
-        assertEquals(0, bestMatchIndex("zz", listOf("a", "b"), listOf(0.9f, 0.9f)))
-    }
-
-    @Test
-    fun passOpensTheHighestScoringApp() {
-        val names = listOf("Password generator", "Priority Pass", "Samsung Pass", "ClassPass", "My CityPASS")
-        assertEquals(2, bestMatchIndex("pass", names, listOf(1f, 0.9f, 0.95f, 0.95f, 0.8f)) { it > 0 })
-    }
-
-    @Test
-    fun nearlyCompleteNameWinsUnlessAnAppStartsWithTheQuery() {
-        val names = listOf("Password generator", "Passy", "Priority Pass", "Passbook")
-        val scores = listOf(1f, 0.9f, 0.95f, 0.8f)
-        assertEquals(1, bestMatchIndex("pass", names, scores) { it == 2 })
-        assertEquals(3, bestMatchIndex("pass", names, scores) { it >= 2 })
-    }
-
-    @Test
-    fun weakAppIsFilteredBeforeChoosingWhatEnterOpens() {
-        val names = listOf("Google", "Goli Grading")
-        val shown = withoutWeakMatches("goli", names)
-        val best = bestMatchIndex("goli", shown.map { names[it] }, shown.map { 1f }) { shown[it] == 0 }
-        assertEquals("Goli Grading", names[shown[best!!]])
-    }
 
     @Test
     fun ghostIsTheRestOfTheName() {
@@ -153,30 +107,5 @@ class SearchRulesTest {
         )
         // Letters scattered over word starts don't beat the word itself
         assertEquals(listOf(1), filterLabels("pass", listOf("paris stories", "citypass")))
-    }
-
-    @Test
-    fun hidesWeakMatchesNextToAnExactOne() {
-        fun names(query: String, vararg labels: String) =
-            withoutWeakMatches(query, labels.toList()).map { labels[it] }
-        assertEquals(listOf("Goli"), names("goli", "Goli", "Google", "Pete · Great 3 piece sectional couch living"))
-        assertEquals(listOf("Goli Grading", "Mangoli"), names("goli", "Goli Grading", "Mangoli", "Google"))
-        assertEquals(listOf("Gmail", "Google Maps"), names("gm", "Gmail", "Nekogram", "Gemini", "Google Maps", "Grimaldi's Pizzeria"))
-        assertEquals(listOf("YTM Desktop", "YT Music"), names("ytm", "YTM Desktop", "YT Music", "NYTimes"))
-        // Without an exact match the guesses stay
-        assertEquals(listOf("Google"), names("goli", "Google"))
-    }
-
-    @Test
-    fun keepsNamesWithEveryWordInAnotherOrder() {
-        fun names(query: String, vararg labels: String) =
-            withoutWeakMatches(query, labels.toList()).map { labels[it] }
-        assertEquals(listOf("Signed_lease-2025.pdf"), names("lease pdf", "Signed_lease-2025.pdf"))
-        assertEquals(
-            listOf("lease pdf notes.txt", "Signed_lease-2025.pdf", "pdf of the release.png"),
-            names("lease pdf", "lease pdf notes.txt", "Signed_lease-2025.pdf", "pdf of the release.png", "lease.txt"),
-        )
-        // A letter or two in the middle of a word is chance
-        assertEquals(listOf("my files"), names("my f", "my files", "army of one"))
     }
 }
