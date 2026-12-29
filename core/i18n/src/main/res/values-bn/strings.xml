@@ -12,9 +12,6 @@
     <string name="menu_customize">কাস্টোমাইজ করুন</string>
     <string name="menu_open_file">খুলুন</string>
     <string name="widget_name_notes">নোট</string>
-    <string name="disclaimer_currency_converter">ইউরোপীয় সেন্ট্রাল ব্যাংক দ্বারা প্রতিদিন একবার প্রকাশিত বিনিময় হার। সমস্ত তথ্য কোন ধরনের গ্যারান্টি ছাড়াই \"যেমন আছে\" তেমন প্রদান করা হয়। এই তথ্যের জন্য কোন দায়বদ্ধতা ধরে নেয়া যাবে না।
-\n
-\nশেষ আপডেট: %1$s</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">বিগত দিনের +%1$d চলমান ইভেন্ট</item>
         <item quantity="other">বিগত দিনের %1$dটি চলমান ইভেন্ট</item>
@@ -96,8 +93,6 @@
     <string name="edit_favorites_dialog_empty_section">আইটেম এখানে টেনে আনুন</string>
     <string name="edit_favorites_dialog_tags">ট্যাগগুলো</string>
     <string name="edit_favorites_dialog_new_tag">ট্যাগ তৈরি করুন…</string>
-    <string name="disclaimer">ডিসক্লেইমার</string>
-    <string name="show_all">সব দেখুন</string>
     <string name="date_today">আজ</string>
     <string name="date_tomorrow">আগামীকাল</string>
     <string name="calendar_widget_pinned_events">আসন্ন</string>
@@ -188,7 +183,6 @@
         <item quantity="one">%1$dটি এন্ট্রি মুছে ফেলা হয়েছে।</item>
         <item quantity="other">%1$dটি এন্ট্রি মুছে ফেলা হয়েছে।</item>
     </plurals>
-    <string name="missing_permission_appshortcuts_search">অ্যাপ শর্টকাট খোঁজার জন্য %1$s-কে ডিফল্ট হোম অ্যাপ হিসেবে সেট করুন।</string>
     <string name="missing_permission_appshortcuts_create">শর্টকাট তৈরি করার জন্য %1$s-কে ডিফল্ট হোম অ্যাপ হিসেবে সেট করুন।</string>
     <string name="grant_permission">অনুমতি দিন</string>
     <string name="preference_screen_appearance">রূপসজ্জা</string>

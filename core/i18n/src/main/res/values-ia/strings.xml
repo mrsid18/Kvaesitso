@@ -109,7 +109,6 @@
     <string name="edit_favorites_dialog_new_tag">Crear etiquetta…</string>
     <string name="weather_widget_set_location">Definir location</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="show_all">Monstrar toto</string>
     <string name="calendar_widget_next_events">Proxime evento</string>
     <string name="preference_mdy_color_source_system">Systema</string>
     <string name="music_widget_default_title">%1$s es in reproduction de medio</string>

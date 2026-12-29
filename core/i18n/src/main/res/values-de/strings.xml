@@ -168,11 +168,6 @@
     <string name="edit_favorites_dialog_unpinned">Nicht angeheftet – häufig genutzt</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Angeheftet – automatisch sortiert</string>
     <string name="edit_favorites_dialog_pinned_sorted">Angeheftet – manuell sortiert</string>
-    <string name="disclaimer">Haftungsausschluss</string>
-    <string name="disclaimer_currency_converter">Wechselkurse so wie sie einmal täglich von der Europäischen Zentralbank herausgegeben werden. Alle Angaben sind ohne Gewähr. Es wird keine Haftung für die hier dargestellten Informationen übernommen.
-\n
-\nLetzte Aktualisierung: %1$s</string>
-    <string name="show_all">Alle anzeigen</string>
     <string name="date_today">Heute</string>
     <string name="date_tomorrow">Morgen</string>
     <string name="calendar_widget_pinned_events">Demnächst</string>
@@ -205,7 +200,6 @@
     <string name="preference_screen_search">Suche</string>
     <string name="preference_screen_search_summary">Suche, Tags, ausgeblendete Suchergebnisse</string>
     <string name="preference_search_favorites">Favoriten</string>
-    <string name="preference_search_favorites_summary">Angepinnte und häufig genutzte Elemente über dem App-Raster anzeigen</string>
     <string name="preference_search_files">Dateien</string>
     <string name="preference_search_files_summary">Lokale Dateien und Cloud-Dateien durchsuchen</string>
     <string name="preference_search_contacts">Kontakte</string>
@@ -223,7 +217,6 @@
     <string name="preference_search_localfiles">Lokale Dateien</string>
     <string name="preference_search_localfiles_summary">Dokumente, Fotos und andere Dateien auf diesem Gerät durchsuchen</string>
     <string name="preference_search_bar_auto_focus">Tastatur öffnen</string>
-    <string name="preference_search_bar_auto_focus_summary">Bildschirmtastatur beim Öffnen der App-Übersicht automatisch einblenden</string>
     <string name="preference_search_bar_launch_on_enter">Eingabe zum Starten</string>
     <string name="preference_search_bar_launch_on_enter_summary">Hervorgehobenes Suchergebnis mit der Eingabetaste aufrufen</string>
     <string name="music_widget_default_title">%1$s spielt Medien</string>
@@ -235,7 +228,6 @@
     <string name="turn_off">Deaktivieren</string>
     <string name="preference_search_appshortcuts">App-Shortcuts</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s muss als Standard-Start-App gesetzt sein, um App-Shortcuts durchsuchen zu können</string>
-    <string name="missing_permission_appshortcuts_search">%1$s als Standard-Start-App festlegen, um App-Shortcuts durchsuchen zu können.</string>
     <string name="preference_search_appshortcuts_summary">App-Shortcuts durchsuchen</string>
     <string name="preference_grid_icon_size">Icongröße</string>
     <string name="preference_search_currencyconverter">Währungsrechner</string>
@@ -445,11 +437,6 @@
     <string name="widget_pick_widget">Widget auswählen</string>
     <string name="search_action_share">Teilen</string>
     <string name="search_filter_online">Web-Ergebnisse</string>
-    <string name="search_filter_tools">Werkzeuge</string>
-    <string name="search_filter_apps">Apps</string>
-    <string name="preference_default_filter_summary">Standardfilter für Suchen anpassen</string>
-    <string name="preference_default_filter">Standardfilter</string>
-    <string name="filter_settings_network_warning">Mit dem aktuellen Filter sind Online-Suchen standardmäßig aktiviert. Ihre Suchanfragen könnten unbeabsichtigt an externe Webdienste gesendet werden. Aus Datenschutzgründen ist dies nicht empfohlen.</string>
     <string name="preference_location_managed">Von Plugin verwaltet</string>
     <string name="preference_location_managed_summary">Der Standort für diesen Provider wird von der Plugin-App verwaltet</string>
     <string name="weather_condition_thunderstorm">Gewitter</string>
@@ -541,7 +528,6 @@
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Interaktiver Fortschrittsbalken</string>
     <string name="preference_search_apps">Apps</string>
-    <string name="preference_search_apps_summary">Alle Apps anzeigen, wenn das Suchfeld leer ist</string>
     <string name="preference_screen_locale">Sprache und Region</string>
     <string name="preference_screen_locale_summary">Sprache, Einheiten, Zeitformat</string>
     <string name="preference_language">Sprache</string>

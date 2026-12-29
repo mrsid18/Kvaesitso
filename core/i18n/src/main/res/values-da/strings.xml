@@ -16,7 +16,6 @@
     <string name="alert_delete_directory">Mappen %1$s og dens indhold slettes permanent. Fortsæt?</string>
     <string name="turn_off">Slå fra</string>
     <string name="widget_action_remove">Fjern</string>
-    <string name="show_all">Vis alle</string>
     <string name="music_widget_no_data">Ingen medier er blevet afspillet endnu</string>
     <string name="weather_condition_cloudy">Skyet</string>
     <string name="preference_screen_appearance">Udseende</string>
@@ -186,7 +185,6 @@
     <string name="default_websearch_3_name">Google Play</string>
     <string name="widget_name_notes">Note</string>
     <string name="shortcut_summary">Af %1$s</string>
-    <string name="disclaimer">Advarsel</string>
     <string name="weather_condition_hail">Hagl</string>
     <string name="weather_condition_partlycloudy">Delvist overskyet</string>
     <string name="weather_condition_heavyrainandthunder">Kraftig regn og torden</string>
@@ -195,7 +193,6 @@
     <string name="websearch_dialog_delete_icon">Slet ikon</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Fastgjort – sorteret automatisk</string>
     <string name="weather_condition_lightrainshowersandthunder">Lette regnbyger og torden</string>
-    <string name="missing_permission_appshortcuts_search">Indstil %1$s som standardstartapp for at søge i app-genveje.</string>
     <string name="missing_permission_appshortcuts_create">Indstil %1$s som standardstartapp for at oprette genveje.</string>
     <string name="preference_mdy_color_source">Kilde til dynamiske farver</string>
     <string name="preference_mdy_color_source_wallpaper">Baggrund</string>
@@ -275,7 +272,6 @@
     <string name="preference_screen_buildinfo">Build-oplysninger</string>
     <string name="preference_hidden_items">Skjulte søgeresultater</string>
     <string name="preference_hidden_items_summary">Administrér skjulte apps og søgeresultater</string>
-    <string name="preference_search_bar_auto_focus_summary">Vis automatisk tastaturet, når du åbner app-skuffen</string>
     <string name="preference_debug_dump_heap_in_progress">Tager snapshot…</string>
     <string name="preference_debug_dump_heap_summary">Tag et snapshot for at analysere hukommelsesforbruget. Appen vil fryse, indtil denne proces er afsluttet.</string>
     <string name="preference_icon_shape">Form</string>
@@ -318,7 +314,6 @@
     <string name="preference_enforce_icon_shape_summary">Anvend form på alle ikoner, inklusive dem, der normalt ikke understøtter det</string>
     <string name="preference_about_telegram">Telegram-gruppe</string>
     <string name="preference_about_license_summary">Licenseret under GNU General Public License 3.0</string>
-    <string name="preference_search_favorites_summary">Vis fastgjorte og ofte brugte elementer over app-gitter</string>
     <string name="preference_search_unitconverter_summary">Anvendelse: 1,5 kg eller 4 cm &gt;&gt; in</string>
     <string name="preference_search_currencyconverter_summary">Hent jævnligt valutakurser for at konvertere valutaer</string>
     <string name="preference_screen_buildinfo_summary">Flere oplysninger om denne udgave af denne app</string>
@@ -433,9 +428,6 @@
     <string name="search_action_contact">Føj til kontakter</string>
     <string name="plugin_type_filesearch">Filsøgning</string>
     <string name="plugin_weather_provider_enable">Indstil som vejr-udbyder</string>
-    <string name="disclaimer_currency_converter">Valutakurser som offentliggjort én gang om dagen af Den Europæiske Centralbank. Alle oplysninger leveres \"som de er\" uden nogen form for garanti. Vi påtager os intet ansvar for disse oplysninger.
-\n
-\nSidste opdatering: %1$s</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search?q=${1}</string>
     <string name="shortcut_unavailable_description">Denne genvej er utilgængelig, fordi %1$s ikke er din standard launcher</string>
@@ -447,7 +439,6 @@
     <string name="preference_location_managed">Håndteret af udvidelse</string>
     <string name="preference_location_managed_summary">Lokaliteten for denne udbyder håndteres af udvidelsesappen</string>
     <string name="weather_condition_thunderstorm">Skybrud</string>
-    <string name="filter_settings_network_warning">Det nuværende filter aktiverer online resultater som standard. Dine søgninger kan utilsigtet sendes til eksterne webtjenester. Af privatlivsmæssige årsager anbefales dette ikke.</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">%1$s liste valgt</item>
         <item quantity="other">%1$s lister valgt</item>
@@ -461,7 +452,6 @@
     <string name="task_due_time">Forfalder kl. %1$s</string>
     <string name="task_due_date">Forfalder d. %1$s</string>
     <string name="task_due_today">Forfalder i dag</string>
-    <string name="search_filter_tools">Værktøjer</string>
     <string name="contact_info_home">Hjem</string>
     <string name="music_widget_play">Afspil</string>
     <string name="music_widget_pause">Pause</string>
@@ -476,7 +466,6 @@
     <string name="action_done">Færdig</string>
     <string name="action_more_actions">Flere handlinger</string>
     <string name="search_filter_online">Online resultater</string>
-    <string name="search_filter_apps">Apps</string>
     <string name="customize_item_tags">Tags</string>
     <string name="customize_item_visibility">Vis i</string>
     <string name="music_widget_next_track">Næste sang</string>
@@ -506,7 +495,5 @@
     <string name="app_label_locked_profile">Låst</string>
     <string name="widget_removed">Widget fjernet</string>
     <string name="preference_compact_tags">Kompakte tags</string>
-    <string name="preference_default_filter">Standardfilter</string>
-    <string name="preference_default_filter_summary">Tilpas standardfilteret for søgninger</string>
     <string name="preference_search_local_calendar_summary">Søg i kalendere på denne enhed</string>
 </resources>

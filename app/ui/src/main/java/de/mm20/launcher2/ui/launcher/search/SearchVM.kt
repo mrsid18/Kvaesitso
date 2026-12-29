@@ -14,22 +14,16 @@ import de.mm20.launcher2.preferences.search.CalendarSearchSettings
 import de.mm20.launcher2.preferences.search.ContactSearchSettings
 import de.mm20.launcher2.preferences.search.FileSearchSettings
 import de.mm20.launcher2.preferences.search.SearchFilterSettings
-import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.profiles.Profile
 import de.mm20.launcher2.profiles.ProfileManager
-import de.mm20.launcher2.search.AppShortcut
 import de.mm20.launcher2.search.Application
-import de.mm20.launcher2.search.CalendarEvent
 import de.mm20.launcher2.search.Contact
-import de.mm20.launcher2.search.File
 import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.search.SearchFilters
 import de.mm20.launcher2.search.SearchResults
 import de.mm20.launcher2.search.SearchService
-import de.mm20.launcher2.search.Searchable
 import de.mm20.launcher2.search.StringNormalizer
-import de.mm20.launcher2.search.Website
 import de.mm20.launcher2.search.data.Calculator
 import de.mm20.launcher2.search.data.UnitConverter
 import de.mm20.launcher2.searchable.SavableSearchableRepository
@@ -39,7 +33,6 @@ import de.mm20.launcher2.services.favorites.FavoritesService
 import de.mm20.launcher2.ui.launcher.pages.search.RankInput
 import de.mm20.launcher2.ui.launcher.pages.search.Ranked
 import de.mm20.launcher2.ui.launcher.pages.search.SearchChoices
-import de.mm20.launcher2.ui.launcher.pages.search.bestOf
 import de.mm20.launcher2.ui.launcher.pages.search.matchesPhoneNumber
 import de.mm20.launcher2.ui.launcher.pages.search.rank
 import kotlinx.coroutines.CancellationException
@@ -78,7 +71,6 @@ class SearchVM : ViewModel(), KoinComponent {
     private val fileSearchSettings: FileSearchSettings by inject()
     private val contactSearchSettings: ContactSearchSettings by inject()
     private val calendarSearchSettings: CalendarSearchSettings by inject()
-    private val shortcutSearchSettings: ShortcutSearchSettings by inject()
     private val searchUiSettings: SearchUiSettings by inject()
     private val searchFilterSettings: SearchFilterSettings by inject()
 
@@ -93,31 +85,21 @@ class SearchVM : ViewModel(), KoinComponent {
     val searchQuery = mutableStateOf("")
     val isSearchEmpty = mutableStateOf(true)
 
-    val expandedCategory = mutableStateOf<SearchCategory?>(null)
-
-    /** The results of all kinds but the tools. The lists below are the same ones by kind. */
+    /** The results of all kinds but the tools. */
     internal val rankedResults = mutableStateOf(RankedResults("", emptyList()))
 
-    val appResults = mutableStateListOf<Application>()
-    val appShortcutResults = mutableStateListOf<AppShortcut>()
-    val fileResults = mutableStateListOf<File>()
-    val contactResults = mutableStateListOf<Contact>()
-    val calendarResults = mutableStateListOf<CalendarEvent>()
-    val websiteResults = mutableStateListOf<Website>()
     val calculatorResults = mutableStateListOf<Calculator>()
     val unitConverterResults = mutableStateListOf<UnitConverter>()
     val searchActionResults = mutableStateListOf<SearchAction>()
 
     var previousResults: SearchResults? = null
 
-    val defaultFilters = searchFilterSettings.defaultFilter.stateIn(
+    private val defaultFilters = searchFilterSettings.defaultFilter.stateIn(
         viewModelScope,
         SharingStarted.Eagerly,
         SearchFilters()
     )
     private val filters = mutableStateOf(defaultFilters.value)
-
-    val bestMatch = mutableStateOf<Searchable?>(null)
 
     /** By normalizer and label, since normalizing can be slow. Kept until [reset]. */
     private val normalizedLabels = ConcurrentHashMap<Pair<String, String>, String>()
@@ -177,20 +159,6 @@ class SearchVM : ViewModel(), KoinComponent {
 
         val filters = filters.value
 
-        if (filters.enabledCategories == 1) {
-            expandedCategory.value = when {
-                filters.apps -> SearchCategory.Apps
-                filters.events -> SearchCategory.Calendar
-                filters.contacts -> SearchCategory.Contacts
-                filters.files -> SearchCategory.Files
-                filters.websites -> SearchCategory.Website
-                filters.shortcuts -> SearchCategory.Shortcuts
-                else -> null
-            }
-        } else {
-            expandedCategory.value = null
-        }
-
         try {
             searchJob?.cancel()
         } catch (_: CancellationException) {
@@ -198,9 +166,7 @@ class SearchVM : ViewModel(), KoinComponent {
 
         if (query.isEmpty()) {
             previousResults = null
-            bestMatch.value = null
             rankedResults.value = RankedResults("", emptyList())
-            showByKind(emptyList())
             calculatorResults.clear()
             unitConverterResults.clear()
             searchActionResults.clear()
@@ -236,17 +202,12 @@ class SearchVM : ViewModel(), KoinComponent {
                     }
 
                     rankedResults.value = RankedResults(query, ranked)
-                    showByKind(ranked.map { it.item })
                     calculatorResults.updateItems(results.calculators)
                     unitConverterResults.updateItems(results.unitConverters)
 
                     if (results.searchActions != null) {
                         searchActionResults.updateItems(results.searchActions!!)
                     }
-
-                    val best = bestOf(ranked.map { it.ranked })
-                    bestMatch.value = if (!launchOnEnter.value) null
-                    else ranked.find { it.ranked === best }?.item ?: searchActionResults.firstOrNull()
                 }
         }
     }
@@ -303,15 +264,6 @@ class SearchVM : ViewModel(), KoinComponent {
     private fun normalize(label: String): String =
         normalizedLabels.getOrPut(stringNormalizer.id to label) { stringNormalizer.normalize(label) }
 
-    private fun showByKind(items: List<SavableSearchable>) {
-        appResults.updateItems(items.filterIsInstance<Application>())
-        appShortcutResults.updateItems(items.filterIsInstance<AppShortcut>())
-        contactResults.updateItems(items.filterIsInstance<Contact>())
-        calendarResults.updateItems(items.filterIsInstance<CalendarEvent>())
-        fileResults.updateItems(items.filterIsInstance<File>())
-        websiteResults.updateItems(items.filterIsInstance<Website>())
-    }
-
     val missingCalendarPermission = combine(
         permissionsManager.hasPermission(PermissionGroup.Calendar),
         calendarSearchSettings.providers,
@@ -349,23 +301,6 @@ class SearchVM : ViewModel(), KoinComponent {
 
     fun disableFilesSearch() {
         fileSearchSettings.setLocalFiles(false)
-    }
-
-    val missingAppShortcutPermission = combine(
-        permissionsManager.hasPermission(PermissionGroup.AppShortcuts),
-        shortcutSearchSettings.enabled,
-    ) { perm, enabled -> !perm && enabled }
-
-    fun requestAppShortcutPermission(context: AppCompatActivity) {
-        permissionsManager.requestPermission(context, PermissionGroup.AppShortcuts)
-    }
-
-    fun disableAppShortcutSearch() {
-        shortcutSearchSettings.setEnabled(false)
-    }
-
-    fun expandCategory(category: SearchCategory) {
-        expandedCategory.value = category
     }
 
     /**

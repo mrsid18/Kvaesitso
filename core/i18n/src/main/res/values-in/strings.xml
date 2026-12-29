@@ -44,7 +44,6 @@
     <string name="close">Tutup</string>
     <string name="save">Simpan</string>
     <string name="edit_favorites_dialog_unpinned">Tidak disematkan – sering dipakai</string>
-    <string name="disclaimer">Peringatan</string>
     <string name="date_tomorrow">Besok</string>
     <string name="skip">Lewati</string>
     <string name="action_next">Selanjutnya</string>
@@ -61,7 +60,6 @@
     <string name="menu_contacts_open_externally">Buka di aplikasi kontak</string>
     <string name="search_bar_placeholder">Cari</string>
     <string name="wallpaper">Wallpaper</string>
-    <string name="show_all">Tampilkan semua</string>
     <string name="calendar_widget_pinned_events">Akan datang</string>
     <string name="calendar_widget_next_events">Acara selanjutnya</string>
     <string name="calendar_widget_no_events">Tidak ada acara hari ini</string>
@@ -97,9 +95,6 @@
     <string name="weather_condition_rainandthunder">Hujan disertai petir</string>
     <string name="weather_condition_lightsleet">Hujan salju ringan</string>
     <string name="weather_condition_heavysleetandthunder">Hujan salju lebat disertai petir</string>
-    <string name="disclaimer_currency_converter">Kurs dipublikasikan sekali sehari oleh Bank Sentral Eropa. Seluruh informasi disediakan sebagaimana adanya tanpa ada jenis jaminan apapun. Tidak ada tanggung jawab yang diambil atas informasi tersebut.
-\n
-\nPembaruan terakhir: %1$s</string>
     <string name="music_widget_default_title">%1$s sedang memutar media</string>
     <string name="weather_condition_heavyrainandthunder">Hujan lebat disertai petir</string>
     <string name="weather_condition_heavyrainshowersandthunder">Hujan lebat disertai petir</string>
@@ -243,7 +238,6 @@
     <string name="preference_calendar_calendars">Kalender</string>
     <string name="preference_screen_buildinfo">Informasi build</string>
     <string name="preference_search_bar_auto_focus">Buka keyboard</string>
-    <string name="preference_search_bar_auto_focus_summary">Otomatis tampilkan keyboard ketika membuka pencarian</string>
     <string name="preference_search_bar_launch_on_enter">Enter untuk membuka</string>
     <string name="preference_hidden_items">Sembunyikan hasil pencarian</string>
     <string name="tag_exists_error">Label dengan nama ini sudah ada.</string>
@@ -259,7 +253,6 @@
     <string name="preference_debug_cleanup_database">Bersihkan database</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s harus diatur sebagai aplikasi layar utama untuk mencari pintasan aplikasi</string>
     <string name="edit_favorites_dialog_empty_section">Seret item kesini</string>
-    <string name="missing_permission_appshortcuts_search">Atur %1$s sebagai aplikasi layar utama untuk mencari pintasan aplikasi.</string>
     <string name="weather_widget_set_location">Atur lokasi</string>
     <string name="preference_blur_wallpaper_unsupported">Tidak didukung oleh perangkat ini</string>
     <string name="missing_permission_file_search_settings_android10">Izin mengelola semua berkas diperlukan untuk mencari berkas lokal</string>
@@ -269,7 +262,6 @@
     <string name="tag_exists_message">Label dengan nama ini sudah ada. Jika anda melanjutkan, dua label akan digabungkan.</string>
     <string name="preference_screen_search_summary">Cari, label, item tersembunyi</string>
     <string name="preference_blur_wallpaper_summary">Gunakan efek buram pada wallpaper</string>
-    <string name="preference_search_favorites_summary">Tampilkan item tersemat dan yang paling sering digunakan di atas daftar aplikasi</string>
     <string name="preference_search_files_summary">Cari berkas-berkas lokal dan cloud</string>
     <string name="file_type_launchertheme">%1$s tema</string>
     <string name="file_type_source_code">Dokumen kode sumber</string>

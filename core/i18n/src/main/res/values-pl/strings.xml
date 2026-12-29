@@ -57,8 +57,6 @@
     <string name="menu_item_edit_favs">Edytuj ulubione</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Przypięte - sortowane automatycznie</string>
     <string name="edit_favorites_dialog_pinned_sorted">Przypięte - sortowane manualnie</string>
-    <string name="disclaimer">Ostrzeżenie</string>
-    <string name="show_all">Pokaż wszystkie</string>
     <string name="date_today">Dzisiaj</string>
     <string name="date_tomorrow">Jutro</string>
     <string name="calendar_widget_pinned_events">Nadchodzące</string>
@@ -157,7 +155,6 @@
     <string name="search_bar_placeholder">Szukaj</string>
     <string name="preference_screen_search">Wyszukiwanie</string>
     <string name="preference_search_favorites">Ulubione</string>
-    <string name="preference_search_favorites_summary">Pokazuje przypięte oraz często używane rzeczy nad listą aplikacji</string>
     <string name="preference_search_files_summary">Szukaj lokalnych plików oraz plików zapisanych w chmurze</string>
     <string name="file_meta_path">Ścieżka: %1$s</string>
     <string name="file_meta_app_pkgname">Nazwa pakietu: %1$s</string>
@@ -183,9 +180,6 @@
     <string name="weather_no_data">Brak dostępnych informacji o pogodzie.</string>
     <string name="weather_widget_set_location">Ustaw lokalizację</string>
     <string name="grant_permission">Przyznaj</string>
-    <string name="disclaimer_currency_converter">Kurs walut, taki jak udostępniany codziennie przez Centralny Bank Europejski. Wszystkie informacje są dostarczane \"takie jakie są\" bez jakiejkolwiek gwarancji. Nie ponosimy odpowiedzialności za podane informacje.
-\n
-\nOstatnia aktualizacja: %1$s</string>
     <string name="preference_category_licenses">Licencje otwarto źródłowe</string>
     <string name="preference_automatic_location_summary">Użyj GPS i usług lokalizacyjnych aby ustalić twoją lokalizację automatycznie</string>
     <string name="open_webpage">Otwórz stronę internetową</string>
@@ -194,7 +188,6 @@
     <string name="preference_screen_integrations_summary">Zarządzaj połączonymi kontami i usługami</string>
     <string name="preference_search_currencyconverter_summary">Cyklicznie pobieraj kurs walut do konwersji walut</string>
     <string name="preference_search_websites_summary">Pokazuj podgląd strony internetowej gdy wyszukiwaną frazą jest adres URL</string>
-    <string name="preference_search_bar_auto_focus_summary">Automatyczne wyświetlanie klawiatury po otwarciu szuflady aplikacji</string>
     <string name="action_undo">Cofnij</string>
     <string name="preference_hidden_items_summary">Zarządzaj ukrytymi aplikacjami i wynikami wyszukiwania</string>
     <string name="preference_hidden_items">Ukryte elementy</string>
@@ -220,7 +213,6 @@
     <string name="menu_customize">Dostosuj</string>
     <string name="action_next">Dalej</string>
     <string name="missing_permission_contact_search">Zezwól na przeszukiwanie kontaktów.</string>
-    <string name="missing_permission_appshortcuts_search">Ustaw %1$s jako domyślną aplikację ekranu głownego do wyszukiwania skrótów aplikacji.</string>
     <string name="preference_layout_fixed_rotation">Ustalony obrót ekranu</string>
     <string name="preference_layout_fixed_rotation_summary">Wymuś tryb portretowy</string>
     <string name="preference_category_badges">Plakietki</string>
@@ -422,8 +414,6 @@
     <string name="preference_screen_icons_summary">Siatka, rozmiar ikon, pakiety ikon, plakietki</string>
     <string name="preference_search_result_ordering_weight_factor_high">Zmienny</string>
     <string name="widget_config_appwidget_borderless">Bez ramki</string>
-    <string name="filter_settings_network_warning">Dostosowywanie elementów uwzględnianych na pasku filtrów.
-\nBieżący filtr domyślnie włącza wyniki online. Zapytania wyszukiwania mogą być nieumyślnie wysyłane do zewnętrznych usług internetowych. Ze względu na ochronę prywatności nie jest to zalecane.</string>
     <string name="search_action_share">Udostępnij</string>
     <string name="note_widget_link_file">Ścieżka do pliku</string>
     <string name="note_widget_link_file_summary">Synchronizuje zawartość widżetu z plikiem zewnętrznym</string>
@@ -431,19 +421,15 @@
     <string name="plugin_action_setup">Konfiguracja</string>
     <string name="plugin_type_filesearch">Szukaj pliku</string>
     <string name="plugin_type_weather">Dostawca pogody</string>
-    <string name="search_filter_tools">Narzędzia</string>
     <string name="preference_debug_dump_heap_in_progress">Przechwytywanie migawki…</string>
     <string name="preference_plugin_badges_summary">Wskazuje, przez którą wtyczkę został utworzony wynik wyszukiwania</string>
     <string name="preference_plugin_badges">Identyfikatory wtyczek</string>
-    <string name="preference_default_filter">Domyślny filtr</string>
-    <string name="preference_default_filter_summary">Dostosuj domyślny filtr wyszukiwania</string>
     <string name="widget_action_replace">Zamień</string>
     <string name="widget_config_weather_compact">Tryb kompaktowy</string>
     <string name="preference_debug_dump_heap">Migawka pamięci</string>
     <string name="preference_screen_plugins">Wtyczki</string>
     <string name="preference_screen_plugins_summary">Zarządzanie zainstalowanymi rozszerzeniami</string>
     <string name="no_plugins_installed">Brak zainstalowanych wtyczek</string>
-    <string name="search_filter_apps">Aplikacje</string>
     <string name="preference_search_result_ordering_weight_factor">Elastyczność rankingu</string>
     <string name="preference_location_managed">Zarządzane przez wtyczkę</string>
     <string name="preference_location_managed_summary">Lokalizacja tego dostawcy jest zarządzana przez wtyczkę</string>

@@ -73,8 +73,6 @@
     <string name="edit_favorites_dialog_unpinned">Nefixate - frecvent utilizate</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Fixate – sortate automat</string>
     <string name="edit_favorites_dialog_pinned_sorted">Fixate - sortate manual</string>
-    <string name="disclaimer">Atenționare</string>
-    <string name="show_all">Afișați toate</string>
     <string name="calendar_widget_pinned_events">Viitoare</string>
     <string name="calendar_widget_no_events">Nu există evenimente astăzi</string>
     <plurals name="calendar_widget_running_events">
@@ -206,7 +204,6 @@
     <string name="preference_screen_buildinfo">Informații subversiune</string>
     <string name="preference_screen_buildinfo_summary">Mai multe informații despre această subversiune a aplicației</string>
     <string name="preference_search_bar_auto_focus">Lansarea tastaturii</string>
-    <string name="preference_search_bar_auto_focus_summary">Afișarea automată a tastaturii la deschiderea căutării</string>
     <string name="preference_hidden_items">Rezultate de căutare ascunse</string>
     <string name="preference_hidden_items_summary">Gestionarea aplicațiilor ascunse și a rezultatelor căutării</string>
     <string name="websearch_dialog_url_error">Substituentul \'${1}\' lipsește din această adresă URL</string>
@@ -218,15 +215,11 @@
     <string name="missing_permission_music_widget">Accesul la notificări este necesar pentru a controla redarea media</string>
     <string name="preference_category_licenses">Licențe open source</string>
     <string name="preference_themed_icons_summary">Colorați pictogramele cu schema de culori a aplicației</string>
-    <string name="disclaimer_currency_converter">Cursurile de schimb sunt cele publicate o dată pe zi de Banca Centrală Europeană. Toate informațiile sunt furnizate \"ca atare\", fără niciun fel de garanție. Nu este asumată nicio răspundere pentru aceste informații.
-\n
-\nUltima actualizare: %1$s</string>
     <string name="missing_permission_calendar_widget_settings">Acest widget necesită permisiunea la calendar</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (doar Germania)</string>
     <string name="preference_screen_integrations_summary">Gestionează conturile și serviciile conectate</string>
     <string name="weather_condition_lightrainshowersandthunder">Averse ușoare de ploaie și tunete</string>
     <string name="weather_condition_lightsleetshowers">Averse ușoare de lapoviță</string>
-    <string name="missing_permission_appshortcuts_search">Seteaza %1$s ca aplicație de pornire implicită pentru a căuta comenzi rapide pentru aplicații.</string>
     <string name="weather_condition_lightsnowandthunder">Zăpadă ușoară și tunete</string>
     <string name="weather_condition_lightrainandthunder">Ploaie ușoară și tunete</string>
     <string name="missing_permission_file_search_settings_android10">Este necesară permisiunea de gestionare a tuturor fișierelor pentru a căuta fișiere locale</string>
@@ -239,7 +232,6 @@
     <string name="preference_search_contacts_summary">Caută contactele de pe acest dispozitiv</string>
     <string name="preference_search_unitconverter_summary">Utilizare: 1.5 kg sau 4 cm &gt;&gt; in</string>
     <string name="preference_screen_search_summary">Configurarea căutării</string>
-    <string name="preference_search_favorites_summary">Afișarea elementelor fixate și utilizate frecvent deasupra grilei de aplicații</string>
     <string name="preference_search_localfiles">Fișiere locale</string>
     <string name="preference_mdy_color_source_wallpaper">Imagine fundal</string>
     <string name="menu_remove">Înlătură</string>

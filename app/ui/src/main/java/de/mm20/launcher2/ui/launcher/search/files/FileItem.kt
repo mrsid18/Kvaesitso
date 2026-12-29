@@ -213,6 +213,7 @@ fun FileItem(
                                     TextButton(onClick = {
                                         viewModel.delete(context)
                                         showConfirmDialog = false
+                                        onBack()
                                     }) {
                                         Text(stringResource(android.R.string.ok))
                                     }

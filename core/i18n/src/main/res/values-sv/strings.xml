@@ -63,8 +63,6 @@
     <string name="close">Stäng</string>
     <string name="turn_off">Stäng av</string>
     <string name="file_type_compressed">Komprimerad fil</string>
-    <string name="disclaimer">Disclaimer</string>
-    <string name="show_all">Visa alla</string>
     <string name="date_today">Idag</string>
     <string name="date_tomorrow">Imorgon</string>
     <string name="calendar_widget_pinned_events">Kommande</string>
@@ -208,7 +206,6 @@
     <string name="preference_screen_buildinfo">Build-information</string>
     <string name="preference_screen_buildinfo_summary">Mer information om denna build av appen</string>
     <string name="preference_search_bar_auto_focus">Visa tangentbord</string>
-    <string name="preference_search_bar_auto_focus_summary">Visa automatiskt tangentbordet när sökfältet öppnas</string>
     <string name="missing_permission_music_widget">Notifikationsåtkomst krävs för att styra uppspelning av media</string>
     <string name="menu_share">Dela</string>
     <string name="default_websearch_2_name">YouTube</string>
@@ -216,9 +213,6 @@
     <string name="preference_screen_debug_summary">Felsökningsverktyg</string>
     <string name="menu_share_store_link">%1$s-länk</string>
     <string name="default_websearch_2_url">https://www.youtube.se/results\?search_query=${1}</string>
-    <string name="disclaimer_currency_converter">Valutakursen publiceras en gång per dag av den Europeiska centralbanken. All information anges därefter utan någon form av garanti. Vi frånsäger oss ansvaret för nämnd information.
-\n
-\nSenaste uppdateringen: %1$s</string>
     <string name="missing_permission_files_search">Tillåt lagringsåtkomst för att söka bland foton, media och dokument på den här enheten.</string>
     <string name="menu_uninstall">Avinstallera</string>
     <string name="default_websearch_3_name">Google Play</string>
@@ -228,7 +222,6 @@
     <string name="menu_open_file">Öppna</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
     <string name="preference_automatic_location_summary">Använd GPS- och platstjänster för att automatiskt ange plats</string>
-    <string name="preference_search_favorites_summary">Visa fastnålade och ofta använda objekt ovanför apprutan</string>
     <string name="menu_customize">Anpassa</string>
     <string name="action_undo">Ångra</string>
     <string name="action_done">Klar</string>

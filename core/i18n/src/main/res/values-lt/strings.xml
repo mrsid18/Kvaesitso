@@ -66,7 +66,6 @@
     <string name="edit_favorites_dialog_tags">Žymos</string>
     <string name="edit_favorites_dialog_tag_section_empty">Prisegtos žymos bus čia</string>
     <string name="edit_favorites_dialog_new_tag">Sukurti žymą…</string>
-    <string name="show_all">Rodyti visus</string>
     <string name="date_today">Šiandien</string>
     <string name="date_tomorrow">Rytoj</string>
     <string name="calendar_widget_pinned_events">Vėliau</string>
@@ -208,14 +207,10 @@
     <string name="menu_calendar_open_externally">Atidaryti kalendoriuje</string>
     <string name="app_info_version">Versija %1$s</string>
     <string name="edit_favorites_dialog_empty_section">Tempti daiktus čia</string>
-    <string name="disclaimer">Atsisakymas</string>
     <string name="file_meta_artist">Artistas: %1$s</string>
     <string name="file_meta_year">Metai: %1$s</string>
     <string name="file_meta_path">Failas ,aplankas: %1$s</string>
     <string name="file_meta_type">Tipas: %1$s</string>
-    <string name="disclaimer_currency_converter">Mainų vertė yra paskelbta kasdien pagal Centrinį Europos banką.Visa informacija yra pateikiama\" kaip ir yra\" be jokios garantijos .Mes neatsakingi už šią informaciją.
-\n
-\nPaskutinis atnaujinimas: %1$s</string>
     <string name="file_meta_dimensions">Dimensijos: %1$s</string>
     <string name="calendar_widget_next_events">Sekantis įvykis</string>
     <string name="weather_condition_heavysleetandthunder">Stipri šlapdriba ir griaustinis</string>
@@ -247,7 +242,6 @@
     <string name="default_websearch_2_name">YouTube</string>
     <string name="weather_condition_rain">Lietus</string>
     <string name="missing_permission_music_widget">Pranešimų teisė reikalinga ,kad kontroliuoti medijos grojima</string>
-    <string name="missing_permission_appshortcuts_search">Nustatykite %1$s kaip numatyta namų programa ,kad ieškoti programų nuoradas.</string>
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="weather_condition_fog">Rūkas</string>
     <string name="missing_permission_contact_search_settings">Kontaktų teisė yra reikalinga rasti kontaktus</string>
@@ -300,7 +294,6 @@
     <string name="preference_screen_search">Paieška</string>
     <string name="preference_screen_search_summary">Ieška ,žymos ,paslėptos programos</string>
     <string name="preference_search_favorites">Mėgstamiausi</string>
-    <string name="preference_search_favorites_summary">Rodyti prisegtus ir dažnai naudojamus rodyti virš programų lauko</string>
     <string name="preference_search_files">Failai</string>
     <string name="preference_search_files_summary">Ieškoti vietinius failus ir debesies failus</string>
     <string name="preference_search_calculator">Skaičiuotuvas</string>
@@ -368,7 +361,6 @@
     <string name="preference_search_appshortcuts_summary">Ieškoti programų nuorodas</string>
     <string name="preference_screen_buildinfo_summary">Daugiau informacijos iš šio programos Build</string>
     <string name="preference_search_bar_auto_focus">Atidaryti klaviatūra</string>
-    <string name="preference_search_bar_auto_focus_summary">Automatiškai rodyti klaviatūra kai atidarant programų stalčių</string>
     <string name="preference_search_bar_launch_on_enter">Atidaryti ateinant</string>
     <string name="preference_screen_tags">Žymos</string>
     <string name="preference_screen_tags_summary">Tvarkyti žymas ir pažymėtus daiktus</string>

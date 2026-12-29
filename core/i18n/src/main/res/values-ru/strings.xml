@@ -62,8 +62,6 @@
     <string name="widget_action_remove">Убрать</string>
     <string name="edit_favorites_dialog_unpinned">Не закреплены — часто используемые</string>
     <string name="edit_favorites_dialog_pinned_sorted">Закреплены — ручная сортировка</string>
-    <string name="disclaimer">Отказ от ответственности</string>
-    <string name="show_all">Показать все</string>
     <string name="date_today">Сегодня</string>
     <string name="date_tomorrow">Завтра</string>
     <string name="calendar_widget_pinned_events">Предстоящее</string>
@@ -145,9 +143,6 @@
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="menu_item_edit_favs">Редактировать избранное</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Закреплены — автосортировка</string>
-    <string name="disclaimer_currency_converter">Обменные курсы публикуются один раз в день Европейским центральным банком. Вся информация предоставляется «как есть», без каких-либо гарантий. Мы не несём никакой ответственности за эту информацию.
-\n
-\nПоследнее обновление: %1$s</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d текущее событие за прошедшие дни</item>
         <item quantity="few">+%1$d текущих события за прошедшие дни</item>
@@ -210,7 +205,6 @@
     <string name="save">Сохранить</string>
     <string name="calendar_widget_next_events">Следующее событие</string>
     <string name="missing_permission_appshortcuts_search_settings">Для поиска ярлыков приложений %1$s нужно установить как умолчальный лаунчер</string>
-    <string name="missing_permission_appshortcuts_search">Установите %1$s умолчальным лаунчером для поиска ярлыков приложений.</string>
     <string name="weather_location_search_no_result">Местоположение не найдено</string>
     <string name="action_undo">Отменить</string>
     <string name="preference_icon_pack">Набор иконок</string>
@@ -283,7 +277,6 @@
     <string name="preference_search_websites">Веб-сайты</string>
     <string name="preference_screen_buildinfo">Информация о сборке</string>
     <string name="preference_screen_buildinfo_summary">Больше информации об этой сборке приложения</string>
-    <string name="preference_search_bar_auto_focus_summary">Автоматически показывать клавиатуру при открытии списка приложений</string>
     <string name="preference_gesture_swipe_right">Смахнуть вправо</string>
     <string name="preference_gesture_double_tap">Двойное касание</string>
     <string name="preference_gesture_long_press">Длительное нажатие</string>
@@ -322,7 +315,6 @@
     <string name="preference_logs">Журналы</string>
     <string name="preference_logs_summary">Просмотр и экспорт журналов приложения</string>
     <string name="preference_search_favorites">Избранные</string>
-    <string name="preference_search_favorites_summary">Закрепленные и часто используемые элементы над сеткой приложений</string>
     <string name="preference_widgets_edit_button_summary">Показывать кнопку для добавления, удаления и изменения порядка виджетов</string>
     <string name="restore_meta">Создано %1$s на %2$s в %3$s.</string>
     <string name="backup_complete">Резервная копия создана.</string>
@@ -450,14 +442,9 @@
     <string name="widget_pick_widget">Выбрать виджет</string>
     <string name="widget_use_theme_colors">Использовать цвет темы</string>
     <string name="preference_location_managed">Управляется плагином</string>
-    <string name="filter_settings_network_warning">Текущий фильтр включает онлайн-результаты. Ваши поисковые запросы могут быть непреднамеренно отправлены внешним веб-службам. Из соображений конфиденциальности это не рекомендуется.</string>
     <string name="unavailable_searchable">Этот элемент больше не существует</string>
     <string name="weather_condition_thunderstorm">Гроза</string>
     <string name="search_action_share">Поделиться</string>
-    <string name="search_filter_tools">Инструменты</string>
-    <string name="search_filter_apps">Приложения</string>
-    <string name="preference_default_filter_summary">Изменить фильтр по умолчанию для поиска</string>
-    <string name="preference_default_filter">Фильтр по умолчанию</string>
     <string name="preference_location_managed_summary">Местоположение этого провайдера управляется приложением плагина</string>
     <string name="customize_item_visibility">Показывать</string>
     <string name="item_visibility_hidden">Нигде</string>
@@ -558,7 +545,6 @@
     <string name="gesture_action_widgets">Виджеты</string>
     <string name="music_widget_interactive_progress_bar">Интерактивная полоса прогресса</string>
     <string name="preference_search_apps">Приложения</string>
-    <string name="preference_search_apps_summary">Показывать все приложения, когда строка поиска пуста</string>
     <string name="widget_name_apps">Приложения</string>
     <string name="preference_category_enabled_plugins">Включено</string>
     <string name="preference_category_installed_plugins">Установлено</string>

@@ -101,7 +101,6 @@
     <string name="edit_favorites_dialog_tags">Цэтлікі</string>
     <string name="edit_favorites_dialog_tag_section_empty">Замацаваныя цэтлікі з\'явяцца тут</string>
     <string name="edit_favorites_dialog_new_tag">Стварыць цэтлік</string>
-    <string name="disclaimer_currency_converter">Курсы валют абнаўляюцца штодзень Еўрапейскім цэнтральным банкам. Уся інфармацыя дана «як ёсць», без аніякай гарантыі. На гэту інфармацыю не мяркуецца адказнасці. \n \nАпошняе абнаўленне: %1$s</string>
     <string name="date_tomorrow">Заўтра</string>
     <string name="calendar_widget_pinned_events">Будучыя</string>
     <string name="calendar_widget_next_events">Наступная падзея</string>
@@ -153,8 +152,6 @@
     <string name="missing_permission_appshortcuts_search_settings">%1$s павінна быць стандартнай праграмай галоўнага экрана для пошуку ярлыкоў</string>
     <string name="missing_permission_file_search_settings">Для пошуку праз файлы на гэтай прыладзе патрэбны доступ да файлаў</string>
     <string name="missing_permission_calendar_widget_settings">Гэтаму віджэту патрэбны доступ да календара</string>
-    <string name="disclaimer">Адмова ад адказнасці</string>
-    <string name="show_all">Паказаць усе</string>
     <string name="date_today">Сёння</string>
     <string name="weather_condition_heavysleetshowers">Моцны лівень з мокрым снегам</string>
     <string name="weather_condition_heavysnow">Моцны снег</string>
@@ -180,7 +177,6 @@
     <string name="missing_permission_calendar_search">Для пошуку праз ваш каляндар патрэбны доступ да календара</string>
     <string name="missing_permission_files_search">Для пошуку праз файлы на гэтай прыладзе патрэбны доступ да сховішча</string>
     <string name="missing_permission_contact_search">Для пошуку праз вашы кантакты патрэбны доступ да кантактнай кнігі</string>
-    <string name="missing_permission_appshortcuts_search">Зрабіце %1$s стандартным дамашнім экранам, каб шукаць праграмы.</string>
     <string name="missing_permission_appshortcuts_create">Зрабіце %1$s стандартным дамашнім экранам, каб ствараць ярлыкі праграм.</string>
     <string name="grant_permission">Дазволіць</string>
     <string name="preference_screen_appearance">Знешні выгляд</string>
@@ -312,7 +308,6 @@
     <string name="preference_search_calendar_summary">Пошук будучых сустрэч і падзей</string>
     <string name="preference_crash_reporter_summary">Памылкі і справаздачы аб збоях</string>
     <string name="preference_screen_search_summary">Пошук, цэтлікі, выключаныя вынікі</string>
-    <string name="preference_search_favorites_summary">Адлюстроўваць замацаваныя праграмы і праграмы, якія часта выкарыстоўваюцца, уверсе меню</string>
     <string name="preference_search_contacts">Кантакты</string>
     <string name="preference_search_appshortcuts">Ярлыкі праграм</string>
     <string name="preference_crash_reporter">Журнал збояў</string>
@@ -328,7 +323,6 @@
     <string name="preference_search_currencyconverter">Канвертар валют</string>
     <string name="preference_calendar_hide_completed">Хаваць выкананыя задачы</string>
     <string name="preference_search_currencyconverter_summary">Своечасова спампоўваць курсы валют для пераўтварэння грошаў</string>
-    <string name="preference_search_bar_auto_focus_summary">Аўтаматычна паказваць клавіятуру пры адкрыцці меню праграм</string>
     <string name="preference_search_localfiles_summary">Шукаць дакументы, фота і іншыя файлы з гэтай прылады</string>
     <string name="preference_search_bar_launch_on_enter_summary">Запускаць вылучаную прапанову або хуткае дзеянне пры націсканні кнопкі «Увод»</string>
     <string name="preference_search_localfiles">Файлы на прыладзе</string>
@@ -461,12 +455,7 @@
     <string name="plugin_weather_provider_enabled">Бягучы правайдар надвор\'я</string>
     <string name="plugin_type_filesearch">Файлы</string>
     <string name="search_filter_online">Сеткавыя рэзультаты</string>
-    <string name="search_filter_apps">Праграмы</string>
     <string name="plugin_type_calendar">Каляндар</string>
-    <string name="preference_default_filter">Прадвызначаны фільтр</string>
-    <string name="preference_default_filter_summary">Дапасаваць прадвызначаны фільтр для пошуку</string>
-    <string name="filter_settings_network_warning">Бягучы фільтр прадвызначана ўключае рэзультаты з сетцы. Вашы пошукавыя запыты могуць выпадкова быць дасланыя да знешніх вэб-сэрвісаў. Дзеля прыватнасці, гэты фільтр не рэкамендуецца.</string>
-    <string name="search_filter_tools">Інструменты</string>
     <string name="customize_item_label">Подпіс</string>
     <plurals name="calendar_search_enabled_lists">
         <item quantity="one">Выбраны %1$s спіс</item>
@@ -562,7 +551,6 @@
     <string name="preference_category_enabled_plugins">Уключана</string>
     <string name="preference_category_installed_plugins">Усталявана</string>
     <string name="preference_search_apps">Праграмы</string>
-    <string name="preference_search_apps_summary">Паказваць усе праграмы калі поле пошуку пустое</string>
     <string name="preference_feed_integration">Стужка</string>
     <string name="preference_category_feed_provider">Пастаўшчык стужкі</string>
     <string name="preference_feed_enable_summary">Чырканіце ўправа на галоўным экране, каб адкрыць стужку</string>

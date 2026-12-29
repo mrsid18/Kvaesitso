@@ -55,7 +55,6 @@
     <string name="turn_off">Desactivar</string>
     <string name="widget_action_remove">Eliminar</string>
     <string name="menu_item_edit_favs">Editar favoritos</string>
-    <string name="show_all">Mostrar todo</string>
     <string name="date_today">Hoy</string>
     <string name="date_tomorrow">Mañana</string>
     <string name="calendar_widget_pinned_events">Próximas</string>
@@ -131,7 +130,6 @@
     <string name="edit_favorites_dialog_unpinned">No anclado – se usa con frecuencia</string>
     <string name="edit_favorites_dialog_pinned_sorted">Anclado – ordenado manualmente</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Anclado – ordenado automáticamente</string>
-    <string name="disclaimer">Descargo de responsabilidad</string>
     <string name="weather_condition_sleet">Aguanieve</string>
     <string name="weather_condition_rain">Lluvia</string>
     <string name="weather_condition_sleetandthunder">Aguanieve y truenos</string>
@@ -174,7 +172,6 @@
     <string name="preference_dim_wallpaper_summary">En temas oscuros, oscurecer el fondo de pantalla</string>
     <string name="preference_wallpaper_summary">Elije un fondo de pantalla</string>
     <string name="preference_notification_badges">Insignias de notificación</string>
-    <string name="preference_search_favorites_summary">Mostrar elementos fijados y frecuentemente usados encima de la cuadrícula de aplicaciones</string>
     <string name="preference_screen_tags">Etiquetas</string>
     <string name="preference_screen_tags_summary">Administrar etiquetas y elementos etiquetados</string>
     <string name="icon_picker_suggestions">Sugerencias</string>
@@ -256,7 +253,6 @@
         <item quantity="many">%1$d elementos seleccionados</item>
         <item quantity="other">%1$d elementos seleccionados</item>
     </plurals>
-    <string name="preference_search_bar_auto_focus_summary">Mostrar el teclado automáticamente al abrir la lista de aplicaciones</string>
     <string name="preference_hidden_items_summary">Administrar aplicaciones y resultados de búsqueda excluidos</string>
     <string name="preference_about_license">Esta aplicación es software libre.</string>
     <string name="preference_screen_debug_summary">Herramientas de solución de problemas</string>
@@ -320,9 +316,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Las etiquetas ancladas aparecerán aquí</string>
     <string name="alert_delete_shortcut">El acceso directo %1$s será eliminado permanentemente. ¿Continuar\?</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s debe ser definida como app de inicio predeterminada para buscar accesos directos</string>
-    <string name="disclaimer_currency_converter">Tipos de cambio publicados una vez al día por el Banco Central Europeo. Toda la información se proporciona \"tal cual\", sin ningún tipo de garantía. No se asume ninguna responsabilidad por esta información.
-\n
-\nÚltima actualización: %1$s</string>
     <string name="edit_favorites_dialog_empty_section">Arrastra elementos aquí</string>
     <string name="weather_condition_lightsnowshowers">Chubascos ligeros de nieve</string>
     <string name="weather_condition_lightssleetshowersandthunder">Chubascos ligeros de aguanieve y truenos</string>
@@ -352,7 +345,6 @@
     <string name="weather_condition_snowshowersandthunder">Chubascos de nieve y trueno</string>
     <string name="weather_location_search_no_result">Ubicación no encontrada</string>
     <string name="missing_permission_notification_badges">Se requiere acceso a notificaciones para mostrar globos de notificación</string>
-    <string name="missing_permission_appshortcuts_search">Defina %1$s como app de inicio predeterminada para buscar accesos directos de aplicaciones.</string>
     <string name="missing_permission_appshortcuts_create">Defina %1$s como app de inicio predeterminada para crear accesos directos.</string>
     <string name="provider_brightsky">Deutscher Wetterdienst (solo Alemania)</string>
     <string name="preference_category_debug_tools">Herramientas</string>
@@ -447,12 +439,7 @@
     <string name="unavailable_searchable">Este elemento ya no existe</string>
     <string name="widget_pick_widget">Elegir widget</string>
     <string name="search_action_share">Compartir</string>
-    <string name="search_filter_tools">Herramientas</string>
     <string name="search_filter_online">Buscar en línea</string>
-    <string name="search_filter_apps">Aplicaciones</string>
-    <string name="preference_default_filter">Filtro por defecto</string>
-    <string name="preference_default_filter_summary">Personalizar el filtro por defecto para las búsquedas</string>
-    <string name="filter_settings_network_warning">El filtro actual activa los resultados en línea por defecto. Tus búsquedas realizadas pueden ser enviadas sin querer a servicios web externos. Por razones de privacidad, esto no es recomendado.</string>
     <string name="weather_condition_thunderstorm">Tormenta</string>
     <string name="preference_location_managed">Manejado por complemento</string>
     <string name="preference_location_managed_summary">La ubicación para este proveedor es gestionado por el complemento de la app</string>
@@ -550,7 +537,6 @@
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Barra de progreso interactiva</string>
     <string name="preference_search_apps">Aplicaciones</string>
-    <string name="preference_search_apps_summary">Mostrar todas las aplicaciones cuando el campo de búsqueda esté vacío</string>
     <string name="preference_screen_locale">Idioma y región</string>
     <string name="preference_screen_locale_summary">Idioma, unidades y formato de hora</string>
     <string name="preference_language">Idioma</string>

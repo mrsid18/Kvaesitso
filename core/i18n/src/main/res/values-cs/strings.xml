@@ -5,13 +5,9 @@
     <string name="file_type_launcherbackup">Záloha %1$s</string>
     <string name="alert_delete_directory">Adresář %1$s a jeho obsah bude nenávratně smazán. Pokračovat\?</string>
     <string name="default_websearch_3_url">https://play.google.com/store/search\?q=${1}</string>
-    <string name="disclaimer_currency_converter">Směnné kurzy tak, jak jsou zveřejňovány jednou denně Evropskou centrální bankou. Veškeré informace jsou poskytovány „tak, jak jsou“, bez jakékoliv záruky. Za tyto informace nepřebíráme žádnou odpovědnost.
-\n
-\nPoslední aktualizace: %1$s</string>
     <string name="weather_condition_lightrainshowers">Slabé dešťové přeháňky</string>
     <string name="missing_permission_file_search_settings_android10">Pro prohledávání místních souborů je vyžadován přístup ke všem souborům</string>
     <string name="weather_condition_heavysleetshowersandthunder">Silné sněhové přeháňky a bouřky</string>
-    <string name="missing_permission_appshortcuts_search">Pro prohledávání záložek aplikací nastavte %1$s jako výchozí spouštěč.</string>
     <plurals name="calendar_widget_running_events">
         <item quantity="one">+%1$d probíhající událost z nedávných dnů</item>
         <item quantity="few">+%1$d probíhající události z nedávných dnů</item>
@@ -33,7 +29,6 @@
     <string name="preference_about_license_summary">Licencováno pod GNU General Public License 3.0</string>
     <string name="preference_screen_debug_summary">Nástroje pro řešení potíží</string>
     <string name="preference_restore_summary">Importovat dříve vytvořenou zálohu</string>
-    <string name="preference_search_favorites_summary">Zobrazit připnuté a často používané položky nad mřízkou s aplikacemi</string>
     <string name="preference_search_calculator_summary">Vyhodnocování matematických výrazů</string>
     <string name="preference_search_unitconverter_summary">Použití: 1.5 kg nebo 4 cm &gt;&gt; in</string>
     <string name="preference_search_currencyconverter_summary">Pravidelně stahovat směnné kurzy pro převod měn</string>
@@ -108,8 +103,6 @@
     <string name="menu_item_edit_favs">Upravit oblíbené</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Připnuto – automaticky seřazeno</string>
     <string name="edit_favorites_dialog_pinned_sorted">Připnuto – ručně seřazeno</string>
-    <string name="disclaimer">Odmítnutí odpovědnosti</string>
-    <string name="show_all">Zobrazit vše</string>
     <string name="date_today">Dnes</string>
     <string name="date_tomorrow">Zítra</string>
     <string name="calendar_widget_pinned_events">Nadcházející</string>
@@ -254,7 +247,6 @@
     <string name="preference_screen_buildinfo">Informace o sestavení</string>
     <string name="preference_screen_buildinfo_summary">Více informací o tomto sestavení této aplikace</string>
     <string name="preference_search_bar_auto_focus">Otevřít klávesnici</string>
-    <string name="preference_search_bar_auto_focus_summary">Automaticky zobrazit klávesnici při otevření seznamu aplikací</string>
     <string name="preference_hidden_items">Vyloučené výsledky vyhledávání</string>
     <string name="preference_hidden_items_summary">Spravovat vyloučené aplikace a výsledky vyhledávání</string>
     <string name="backup_complete">Záloha byla dokončena.</string>
@@ -447,12 +439,7 @@
     <string name="widget_use_theme_colors">Použít barvu motivu</string>
     <string name="widget_pick_widget">Vyberte widget</string>
     <string name="search_action_share">Sdílet</string>
-    <string name="search_filter_tools">Nástroje</string>
     <string name="search_filter_online">Online výsledky</string>
-    <string name="search_filter_apps">Aplikace</string>
-    <string name="preference_default_filter">Výchozí filtr</string>
-    <string name="preference_default_filter_summary">Přizpůsobit výchozí filtr pro vyhledávání</string>
-    <string name="filter_settings_network_warning">Aktuální filtr má ve výchozím nastavení povolené online výsledky. Vaše dotazy mohou být neúmyslně odesílány na externí webové služby. Z důvodu ochrany soukromí toto není doporučeno.</string>
     <string name="preference_location_managed">Spravování doplňkem</string>
     <string name="preference_location_managed_summary">Umístění tohoto poskytovatele je spravováno doplňkovou aplikací</string>
     <string name="weather_condition_thunderstorm">Bouřka</string>
@@ -550,7 +537,6 @@
     <string name="gesture_action_widgets">Widgety</string>
     <string name="music_widget_interactive_progress_bar">Interaktivní lišta s postupem</string>
     <string name="preference_search_apps">Aplikace</string>
-    <string name="preference_search_apps_summary">Zobrazit všechny aplikace, když je pole vyhledávání prázdné</string>
     <string name="preference_screen_locale">Jazyk a oblast</string>
     <string name="preference_screen_locale_summary">Jazyk, jednotky, formát čaasu</string>
     <string name="preference_language">Jazyk</string>

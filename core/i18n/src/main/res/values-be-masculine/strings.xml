@@ -12,10 +12,8 @@
     <string name="note_widget_conflict_description">Звязаны файл не пусты і яго змесціва не супадае з апошняй захаванай версіяй гэтай нататкі. Якую версію ты хочаш захаваць?</string>
     <string name="note_widget_file_read_error_description">Немагчыма прачытаць звязаны файл. Копія была адноўлена з унутранага сховішча праграмы запуску. Калі ты адрэдагуеш нататку, звязаны файл, хутчэй за ўсё, будзе перазапісаны</string>
     <string name="plugin_state_setup_required">Спачатку табе трэба наладзіць гэту ўбудову</string>
-    <string name="filter_settings_network_warning">Бягучы фільтр прадвызначана ўключае рэзультаты з сетцы. Твае пошукавыя запыты могуць выпадкова быць дасланыя да знешніх вэб-сэрвісаў. Дзеля прыватнасці, гэты фільтр не рэкамендуецца.</string>
     <string name="notes_widget_placeholder">Напішы нататку</string>
     <string name="edit_favorites_dialog_empty_section">Перацягні ярлыкі сюды</string>
-    <string name="missing_permission_appshortcuts_search">Зрабі %1$s стандартным дамашнім экранам, каб шукаць праграмы.</string>
     <string name="missing_permission_appshortcuts_create">Зрабі %1$s стандартным дамашнім экранам, каб ствараць ярлыкі праграм.</string>
     <string name="preference_debug_dump_heap_summary">Зрабі хуткі здымак, каб прааналізаваць выкарыстанне памяці. Праграма не будзе адказваць, пакуль працэс не завяршыцца.</string>
     <string name="preference_logs_summary">Праглядвай і экспартуй запісы з журнала праграмы</string>

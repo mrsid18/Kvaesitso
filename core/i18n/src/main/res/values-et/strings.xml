@@ -67,7 +67,6 @@
     <string name="widget_action_replace">Asenda</string>
     <string name="menu_item_edit_favs">Muuda lemmikuid</string>
     <string name="edit_favorites_dialog_new_tag">Loo silt…</string>
-    <string name="disclaimer">Lahtiütlus</string>
     <string name="date_tomorrow">Homme</string>
     <string name="calendar_widget_pinned_events">Tulemas</string>
     <string name="calendar_widget_next_events">Järgmine sündmus</string>
@@ -161,7 +160,6 @@
     <string name="preference_search_contacts">Kontaktid</string>
     <string name="preference_search_contacts_summary">Otsi selle seadme kontaktidest</string>
     <string name="preference_search_calendar">Kalender</string>
-    <string name="preference_search_favorites_summary">Näita kinnitatud ja sageli kasutatud rakendusi rakenduste võrgustiku kohal</string>
     <string name="preference_search_local_calendar_summary">Otsi selle seadme kalendritest</string>
     <string name="preference_search_tasks">Ülesanded</string>
     <string name="preference_search_tasks_summary">Otsi ülesandeid rakenduses Tasks</string>
@@ -248,10 +246,7 @@
     <string name="plugin_action_setup">Seadista</string>
     <string name="plugin_type_contacts">Kontaktid</string>
     <string name="plugin_type_weather">Ilmateenuse pakkuja</string>
-    <string name="search_filter_tools">Tööriistad</string>
-    <string name="search_filter_apps">Rakendused</string>
     <string name="plugin_type_calendar">Kalender</string>
-    <string name="preference_default_filter">Vaikimisi filter</string>
     <string name="customize_item_label">Silt</string>
     <string name="customize_item_tags">Sildid</string>
     <string name="item_visibility_hidden">Mitte kunagi</string>
@@ -274,7 +269,6 @@
     <string name="websearch_dialog_replace_icon">Asenda ikoon</string>
     <string name="notes_widget_placeholder">Kirjuta märkus…</string>
     <string name="edit_favorites_dialog_tag_section_empty">Kinnitatud silte näidatakse siin</string>
-    <string name="show_all">Näita kõiki</string>
     <string name="weather_condition_hail">Rahe</string>
     <string name="weather_condition_unknown">Tundmatu</string>
     <string name="widget_config_weather_compact">Kompaktne režiim</string>

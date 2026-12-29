@@ -87,8 +87,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">سنجاق شده - ترتیب دستی</string>
     <string name="edit_favorites_dialog_empty_section">موارد را به اینجا بکشید</string>
     <string name="edit_favorites_dialog_new_tag">ایجاد برچسب…</string>
-    <string name="disclaimer">بیانیه انکار</string>
-    <string name="show_all">نمایش همه</string>
     <string name="date_today">امروز</string>
     <string name="date_tomorrow">فردا</string>
     <string name="calendar_widget_pinned_events">به زودی</string>
@@ -229,10 +227,7 @@
     <string name="app_label_locked_profile">قفل شده</string>
     <string name="plugin_weather_provider_enable">تنظیم به عنوان ارائه‌دهنده آب و هوا</string>
     <string name="plugin_weather_provider_enabled">در حال حاضر به عنوان ارائه‌دهنده آب و هوا تنظیم شده است</string>
-    <string name="search_filter_tools">ابزارها</string>
-    <string name="disclaimer_currency_converter">نرخ ارز منتشر شده روزانه توسط بانک مرکزی اروپا. تمامی داده‌ها «به همان صورت» ارائه شده و بدون هیچ گونه ضمانتی است. مسئولیتی در قبال این اطلاعات پذیرفته نمی‌شود.\n\nآخرین به‌روزرسانی: %1$s</string>
     <string name="preference_search_local_calendar_summary">جستجوی تقویم‌ها روی این دستگاه</string>
-    <string name="preference_search_bar_auto_focus_summary">به شیوه خودکار هنگام بازکردن کشوی برنامه‌ها، صفحه‌کلید نمایش داده شود</string>
     <string name="preference_screen_icons">شبکه و نمادها</string>
     <string name="preference_screen_icons_summary">شبکه، اندازه نماد، بسته‌های نماد، نشان‌ها</string>
     <string name="restore_different_minor_version">این پشتیبان با نسخه متفاوتی از %1$s ایجاد شده است. ممکن است برخی از داده‌ها به درستی بازیابی نشوند.</string>
@@ -359,11 +354,9 @@
     <string name="gesture_action_notifications">بازکردن بخش آگاه‌سازی</string>
     <string name="plugin_type_filesearch">جستجوی پرونده</string>
     <string name="plugin_type_weather">ارائه‌دهنده آب و هوا</string>
-    <string name="preference_default_filter_summary">سفارشی کردن پالایش پیش‌گزیده برای جستجوها</string>
     <string name="widget_config_weather_integration_settings">تنظیمات یکپارچگی آب و هوا</string>
     <string name="widget_config_calendar_no_calendars">هیچ تقویمی پیدا نشد</string>
     <string name="widget_pick_widget">انتخاب ابزارک</string>
-    <string name="filter_settings_network_warning">پالایش کنونی به شیوه پیش‌گزیده یافته‌های برخط را روشن می‌کند. جستجوی شما شاید ناخواسته به خدمات وب خارجی فرستاده شوند. به دلایل حریم خصوصی، این کار توصیه نمی‌شود.</string>
     <string name="calendar_widget_open_calendar">بازکردن برنامه تقویم</string>
     <string name="profile_private_profile_state_locked">فضای شخصی قفل شده است.</string>
     <string name="shortcut_label_unavailable">غیرقابل دسترس</string>
@@ -420,7 +413,6 @@
     <string name="preference_screen_search">جستجو</string>
     <string name="preference_screen_search_summary">جستجو، برچسب‌ها، موارد مخفی</string>
     <string name="preference_search_favorites">موارد دلخواه</string>
-    <string name="preference_search_favorites_summary">نمایش موارد دلخواه و مورد استفاده بالا بالای شبکه برنامه‌ها</string>
     <string name="preference_search_files">پرونده‌ها</string>
     <string name="preference_search_unitconverter_summary">کاربرد: ۱.۵ کیلوگرم یا ۴ سانتی‌متر &gt;&gt; اینچ</string>
     <string name="preference_search_currencyconverter">تبدیل ارز</string>
@@ -473,9 +465,7 @@
     <string name="gesture_action_quick_settings">بازکردن تنظیمات سریع</string>
     <string name="preference_gesture_double_tap">دوبار زدن</string>
     <string name="missing_permission_accessibility_gesture_settings">این کار نیازمند روشن بودن خدمات دسترسی برنامه راه‌انداز است.</string>
-    <string name="preference_default_filter">پالایش پیش‌گزیده</string>
     <string name="search_filter_online">یافته‌های برخط</string>
-    <string name="search_filter_apps">برنامه‌ها</string>
     <string name="widget_removed">ابزارک پاک شد</string>
     <string name="weather_condition_sleetshowers">بارش باران و برف</string>
     <string name="weather_condition_heavyrain">بارش سنگین باران</string>
@@ -507,7 +497,6 @@
     <string name="create_search_action_type_intent">intent سفارشی</string>
     <string name="missing_permission_contact_search">دسترسی به مخاطبین را برای جستجوی مخاطبین خود اعطا کنید.</string>
     <string name="provider_metno">متئو نروژ</string>
-    <string name="missing_permission_appshortcuts_search">برای جستجوی میانبرهای برنامه، %1$s را به‌عنوان برنامه پیش‌گزیده خانگی تنظیم کنید.</string>
     <string name="missing_permission_appshortcuts_create">برای ایجاد میانبرها، %1$s را به‌عنوان برنامه پیش‌گزیده خانگی تنظیم کنید.</string>
     <string name="preference_theme">پوسته</string>
     <string name="missing_permission_files_search">دسترسی به کل حافظه برای جستجو در پرونده‌های محلی لازم است.</string>
