@@ -255,9 +255,6 @@
     <string name="preference_search_calendar">Kalender</string>
     <string name="websearch_dialog_advanced">Geavanceerd</string>
     <string name="frequently_used_show_in_favorites">In favorieten tonen</string>
-    <string name="preference_edit_favorites_summary">Volgorde van de vastgezette items aanpassen</string>
-    <string name="preference_category_favorites_frequently_used">Vaak gebruikt</string>
-    <string name="preference_favorites_frequently_used_summary">Vaak gebruikte items tonen in de favorieten</string>
     <string name="preference_edit_button">Bewerkknop</string>
     <string name="preference_search_websites">Websites</string>
     <string name="preference_search_websites_summary">Voorbeeld van een website tonen als de zoekterm een URL is</string>
@@ -291,11 +288,6 @@
     <string name="favorites_empty_tag">Er zijn geen items met dit label</string>
     <string name="preference_search_appshortcuts_summary">Applicatiesnelkoppelingen doorzoeken</string>
     <string name="preference_icon_shape_pebble">Kiezelsteen</string>
-    <string name="preference_status_bar_icons">Statusbalkpictogrammen</string>
-    <string name="preference_nav_bar_icons">Navigatiebalkpictogrammen</string>
-    <string name="preference_system_bar_icons_auto">Automatisch</string>
-    <string name="preference_system_bar_icons_light">Licht</string>
-    <string name="preference_system_bar_icons_dark">Donker</string>
     <string name="preference_logs">Logberichten</string>
     <string name="preference_logs_summary">Applicatielogs bekijken en exporteren</string>
     <string name="preference_screen_search_actions">Snelle acties</string>
@@ -527,7 +519,6 @@
     <string name="preference_gesture_swipe_up">Naar boven vegen</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Interactieve voortgangsbalk</string>
-    <string name="preference_search_apps">Apps</string>
     <string name="preference_screen_locale">Taal en regio</string>
     <string name="preference_screen_locale_summary">Taal, eenheden, tijdformaat</string>
     <string name="preference_language">Taal</string>

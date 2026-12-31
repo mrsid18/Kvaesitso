@@ -168,11 +168,6 @@
     <string name="preference_icon_pack">Ikono paketea</string>
     <string name="preference_icon_pack_summary_empty">Ez da ikono paketerik instalatu</string>
     <string name="preference_category_system_bars">Sistema-barrak</string>
-    <string name="preference_status_bar_icons">Egoera-barraren ikonoak</string>
-    <string name="preference_nav_bar_icons">Nabigazio-barraren ikonoak</string>
-    <string name="preference_system_bar_icons_auto">Auto</string>
-    <string name="preference_system_bar_icons_light">Argia</string>
-    <string name="preference_system_bar_icons_dark">Iluna</string>
     <string name="preference_hide_status_bar">Egoera-barra ezkutatu</string>
     <string name="preference_hide_nav_bar">Nabigazio-barra ezkutatu</string>
     <string name="preference_screen_integrations_summary">Konektatutako kontuak eta zerbitzuak kudeatu</string>
@@ -283,9 +278,6 @@
     <string name="preference_hidden_items_summary">Ezkutuko aplikazioak eta bilaketa-emaitzak kudeatu</string>
     <string name="preference_screen_tags">Etiketak</string>
     <string name="preference_screen_tags_summary">Etiketak eta etiketatutako elementuak kudeatu</string>
-    <string name="preference_edit_favorites_summary">Ainguratutako elementuen ordena aldatu</string>
-    <string name="preference_category_favorites_frequently_used">Maiz erabiliak</string>
-    <string name="preference_favorites_frequently_used_summary">Maiz erabiltzen diren elementuak gogokoetan erakutsi</string>
     <string name="preference_edit_button">Edizio botoia</string>
     <string name="preference_widgets_edit_button_summary">Trepetak gehitzeko, kentzeko eta berrantolatzeko botoi bat erakutsi</string>
     <string name="preference_screen_homescreen">Hasierako pantaila</string>
@@ -478,7 +470,6 @@
     <string name="preference_icon_shape_squircle">Squircle</string>
     <string name="preference_category_enabled_plugins">Gaituta</string>
     <string name="preference_category_installed_plugins">Instalatua</string>
-    <string name="preference_search_apps">Aplikazioak</string>
     <string name="preference_tasks_integration">Zereginak</string>
     <string name="preference_tasks_integration_description">Zereginak egitekoen zerrenden eta abisuen doako eta kode irekiko aplikazioa da. Instalatuta badago, %1$s-ek zure zereginak bistara eta bilatu ditzake Zereginak aplikaziotik.</string>
     <string name="preference_tasks_integration_ready">Zereginen integrazioa guztiz konfiguratuta eta erabiltzeko prest dago.</string>

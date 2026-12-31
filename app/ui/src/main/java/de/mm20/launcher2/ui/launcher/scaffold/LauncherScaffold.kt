@@ -346,7 +346,8 @@ internal class LauncherScaffoldState(
             }
 
             currentProgress >= 0.5f && currentComponent?.drawBackground == false -> {
-                currentComponent?.darkSystemBarIcons ?: config.darkStatusBarIcons
+                currentComponent?.darkSystemBarIcons ?: config.homeComponent.darkSystemBarIcons
+                    ?: config.darkStatusBarIcons
             }
 
             else -> {
@@ -363,7 +364,8 @@ internal class LauncherScaffoldState(
             }
 
             currentProgress >= 0.5f && currentComponent?.drawBackground == false -> {
-                currentComponent?.darkSystemBarIcons ?: config.darkNavBarIcons
+                currentComponent?.darkSystemBarIcons ?: config.homeComponent.darkSystemBarIcons
+                    ?: config.darkNavBarIcons
             }
 
             else -> {

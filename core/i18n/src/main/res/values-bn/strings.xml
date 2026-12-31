@@ -221,11 +221,6 @@
     <string name="preference_charging_animation">চার্জ করার চলচিত্র</string>
     <string name="preference_charging_animation_summary">যখন ডিভাইস চার্জ হচ্ছে, তখন একটি বুদবুদ চলচিত্র প্লে করুন</string>
     <string name="preference_category_system_bars">সিস্টেম বার</string>
-    <string name="preference_status_bar_icons">স্ট্যাটাস বার এর চিহ্ন</string>
-    <string name="preference_nav_bar_icons">নির্দেশনা বারের চিহ্ন</string>
-    <string name="preference_system_bar_icons_auto">স্বয়ংক্রিয়</string>
-    <string name="preference_system_bar_icons_light">সাদা</string>
-    <string name="preference_system_bar_icons_dark">কালো</string>
     <string name="preference_hide_status_bar">স্ট্যাটাস বার লুকান</string>
     <string name="preference_hide_nav_bar">নির্দেশনা বার লুকান</string>
     <string name="preference_icon_shape_teardrop">অশ্রুপাত</string>

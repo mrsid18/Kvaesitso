@@ -294,9 +294,6 @@
     <string name="websearch_dialog_query_encoding_url">Encodage-pourcent</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="websearch_dialog_query_encoding_none">Aucun</string>
-    <string name="preference_category_favorites_frequently_used">Fréquemment utilisés</string>
-    <string name="preference_edit_favorites_summary">Changer l\'ordre des éléments épinglés</string>
-    <string name="preference_favorites_frequently_used_summary">Afficher les éléments fréquemment utilisés dans les favoris</string>
     <string name="preference_edit_button">Bouton d\'édition</string>
     <string name="favorites_empty_tag">Il n\'y a pas d\'élément avec cette étiquette</string>
     <string name="frequently_used_rows">Nombre de colonnes</string>
@@ -319,11 +316,6 @@
     <string name="preference_category_debug_tools">Outils</string>
     <string name="favorites">Favoris</string>
     <string name="favorites_empty">Les éléments épinglés et fréquemment utilisés apparaîtront ici</string>
-    <string name="preference_status_bar_icons">Icônes de la barre d\'état</string>
-    <string name="preference_nav_bar_icons">Icônes de la barre de navigation</string>
-    <string name="preference_system_bar_icons_auto">Automatique</string>
-    <string name="preference_system_bar_icons_light">Clair</string>
-    <string name="preference_system_bar_icons_dark">Sombre</string>
     <string name="preference_icon_shape_pebble">Galet</string>
     <string name="skip">Passer</string>
     <string name="preference_logs">Journaux</string>
@@ -566,7 +558,6 @@
     <string name="music_widget_interactive_progress_bar">Barre de progression interactive</string>
     <string name="preference_category_enabled_plugins">Activé</string>
     <string name="preference_category_installed_plugins">Installé</string>
-    <string name="preference_search_apps">Applications</string>
     <string name="preference_feed_integration">Fils</string>
     <string name="create_search_action_title">Nouvelle action rapide</string>
     <string name="edit_search_action_title">Éditer l\'action rapide</string>

@@ -194,10 +194,6 @@
     <string name="preference_category_animations">پویانمایی‌ها</string>
     <string name="preference_charging_animation">پویانمایی شارژ</string>
     <string name="customize_item_visibility">نمایش در</string>
-    <string name="preference_nav_bar_icons">نمادهای نوار ناوبری</string>
-    <string name="preference_system_bar_icons_auto">خودکار</string>
-    <string name="preference_system_bar_icons_light">روشن</string>
-    <string name="preference_system_bar_icons_dark">تیره</string>
     <string name="preference_hide_status_bar">مخفی کردن نوار وضعیت</string>
     <string name="preference_hide_nav_bar">پنهان کردن نوار ناوبری</string>
     <string name="weather_condition_heavyrainshowersandthunder">بارش دوره‌ای سنگین باران و رعد</string>
@@ -409,7 +405,6 @@
     <string name="preference_themed_icons">نمادهای پوسته‌دار</string>
     <string name="preference_themed_icons_summary">رنگ‌آمیزی نمادها با طرح رنگی برنامه</string>
     <string name="preference_category_system_bars">نوارهای سامانه</string>
-    <string name="preference_status_bar_icons">نمادهای نوار وضعیت</string>
     <string name="preference_screen_search">جستجو</string>
     <string name="preference_screen_search_summary">جستجو، برچسب‌ها، موارد مخفی</string>
     <string name="preference_search_favorites">موارد دلخواه</string>
@@ -444,10 +439,7 @@
     <string name="preference_screen_buildinfo">درباره ساخت</string>
     <string name="preference_screen_buildinfo_summary">داده‌های بیشتر درباره این نگارش از برنامه</string>
     <string name="preference_screen_tags">برچسب‌ها</string>
-    <string name="preference_favorites_frequently_used_summary">نمایش موارد مورد استفاده بالا در موارد دلخواه</string>
     <string name="preference_screen_tags_summary">مدیریت برچسب‌ها و موارد برچسب‌گذاری شده</string>
-    <string name="preference_edit_favorites_summary">تغییر ترتیب موارد سنجاق‌شده</string>
-    <string name="preference_category_favorites_frequently_used">بیشتر به‌کار گرفته شده</string>
     <string name="preference_weather_integration">آب و هوا</string>
     <string name="preference_media_integration">هدایت رسانه</string>
     <string name="favorites_empty_tag">هیچ موردی با این برچسب نیست</string>

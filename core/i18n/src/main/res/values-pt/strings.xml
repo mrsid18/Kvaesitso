@@ -202,11 +202,6 @@
     <string name="preference_category_animations">Animações</string>
     <string name="preference_charging_animation">Animação de carregamento</string>
     <string name="preference_category_system_bars">Barras do sistema</string>
-    <string name="preference_status_bar_icons">Ícones da barra de estado</string>
-    <string name="preference_nav_bar_icons">Ícones da barra de navegação</string>
-    <string name="preference_system_bar_icons_auto">Automático</string>
-    <string name="preference_system_bar_icons_light">Claro</string>
-    <string name="preference_system_bar_icons_dark">Escuro</string>
     <string name="preference_hide_status_bar">Ocultar barra de estado</string>
     <string name="preference_hide_nav_bar">Ocultar barra de navegação</string>
     <string name="preference_screen_integrations_summary">Gerir contas e serviços conectados</string>
@@ -272,7 +267,6 @@
     <string name="icon_picker_filter_all_packs">Todos os pacotes de ícones</string>
     <string name="favorites">Favoritos</string>
     <string name="favorites_empty_tag">Não existem itens com esta etiqueta</string>
-    <string name="preference_favorites_frequently_used_summary">Mostrar itens frequentes nos favoritos</string>
     <string name="icon_picker_search_icon">Pesquisar nos pacotes de ícones</string>
     <string name="search_action_event">Agendar evento</string>
     <string name="search_action_open_url">Ir para o site</string>
@@ -294,8 +288,6 @@
     <string name="note_widget_conflict_description">O ficheiro associado não está vazio e o seu conteúdo não coincide com a última versão guardada da nota. Qual a versão que deseja manter?</string>
     <string name="plugin_action_setup">Configurar</string>
     <string name="preference_search_supportedunits">Unidades suportadas</string>
-    <string name="preference_edit_favorites_summary">Alterar ordem dos itens afixados</string>
-    <string name="preference_category_favorites_frequently_used">Frequentes</string>
     <string name="preference_edit_button">Botão Editar</string>
     <string name="search_action_call">Ligar</string>
     <string name="search_action_alarm">Definir alarme</string>
@@ -519,7 +511,6 @@
     <string name="widget_name_apps">Aplicações</string>
     <string name="preference_category_enabled_plugins">Ativo</string>
     <string name="preference_category_installed_plugins">Instalado</string>
-    <string name="preference_search_apps">Aplicações</string>
     <string name="tag_icon_customicon">Ícone</string>
     <string name="tag_icon_emoji">Emoji</string>
     <string name="preference_screen_locale">Idioma e região</string>

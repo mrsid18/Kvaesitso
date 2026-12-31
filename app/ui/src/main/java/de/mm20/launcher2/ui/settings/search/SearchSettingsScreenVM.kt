@@ -8,9 +8,11 @@ import de.mm20.launcher2.applications.AppRepository
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.plugins.PluginService
+import de.mm20.launcher2.preferences.WeightFactor
 import de.mm20.launcher2.preferences.search.CalculatorSearchSettings
 import de.mm20.launcher2.preferences.search.CalendarSearchSettings
 import de.mm20.launcher2.preferences.search.ContactSearchSettings
+import de.mm20.launcher2.preferences.search.RankingSettings
 import de.mm20.launcher2.preferences.search.SearchFilterSettings
 import de.mm20.launcher2.preferences.search.ShortcutSearchSettings
 import de.mm20.launcher2.preferences.search.UnitConverterSettings
@@ -36,6 +38,14 @@ class SearchSettingsScreenVM : ViewModel(), KoinComponent {
 
     private val pluginService: PluginService by inject()
     private val permissionsManager: PermissionsManager by inject()
+
+    private val rankingSettings: RankingSettings by inject()
+
+    val searchResultWeightFactor = rankingSettings.weightFactor
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), WeightFactor.Default)
+    fun setSearchResultWeightFactor(searchResultWeightFactor: WeightFactor) {
+        rankingSettings.setWeightFactor(searchResultWeightFactor)
+    }
 
     val favorites = searchUiSettings.favorites
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)

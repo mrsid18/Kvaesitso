@@ -259,9 +259,6 @@
     <string name="create_search_action_website_invalid_url">Zadaný web nelze automaticky importovat jako webový vyhledávač. Můžete vyzkoušet jiný web nebo zadat požadovaná data ručně v dalším kroku</string>
     <string name="missing_permission_accessibility_gesture_settings">Tato akce vyžaduje povolení akce přístupnosti spouštěče.</string>
     <string name="preference_force_themed_icons">Vynutit tématické ikony</string>
-    <string name="preference_status_bar_icons">Ikony ve stavové liště</string>
-    <string name="preference_nav_bar_icons">Ikony v navigační liště</string>
-    <string name="preference_system_bar_icons_auto">Automaticky</string>
     <string name="preference_logs_summary">Zobrazit a exportovat protokoly aplikace</string>
     <string name="preference_logs">Protokoly</string>
     <string name="menu_remove">Odebrat</string>
@@ -288,10 +285,7 @@
         <item quantity="other">Odebráno %1$d položek</item>
     </plurals>
     <string name="preference_icon_shape_teardrop">Kapka</string>
-    <string name="preference_system_bar_icons_light">Světlé</string>
-    <string name="preference_system_bar_icons_dark">Tmavé</string>
     <string name="preference_grid_labels_summary">Zobrazit název aplikace pod ikonou</string>
-    <string name="preference_edit_favorites_summary">Změnit pořadí připnutých položek</string>
     <string name="favorites_empty">Zde se zobrazí připnuté a často používané položky</string>
     <string name="frequently_used_show_in_favorites">Zobrazit v oblíbených</string>
     <string name="frequently_used_rows">Počet řádků</string>
@@ -326,7 +320,6 @@
     <string name="favorites_empty_tag">Nejsou zde žádné položky s tímto štítkem</string>
     <string name="preference_screen_tags">Štítky</string>
     <string name="preference_screen_tags_summary">Spravovat štítky a označené položky</string>
-    <string name="preference_category_favorites_frequently_used">Často používané</string>
     <string name="preference_screen_search_actions">Rychlé akce</string>
     <string name="search_action_app">Aplikace</string>
     <string name="edit_favorites_dialog_empty_section">Sem přesuňte položky</string>
@@ -352,7 +345,6 @@
     <string name="missing_permission_accessibility_gesture_failed">Pro vykonání této akce musí být povolena služba přístupnosti spouštěče.</string>
     <string name="menu_customize">Přizpůsobit</string>
     <string name="help">Nápověda</string>
-    <string name="preference_favorites_frequently_used_summary">Zobrazit často používané položky v oblíbených</string>
     <string name="websearch_dialog_advanced">Pokročilé</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="preference_layout_fixed_rotation_summary">Uzamknout rotaci obrazovky na režim na výšku</string>
@@ -536,7 +528,6 @@
     <string name="preference_gesture_swipe_up">Posun nahoru</string>
     <string name="gesture_action_widgets">Widgety</string>
     <string name="music_widget_interactive_progress_bar">Interaktivní lišta s postupem</string>
-    <string name="preference_search_apps">Aplikace</string>
     <string name="preference_screen_locale">Jazyk a oblast</string>
     <string name="preference_screen_locale_summary">Jazyk, jednotky, formát čaasu</string>
     <string name="preference_language">Jazyk</string>

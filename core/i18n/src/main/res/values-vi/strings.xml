@@ -259,11 +259,6 @@
     <string name="preference_charging_animation">Hoạt ảnh sạc</string>
     <string name="preference_charging_animation_summary">Phát hoạt ảnh bong bóng khi thiết bị đang sạc</string>
     <string name="preference_category_system_bars">Thanh hệ thống</string>
-    <string name="preference_status_bar_icons">Biểu tượng thanh trạng thái</string>
-    <string name="preference_nav_bar_icons">Biểu tượng thanh điều hướng</string>
-    <string name="preference_system_bar_icons_auto">Tự động</string>
-    <string name="preference_system_bar_icons_light">Sáng</string>
-    <string name="preference_system_bar_icons_dark">Tối</string>
     <string name="preference_hide_status_bar">Ẩn thanh trạng thái</string>
     <string name="preference_hide_nav_bar">Ẩn thanh điều hướng</string>
     <string name="preference_screen_integrations_summary">Quản lý các tài khoản và dịch vụ được kết nối</string>
@@ -343,9 +338,6 @@
     <string name="preference_hidden_items_summary">Quản lý ứng dụng và kết quả tìm kiếm bị ẩn</string>
     <string name="preference_screen_tags">Thẻ</string>
     <string name="preference_screen_tags_summary">Quản lý thẻ và mục được gắn thẻ</string>
-    <string name="preference_edit_favorites_summary">Thay đổi thứ tự của các mục được ghim</string>
-    <string name="preference_category_favorites_frequently_used">Được sử dụng thường xuyên</string>
-    <string name="preference_favorites_frequently_used_summary">Hiển thị các mục được sử dụng thường xuyên trong mục yêu thích</string>
     <string name="preference_edit_button">Nút chỉnh sửa</string>
     <string name="preference_widgets_edit_button_summary">Hiển thị nút để thêm, xóa và sắp xếp lại các tiện ích</string>
     <string name="preference_screen_homescreen">Màn hình chính</string>

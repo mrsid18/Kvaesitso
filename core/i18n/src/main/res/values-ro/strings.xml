@@ -260,25 +260,20 @@
     <string name="file_type_launcherbackup">Backup %1$s</string>
     <string name="weather_location_search_no_result">Locație negăsită.</string>
     <string name="preference_force_themed_icons_summary">Aplicați schema de culori a aplicației la toate pictogramele, inclusiv celor nesuportate (nerecomandat)</string>
-    <string name="preference_nav_bar_icons">Pictograme din bara de navigare</string>
-    <string name="preference_system_bar_icons_light">Luminoase</string>
     <string name="preference_screen_integrations">Integrări</string>
     <string name="preference_debug_cleanup_database">Curățați baza de date</string>
-    <string name="preference_system_bar_icons_dark">Întunecate</string>
     <string name="alert_delete_shortcut">Scurtătura %1$s va fi eliminată definitiv. Continuați?</string>
     <string name="websearch_dialog_advanced">Avansat</string>
     <string name="preference_icon_shape_pebble">Piatră</string>
     <string name="action_next">Următorul</string>
     <string name="widget_name_notes">Notiță</string>
     <string name="widget_config_calendar_missing_calendars_hint">Nu vă puteți găsi calendarele?</string>
-    <string name="preference_system_bar_icons_auto">Automat</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="one">A fost eliminată o intrare.</item>
         <item quantity="few">Au fost eliminate %1$d intrări.</item>
         <item quantity="other">Au fost eliminate %1$d de intrări.</item>
     </plurals>
     <string name="preference_icon_shape_teardrop">Lacrimă</string>
-    <string name="preference_status_bar_icons">Pictograme din bara de stare</string>
     <string name="notes_widget_placeholder">Scrieți o notiță…</string>
     <string name="notes_widget_action_new">Notiță nouă</string>
     <string name="notes_widget_action_save">Salvați</string>
@@ -340,7 +335,6 @@
     <string name="preference_clock_widget_time_format">Formatul orei</string>
     <string name="preference_contacts_call_on_tap">Atinge pentru a apela</string>
     <string name="search_action_label">Nume</string>
-    <string name="preference_favorites_frequently_used_summary">Afișează elementele utilizate frecvent în favorite</string>
     <string name="search_action_share">Distribuie</string>
     <string name="create_search_action_pick_app">Alegeți o aplicație pentru căutare:</string>
     <string name="preference_gesture_double_tap">Atingeți de două ori</string>
@@ -359,7 +353,6 @@
     <string name="search_action_email">Email</string>
     <string name="action_install">Instalează</string>
     <string name="preference_screen_tags_summary">Gestionați etichetele și elementele etichetate</string>
-    <string name="preference_category_favorites_frequently_used">Utilizat frecvent</string>
     <string name="search_action_contact">Contact nou</string>
     <string name="search_action_open_url">Vizualizați website-ul</string>
     <string name="create_search_action_website_invalid_url">Site-ul dat nu poate fi importat automat ca o căutare web. Puteți încerca un alt site web sau puteți introduce manual datele necesare în pasul următor.</string>

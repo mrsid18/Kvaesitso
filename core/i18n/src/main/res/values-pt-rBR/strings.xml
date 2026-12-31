@@ -280,11 +280,6 @@
     <string name="preference_debug_cleanup_database">Limpar banco de dados</string>
     <string name="preference_debug_cleanup_database_summary">Remove entradas quebradas e não utilizadas do banco de dados do iniciador</string>
     <string name="preference_blur_wallpaper">Desfocar papel de parede</string>
-    <string name="preference_status_bar_icons">Ícones da barra de pesquisa</string>
-    <string name="preference_nav_bar_icons">Ícones da barra de navegação</string>
-    <string name="preference_system_bar_icons_auto">Automático</string>
-    <string name="preference_system_bar_icons_light">Claro</string>
-    <string name="preference_system_bar_icons_dark">Escuro</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="one">%1$d entrada foi removida.</item>
         <item quantity="many">%1$d entradas foram removidas.</item>
@@ -303,9 +298,6 @@
     <string name="gesture_action_power_menu">Mostrar o menu de energia</string>
     <string name="gesture_action_recents">Abrir os recentes</string>
     <string name="preference_screen_tags_summary">Gerenciar etiquetas e itens marcados</string>
-    <string name="preference_edit_favorites_summary">Alterar a ordem dos ícones fixados</string>
-    <string name="preference_category_favorites_frequently_used">Usado frequentemente</string>
-    <string name="preference_favorites_frequently_used_summary">Mostra itens usados com frequência nos favoritos</string>
     <string name="preference_edit_button">Botão editar</string>
     <string name="preference_widgets_edit_button_summary">Mostra um botão para adicionar, remover e reorganizar widgets</string>
     <string name="backup_complete">O backup foi concluído.</string>
@@ -565,7 +557,6 @@
     <string name="preference_calendar_system_primary">Calendário principal</string>
     <string name="preference_calendar_system_secondary">Calendário secundário</string>
     <string name="preference_category_donate">Apoie o desenvolvimento</string>
-    <string name="preference_search_apps">Aplicativos</string>
     <string name="preference_category_feed_provider">Provedor de feed</string>
     <string name="preference_feed_enable_summary">Deslize para a direita na tela inicial para abrir o feed</string>
     <string name="preference_feed_integration">Feed</string>

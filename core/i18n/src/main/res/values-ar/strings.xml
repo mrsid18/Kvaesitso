@@ -237,11 +237,6 @@
     <string name="preference_icon_pack_summary_empty">لم يتم تثبيت حزم رموز</string>
     <string name="preference_charging_animation_summary">تشغيل رسوم متحركة فقاعية أثناء شحن الجهاز</string>
     <string name="preference_category_system_bars">أشرطة النظام</string>
-    <string name="preference_status_bar_icons">رموز شريط الحالة</string>
-    <string name="preference_nav_bar_icons">رموز شريط التنقل</string>
-    <string name="preference_system_bar_icons_auto">تلقائي</string>
-    <string name="preference_system_bar_icons_light">فاتح</string>
-    <string name="preference_system_bar_icons_dark">داكن</string>
     <string name="preference_icon_shape_pentagon">خماسي</string>
     <string name="preference_category_wallpaper">خلفية الشاشة</string>
     <string name="preference_dim_wallpaper">تعتيم خلفية الشاشة</string>
@@ -380,7 +375,6 @@
     <string name="preference_search_unitconverter_summary">الاستخدام: 1.5 كجم أو 4 سم &gt;&gt; بوصة</string>
     <string name="preference_screen_buildinfo_summary">مزيد من المعلومات حول هذا الإصدار من هذا التطبيق</string>
     <string name="preference_hidden_items">نتائج البحث المستبعدة</string>
-    <string name="preference_favorites_frequently_used_summary">إظهار العناصر المستخدمة بشكل متكرر في المفضلة</string>
     <string name="create_search_action_pick_app">اختر تطبيقًا للبحث فيه:</string>
     <string name="search_action_app">التطبيق</string>
     <string name="tag_select_items">تحديد العناصر</string>
@@ -406,7 +400,6 @@
     <string name="preference_search_bar_auto_focus">فتح لوحة المفاتيح</string>
     <string name="preference_search_bar_launch_on_enter">التشغيل عند الإدخال</string>
     <string name="preference_screen_tags">العلامات</string>
-    <string name="preference_edit_favorites_summary">تغيير ترتيب العناصر المثبتة</string>
     <string name="preference_edit_button">زر التحرير</string>
     <string name="preference_widgets_edit_button_summary">إظهار زر لإضافة وإزالة وإعادة ترتيب الأدوات</string>
     <string name="preference_screen_homescreen">الشاشة الرئيسية</string>
@@ -424,7 +417,6 @@
     <string name="preference_suspended_badges">تطبيقات معلقة</string>
     <string name="preference_search_localfiles">الملفات المحلية</string>
     <string name="preference_search_localfiles_summary">البحث عن المستندات والصور والملفات الأخرى المخزنة على هذا الجهاز</string>
-    <string name="preference_category_favorites_frequently_used">مستخدم بشكل متكرر</string>
     <string name="preference_compact_tags">علامات مضغوطة</string>
     <string name="create_search_action_type_web">البحث في موقع ويب</string>
     <string name="create_search_action_type_app">البحث في تطبيق</string>
@@ -574,7 +566,6 @@
     <string name="preference_measurement_system_us">النظام الأمريكي</string>
     <string name="preference_screen_locale">اللغة والتنسيق</string>
     <string name="preference_screen_locale_summary">اللغة، الوحدات، وتنسيق الوقت</string>
-    <string name="preference_search_apps">تطبيقات</string>
     <string name="preference_search_tasks">البحث في المهام</string>
     <string name="preference_search_tasks_summary">إظهار المهام من تطبيق المهام</string>
     <string name="preference_tasks_integration">تطبيق المهام</string>
