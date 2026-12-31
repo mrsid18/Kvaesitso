@@ -94,7 +94,6 @@
     <string name="missing_permission_music_widget">คุณต้องอนุญาตให้แอปเข้าถึงการแจ้งเตือนเพื่อควบคุมการเล่นสื่อ</string>
     <string name="missing_permission_calendar_widget_settings">วิดเจ็ตนี้ต้องการต้องได้รับการอนุญาตการเข้าถึงปฏิทิน</string>
     <string name="widget_config_calendar_missing_calendars_hint">หาปฏิทินไม่เจอหรือ\?</string>
-    <string name="missing_permission_calendar_widget">คุณต้องอนุญาตให้แอปเข้าถึงปฏิทินเพื่อแสดงนัดหมายและกิจกรรมที่นี่</string>
     <string name="missing_permission_contact_search">คุณต้องอนุญาตให้แอปเข้าถึงรายชื่อผู้ติดต่อเพื่อค้นหาในรายชื่อผู้ติดต่อ</string>
     <string name="grant_permission">อนุญาต</string>
     <string name="preference_screen_appearance">ลักษณะ</string>
@@ -284,16 +283,10 @@
     <string name="search_bar_placeholder">ค้นหา</string>
     <string name="settings">การตั้งค่า</string>
     <string name="edit_favorites_dialog_unpinned">ไม่ได้ปักหมุด - ถูกใช้บ่อย</string>
-    <string name="calendar_widget_pinned_events">ที่จะถึง</string>
     <string name="edit_favorites_dialog_pinned_unsorted">ปัดหมุด - เรียงโดยอัตโนมัติ</string>
-    <string name="calendar_widget_next_events">กิจกรรมต่อไป</string>
     <string name="preference_category_links">ลิงก์</string>
     <string name="edit_favorites_dialog_tag_section_empty">แท็กที่ถูกปักหมุดจะถูกแสดงที่นี่</string>
-    <string name="calendar_widget_no_events">วันนี้ไม่มีกิจกรรมใดๆ</string>
     <string name="preference_category_licenses">ใบอนุญาตโอเพ่นซอร์ส</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="other">+อีก %1$d กิจกรรมที่ยังไม่สิ้นสุดจากวันก่อนๆ</item>
-    </plurals>
     <string name="preference_screen_about_summary">ข้อมูลแอปและใบอนุญาต</string>
     <string name="calendar_event_allday">ทั้งวัน</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
@@ -438,7 +431,6 @@
         <item quantity="other">ที่อยู่ไปรษณีย์ %1$s ที่</item>
     </plurals>
     <string name="hint_drag_and_drop_reorder">แตะค้างไว้และลากเพื่อจัดเรียงสิ่งต่างๆ</string>
-    <string name="calendar_widget_previous_day">วันก่อนหน้า</string>
     <string name="preference_search_supportedunits">หน่วยที่รองรับ</string>
     <string name="customize_item_tags">แท็ก</string>
     <string name="item_visibility_app_default">ลิ้นชักรวมแอปและผลการค้นหา</string>
@@ -473,7 +465,6 @@
     <string name="music_widget_play">เล่น</string>
     <string name="music_widget_pause">พัก</string>
     <string name="music_widget_open_player">เปิดเครื่องเล่น</string>
-    <string name="calendar_widget_next_day">วันถัดไป</string>
     <string name="calendar_widget_create_event">สร้างกิจกรรมใหม่</string>
     <string name="preference_compact_tags">แท็กขนาดกะทัดรัด</string>
     <string name="preference_clock_widget_time_format">รูปแบบเวลา</string>
@@ -498,9 +489,6 @@
     <string name="action_install">ติดตั้ง</string>
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_tasks_integration_ready">การตั้งค่าตัวเชื่อมต่อ Tasks เสร็จสมบูรณ์และพร้อมใช้งาน</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="other">+ อีก %1$d งานที่ยังไม่เสร็จ</item>
-    </plurals>
     <string name="missing_permission_tasks_search_settings">คุณต้องอนุญาตให้เข้าถึง Tasks เพื่อค้นหางาน</string>
     <string name="preference_search_tasks">งาน</string>
     <string name="preference_search_tasks_summary">ค้นหางานในแอป Tasks</string>

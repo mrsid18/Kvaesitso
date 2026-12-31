@@ -105,20 +105,7 @@
     <string name="edit_favorites_dialog_new_tag">יצירת תגית</string>
     <string name="date_today">היום</string>
     <string name="date_tomorrow">מחר</string>
-    <string name="calendar_widget_pinned_events">בקרוב</string>
-    <string name="calendar_widget_next_events">האירוע הבא</string>
-    <string name="calendar_widget_no_events">אין אירועים היום</string>
     <string name="task_due_time">לסיום עד %1$s</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">מטלה +%1$d שלא הושלמה</item>
-        <item quantity="two">+%1$d מטלות שלא הושלמו</item>
-        <item quantity="other">+%1$d מטלות שלא הושלמו</item>
-    </plurals>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">אירוע +%1$d נמשך מהימים האחרונים</item>
-        <item quantity="two">+%1$d אירועים נמשכים מהימים האחרונים</item>
-        <item quantity="other">+%1$d אירועים נמשכים מהימים האחרונים</item>
-    </plurals>
     <string name="calendar_event_allday">כל היום</string>
     <string name="task_due_date">לסיום ב-%1$s</string>
     <string name="task_due_today">לסיום היום</string>
@@ -367,7 +354,6 @@
     <string name="preference_search_bar_auto_focus">פתיחת המקלדת</string>
     <string name="preference_search_bar_launch_on_enter">הפעלה בלחיצה על ENTER</string>
     <string name="preference_compact_tags">תגיות קומפקטיות</string>
-    <string name="missing_permission_calendar_widget">דרושה הרשאה ללוח השנה כדי להציג כאן אירועים קרובים</string>
     <string name="missing_permission_appshortcuts_create">הגדרת %1$s כיישום הבית המוגדר כברירת מחדל כדי ליצור קיצורי דרך.</string>
     <string name="restore_meta">נוצר ב-%1$s ב-%2$s באמצעות %3$s.</string>
     <string name="favorites_empty_tag">אין פריטים עם תגית זו</string>
@@ -491,8 +477,6 @@
     </plurals>
     <string name="music_widget_next_track">הרצועה הבאה</string>
     <string name="music_widget_open_player">פתיחת הנגן</string>
-    <string name="calendar_widget_previous_day">היום הקודם</string>
-    <string name="calendar_widget_next_day">היום הבא</string>
     <string name="calendar_widget_create_event">יצירת אירוע חדש</string>
     <string name="calendar_widget_open_calendar">פתיחת יישום לוח השנה</string>
     <string name="profile_private_profile_state_locked">המרחב הפרטי נעול</string>

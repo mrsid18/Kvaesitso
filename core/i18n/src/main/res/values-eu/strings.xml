@@ -98,9 +98,6 @@
     <string name="websearch_dialog_query_encoding_url">Ehuneko-kodeketa</string>
     <string name="date_today">Gaur</string>
     <string name="date_tomorrow">Bihar</string>
-    <string name="calendar_widget_no_events">Ez dago gertaerarik gaur</string>
-    <string name="calendar_widget_next_events">Hurrengo gertaera</string>
-    <string name="calendar_widget_pinned_events">Hurrengoak</string>
     <string name="music_widget_default_title">%1$s multimedia erreproduzitzen ari da</string>
     <string name="music_widget_no_data">Oraindik ez da multimediarik erreproduzitu</string>
     <string name="weather_condition_snow">Elurra</string>
@@ -213,10 +210,6 @@
     <string name="preference_location">Kokapena</string>
     <string name="preference_notification_badges_summary">Irakurri gabeko jakinarazpenak dituzten aplikazioetan biribiltxoa erakutsi</string>
     <string name="preference_shortcut_badges_summary">Lasterbidea zein aplikaziori dagokion biribiltxoa erakutsi lasterbideetan</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">Azken egunetako ekitaldi %1$d martxan</item>
-        <item quantity="other">Azken egunetako %1$d ekitaldi martxan</item>
-    </plurals>
     <string name="preference_category_debug">Arazketa</string>
     <string name="weather_widget_set_location">Kokapena zehaztu</string>
     <plurals name="debug_cleanup_database_result">
@@ -247,7 +240,6 @@
     <string name="weather_condition_lightsleetshowers">Elurbusti-zaparrada arinak</string>
     <string name="missing_permission_file_search_settings_android10">Fitxategi guztiak erabiltzeko baimena behar da fitxategi lokalak bilatzeko</string>
     <string name="missing_permission_notification_badges">Jakinarazpenetarako sarbidea behar da jakinarazpen-biribiltxoak bistaratzeko</string>
-    <string name="missing_permission_calendar_widget">Egutegia erabiltzeko baimena behar da datozen hitzorduak eta gertaerak hemen bistaratzeko</string>
     <string name="missing_permission_calendar_search">Egutegia erabiltzeko baimena behar da zure egutegian bilatzeko</string>
     <string name="missing_permission_files_search">Biltegiratzeko sarbidea eman gailu honetan fitxategiak bilatzeko.</string>
     <string name="missing_permission_contact_search">Kontaktuak erabiltzeko baimena behar da zure kontaktuak bilatzeko</string>
@@ -396,9 +388,7 @@
     <string name="preference_screen_plugins_summary">Instalatutako gehigarriak kudeatu</string>
     <string name="widget_use_theme_colors">Erabili kolore tematikoa</string>
     <string name="music_widget_pause">Gelditu</string>
-    <string name="calendar_widget_previous_day">Aurreko eguna</string>
     <string name="calendar_widget_create_event">Gertaera berria sortu</string>
-    <string name="calendar_widget_next_day">Hurrengo eguna</string>
     <string name="profile_private_profile_state_locked">Eremu pribatua blokeatua dago</string>
     <string name="search_filter_online">Lineako emaitzak</string>
     <string name="plugin_type_calendar">Egutegia</string>
@@ -456,10 +446,6 @@
     <string name="preference_plugin_badges_summary">Adierazi zein pluginak sortu den bilaketa-emaitza</string>
     <string name="preference_launch_tasks_app">Ireki Tasks aplikazioa</string>
     <string name="widget_name_apps">Aplikazioak</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">Amaitu gabeko +%1$d zeregin</item>
-        <item quantity="other">Amaitu gabeko +%1$d zeregin</item>
-    </plurals>
     <string name="task_due_today">Gaur hasiko da</string>
     <string name="task_due_date">%1$s barru hasiko da</string>
     <string name="music_widget_interactive_progress_bar">Aurrerapen-barra interaktiboa</string>

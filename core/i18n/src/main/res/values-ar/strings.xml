@@ -95,8 +95,6 @@
     <string name="menu_item_edit_favs">تعديل المفضلة</string>
     <string name="edit_favorites_dialog_tags">علامات</string>
     <string name="date_tomorrow">غدا</string>
-    <string name="calendar_widget_pinned_events">القادمة</string>
-    <string name="calendar_widget_next_events">الحدث القادم</string>
     <string name="calendar_event_allday">طوال اليوم</string>
     <string name="weather_condition_lightssleetshowersandthunder">زخات خفيفة متجمدة ورعد</string>
     <string name="weather_condition_heavysnowshowers">زخات ثلجية غزيرة</string>
@@ -112,7 +110,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">ستظهر العلامات المثبتة هنا</string>
     <string name="edit_favorites_dialog_new_tag">إنشاء علامة</string>
     <string name="date_today">اليوم</string>
-    <string name="calendar_widget_no_events">لا توجد أحداث اليوم</string>
     <string name="music_widget_no_data">لم يتم تشغيل أي وسائط حتى الآن</string>
     <string name="music_widget_default_title">%1$s يقوم بتشغيل الوسائط</string>
     <string name="weather_condition_lightrain">مطر خفيف</string>
@@ -140,14 +137,6 @@
     <string name="weather_condition_heavysnowandthunder">ثلوج كثيفة ورعد</string>
     <string name="weather_condition_rainshowers">زخات مطر</string>
     <string name="weather_condition_lightsleetandthunder">صقيع خفيف ورعد</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="zero">لا أحداث جارية من الأيام السابقة</item>
-        <item quantity="one">حدث جاري من الأيام السابقة</item>
-        <item quantity="two">حدثان جاريان من الأيام السابقة</item>
-        <item quantity="few">+%1$d أحداث جارية من الأيام السابقة</item>
-        <item quantity="many">+%1$d حدث جاري من الأيام السابقة</item>
-        <item quantity="other">+%1$d حدث جاري من الأيام السابقة</item>
-    </plurals>
     <string name="file_type_launchertheme">سمة %1$s</string>
     <string name="weather_condition_lightrainshowersandthunder">زخات مطر خفيفة ورعد</string>
     <string name="weather_condition_heavyrain">أمطار غزيرة</string>
@@ -179,7 +168,6 @@
     <string name="preference_version">الاصدار</string>
     <string name="missing_permission_notification_badges">الوصول الى الاشعارات مطلوب لعرض شارات الاشعارات</string>
     <string name="missing_permission_contact_search_settings">أذونات جهات الاتصال مطلوبة للبحث في قائمة الاتصالات</string>
-    <string name="missing_permission_calendar_widget">منح اذن الوصول الى التقويم لعرض المواعيد و الأحداث القادمة</string>
     <string name="missing_permission_contact_search">يلزم الحصول على إذن الوصول إلى جهات الاتصال للبحث فيها</string>
     <string name="preference_screen_about">حول</string>
     <string name="open_webpage">فتح الموقع</string>
@@ -466,8 +454,6 @@
         <item quantity="other"/>
     </plurals>
     <string name="music_widget_open_player">فتح المشغل</string>
-    <string name="calendar_widget_previous_day">اليوم السابق</string>
-    <string name="calendar_widget_next_day">اليوم التالي</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="zero">تمت إزالة %1$d مُدخل</item>
         <item quantity="one">تمت إزالة %1$d مدخلات.</item>
@@ -591,12 +577,4 @@
     <string name="gesture_action_category_apps">التطبيقات والاختصارات</string>
     <string name="gesture_action_category_system">إجراءات النظام</string>
     <string name="gesture_action_category_launcher">صفحات المشغل</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="zero">+%1$d مهمة لم تُنجز</item>
-        <item quantity="one">مهمة لم تُنجز</item>
-        <item quantity="two">+%1$d مهام لم تكتمل</item>
-        <item quantity="few">+%1$d مهام لم تكتمل</item>
-        <item quantity="many">+%1$d مهمة لم تكتمل</item>
-        <item quantity="other">+%1$d مهمة لم تكتمل</item>
-    </plurals>
 </resources>

@@ -55,7 +55,6 @@
     <string name="default_websearch_3_name">Google Play</string>
     <string name="widget_name_weather">Vreme</string>
     <string name="close">Închide</string>
-    <string name="calendar_widget_next_events">Următorul eveniment</string>
     <string name="file_meta_app_name">Denumire aplicatie: %1$s</string>
     <string name="file_meta_app_pkgname">Nume pachet: %1$s</string>
     <string name="file_type_presentation">Prezentare</string>
@@ -73,13 +72,6 @@
     <string name="edit_favorites_dialog_unpinned">Nefixate - frecvent utilizate</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Fixate – sortate automat</string>
     <string name="edit_favorites_dialog_pinned_sorted">Fixate - sortate manual</string>
-    <string name="calendar_widget_pinned_events">Viitoare</string>
-    <string name="calendar_widget_no_events">Nu există evenimente astăzi</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d eveniment în desfășurare din zilele trecute</item>
-        <item quantity="few">+%1$d evenimente în desfășurare din zilele trecute</item>
-        <item quantity="other">+%1$d de elemente în desfăşurare din zilele trecute</item>
-    </plurals>
     <string name="calendar_event_allday">Toată ziua</string>
     <string name="weather_condition_sleetshowers">Lapoviță</string>
     <string name="weather_condition_heavysleet">Lapoviță grea</string>
@@ -208,7 +200,6 @@
     <string name="preference_hidden_items_summary">Gestionarea aplicațiilor ascunse și a rezultatelor căutării</string>
     <string name="websearch_dialog_url_error">Substituentul \'${1}\' lipsește din această adresă URL</string>
     <string name="weather_condition_heavysnowshowersandthunder">Averse abundente de zăpadă și tunete</string>
-    <string name="missing_permission_calendar_widget">Acordați permisiunea de calendar pentru a afișa rezervările și evenimentele viitoare aici.</string>
     <string name="preference_icon_shape_squircle">Pătrat rotunjit</string>
     <string name="preference_icon_shape_triangle">Triunghi Reuleaux</string>
     <string name="missing_permission_auto_location">Accesul la locație este necesar pentru a determina automat locația</string>

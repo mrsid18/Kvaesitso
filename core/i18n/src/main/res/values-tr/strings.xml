@@ -226,24 +226,13 @@
     <!-- Used in calendar widget date selector. -->
     <string name="date_tomorrow">Yarın</string>
     <!-- Headline used in calendar widget for pinned events -->
-    <string name="calendar_widget_pinned_events">Yaklaşan</string>
     <!-- Headline used in calendar widget for the next event, if there is no event today -->
-    <string name="calendar_widget_next_events">Sıradaki etkinlik</string>
-    <string name="calendar_widget_no_events">Bugün etkinlik yok</string>
     <!--
         In the calendar widget, only events that start or end at the selected date are shown.
         If an event runs for three days, it won't be listed if the second day is selected.
         Instead, the following text will be shown, %1$d being the total number of
         running events that neither started nor will end on the selected day.
         -->
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">Geçmiş günlerden +%1$d devam eden etkinlik</item>
-        <item quantity="other">Geçmiş günlerden +%1$d devam eden etkinlik</item>
-    </plurals>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d tamamlanmamış görev</item>
-        <item quantity="other">+%1$d tamamlanmamış görev</item>
-    </plurals>
     <!-- Calendar events that last the entire day -->
     <string name="calendar_event_allday">Tüm gün</string>
     <string name="task_due_time">Bitiş saati %1$s</string>
@@ -333,7 +322,6 @@
     <!-- Missing notification permission, used in badge settings screen -->
     <string name="missing_permission_notification_badges">Bildirim rozetlerini görüntülemek için bildirim erişimi gereklidir</string>
     <!-- Missing calendar permission, used in calendar widget -->
-    <string name="missing_permission_calendar_widget">Yaklaşan etkinlikleri burada görüntülemek için takvim izni gereklidir</string>
     <!-- Missing calendar permission, used in calendar search results -->
     <string name="missing_permission_calendar_search">Takviminizde arama yapmak için takvim izni gereklidir</string>
     <!-- Missing files permission, used in files search results -->
@@ -670,8 +658,6 @@
     <string name="music_widget_play">Oynat</string>
     <string name="music_widget_pause">Duraklat</string>
     <string name="music_widget_open_player">Oynatıcıyı aç</string>
-    <string name="calendar_widget_previous_day">Önceki gün</string>
-    <string name="calendar_widget_next_day">Sonraki gün</string>
     <string name="calendar_widget_create_event">Yeni etkinlik oluştur</string>
     <string name="calendar_widget_open_calendar">Takvim uygulamasını aç</string>
     <string name="profile_private_profile_state_locked">Özel alan kilitli</string>

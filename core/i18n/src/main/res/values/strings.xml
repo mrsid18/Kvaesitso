@@ -233,25 +233,7 @@
     <string name="date_today">Today</string>
     <!-- Used in calendar widget date selector. -->
     <string name="date_tomorrow">Tomorrow</string>
-    <!-- Headline used in calendar widget for pinned events -->
-    <string name="calendar_widget_pinned_events">Upcoming</string>
-    <!-- Headline used in calendar widget for the next event, if there is no event today -->
-    <string name="calendar_widget_next_events">Next event</string>
-    <string name="calendar_widget_no_events">No events today</string>
-    <!--
-        In the calendar widget, only events that start or end at the selected date are shown.
-        If an event runs for three days, it won't be listed if the second day is selected.
-        Instead, the following text will be shown, %1$d being the total number of
-        running events that neither started nor will end on the selected day.
-        -->
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d running event from past days</item>
-        <item quantity="other">+%1$d running events from past days</item>
-    </plurals>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d unfinished task</item>
-        <item quantity="other">+%1$d unfinished tasks</item>
-    </plurals>
+    <string name="calendar_widget_nothing_planned">Nothing planned</string>
     <!-- Calendar events that last the entire day -->
     <string name="calendar_event_allday">All day</string>
     <string name="task_due_time">Due at %1$s</string>
@@ -341,8 +323,6 @@
     <string name="missing_permission_file_search_settings_android10">All files access is required to search local files</string>
     <!-- Missing notification permission, used in badge settings screen -->
     <string name="missing_permission_notification_badges">Notification access is required to display notification badges</string>
-    <!-- Missing calendar permission, used in calendar widget -->
-    <string name="missing_permission_calendar_widget">Calendar permission is required to display upcoming events here</string>
     <!-- Missing calendar permission, used in calendar search results -->
     <string name="missing_permission_calendar_search">Calendar permission is required to search your calendar</string>
     <!-- Missing files permission, used in files search results -->
@@ -734,31 +714,13 @@
     <string name="minimal_allow_call_log">Allow access to calls</string>
     <string name="minimal_allow_contacts">Allow access to contacts</string>
     <string name="minimal_allow_notifications">Allow access to notifications</string>
-    <!-- The page with the week and the notes of today, in the gesture settings -->
+    <!-- Name of a gesture action that is no longer offered -->
     <string name="minimal_plans">Week and notes</string>
-    <string name="minimal_plans_week">Week</string>
-    <string name="minimal_plans_notes">Notes</string>
     <string name="minimal_plans_day">Day</string>
     <string name="minimal_plans_all_day">All day</string>
     <!-- Instead of a time, for an event from an earlier day. %1$s: when it ends -->
     <string name="minimal_plans_until">to %1$s</string>
-    <string name="minimal_plans_today">Today</string>
-    <string name="minimal_plans_tomorrow">Tomorrow</string>
-    <!-- How far away a day is, two or more -->
-    <plurals name="minimal_plans_in_days">
-        <item quantity="one">In %1$d day</item>
-        <item quantity="other">In %1$d days</item>
-    </plurals>
-    <!-- %1$s: "Today" or a weekday, %2$s: "three events" or "one to-do" -->
-    <string name="minimal_plans_has">%1$s has %2$s.</string>
-    <!-- %1$s: "Today" or a weekday, %2$s: "three events", %3$s: "two to-dos" -->
-    <string name="minimal_plans_has_both">%1$s has %2$s and %3$s.</string>
-    <string name="minimal_plans_clear">%1$s is clear.</string>
-    <!-- %1$s: title of an event that isn’t the first of the day, %2$s: time -->
-    <string name="minimal_plans_next">%1$s is next, at %2$s.</string>
-    <!-- The number 1 as a word, for "one event", "one to-do" and "one note" -->
-    <string name="minimal_plans_one">one</string>
-    <!-- %1$s: the number as a word -->
+    <!-- %1$s: the number, for the spoken day of the calendar widget -->
     <plurals name="minimal_plans_events">
         <item quantity="one">%1$s event</item>
         <item quantity="other">%1$s events</item>
@@ -767,13 +729,6 @@
         <item quantity="one">%1$s to-do</item>
         <item quantity="other">%1$s to-dos</item>
     </plurals>
-    <plurals name="minimal_plans_note_count">
-        <item quantity="one">%1$s note</item>
-        <item quantity="other">%1$s notes</item>
-    </plurals>
-    <!-- %1$s: "three notes" -->
-    <string name="minimal_plans_jotted">You jotted %1$s today.</string>
-    <string name="minimal_plans_jotted_none">Nothing jotted down today.</string>
     <!-- In the field to write in. %1$s: "today", "tomorrow" or a weekday -->
     <string name="minimal_plans_field_todo">To-do for %1$s</string>
     <string name="minimal_plans_field_note">Jot something</string>
@@ -783,17 +738,9 @@
     <!-- In the middle of a sentence. Also typed at the end of a to-do to set its day -->
     <string name="minimal_plans_word_today">today</string>
     <string name="minimal_plans_word_tomorrow">tomorrow</string>
-    <string name="minimal_plans_slide_hint">Slide to another day</string>
-    <string name="minimal_plans_notes_hint">Tap to open in Obsidian</string>
     <!-- %1$s: "today", "tomorrow" or a weekday -->
-    <string name="minimal_plans_saves_todo">Saves to Tasks for %1$s</string>
-    <string name="minimal_plans_saves_note">Saves to Obsidian</string>
     <string name="minimal_plans_saved_todo">Saved to Tasks for %1$s</string>
-    <string name="minimal_plans_saved_note">Added to today’s note</string>
     <string name="minimal_plans_failed">That didn’t work</string>
-    <string name="minimal_plans_no_tasks">Needs the Tasks app</string>
-    <string name="minimal_plans_old_tasks">Needs a newer Tasks app</string>
-    <string name="minimal_plans_no_vault">Choose your vault first</string>
     <string name="minimal_plans_not_vault">That isn’t an Obsidian vault</string>
     <string name="minimal_plans_choose_vault">Choose your Obsidian vault</string>
     <string name="minimal_allow_calendar">Allow access to your calendar</string>
@@ -994,8 +941,6 @@
     <string name="music_widget_play">Play</string>
     <string name="music_widget_pause">Pause</string>
     <string name="music_widget_open_player">Open player</string>
-    <string name="calendar_widget_previous_day">Previous day</string>
-    <string name="calendar_widget_next_day">Next day</string>
     <string name="calendar_widget_create_event">Create new event</string>
     <string name="calendar_widget_open_calendar">Open calendar app</string>
     <string name="profile_private_profile_state_locked">Private space is locked</string>

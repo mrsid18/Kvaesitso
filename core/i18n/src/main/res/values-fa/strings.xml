@@ -89,8 +89,6 @@
     <string name="edit_favorites_dialog_new_tag">ایجاد برچسب…</string>
     <string name="date_today">امروز</string>
     <string name="date_tomorrow">فردا</string>
-    <string name="calendar_widget_pinned_events">به زودی</string>
-    <string name="calendar_widget_no_events">امروز کاری نداری</string>
     <string name="calendar_event_allday">کل-روز</string>
     <string name="music_widget_default_title">%1$s در حال اجرا محتوا</string>
     <string name="music_widget_no_data">محتوایی در حال اجرا نیست</string>
@@ -118,17 +116,11 @@
     <string name="weather_location_search_no_result">مکان یافت نشد.</string>
     <string name="missing_permission_calendar_search_settings">دسترسی تقویم برای جستجو در تقویم لازم است</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s برای جستجوی در میانبرهای برنامه لازم است به عنوان برنامه خانه انتخاب شود</string>
-    <string name="missing_permission_calendar_widget">دسترسی تقویم را برای نمایش فعالیت‌های پیش رو و رویدادها اینجا بدهید.</string>
     <string name="menu_remove">برداشتن</string>
     <string name="default_websearch_2_name">یوتیوب</string>
     <string name="shortcut_summary">با %1$s</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d فعالیت در حال اجرا از روزهای پیشین</item>
-        <item quantity="other">+%1$d فعالیت در حال اجرا از روزهای پیشین</item>
-    </plurals>
     <string name="file_meta_album">آلبوم: %1$s</string>
     <string name="edit_favorites_dialog_tag_section_empty">برچسب‌های سنجاق شده اینجا نمایش داده می‌شوند</string>
-    <string name="calendar_widget_next_events">فعالیت بعدی</string>
     <string name="missing_permission_auto_location">دسترسی به مکان‌یاب برای یافتن خودکار مکان شما لازم است</string>
     <string name="preference_category_location">مکان</string>
     <string name="preference_icon_shape_square">مربع</string>
@@ -268,8 +260,6 @@
     <string name="music_widget_play">پخش</string>
     <string name="music_widget_pause">ایست</string>
     <string name="music_widget_open_player">بازکردن پخش‌کننده</string>
-    <string name="calendar_widget_previous_day">روز پیشین</string>
-    <string name="calendar_widget_next_day">روز پسین</string>
     <string name="calendar_widget_create_event">ایجاد رویداد جدید</string>
     <string name="hint_drag_and_drop_reorder">نگه‌داشتن و درگ کردن موارد برای بازچینی آن‌ها</string>
     <plurals name="calendar_search_enabled_lists">

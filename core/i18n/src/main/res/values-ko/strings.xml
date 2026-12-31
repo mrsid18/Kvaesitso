@@ -85,12 +85,10 @@
     <string name="edit_favorites_dialog_tag_section_empty">고정한 태그가 여기에 나타납니다.</string>
     <string name="date_today">오늘</string>
     <string name="date_tomorrow">내일</string>
-    <string name="calendar_widget_next_events">다음 일정</string>
     <string name="weather_condition_snow">눈</string>
     <string name="weather_condition_rain">비</string>
     <string name="weather_condition_fog">안개</string>
     <string name="menu_customize">사용자 정의</string>
-    <string name="missing_permission_calendar_widget">다가오는 약속과 일정을 여기에 표시하려면 캘린더 권한이 필요합니다.</string>
     <string name="missing_permission_files_search">이 기기에 있는 사진이나 문서, 미디어를 검색하려면 저장공간 권한이 필요합니다.</string>
     <string name="missing_permission_contact_search">연락처에서 항목을 검색하려면 연락처 권한이 필요합니다.</string>
     <string name="missing_permission_calendar_search">캘린더에서 항목을 검색하려면 캘린더 권한이 필요합니다.</string>
@@ -167,7 +165,6 @@
     <string name="preference_screen_gestures">제스처</string>
     <string name="gesture_action_notifications">알림 서랍 열기</string>
     <string name="preference_screen_debug_summary">문제 해결 도구</string>
-    <string name="calendar_widget_no_events">오늘 일정 없음</string>
     <string name="weather_condition_lightsnow">눈 조금</string>
     <string name="weather_condition_rainshowers">소나기</string>
     <string name="weather_condition_wind">바람</string>
@@ -246,7 +243,6 @@
     <string name="widget_config_weather_integration_settings">날씨 통합 설정</string>
     <string name="preference_search_currencyconverter_summary">주기적으로 현재 환율을 다운로드하여 환율 변환</string>
     <string name="preference_search_localfiles_summary">이 기기에 저장된 문서, 사진 및 기타 파일 검색</string>
-    <string name="calendar_widget_pinned_events">다가올 일정</string>
     <string name="weather_condition_heavyrain">많은 비</string>
     <string name="weather_condition_lightrain">비 조금</string>
     <string name="weather_condition_cloudy">흐림</string>
