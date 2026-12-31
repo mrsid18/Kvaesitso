@@ -7,8 +7,6 @@ import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.LayoutPages
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
-import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
-import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import de.mm20.launcher2.ui.launcher.today.DayPart
@@ -30,9 +28,9 @@ internal object MinimalPages : LayoutPages, KoinComponent {
 
     override val pages: Map<GestureAction, ScaffoldComponent> = mapOf(
         GestureAction.AllApps to AppsPage(MinimalThemes),
-        GestureAction.People to PeoplePage(MinimalThemes),
-        GestureAction.Plans to PlansPage(MinimalThemes),
     )
+
+    override val widgetsLook = MinimalThemes
 
     /** Once [MinimalThemes] has the stored look, so the pages never start in another one */
     override val ready: Flow<Unit>

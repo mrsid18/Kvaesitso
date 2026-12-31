@@ -17,6 +17,7 @@ import de.mm20.launcher2.preferences.AppListStyle
 import de.mm20.launcher2.preferences.IconShape
 import de.mm20.launcher2.preferences.ui.BadgeSettings
 import de.mm20.launcher2.preferences.ui.IconSettings
+import de.mm20.launcher2.preferences.ui.SearchUiSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.services.favorites.FavoritesService
@@ -31,6 +32,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
 class IconsSettingsScreenVM(
+    private val searchUiSettings: SearchUiSettings,
     private val uiSettings: UiSettings,
     private val iconSettings: IconSettings,
     private val badgeSettings: BadgeSettings,
@@ -39,6 +41,12 @@ class IconsSettingsScreenVM(
     private val permissionsManager: PermissionsManager,
     private val iconPackManager: IconPackManager,
 ) : ViewModel() {
+
+    val showAppDetails = searchUiSettings.showAppDetails
+
+    fun setShowAppDetails(show: Boolean) {
+        searchUiSettings.setShowAppDetails(show)
+    }
 
     val grid = uiSettings.gridSettings
 
@@ -194,6 +202,7 @@ class IconsSettingsScreenVM(
         val Factory = viewModelFactory {
             initializer {
                 IconsSettingsScreenVM(
+                    searchUiSettings = get(),
                     uiSettings = get(),
                     iconService = get(),
                     permissionsManager = get(),

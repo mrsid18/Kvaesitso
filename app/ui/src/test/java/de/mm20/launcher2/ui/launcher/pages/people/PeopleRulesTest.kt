@@ -19,19 +19,12 @@ class PeopleRulesTest {
         override fun minutesAgo(minutes: Int) = "$minutes min ago"
         override val justNow = "just now"
         override val yesterday = "Yesterday"
-        override fun calledAt(time: LocalTime) = "at " + time(time)
-        override fun calledOn(date: LocalDate) = "on " + weekday(date)
         override val calledYesterday = "yesterday"
         override fun unread(count: Int) = "$count new"
         override fun missed(label: String) = "Missed $label"
         override fun calls(count: Int) = "$count calls"
         override fun number(number: String) = "#$number"
         override val notSaved = "not saved"
-        override val waiting = "%1\$s waits."
-        override val calledOne = "%1\$s called %2\$s."
-        override val calledTwo = "%1\$s called %2\$s. %3\$s called %4\$s."
-        override val quietPeople = "quiet people"
-        override val quietCalls = "quiet calls"
     }
 
     private fun at(days: Int, hour: Int, minute: Int = 0) =
@@ -112,7 +105,8 @@ class PeopleRulesTest {
             call("3333333", "C", at(6, 9), CallKind.Missed),
             call("4444444", "D", at(7, 13), CallKind.Missed), // too old
         )
-        assertEquals(listOf("A", "C"), missedCalls(calls, now).map { it.name })
+        val people = peopleList(calls, emptyList(), now, Strings)
+        assertEquals(setOf("A", "C"), people.filter { it.due }.map { it.name }.toSet())
     }
 
     @Test
@@ -187,37 +181,12 @@ class PeopleRulesTest {
     }
 
     @Test
-    fun peopleSentenceNamesWhoWaitsAndWhoCalled() {
-        val missed = missedCalls(listOf(call("2222222", "Priya", at(3, 14), CallKind.Missed)), now)
-        val brief = peopleBrief(listOf(Conversation("k", "Sam", 1, at(0, 14), null)), missed, now, Strings)
-        assertEquals("Sam waits. Priya called on d4.", brief.parts.joinToString("") { it.text })
-        assertEquals(listOf("Sam", "Priya"), brief.parts.mapNotNull { it.tap }.map { brief.people[it].name })
-    }
-
-    @Test
-    fun quietSentencesHaveNoNames() {
-        assertEquals("quiet people", peopleBrief(emptyList(), emptyList(), now, Strings).parts.single().text)
-        val calls = callsBrief(emptyList(), now, Strings)
-        assertEquals("quiet calls", calls.parts.single().text)
-        assertEquals(emptyList<PersonEntry>(), calls.people)
-    }
-
-    @Test
-    fun callsSentenceNamesTwoAndKeepsTranslatedOrder() {
-        val missed = listOf(
-            call("1111111", "Priya", at(0, 14, 10), CallKind.Missed),
-            call("2222222", "Dentist", at(1, 10, 2), CallKind.Missed),
-            call("3333333", "Third", at(2, 9), CallKind.Missed),
-        )
-        val brief = callsBrief(missed, now, Strings)
-        assertEquals("Priya called at t14:10. Dentist called yesterday.", brief.parts.joinToString("") { it.text })
-        assertEquals(2, brief.people.size)
-        assertEquals("Priya called at t14:10.", callsBrief(missed.take(1), now, Strings).parts.joinToString("") { it.text })
-        // Stays the same sentence as time goes by
-        assertEquals(true, brief.sameAs(callsBrief(missed, now.plusMinutes(1), Strings)))
-        // A translation may put the time first
-        val swapped = sentence("At %2\$s you missed %1\$s.", listOf(SentenceArg("Priya", 0), SentenceArg("2:10")))
-        assertEquals(listOf("At ", "2:10", " you missed ", "Priya", "."), swapped.map { it.text })
-        assertEquals(listOf(null, null, null, 0, null), swapped.map { it.tap })
+    fun choicesTakeTheRowsBelowTheHeldOneThenAbove() {
+        assertEquals(listOf(null, 0, 1, 2, 3, null), choiceSlots(0, 4))
+        assertEquals(listOf(null, null, null, 0, 1, 2), choiceSlots(2, 3))
+        assertEquals(listOf(null, 3, null, 0, 1, 2), choiceSlots(2, 4))
+        // The last row has room only above: nearest first
+        assertEquals(listOf(null, 3, 2, 1, 0, null), choiceSlots(5, 4))
+        assertEquals(List(6) { null }, choiceSlots(-1, 4))
     }
 }

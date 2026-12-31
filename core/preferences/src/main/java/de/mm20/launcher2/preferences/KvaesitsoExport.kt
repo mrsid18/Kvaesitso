@@ -26,6 +26,7 @@ internal fun LauncherSettingsData.forKvaesitso() = copy(
     gesturesHomeButton = gesturesHomeButton.forKvaesitso(),
 )
 
+@Suppress("DEPRECATION")
 private fun GestureAction.forKvaesitso() = when (this) {
     // Kvaesitso lists all apps in its search
     GestureAction.AllApps -> GestureAction.Search

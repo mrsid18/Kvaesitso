@@ -33,19 +33,19 @@ fun MainSettingsScreen() {
         item {
             PreferenceCategory {
                 Preference(
-                    icon = R.drawable.palette_24px,
-                    title = stringResource(id = R.string.preference_screen_appearance),
-                    summary = stringResource(id = R.string.preference_screen_appearance_contents_summary),
-                    onClick = {
-                        backStack.add(AppearanceSettingsRoute)
-                    }
-                )
-                Preference(
                     icon = R.drawable.home_24px,
                     title = stringResource(id = R.string.preference_screen_homescreen),
                     summary = stringResource(id = R.string.preference_screen_homescreen_layout_summary),
                     onClick = {
                         backStack.add(HomescreenSettingsRoute)
+                    }
+                )
+                Preference(
+                    icon = R.drawable.palette_24px,
+                    title = stringResource(id = R.string.preference_screen_appearance),
+                    summary = stringResource(id = R.string.preference_screen_appearance_contents_summary),
+                    onClick = {
+                        backStack.add(AppearanceSettingsRoute)
                     }
                 )
                 Preference(
@@ -56,6 +56,10 @@ fun MainSettingsScreen() {
                         backStack.add(IconsSettingsRoute)
                     }
                 )
+            }
+        }
+        item {
+            PreferenceCategory {
                 Preference(
                     icon = R.drawable.search_24px,
                     title = stringResource(id = R.string.preference_screen_search),
@@ -72,6 +76,10 @@ fun MainSettingsScreen() {
                         backStack.add(GesturesSettingsRoute)
                     }
                 )
+            }
+        }
+        item {
+            PreferenceCategory {
                 Preference(
                     icon = R.drawable.power_24px,
                     title = stringResource(id = R.string.preference_screen_integrations),
@@ -88,6 +96,10 @@ fun MainSettingsScreen() {
                         backStack.add(PluginsSettingsRoute)
                     }
                 )
+            }
+        }
+        item {
+            PreferenceCategory {
                 Preference(
                     icon = R.drawable.translate_24px,
                     title = stringResource(id = R.string.preference_screen_locale),

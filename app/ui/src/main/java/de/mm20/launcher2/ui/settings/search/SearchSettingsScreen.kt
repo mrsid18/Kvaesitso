@@ -11,8 +11,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import de.mm20.launcher2.plugin.PluginType
-import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.preferences.WeightFactor
 import de.mm20.launcher2.searchactions.actions.WebsearchAction
+import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.preferences.GuardedPreference
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
@@ -21,12 +22,10 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.PreferenceWithSwitch
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
 import de.mm20.launcher2.ui.locals.LocalBackStack
-import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsRoute
 import de.mm20.launcher2.ui.settings.calendarsearch.CalendarProviderSettingsRoute
 import de.mm20.launcher2.ui.settings.calendarsearch.CalendarSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.contacts.ContactsSettingsRoute
-import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsRoute
 import de.mm20.launcher2.ui.settings.hiddenitems.HiddenItemsSettingsRoute
 import de.mm20.launcher2.ui.settings.searchactions.SearchActionsSettingsRoute
@@ -73,44 +72,7 @@ fun SearchSettingsScreen() {
 
     PreferenceScreen(title = stringResource(R.string.preference_screen_search)) {
         item {
-            PreferenceCategory {
-                PreferenceWithSwitch(
-                    title = stringResource(R.string.preference_search_favorites),
-                    summary = stringResource(R.string.preference_search_favorites_pin_summary),
-                    icon = R.drawable.star_24px,
-                    switchValue = favorites == true,
-                    onSwitchChanged = {
-                        viewModel.setFavorites(it)
-                    },
-                    onClick = {
-                        backStack.add(FavoritesSettingsRoute)
-                    }
-                )
-                Preference(
-                    title = stringResource(R.string.preference_search_apps),
-                    summary = stringResource(R.string.preference_search_apps_list_summary),
-                    icon = R.drawable.apps_24px,
-                    onClick = {
-                        backStack.add(AppSearchSettingsRoute)
-                    }
-                )
-            }
-        }
-        item {
-            PreferenceCategory {
-                Preference(
-                    title = stringResource(R.string.preference_semantic_search),
-                    summary = stringResource(R.string.preference_semantic_search_summary),
-                    icon = R.drawable.manage_search_24px,
-                    onClick = {
-                        backStack.add(SemanticSearchSettingsRoute)
-                    }
-                )
-            }
-        }
-        item {
-            PreferenceCategory {
-
+            PreferenceCategory(stringResource(R.string.preference_category_on_phone)) {
                 Preference(
                     title = stringResource(R.string.preference_search_files),
                     summary = stringResource(R.string.preference_search_files_summary),
@@ -233,7 +195,18 @@ fun SearchSettingsScreen() {
                         backStack.add(UnitConverterSettingsRoute)
                     }
                 )
-
+            }
+        }
+        item {
+            PreferenceCategory(stringResource(R.string.preference_category_network)) {
+                Preference(
+                    title = stringResource(R.string.preference_semantic_search),
+                    summary = stringResource(R.string.preference_semantic_search_summary),
+                    icon = R.drawable.manage_search_24px,
+                    onClick = {
+                        backStack.add(SemanticSearchSettingsRoute)
+                    }
+                )
                 SwitchPreference(
                     title = stringResource(R.string.search_filter_online),
                     summary = stringResource(R.string.preference_search_online_summary),
@@ -253,6 +226,44 @@ fun SearchSettingsScreen() {
                     onValueChanged = {
                         viewModel.setWebsites(it)
                     }
+                )
+            }
+        }
+        item {
+            PreferenceCategory(stringResource(R.string.preference_category_typing)) {
+                SwitchPreference(
+                    title = stringResource(R.string.preference_search_bar_auto_focus),
+                    summary = stringResource(R.string.preference_search_open_keyboard_summary),
+                    icon = R.drawable.keyboard_24px,
+                    value = autoFocus == true,
+                    onValueChanged = {
+                        viewModel.setAutoFocus(it)
+                    }
+                )
+                SwitchPreference(
+                    title = stringResource(R.string.preference_search_bar_launch_on_enter),
+                    icon = R.drawable.arrow_right_24px,
+                    summary = stringResource(R.string.preference_search_bar_launch_on_enter_summary),
+                    value = launchOnEnter == true,
+                    onValueChanged = {
+                        viewModel.setLaunchOnEnter(it)
+                    }
+                )
+            }
+        }
+        item {
+            PreferenceCategory(stringResource(R.string.preference_category_results)) {
+                val searchResultWeightFactor by viewModel.searchResultWeightFactor.collectAsStateWithLifecycle()
+                ListPreference(
+                    title = stringResource(R.string.preference_search_result_ordering_weight_factor),
+                    icon = R.drawable.swap_vert_24px,
+                    value = searchResultWeightFactor,
+                    items = listOf(
+                        stringResource(R.string.preference_search_result_ordering_weight_factor_low) to WeightFactor.Low,
+                        stringResource(R.string.preference_search_result_ordering_weight_factor_default) to WeightFactor.Default,
+                        stringResource(R.string.preference_search_result_ordering_weight_factor_high) to WeightFactor.High
+                    ),
+                    onValueChanged = { viewModel.setSearchResultWeightFactor(it) }
                 )
                 Preference(
                     title = stringResource(R.string.preference_screen_search_actions),
@@ -278,14 +289,13 @@ fun SearchSettingsScreen() {
             }
         }
         item {
-            PreferenceCategory {
-                Preference(
-                    title = stringResource(R.string.preference_hidden_items),
-                    summary = stringResource(R.string.preference_hidden_items_summary),
-                    icon = R.drawable.visibility_off_24px,
-                    onClick = {
-                        backStack.add(HiddenItemsSettingsRoute)
-                    }
+            PreferenceCategory(stringResource(R.string.preference_category_your_items)) {
+                SwitchPreference(
+                    title = stringResource(R.string.preference_search_favorites),
+                    summary = stringResource(R.string.preference_search_favorites_pin_summary),
+                    icon = R.drawable.star_24px,
+                    value = favorites == true,
+                    onValueChanged = viewModel::setFavorites,
                 )
                 Preference(
                     title = stringResource(R.string.preference_screen_tags),
@@ -295,26 +305,12 @@ fun SearchSettingsScreen() {
                         backStack.add(TagsSettingsRoute)
                     }
                 )
-            }
-        }
-        item {
-            PreferenceCategory {
-                SwitchPreference(
-                    title = stringResource(R.string.preference_search_bar_auto_focus),
-                    summary = stringResource(R.string.preference_search_open_keyboard_summary),
-                    icon = R.drawable.keyboard_24px,
-                    value = autoFocus == true,
-                    onValueChanged = {
-                        viewModel.setAutoFocus(it)
-                    }
-                )
-                SwitchPreference(
-                    title = stringResource(R.string.preference_search_bar_launch_on_enter),
-                    iconPadding = true,
-                    summary = stringResource(R.string.preference_search_bar_launch_on_enter_summary),
-                    value = launchOnEnter == true,
-                    onValueChanged = {
-                        viewModel.setLaunchOnEnter(it)
+                Preference(
+                    title = stringResource(R.string.preference_hidden_items),
+                    summary = stringResource(R.string.preference_hidden_items_summary),
+                    icon = R.drawable.visibility_off_24px,
+                    onClick = {
+                        backStack.add(HiddenItemsSettingsRoute)
                     }
                 )
             }

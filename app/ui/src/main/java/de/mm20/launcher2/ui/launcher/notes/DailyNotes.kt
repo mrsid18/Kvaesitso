@@ -91,12 +91,16 @@ internal class DailyNotes(private val context: Context) {
         linkTo(path.joinToString("/").takeIf { findPath(tree, path) != null })
     }
 
+    fun vaultName(): String? = guarded {
+        val tree = vault ?: return null
+        resolver.query(
+            documentUri(tree, rootOf(tree)), arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null,
+        )?.use { if (it.moveToFirst()) it.getString(0) else null }
+    }
+
     /** Opens [file], a path in the vault, in Obsidian, or only the vault if it is null. */
     fun linkTo(file: String?): Uri? = guarded {
-        val tree = vault ?: return null
-        val name = resolver.query(
-            documentUri(tree, rootOf(tree)), arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null,
-        )?.use { if (it.moveToFirst()) it.getString(0) else null } ?: return null
+        val name = vaultName() ?: return null
         Uri.Builder().scheme("obsidian").authority("open")
             .appendQueryParameter("vault", name)
             .apply { if (file != null) appendQueryParameter("file", file) }

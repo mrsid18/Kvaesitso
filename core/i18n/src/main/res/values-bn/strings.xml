@@ -12,10 +12,6 @@
     <string name="menu_customize">কাস্টোমাইজ করুন</string>
     <string name="menu_open_file">খুলুন</string>
     <string name="widget_name_notes">নোট</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">বিগত দিনের +%1$d চলমান ইভেন্ট</item>
-        <item quantity="other">বিগত দিনের %1$dটি চলমান ইভেন্ট</item>
-    </plurals>
     <string name="edit_favorites_dialog_unpinned">পিন করা নয় কিন্তু প্রায়শই ব্যবহৃত</string>
     <string name="weather_condition_sleet">তুষার ও বৃষ্টি</string>
     <string name="weather_condition_lightssnowshowersandthunder">হালকা তুষার এবং বজ্রপাত</string>
@@ -95,9 +91,6 @@
     <string name="edit_favorites_dialog_new_tag">ট্যাগ তৈরি করুন…</string>
     <string name="date_today">আজ</string>
     <string name="date_tomorrow">আগামীকাল</string>
-    <string name="calendar_widget_pinned_events">আসন্ন</string>
-    <string name="calendar_widget_next_events">পরবর্তী ঘটনা</string>
-    <string name="calendar_widget_no_events">আজ কোনো ঘটনা নেই</string>
     <string name="calendar_event_allday">সারাদিন</string>
     <string name="music_widget_default_title">%1$s মিডিয়া চালাচ্ছে</string>
     <string name="music_widget_no_data">কোনো মিডিয়া চলছে না</string>
@@ -171,7 +164,6 @@
     <string name="missing_permission_file_search_settings">লোকাল ফাইল অনুসন্ধান করতে এক্সটার্নাল স্টোরেজ অনুমতির প্রয়োজন</string>
     <string name="missing_permission_appshortcuts_search_settings">অ্যাপ শর্টকাট অনুসন্ধান করার জন্য %1$s-কে ডিফল্ট হোম অ্যাপ হিসেবে সেট করা আবশ্যক</string>
     <string name="missing_permission_notification_badges">বিজ্ঞপ্তি ব্যাজ প্রদর্শন করতে নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
-    <string name="missing_permission_calendar_widget">এখানে আসন্ন অ্যাপয়েন্টমেন্ট এবং ইভেন্টগুলি প্রদর্শন করতে ক্যালেন্ডার অনুমতি প্রদান করুন।</string>
     <string name="missing_permission_calendar_search">আপনার ক্যালেন্ডার অনুসন্ধান করতে ক্যালেন্ডার অনুমতি প্রদান করুন।</string>
     <string name="weather_condition_heavyrainandthunder">ভারী বৃষ্টি ও বজ্রপাত</string>
     <string name="weather_widget_set_location">স্থান নির্বাচন</string>
@@ -221,11 +213,6 @@
     <string name="preference_charging_animation">চার্জ করার চলচিত্র</string>
     <string name="preference_charging_animation_summary">যখন ডিভাইস চার্জ হচ্ছে, তখন একটি বুদবুদ চলচিত্র প্লে করুন</string>
     <string name="preference_category_system_bars">সিস্টেম বার</string>
-    <string name="preference_status_bar_icons">স্ট্যাটাস বার এর চিহ্ন</string>
-    <string name="preference_nav_bar_icons">নির্দেশনা বারের চিহ্ন</string>
-    <string name="preference_system_bar_icons_auto">স্বয়ংক্রিয়</string>
-    <string name="preference_system_bar_icons_light">সাদা</string>
-    <string name="preference_system_bar_icons_dark">কালো</string>
     <string name="preference_hide_status_bar">স্ট্যাটাস বার লুকান</string>
     <string name="preference_hide_nav_bar">নির্দেশনা বার লুকান</string>
     <string name="preference_icon_shape_teardrop">অশ্রুপাত</string>

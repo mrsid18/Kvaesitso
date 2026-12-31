@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -38,11 +39,13 @@ import de.mm20.launcher2.search.SavableSearchable
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.common.SearchablePicker
 import de.mm20.launcher2.ui.component.ShapedLauncherIcon
+import de.mm20.launcher2.ui.component.SmallMessage
 import de.mm20.launcher2.ui.component.preferences.GuardedPreference
 import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.ktx.toPixels
+import de.mm20.launcher2.ui.launcher.pages
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -54,6 +57,7 @@ fun GestureSettingsScreen() {
 
     val hasPermission by viewModel.hasPermission.collectAsStateWithLifecycle(null)
 
+    val layout by viewModel.layout.collectAsStateWithLifecycle(null)
     val layoutActions by viewModel.layoutActions.collectAsStateWithLifecycle(emptySet())
     val options = buildSet {
         add(GestureAction.NoAction::class)
@@ -80,7 +84,24 @@ fun GestureSettingsScreen() {
     val context = LocalContext.current
     PreferenceScreen(title = stringResource(R.string.preference_screen_gestures)) {
         item {
-            PreferenceCategory {
+            PreferenceCategory(stringResource(R.string.preference_category_swipe)) {
+                val swipeUp by viewModel.swipeUp.collectAsStateWithLifecycle(null)
+                GuardedPreference(
+                    locked = hasPermission == false && requiresAccessibilityService(swipeUp),
+                    description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
+                    onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
+                ) {
+                    GesturePreference(
+                        title = stringResource(R.string.preference_gesture_swipe_up),
+                        icon = R.drawable.swipe_up_alt_24px,
+                        value = swipeUp,
+                        onValueChanged = viewModel::setSwipeUp,
+                        options = options,
+                        shortcutOptions = shortcutOptions,
+                        widgetOptions = widgetOptions,
+                    )
+                }
+
                 val swipeDown by viewModel.swipeDown.collectAsStateWithLifecycle(null)
                 GuardedPreference(
                     locked = hasPermission == false && requiresAccessibilityService(swipeDown),
@@ -131,24 +152,19 @@ fun GestureSettingsScreen() {
                         widgetOptions = widgetOptions,
                     )
                 }
-
-                val swipeUp by viewModel.swipeUp.collectAsStateWithLifecycle(null)
-                GuardedPreference(
-                    locked = hasPermission == false && requiresAccessibilityService(swipeUp),
-                    description = stringResource(R.string.missing_permission_accessibility_gesture_settings),
-                    onUnlock = { viewModel.requestPermission(context as AppCompatActivity) },
-                ) {
-                    GesturePreference(
-                        title = stringResource(R.string.preference_gesture_swipe_up),
-                        icon = R.drawable.swipe_up_alt_24px,
-                        value = swipeUp,
-                        onValueChanged = viewModel::setSwipeUp,
-                        options = options,
-                        shortcutOptions = shortcutOptions,
-                        widgetOptions = widgetOptions,
-                    )
-                }
-
+            }
+        }
+        layout?.let { current ->
+            item {
+                SmallMessage(
+                    Modifier.fillMaxWidth(),
+                    R.drawable.info_24px,
+                    stringResource(R.string.preference_gesture_scope, stringResource(current.pages.name)),
+                )
+            }
+        }
+        item {
+            PreferenceCategory(stringResource(R.string.preference_category_tap_hold)) {
                 val doubleTap by viewModel.doubleTap.collectAsStateWithLifecycle(null)
                 GuardedPreference(
                     locked = hasPermission == false && requiresAccessibilityService(doubleTap),

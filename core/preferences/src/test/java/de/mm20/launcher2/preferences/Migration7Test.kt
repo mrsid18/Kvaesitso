@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package de.mm20.launcher2.preferences
 
 import de.mm20.launcher2.preferences.migrations.Migration7

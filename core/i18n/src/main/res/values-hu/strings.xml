@@ -81,7 +81,6 @@
     <string name="save">Mentés</string>
     <string name="edit_favorites_dialog_unpinned">Nincs kitűzve - gyakran használt</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Kitűzött - automatikusan rendezett</string>
-    <string name="calendar_widget_no_events">Ma nincsenek események</string>
     <string name="date_tomorrow">Holnap</string>
     <string name="calendar_event_allday">Egész nap</string>
     <string name="music_widget_default_title">A(z) %1$s médiát játszik le</string>
@@ -90,8 +89,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Kitűzött - kézzel rendezett</string>
     <string name="edit_favorites_dialog_new_tag">Címke készítése</string>
     <string name="edit_favorites_dialog_tag_section_empty">A kitűzött címkék itt fognak megjelenni</string>
-    <string name="calendar_widget_pinned_events">Közelgő</string>
-    <string name="calendar_widget_next_events">Következő esemény</string>
     <string name="date_today">Ma</string>
     <string name="weather_condition_lightrain">Enyhe eső</string>
     <string name="weather_condition_lightrainshowers">Enyhe eső záporok</string>
@@ -104,10 +101,6 @@
     <string name="notes_widget_dismissed">Jegyzet elvetve</string>
     <string name="widget_action_replace">Csere</string>
     <string name="edit_favorites_dialog_tags">Címkék</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d folyamatban lévő esemény az elmúlt napokból</item>
-        <item quantity="other">+%1$d folyamatban lévő esemény az elmúlt napokból</item>
-    </plurals>
     <string name="edit">Szerkesztés</string>
     <string name="edit_favorites_dialog_empty_section">Húzza ide az elemeket</string>
     <string name="music_widget_no_data">Még nem játszott le média tartalmat</string>
@@ -141,7 +134,6 @@
         <item quantity="other">%1$d bejegyzés eltávolítva</item>
     </plurals>
     <string name="preference_screen_integrations_summary">Fiókok és szolgáltatások kezelése</string>
-    <string name="missing_permission_calendar_widget">A közelgő események megjelenítéséhez naptárengedély szükséges</string>
     <string name="weather_condition_heavysnowshowers">Heves hó záporok</string>
     <string name="preference_force_themed_icons_summary">Alkalmazás színösszeállításának használata az összes ikonra, beleértve a nem támogatottakat is (nem ajánlott)</string>
     <string name="weather_condition_cloudy">Felhős</string>
@@ -175,7 +167,6 @@
     <string name="preference_version">Verzió</string>
     <string name="preference_category_system_bars">Rendszersávok</string>
     <string name="preference_theme">Téma</string>
-    <string name="preference_status_bar_icons">Állapotsor ikonjai</string>
     <string name="preference_category_links">Hivatkozások</string>
     <string name="preference_hide_nav_bar">Navigációs sáv elrejtése</string>
     <string name="preference_debug_reinstall_iconpacks">Ikoncsomagok újratelepítése</string>
@@ -226,10 +217,6 @@
     <string name="preference_icon_pack_summary_empty">Nincs telepítve ikoncsomag</string>
     <string name="preference_category_animations">Animációk</string>
     <string name="preference_charging_animation_summary">Buborékanimáció lejátszása az eszköz töltésekor</string>
-    <string name="preference_nav_bar_icons">Navigációs sáv ikonjai</string>
-    <string name="preference_system_bar_icons_auto">Automatikus</string>
-    <string name="preference_system_bar_icons_light">Világos</string>
-    <string name="preference_system_bar_icons_dark">Sötét</string>
     <string name="preference_hide_status_bar">Állapotsor elrejtése</string>
     <string name="preference_icon_shape_pentagon">Ötszög</string>
     <string name="preference_category_wallpaper">Háttérkép</string>
@@ -299,13 +286,11 @@
     <string name="plugin_weather_provider_enabled">Jelenleg időjáráselőrejelzési szolgáltatóként van beállítva</string>
     <string name="preference_search_websites">Weboldalak</string>
     <string name="preference_search_websites_summary">Egy weboldal előnézetének megjelenítése, ha a keresési lekérdezés egy webcím</string>
-    <string name="preference_edit_favorites_summary">Kitűzött elemek sorrendjének módosítása</string>
     <string name="preference_widgets_edit_button_summary">Egy gomb megjelenítése a modulok hozzáadásához, eltávolításához és átrendezéséhez</string>
     <string name="note_widget_file_read_error_description">A hivatkozott fájlt nem lehetett beolvasni. A másolat visszaállításra került az indító alkalmazás belső tárolójából. Ha szerkeszti a jegyzetet, a hivatkozott fájl valószínűleg felülírásra kerül</string>
     <string name="plugin_state_error">Ez a bővítmény nem működik megfelelően</string>
     <string name="preference_screen_search_summary">Keresés, címkék, kizárt eredmények</string>
     <string name="preference_search_files_summary">Keresés helyi- és felhőfájlok között</string>
-    <string name="preference_favorites_frequently_used_summary">Gyakran használt elemek megjelenítése a kedvencek között</string>
     <plurals name="tag_selected_items">
         <item quantity="one">%1$d kiválasztott elem</item>
         <item quantity="other">%1$d kiválasztott elem</item>
@@ -395,7 +380,6 @@
     <string name="preference_search_localfiles">Helyi fájlok</string>
     <string name="preference_search_localfiles_summary">Dokumentumok, fényképek és egyéb, ezen az eszközön tárolt fájlok keresése ezen az eszközön</string>
     <string name="preference_screen_tags_summary">Címkék és címkézett elemek kezelése</string>
-    <string name="preference_category_favorites_frequently_used">Gyakran használt</string>
     <string name="preference_screen_homescreen">Kezdőképernyő</string>
     <string name="preference_weather_integration">Időjárás</string>
     <string name="preference_media_integration">Médiavezérlés</string>
@@ -474,8 +458,6 @@
     <string name="music_widget_play">Lejátszás</string>
     <string name="music_widget_pause">Szünet</string>
     <string name="music_widget_open_player">Lejátszó megnyitása</string>
-    <string name="calendar_widget_previous_day">Előző nap</string>
-    <string name="calendar_widget_next_day">Következő nap</string>
     <string name="calendar_widget_create_event">Új esemény létrehozása</string>
     <string name="calendar_widget_open_calendar">Naptáralkalmazás megnyitása</string>
     <string name="plugin_type_calendar">Naptár</string>
@@ -520,14 +502,9 @@
     <string name="preference_breezyweather_integration_description">A Breezy Weather egy szabad és nyílt forráskódú időjárás-alkalmazás. Ha telepítve van, akkor a(z) %1$s az időjárásadatok adatforrásaként használhatja a Breezy Weathert.</string>
     <string name="preference_breezyweather_integration_instructions">A Breezy Weather időjárásszolgáltatóként való használatához:\n\n1. Menjen a Breezy Weather &gt; Beállítások &gt; Modulok és élő háttérképek &gt; Gadgetbridge adatok küldése &gt; %1$s engedélyezése\n\n2. A(z) %1$s mezőben válassza ki a Breezy Weathert időjárásszolgáltatóként</string>
     <string name="preference_launch_tasks_app">„Feladatok” alkalmazás megnyitása</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d befejezetlen feladat</item>
-        <item quantity="other">+%1$d befejezetlen feladat</item>
-    </plurals>
     <string name="preference_gesture_swipe_up">Felfelé húzás</string>
     <string name="gesture_action_widgets">Modulok</string>
     <string name="music_widget_interactive_progress_bar">Interaktív folyamatsáv</string>
-    <string name="preference_search_apps">Alkalmazások</string>
     <string name="preference_screen_locale">Nyelv és régió</string>
     <string name="preference_screen_locale_summary">Nyelv, mértékegységek, időformátum</string>
     <string name="preference_language">Nyelv</string>

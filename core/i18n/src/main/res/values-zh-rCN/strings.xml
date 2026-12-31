@@ -83,8 +83,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">固定 – 手动排序</string>
     <string name="date_today">今日</string>
     <string name="date_tomorrow">明日</string>
-    <string name="calendar_widget_pinned_events">即将来临</string>
-    <string name="calendar_widget_no_events">今日无事件</string>
     <string name="calendar_event_allday">全天</string>
     <string name="music_widget_default_title">%1$s正在播放媒体</string>
     <string name="music_widget_no_data">尚未播放任何媒体</string>
@@ -137,7 +135,6 @@
     <string name="missing_permission_calendar_widget_settings">此组件需要日历权限</string>
     <string name="missing_permission_file_search_settings">需要外部存储权限以便搜索此设备上的文件</string>
     <string name="missing_permission_notification_badges">需要通知访问权限以便显示通知角标</string>
-    <string name="missing_permission_calendar_widget">需要日历权限以在此处显示即将到来的事件</string>
     <string name="missing_permission_calendar_search">需要日历权限以搜索日历</string>
     <string name="missing_permission_files_search">需要存储权限以在此设备上搜索文件</string>
     <string name="missing_permission_contact_search">需要联系人权限以便搜索你的联系人</string>
@@ -216,9 +213,6 @@
     <string name="preference_screen_buildinfo_summary">有关此版本应用的更多信息</string>
     <string name="file_meta_app_pkgname">安装包名称: %1$s</string>
     <string name="preference_search_bar_auto_focus">打开键盘</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="other">过去日期运行了 %1$d 个事件</item>
-    </plurals>
     <string name="file_type_none">文件</string>
     <string name="preference_theme_system">跟随系统</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s必须设置成默认桌面以搜索应用快捷方式</string>
@@ -228,7 +222,6 @@
     <string name="preference_search_currencyconverter">货币转换器</string>
     <string name="preference_search_currencyconverter_summary">定期下载汇率来转换货币</string>
     <string name="action_undo">撤销</string>
-    <string name="calendar_widget_next_events">下一个事件</string>
     <string name="preference_hidden_items">未包含的搜索结果</string>
     <string name="preference_hidden_items_summary">管理未包含的应用和搜索结果</string>
     <string name="preference_screen_backup">备份与恢复</string>
@@ -264,9 +257,6 @@
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="websearch_dialog_query_encoding_none">无</string>
     <string name="websearch_dialog_query_encoding_url">百分比编码</string>
-    <string name="preference_edit_favorites_summary">改变固定项目的顺序</string>
-    <string name="preference_category_favorites_frequently_used">常用的</string>
-    <string name="preference_favorites_frequently_used_summary">在收藏夹显示常用的项目</string>
     <string name="preference_edit_button">编辑按钮</string>
     <string name="preference_widgets_edit_button_summary">显示一个按钮以添加、移除和重新排列组件</string>
     <string name="frequently_used_show_in_favorites">显示在收藏夹</string>
@@ -289,11 +279,6 @@
     <string name="menu_remove">移除</string>
     <string name="favorites">收藏夹</string>
     <string name="preference_icon_shape_pebble">鹅卵形</string>
-    <string name="preference_status_bar_icons">状态栏图标</string>
-    <string name="preference_nav_bar_icons">导航栏图标</string>
-    <string name="preference_system_bar_icons_auto">自动</string>
-    <string name="preference_system_bar_icons_light">浅色</string>
-    <string name="preference_system_bar_icons_dark">深色</string>
     <string name="preference_screen_search_actions">快捷操作</string>
     <string name="preference_search_search_actions_summary">配置快捷操作和搜索栏快捷方式</string>
     <string name="search_action_call">拨号</string>
@@ -460,7 +445,6 @@
     <string name="item_visibility_app_default">添加网格与搜索结果</string>
     <string name="calendar_widget_create_event">添加新事件</string>
     <string name="calendar_widget_open_calendar">打开日历程序</string>
-    <string name="calendar_widget_next_day">下一天</string>
     <string name="widget_removed">组件已删除</string>
     <string name="preference_search_local_calendar_summary">在此设备搜索日历</string>
     <string name="preference_grid_list_icons">显示应用图标在列表</string>
@@ -488,7 +472,6 @@
     <plurals name="calendar_search_enabled_lists">
         <item quantity="other">%1$s个列表已选择</item>
     </plurals>
-    <string name="calendar_widget_previous_day">上一天</string>
     <string name="preference_compact_tags">紧凑型标签</string>
     <string name="customize_item_label">标签</string>
     <string name="preference_clock_widget_time_format">时间格式</string>
@@ -512,16 +495,12 @@
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_tasks_integration_ready">已成功接入 Tasks 并可以开始使用了。</string>
     <string name="preference_tasks_integration_description">Tasks 是一个免费的开源 to-do 及提醒事项应用。如果已经安装，%1$s 可以显示并搜索在 Tasks 应用中的任务。</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="other">+%1$d 个未完成任务</item>
-    </plurals>
     <string name="missing_permission_tasks_search_settings">需要 Tasks 应用权限来在 Tasks app 中搜索任务</string>
     <string name="preference_breezyweather_integration_description">Breezy Weather 是一款免费的开源天气应用。安装后 %1$s 可将其作为天气数据的数据源。</string>
     <string name="preference_launch_tasks_app">打开 Tasks 应用</string>
     <string name="widget_name_apps">应用</string>
     <string name="preference_category_enabled_plugins">已启用</string>
     <string name="preference_category_installed_plugins">已安装</string>
-    <string name="preference_search_apps">应用</string>
     <string name="tag_icon_customicon">图标</string>
     <string name="tag_icon_emoji">表情符号</string>
     <string name="preference_screen_locale">语言和区域</string>

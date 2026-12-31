@@ -114,9 +114,6 @@
     <string name="edit_favorites_dialog_new_tag">建立標籤</string>
     <string name="date_today">今日</string>
     <string name="date_tomorrow">明日</string>
-    <string name="calendar_widget_pinned_events">即將來臨</string>
-    <string name="calendar_widget_next_events">下一個事件</string>
-    <string name="calendar_widget_no_events">今天沒有事件</string>
     <string name="calendar_event_allday">全天</string>
     <string name="music_widget_default_title">%1$s 正在播放媒體</string>
     <string name="music_widget_no_data">未播放任何媒體</string>
@@ -174,7 +171,6 @@
     <string name="missing_permission_file_search_settings">需要外部儲存空間權限以搜尋裝置上的檔案</string>
     <string name="missing_permission_file_search_settings_android10">需要「所有檔案的存取權」權限以便搜尋本機檔案</string>
     <string name="missing_permission_notification_badges">需要通知存取權以便顯示通知標記</string>
-    <string name="missing_permission_calendar_widget">授予日曆許可權以在此處顯示即將到來的事件</string>
     <string name="missing_permission_calendar_search">需要日曆權限以存取日曆</string>
     <string name="missing_permission_files_search">需要檔案權限以在此裝置上搜尋檔案</string>
     <string name="missing_permission_contact_search">需要聯絡人權限以搜尋您的聯絡人</string>
@@ -222,11 +218,6 @@
     <string name="preference_icon_pack">圖示包</string>
     <string name="preference_icon_pack_summary_empty">沒有已安裝的圖示包</string>
     <string name="preference_category_system_bars">系統欄</string>
-    <string name="preference_status_bar_icons">狀態列圖示</string>
-    <string name="preference_nav_bar_icons">導覽列圖示</string>
-    <string name="preference_system_bar_icons_auto">自動</string>
-    <string name="preference_system_bar_icons_light">淺色</string>
-    <string name="preference_system_bar_icons_dark">深色</string>
     <string name="preference_hide_status_bar">隱藏狀態列</string>
     <string name="preference_hide_nav_bar">隱藏導覽列</string>
     <string name="preference_screen_integrations_summary">管理已連線的帳戶與服務</string>
@@ -291,9 +282,6 @@
     <string name="preference_hidden_items_summary">管理已排除的應用程式與搜尋結果</string>
     <string name="preference_screen_tags">標籤</string>
     <string name="preference_screen_tags_summary">管理標籤與標記項目</string>
-    <string name="preference_edit_favorites_summary">改變釘選項目的順序</string>
-    <string name="preference_category_favorites_frequently_used">常用</string>
-    <string name="preference_favorites_frequently_used_summary">在我的最愛顯示常用的項目</string>
     <string name="preference_edit_button">編輯按鈕</string>
     <string name="preference_widgets_edit_button_summary">顯示一個按鈕以新增、移除與重新排列小工具</string>
     <string name="backup_complete">備份已完成。</string>
@@ -343,9 +331,6 @@
     <string name="preference_screen_gestures_summary">手勢與動作</string>
     <string name="preference_gesture_swipe_down">向下滑動</string>
     <string name="preference_gesture_swipe_left">向左滑動</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="other">過去 %1$d 天以來進行中的事件</item>
-    </plurals>
     <plurals name="debug_cleanup_database_result">
         <item quantity="other">已刪除 %1$d 項</item>
     </plurals>
@@ -476,8 +461,6 @@
     <string name="contact_info_mobile">手機</string>
     <string name="music_widget_pause">暫停</string>
     <string name="music_widget_open_player">開啟播放器</string>
-    <string name="calendar_widget_previous_day">前一日</string>
-    <string name="calendar_widget_next_day">後一日</string>
     <string name="calendar_widget_create_event">建立新事件</string>
     <string name="music_widget_previous_track">上一首</string>
     <string name="music_widget_next_track">下一首</string>
@@ -507,9 +490,6 @@
     <string name="action_install">安裝</string>
     <string name="preference_search_tasks_summary">於 Tasks 應用程式搜尋任務</string>
     <string name="preference_search_tasks">Tasks</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="other">%1$d 個未完成任務</item>
-    </plurals>
     <string name="missing_permission_tasks_integration">需要 Tasks 權限以與 Kvaesitso 啟動器整合</string>
     <string name="missing_permission_tasks_search_settings">需要 Tasks 權限以搜尋任務</string>
     <string name="preference_tasks_integration_description">Tasks 是一個開源待辦事項與備忘錄應用程式。若已安裝，%1$s 可以顯示並從 Tasks 應用程式中搜尋任務。</string>
@@ -518,7 +498,6 @@
     <string name="gesture_action_widgets">小工具</string>
     <string name="preference_launch_tasks_app">開啟 Tasks 應用程式</string>
     <string name="music_widget_interactive_progress_bar">互動式播放器進度條</string>
-    <string name="preference_search_apps">應用程式</string>
     <string name="preference_screen_locale">語言與地區</string>
     <string name="preference_screen_locale_summary">語言、單位、時間格式</string>
     <string name="preference_language">語言</string>

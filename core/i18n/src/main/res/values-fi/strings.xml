@@ -126,7 +126,6 @@
     <string name="preference_search_search_actions_summary">Säädä pikatoimintoja ja hakuoikoteitä</string>
     <string name="search_action_websearch_url_hint">URL-pohja, jota käytetään verkkohaun osoitteena. Käytä \'${1}\' osoittamaan varsinaisen hakutermin paikkaa osoitteessa, esimerkiksi https://google.com/search?q=${1}.</string>
     <string name="preference_logs_summary">Näytä tai vie sovelluksen lokit</string>
-    <string name="preference_status_bar_icons">Tilapalkin kuvakkeet</string>
     <string name="preference_icon_shape_pentagon">Viisikulmio</string>
     <string name="preference_category_wallpaper">Taustakuva</string>
     <string name="preference_dim_wallpaper">Himmennä taustakuva</string>
@@ -147,7 +146,6 @@
     <string name="preference_screen_search_summary">Haku, avainsanat, piilotetut kohteet</string>
     <string name="preference_search_favorites">Suosikit</string>
     <string name="preference_search_calculator_summary">Laske matemaattisia termejä</string>
-    <string name="preference_edit_favorites_summary">Vaihda kiinnitettyjen kohteiden järjestystä</string>
     <string name="restore_incompatible_file">Tämä varmuuskopio on luotu sovelluksen %1$s toisella versiolla eikä sitä voida palauttaa tällä versiolla.</string>
     <string name="icon_picker_default_icon">Oletus</string>
     <string name="preference_search_files_summary">Hae tiedostoja laitteelta ja pilvestä</string>
@@ -188,10 +186,6 @@
     </plurals>
     <string name="calendar_event_allday">koko päivän</string>
     <string name="music_widget_no_data">Mediaa ei ole soitettu vielä</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d keskeneräinen tapahtuma viime päiviltä</item>
-        <item quantity="other">+%1$d keskeneräistä tapahtumaa viime päiviltä</item>
-    </plurals>
     <string name="weather_condition_sleetshowers">Räntäkuuroja</string>
     <string name="weather_condition_heavysleet">Räntää</string>
     <string name="weather_condition_snowandthunder">Lumisadetta ja ukkosta</string>
@@ -230,8 +224,6 @@
     <string name="preference_category_icons">Kuvakkeet</string>
     <string name="preference_screen_integrations">Integraatiot</string>
     <string name="preference_theme_system">Seuraa järjestelmän asetusta</string>
-    <string name="preference_category_favorites_frequently_used">Usein käytetty</string>
-    <string name="preference_favorites_frequently_used_summary">Näytä usein käytetyt kohteet suosikeissa</string>
     <string name="tag_exists_message">Avainsana on jo olemassa. Jos jatkat, nämä kaksi avainsanaa yhdistetään.</string>
     <string name="tag_select_items">Valitse kohteet:</string>
     <string name="preference_screen_about">Tietoja</string>
@@ -256,10 +248,6 @@
     <string name="preference_themed_icons">Teeman kuvakkeet</string>
     <string name="preference_force_themed_icons_summary">Käytä sovelluksen värikaaviota kaikkiin kuvakkeisiin, myös ei-tuettuihin (ei suositella)</string>
     <string name="preference_icon_pack">Kuvakepaketti</string>
-    <string name="preference_nav_bar_icons">Ohjauspalkin kuvakkeet</string>
-    <string name="preference_system_bar_icons_auto">Automaattinen</string>
-    <string name="preference_system_bar_icons_light">Vaalea</string>
-    <string name="preference_system_bar_icons_dark">Tumma</string>
     <string name="preference_hide_status_bar">Piilota tilapalkki</string>
     <string name="preference_hide_nav_bar">Piilota ohjauspalkki</string>
     <string name="preference_screen_integrations_summary">Hallitse liitettyjä tilejä ja palveluja</string>
@@ -326,9 +314,6 @@
     <string name="search_action_app">Sovellus</string>
     <string name="date_today">Tänään</string>
     <string name="date_tomorrow">Huomenna</string>
-    <string name="calendar_widget_pinned_events">Tulevat</string>
-    <string name="calendar_widget_next_events">Seuraava tapahtuma</string>
-    <string name="calendar_widget_no_events">Ei tapahtumia tänään</string>
     <string name="music_widget_default_title">%1$s toistaa mediaa</string>
     <string name="weather_condition_lightrainshowersandthunder">Pieniä sadekuuroja ja ukkosta</string>
     <string name="weather_condition_heavyrain">Kovaa sadetta</string>
@@ -363,7 +348,6 @@
     <string name="weather_condition_unknown">Tuntematon</string>
     <string name="weather_no_data">Säätietoja ei saatavilla.</string>
     <string name="missing_permission_notification_badges">Pääsy ilmoituksiin tarvitaan ilmoitusten pistemerkkien näyttämiseen</string>
-    <string name="missing_permission_calendar_widget">Anna kalenterin käyttöoikeus tulevien tapaamisten ja tapahtumien näyttämiseksi.</string>
     <string name="missing_permission_calendar_search">Anna kalenterin käyttöoikeus tapahtumien hakua varten.</string>
     <string name="missing_permission_files_search">Anna tallennustilan käyttöoikeus laitteella olevien kuvien, median ja asiakirjojen hakua varten.</string>
     <string name="missing_permission_contact_search">Anna yhteystietojen käyttöoikeus yhteystietojen hakua varten.</string>

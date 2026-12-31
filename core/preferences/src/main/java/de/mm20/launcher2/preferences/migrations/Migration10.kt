@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package de.mm20.launcher2.preferences.migrations
 
 import androidx.datastore.core.DataMigration

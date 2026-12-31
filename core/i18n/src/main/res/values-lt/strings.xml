@@ -68,8 +68,6 @@
     <string name="edit_favorites_dialog_new_tag">Sukurti žymą…</string>
     <string name="date_today">Šiandien</string>
     <string name="date_tomorrow">Rytoj</string>
-    <string name="calendar_widget_pinned_events">Vėliau</string>
-    <string name="calendar_widget_no_events">Šiandien jokių įvykių</string>
     <string name="music_widget_default_title">%1$s groja</string>
     <string name="music_widget_no_data">Nebuvo paleista medija</string>
     <string name="weather_condition_sleetshowers">Šlapdriba</string>
@@ -147,12 +145,7 @@
     <string name="preference_charging_animation">Įkrovimo animacija</string>
     <string name="preference_charging_animation_summary">Naudoti burbulo animacija kol prietaisas kraunamas</string>
     <string name="preference_category_system_bars">Sisteminis laukas</string>
-    <string name="preference_system_bar_icons_auto">Automatiškai</string>
-    <string name="preference_system_bar_icons_light">Šviesi</string>
-    <string name="preference_system_bar_icons_dark">Tamsi</string>
     <string name="preference_hide_status_bar">Slėpti pranešimų juosta</string>
-    <string name="preference_status_bar_icons">Pranešimų juostos ikonos</string>
-    <string name="preference_nav_bar_icons">Navigacinio lauko ikonos</string>
     <string name="preference_hide_nav_bar">Slėpti navigacinę juosta</string>
     <string name="preference_screen_integrations_summary">Tvarkyti prijungtas paskyras ir paslaugas</string>
     <string name="preference_icon_shape_pentagon">Penkiakampis</string>
@@ -212,13 +205,7 @@
     <string name="file_meta_path">Failas ,aplankas: %1$s</string>
     <string name="file_meta_type">Tipas: %1$s</string>
     <string name="file_meta_dimensions">Dimensijos: %1$s</string>
-    <string name="calendar_widget_next_events">Sekantis įvykis</string>
     <string name="weather_condition_heavysleetandthunder">Stipri šlapdriba ir griaustinis</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d įvykis šiuo metu</item>
-        <item quantity="few">+%1$d įvykiai šiuo metu</item>
-        <item quantity="other">+%1$d ivykių šiuo metu</item>
-    </plurals>
     <string name="file_meta_location">Vietovė: %1$s</string>
     <string name="calendar_event_allday">Visa diena</string>
     <string name="weather_condition_heavysnowandthunder">Stiprus sniegas ir griaustinis</string>
@@ -235,7 +222,6 @@
     <string name="weather_condition_lightrainandthunder">Lengvas lietus ir griaustinis</string>
     <string name="weather_condition_heavyrainshowers">Stiprus lietus</string>
     <string name="weather_widget_set_location">Nustatyti vietovę</string>
-    <string name="missing_permission_calendar_widget">Leiskite kalendoriaus teisę ,kad čia rodyti sekančius kalendoriaus įvykius.</string>
     <string name="weather_condition_clearsky">Mėlynas dangus</string>
     <string name="missing_permission_auto_location">Vietovės teisė yra reikalinga ,kad automatiškai nustatyti vietovę</string>
     <string name="missing_permission_files_search">Leiskite vietos teisės ,kad ieškoti nuotraukas ,medija ir dokumentus šiame prietaise.</string>
@@ -310,10 +296,7 @@
     <string name="preference_search_bar_launch_on_enter_summary">Atidaryti pažymėta mąča at greita veiksmą paspaudus go</string>
     <string name="preference_hidden_items">Paslėpti paieškos rezultatus</string>
     <string name="preference_hidden_items_summary">Tvarkyti paslėptas programas ir paieškos rezultatus</string>
-    <string name="preference_edit_favorites_summary">Pakeisti prisegtų programų eiliškuma</string>
     <string name="preference_edit_button">Keisti mygtukas</string>
-    <string name="preference_category_favorites_frequently_used">Dažnai naudojama</string>
-    <string name="preference_favorites_frequently_used_summary">Rodyti dažnai naudojamus mėgstamiausiose</string>
     <string name="preference_widgets_edit_button_summary">Rodyti mygtuką pridėti ,pašalinti ir perstatyti valdiklius</string>
     <string name="preference_screen_homescreen">Namų ekranas</string>
     <string name="preference_weather_integration">Oras</string>

@@ -192,6 +192,7 @@
     <string name="widget_name_apps">Apps</string>
     <string name="widget_name_notes">Note</string>
     <string name="widget_name_today">Today</string>
+    <string name="widget_name_people">People</string>
     <string name="widget_today_empty">Nothing coming up</string>
     <string name="widget_add_widget">Add widget</string>
     <string name="widget_removed">Widget removed</string>
@@ -232,25 +233,7 @@
     <string name="date_today">Today</string>
     <!-- Used in calendar widget date selector. -->
     <string name="date_tomorrow">Tomorrow</string>
-    <!-- Headline used in calendar widget for pinned events -->
-    <string name="calendar_widget_pinned_events">Upcoming</string>
-    <!-- Headline used in calendar widget for the next event, if there is no event today -->
-    <string name="calendar_widget_next_events">Next event</string>
-    <string name="calendar_widget_no_events">No events today</string>
-    <!--
-        In the calendar widget, only events that start or end at the selected date are shown.
-        If an event runs for three days, it won't be listed if the second day is selected.
-        Instead, the following text will be shown, %1$d being the total number of
-        running events that neither started nor will end on the selected day.
-        -->
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d running event from past days</item>
-        <item quantity="other">+%1$d running events from past days</item>
-    </plurals>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d unfinished task</item>
-        <item quantity="other">+%1$d unfinished tasks</item>
-    </plurals>
+    <string name="calendar_widget_nothing_planned">Nothing planned</string>
     <!-- Calendar events that last the entire day -->
     <string name="calendar_event_allday">All day</string>
     <string name="task_due_time">Due at %1$s</string>
@@ -340,8 +323,6 @@
     <string name="missing_permission_file_search_settings_android10">All files access is required to search local files</string>
     <!-- Missing notification permission, used in badge settings screen -->
     <string name="missing_permission_notification_badges">Notification access is required to display notification badges</string>
-    <!-- Missing calendar permission, used in calendar widget -->
-    <string name="missing_permission_calendar_widget">Calendar permission is required to display upcoming events here</string>
     <!-- Missing calendar permission, used in calendar search results -->
     <string name="missing_permission_calendar_search">Calendar permission is required to search your calendar</string>
     <!-- Missing files permission, used in files search results -->
@@ -410,7 +391,7 @@
     <string name="preference_category_enabled_plugins">Enabled</string>
     <string name="preference_category_installed_plugins">Installed</string>
     <string name="no_plugins_installed">No plugins installed</string>
-    <string name="preference_theme_scope">For settings, All results, widgets and pop-up sheets. Minimal and Metro use the colors of their own look.</string>
+    <string name="preference_theme_scope">Home and its pages use the colors of the layout.</string>
     <string name="preference_theme_system">Follow system</string>
     <string name="preference_themed_icons">Themed icons</string>
     <string name="preference_themed_icons_summary">Color icons with the application\'s color scheme</string>
@@ -423,14 +404,9 @@
     <string name="preference_charging_animation">Charging animation</string>
     <string name="preference_charging_animation_summary">Play a bubble animation while the device is charging</string>
     <string name="preference_category_system_bars">System bars</string>
-    <string name="preference_status_bar_icons">Status bar icons</string>
-    <string name="preference_nav_bar_icons">Navigation bar icons</string>
-    <string name="preference_system_bar_icons_auto">Auto</string>
-    <string name="preference_system_bar_icons_light">Light</string>
-    <string name="preference_system_bar_icons_dark">Dark</string>
     <string name="preference_hide_status_bar">Hide status bar</string>
     <string name="preference_hide_nav_bar">Hide navigation bar</string>
-    <string name="preference_screen_integrations_summary">Manage connected accounts and services</string>
+    <string name="preference_screen_integrations_summary">Weather, media, tasks, notes</string>
     <string name="preference_icon_shape_pentagon">Pentagon</string>
     <string name="preference_category_wallpaper">Wallpaper</string>
     <string name="preference_dim_wallpaper">Dim wallpaper</string>
@@ -484,11 +460,9 @@
     <string name="preference_logs">Logs</string>
     <string name="preference_logs_summary">View and export application logs</string>
     <string name="preference_screen_search">Search</string>
-    <string name="preference_screen_search_summary">Search, tags, excluded results</string>
+    <string name="preference_screen_search_summary">What is found, keyboard, tags</string>
     <string name="preference_search_favorites">Favorites</string>
     <string name="preference_search_favorites_pin_summary">Pin things from search results</string>
-    <string name="preference_search_apps">Apps</string>
-    <string name="preference_search_apps_list_summary">How apps are listed and what their menu shows</string>
     <string name="preference_search_apps_show_details">Show app information</string>
     <string name="preference_search_apps_show_details_summary">Display version and package name of an app in its context menu</string>
     <string name="preference_search_files">Files</string>
@@ -565,12 +539,29 @@
     <string name="preference_hidden_items_summary">Manage excluded apps and search results</string>
     <string name="preference_screen_tags">Tags</string>
     <string name="preference_screen_tags_summary">Manage tags and tagged items</string>
-    <string name="preference_edit_favorites_summary">Change the order of pinned items</string>
-    <string name="preference_category_favorites_frequently_used">Frequently used</string>
-    <string name="preference_favorites_frequently_used_summary">Show frequently used items in favorites</string>
     <string name="preference_edit_button">Edit button</string>
     <string name="preference_compact_tags">Compact tags</string>
     <string name="preference_widgets_edit_button_summary">Show a button to add, remove and rearrange widgets</string>
+    <string name="preference_category_every_layout">Every layout</string>
+    <string name="menu_edit_widgets_indexed">Edit widgets (%1$d)</string>
+    <string name="widget_move_up">Move up</string>
+    <string name="widget_move_down">Move down</string>
+    <string name="preference_category_settings_menus">Settings and menus</string>
+    <string name="preference_wallpaper_scope">Dim and blur appear here when the layout shows the wallpaper.</string>
+    <string name="preference_category_app_list">App list</string>
+    <string name="preference_category_on_phone">On this phone</string>
+    <string name="preference_category_network">Over the network</string>
+    <string name="preference_category_typing">Typing</string>
+    <string name="preference_category_results">Results</string>
+    <string name="preference_category_your_items">Your items</string>
+    <string name="preference_category_swipe">Swipe</string>
+    <string name="preference_category_tap_hold">Tap and hold</string>
+    <string name="preference_gesture_scope">For %1$s. Each layout keeps its own gestures.</string>
+    <string name="preference_weather_integration_summary">Provider, location, Breezy Weather</string>
+    <string name="preference_media_integration_summary">Access to what is playing</string>
+    <string name="preference_tasks_integration_summary">To-dos from Tasks.org</string>
+    <string name="preference_notes_integration">Notes</string>
+    <string name="preference_vault_summary">Daily note in the vault “%1$s”</string>
     <string name="preference_home_layout">Layout</string>
     <string name="preference_home_apps">Home apps</string>
     <string name="preference_home_apps_summary">Choose and order the apps on home</string>
@@ -578,12 +569,12 @@
     <string name="home_layout_metro">Metro</string>
     <string name="metro_clock">Clock</string>
     <string name="metro_fold_back">Fold back</string>
-    <string name="preference_metro_look">Metro look</string>
+    <string name="preference_metro_look">Look</string>
     <string name="metro_look_sky">Sky</string>
     <string name="metro_look_black">Black</string>
     <string name="preference_minimal_weather">Weather on home</string>
     <string name="preference_minimal_weather_summary">Show it under the time, date and alarm</string>
-    <string name="preference_minimal_background">Minimal home background</string>
+    <string name="preference_minimal_background">Background</string>
     <string name="minimal_background_plain">Plain</string>
     <string name="minimal_background_horizon">Horizon</string>
     <string name="minimal_background_sun">Sun</string>
@@ -591,7 +582,7 @@
     <string name="minimal_background_bloom">Bloom</string>
     <string name="minimal_background_dunes">Dunes</string>
     <string name="minimal_background_window">Window</string>
-    <string name="preference_minimal_colors">Minimal home colors</string>
+    <string name="preference_minimal_colors">Colors</string>
     <string name="minimal_colors_light">Light, dark at night</string>
     <string name="minimal_colors_dark">Dark</string>
     <string name="minimal_colors_black">Black</string>
@@ -697,31 +688,23 @@
     <string name="minimal_search_contacts">Search contacts</string>
     <string name="minimal_keypad">Keypad</string>
     <string name="minimal_show_choices">Show choices</string>
-    <string name="minimal_people_hold_hint">Tap a choice, or slide to it</string>
     <string name="minimal_person_message">Message</string>
     <string name="minimal_person_call">Call</string>
     <string name="minimal_person_video_call">Video call</string>
     <string name="minimal_person_call_history">Call history</string>
-    <!-- %1$s: name -->
-    <string name="minimal_person_waiting">%1$s is waiting for a reply.</string>
-    <!-- %1$s: name, %2$s: "at 10:02", "yesterday" or a weekday -->
-    <string name="minimal_called_one">%1$s called %2$s, and you haven’t called back.</string>
-    <string name="minimal_called_two">%1$s called %2$s. %3$s called %4$s. Neither has heard back.</string>
-    <!-- In the sentences above. %1$s: time -->
-    <string name="minimal_called_at">at %1$s</string>
     <string name="minimal_called_yesterday">yesterday</string>
     <string name="minimal_just_now">Just now</string>
     <string name="minimal_minutes_ago">%1$d min ago</string>
     <string name="minimal_yesterday">Yesterday</string>
     <!-- %1$s: "10:02", "yesterday", "Thu" or "6 min ago" -->
     <string name="minimal_person_missed">Missed %1$s</string>
+    <!-- Spoken for the icon of a missed call -->
+    <string name="minimal_missed_call">Missed call</string>
     <string name="minimal_person_not_saved">not saved</string>
     <plurals name="minimal_person_calls">
         <item quantity="one">%1$d call</item>
         <item quantity="other">%1$d calls</item>
     </plurals>
-    <string name="minimal_people_quiet">Nobody is waiting for you.</string>
-    <string name="minimal_calls_quiet">No missed calls to return.</string>
     <string name="minimal_people_empty">Nobody here yet</string>
     <string name="minimal_calls_empty">No calls yet</string>
     <plurals name="minimal_person_new">
@@ -731,31 +714,13 @@
     <string name="minimal_allow_call_log">Allow access to calls</string>
     <string name="minimal_allow_contacts">Allow access to contacts</string>
     <string name="minimal_allow_notifications">Allow access to notifications</string>
-    <!-- The page with the week and the notes of today, in the gesture settings -->
+    <!-- Name of a gesture action that is no longer offered -->
     <string name="minimal_plans">Week and notes</string>
-    <string name="minimal_plans_week">Week</string>
-    <string name="minimal_plans_notes">Notes</string>
     <string name="minimal_plans_day">Day</string>
     <string name="minimal_plans_all_day">All day</string>
     <!-- Instead of a time, for an event from an earlier day. %1$s: when it ends -->
     <string name="minimal_plans_until">to %1$s</string>
-    <string name="minimal_plans_today">Today</string>
-    <string name="minimal_plans_tomorrow">Tomorrow</string>
-    <!-- How far away a day is, two or more -->
-    <plurals name="minimal_plans_in_days">
-        <item quantity="one">In %1$d day</item>
-        <item quantity="other">In %1$d days</item>
-    </plurals>
-    <!-- %1$s: "Today" or a weekday, %2$s: "three events" or "one to-do" -->
-    <string name="minimal_plans_has">%1$s has %2$s.</string>
-    <!-- %1$s: "Today" or a weekday, %2$s: "three events", %3$s: "two to-dos" -->
-    <string name="minimal_plans_has_both">%1$s has %2$s and %3$s.</string>
-    <string name="minimal_plans_clear">%1$s is clear.</string>
-    <!-- %1$s: title of an event that isn’t the first of the day, %2$s: time -->
-    <string name="minimal_plans_next">%1$s is next, at %2$s.</string>
-    <!-- The number 1 as a word, for "one event", "one to-do" and "one note" -->
-    <string name="minimal_plans_one">one</string>
-    <!-- %1$s: the number as a word -->
+    <!-- %1$s: the number, for the spoken day of the calendar widget -->
     <plurals name="minimal_plans_events">
         <item quantity="one">%1$s event</item>
         <item quantity="other">%1$s events</item>
@@ -764,13 +729,6 @@
         <item quantity="one">%1$s to-do</item>
         <item quantity="other">%1$s to-dos</item>
     </plurals>
-    <plurals name="minimal_plans_note_count">
-        <item quantity="one">%1$s note</item>
-        <item quantity="other">%1$s notes</item>
-    </plurals>
-    <!-- %1$s: "three notes" -->
-    <string name="minimal_plans_jotted">You jotted %1$s today.</string>
-    <string name="minimal_plans_jotted_none">Nothing jotted down today.</string>
     <!-- In the field to write in. %1$s: "today", "tomorrow" or a weekday -->
     <string name="minimal_plans_field_todo">To-do for %1$s</string>
     <string name="minimal_plans_field_note">Jot something</string>
@@ -780,25 +738,17 @@
     <!-- In the middle of a sentence. Also typed at the end of a to-do to set its day -->
     <string name="minimal_plans_word_today">today</string>
     <string name="minimal_plans_word_tomorrow">tomorrow</string>
-    <string name="minimal_plans_slide_hint">Slide to another day</string>
-    <string name="minimal_plans_notes_hint">Tap to open in Obsidian</string>
     <!-- %1$s: "today", "tomorrow" or a weekday -->
-    <string name="minimal_plans_saves_todo">Saves to Tasks for %1$s</string>
-    <string name="minimal_plans_saves_note">Saves to Obsidian</string>
     <string name="minimal_plans_saved_todo">Saved to Tasks for %1$s</string>
-    <string name="minimal_plans_saved_note">Added to today’s note</string>
     <string name="minimal_plans_failed">That didn’t work</string>
-    <string name="minimal_plans_no_tasks">Needs the Tasks app</string>
-    <string name="minimal_plans_old_tasks">Needs a newer Tasks app</string>
-    <string name="minimal_plans_no_vault">Choose your vault first</string>
     <string name="minimal_plans_not_vault">That isn’t an Obsidian vault</string>
     <string name="minimal_plans_choose_vault">Choose your Obsidian vault</string>
     <string name="minimal_allow_calendar">Allow access to your calendar</string>
     <string name="minimal_allow_tasks">Allow access to your tasks</string>
     <string name="preference_screen_homescreen">Home screen</string>
     <string name="preference_screen_homescreen_layout_summary">Layout, home apps, widgets</string>
-    <string name="preference_screen_icons">Grid and icons</string>
-    <string name="preference_screen_icons_summary">Grid size, icons, badges</string>
+    <string name="preference_screen_icons">Apps and icons</string>
+    <string name="preference_screen_icons_summary">App list, icons, badges</string>
     <string name="preference_weather_integration">Weather</string>
     <string name="preference_media_integration">Media control</string>
     <string name="preference_tasks_integration">Tasks</string>
@@ -885,7 +835,7 @@
     <string name="preference_layout_fixed_rotation">Fixed screen rotation</string>
     <string name="preference_layout_fixed_rotation_summary">Lock screen rotation to portrait mode</string>
     <string name="preference_screen_gestures">Gestures</string>
-    <string name="preference_screen_gestures_summary">Gestures and gesture actions</string>
+    <string name="preference_screen_gestures_summary">Swipes and taps, and what they open</string>
     <string name="preference_gesture_swipe_down">Swipe down</string>
     <string name="preference_gesture_swipe_left">Swipe left</string>
     <string name="preference_gesture_swipe_right">Swipe right</string>
@@ -991,8 +941,6 @@
     <string name="music_widget_play">Play</string>
     <string name="music_widget_pause">Pause</string>
     <string name="music_widget_open_player">Open player</string>
-    <string name="calendar_widget_previous_day">Previous day</string>
-    <string name="calendar_widget_next_day">Next day</string>
     <string name="calendar_widget_create_event">Create new event</string>
     <string name="calendar_widget_open_calendar">Open calendar app</string>
     <string name="profile_private_profile_state_locked">Private space is locked</string>

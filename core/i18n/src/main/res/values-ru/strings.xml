@@ -64,8 +64,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Закреплены — ручная сортировка</string>
     <string name="date_today">Сегодня</string>
     <string name="date_tomorrow">Завтра</string>
-    <string name="calendar_widget_pinned_events">Предстоящее</string>
-    <string name="calendar_widget_no_events">Сегодня событий нет</string>
     <string name="calendar_event_allday">Весь день</string>
     <string name="music_widget_no_data">Пока что медиафайлы не проигрывались</string>
     <string name="music_widget_default_title">%1$s проигрывает медиа</string>
@@ -111,7 +109,6 @@
     <string name="missing_permission_calendar_widget_settings">Этому виджету требуется доступ к календарю</string>
     <string name="missing_permission_file_search_settings">Для поиска файлов требуется разрешение на доступ к хранилищу</string>
     <string name="missing_permission_notification_badges">Для отображения значков уведомлений требуется доступ к уведомлениям</string>
-    <string name="missing_permission_calendar_widget">Для отображения предстоящих встреч и событий требуется разрешение на доступ к календарю</string>
     <string name="missing_permission_calendar_search">Для поиска по календарю требуется разрешение на доступ к календарю</string>
     <string name="missing_permission_contact_search">Для поиска в списке контактов требуется разрешение на доступ к контактам</string>
     <string name="grant_permission">Предоставить</string>
@@ -143,12 +140,6 @@
     <string name="default_websearch_2_url">https://www.youtube.com/results\?search_query=${1}</string>
     <string name="menu_item_edit_favs">Редактировать избранное</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Закреплены — автосортировка</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d текущее событие за прошедшие дни</item>
-        <item quantity="few">+%1$d текущих события за прошедшие дни</item>
-        <item quantity="many">+%1$d текущих событий за прошедшие дни</item>
-        <item quantity="other">+%1$d текущих событий за прошедшие дни</item>
-    </plurals>
     <string name="weather_condition_lightrainshowers">Слабый ливень</string>
     <string name="weather_condition_heavysleetshowersandthunder">Сильный ливневый дождь со снегом и громом</string>
     <string name="weather_condition_lightrainandthunder">Слабый дождь с громом</string>
@@ -203,7 +194,6 @@
     <string name="preference_category_widgets">Виджеты</string>
     <string name="preference_screen_weatherwidget">Погода</string>
     <string name="save">Сохранить</string>
-    <string name="calendar_widget_next_events">Следующее событие</string>
     <string name="missing_permission_appshortcuts_search_settings">Для поиска ярлыков приложений %1$s нужно установить как умолчальный лаунчер</string>
     <string name="weather_location_search_no_result">Местоположение не найдено</string>
     <string name="action_undo">Отменить</string>
@@ -240,9 +230,6 @@
     <string name="edit_favorites_dialog_new_tag">Создать тег</string>
     <string name="preference_icon_shape_teardrop">Слезинка</string>
     <string name="preference_screen_integrations_summary">Управление подключенными учётными записями и сервисами</string>
-    <string name="preference_status_bar_icons">Цвет значков строки состояния</string>
-    <string name="preference_system_bar_icons_dark">Тёмный</string>
-    <string name="preference_system_bar_icons_light">Светлый</string>
     <string name="preference_icon_shape_pentagon">Пятиугольник</string>
     <string name="preference_icon_shape_pebble">Булыжник</string>
     <string name="search_action_contact">Добавить в контакты</string>
@@ -252,8 +239,6 @@
     <string name="help">Помощь</string>
     <string name="websearch_dialog_query_encoding_none">Пусто</string>
     <string name="skip">Пропустить</string>
-    <string name="preference_nav_bar_icons">Значки в панели навигации</string>
-    <string name="preference_system_bar_icons_auto">Авто</string>
     <string name="missing_permission_appshortcuts_create">Установите %1$s умолчальным лаунчером чтобы создавать ярлыки.</string>
     <string name="duplicate">Дублировать</string>
     <string name="action_next">Далее</string>
@@ -324,8 +309,6 @@
     <string name="preference_hidden_items">Исключённые результаты поиска</string>
     <string name="preference_hidden_items_summary">Управление исключёнными приложениями и результатами поиска</string>
     <string name="preference_screen_tags">Теги</string>
-    <string name="preference_category_favorites_frequently_used">Часто используемые</string>
-    <string name="preference_favorites_frequently_used_summary">Показывать часто используемые в избранном</string>
     <string name="preference_edit_button">Кнопка для редактирования</string>
     <string name="restore_complete">Резервная копия восстановлена.</string>
     <string name="favorites">Избранные</string>
@@ -380,7 +363,6 @@
     <string name="preference_search_appshortcuts_summary">Искать ярлыки приложений</string>
     <string name="note_widget_conflict_local_version">Последняя сохранённая версия:</string>
     <string name="widget_name_notes">Заметки</string>
-    <string name="preference_edit_favorites_summary">Изменить порядок закрепленных элементов</string>
     <string name="note_widget_file_write_error">Ошибка при сохранении заметки</string>
     <string name="preference_shortcut_badges_summary">Показывать значок, указывающий, какому приложению принадлежит ярлык</string>
     <string name="preference_search_calculator_summary">Вычислять математические выражения</string>
@@ -482,7 +464,6 @@
         <item quantity="other">%1$s уведомлений</item>
     </plurals>
     <string name="music_widget_previous_track">Предыдущий трек</string>
-    <string name="calendar_widget_next_day">Следующий день</string>
     <string name="calendar_widget_create_event">Создать новое событие</string>
     <string name="action_done">Выполнено</string>
     <string name="action_more_actions">Больше действий</string>
@@ -496,7 +477,6 @@
     <string name="preference_calendar_hide_completed">Скрыть выполненные задачи</string>
     <string name="music_widget_play">Воспроизвести</string>
     <string name="music_widget_pause">Пауза</string>
-    <string name="calendar_widget_previous_day">Предыдущий день</string>
     <string name="app_label_locked_profile">Заблокировано</string>
     <string name="calendar_widget_open_calendar">Открыть приложение календаря</string>
     <string name="preference_contacts_call_on_tap">Нажмите, чтобы позвонить</string>
@@ -530,12 +510,6 @@
     <string name="action_install">Установить</string>
     <string name="preference_search_tasks_summary">Поиск задач в приложении Tasks</string>
     <string name="preference_tasks_integration_ready">Tasks интеграция полностью настроена и готова к использованию.</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d незавершённая задача</item>
-        <item quantity="few">+%1$d незавершённые задачи</item>
-        <item quantity="many">+%1$d незавершённых задач</item>
-        <item quantity="other">+%1$d незавершённых задач</item>
-    </plurals>
     <string name="preference_search_tasks">Задачи</string>
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
@@ -544,7 +518,6 @@
     <string name="preference_launch_tasks_app">Открыть приложение Tasks</string>
     <string name="gesture_action_widgets">Виджеты</string>
     <string name="music_widget_interactive_progress_bar">Интерактивная полоса прогресса</string>
-    <string name="preference_search_apps">Приложения</string>
     <string name="widget_name_apps">Приложения</string>
     <string name="preference_category_enabled_plugins">Включено</string>
     <string name="preference_category_installed_plugins">Установлено</string>

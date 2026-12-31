@@ -7,6 +7,7 @@ import de.mm20.launcher2.preferences.GestureAction
 import de.mm20.launcher2.preferences.HomeLayout
 import de.mm20.launcher2.ui.launcher.metro.MetroPages
 import de.mm20.launcher2.ui.launcher.minimal.MinimalPages
+import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -27,6 +28,9 @@ internal interface LayoutPages {
 
     /** The pages that only exist in this layout, by the gesture action that opens them. */
     val pages: Map<GestureAction, ScaffoldComponent>
+
+    /** The look of the widget pages, null to leave them as cards in the colors of the app. */
+    val widgetsLook: PageLook? get() = null
 
     /**
      * Collected while the launcher is open. Nothing is shown before the first value, so a layout can load

@@ -253,7 +253,7 @@ abstract class SharedLauncherActivity(
                                     ): ScaffoldGesture? {
                                         val component = when (action) {
                                             is GestureAction.Search -> search
-                                            is GestureAction.Widgets -> WidgetsComponent.forTarget(action.target)
+                                            is GestureAction.Widgets -> WidgetsComponent.forTarget(action.target, pages.widgetsLook)
                                             is GestureAction.Notifications -> NotificationsComponent
                                             is GestureAction.QuickSettings -> QuickSettingsComponent
                                             is GestureAction.Recents -> RecentsComponent
@@ -400,6 +400,12 @@ abstract class SharedLauncherActivity(
      */
     var leftByLock = false
         private set
+
+    override fun onResume() {
+        super.onResume()
+        // Never from settings: a backup restored there would replace the widgets again
+        if (mode == LauncherActivityMode.Launcher) viewModel.addPendingWidgets()
+    }
 
     override fun onPause() {
         super.onPause()

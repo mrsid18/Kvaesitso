@@ -57,14 +57,11 @@
     <string name="menu_item_edit_favs">Editar favoritos</string>
     <string name="date_today">Hoy</string>
     <string name="date_tomorrow">Mañana</string>
-    <string name="calendar_widget_pinned_events">Próximas</string>
-    <string name="calendar_widget_no_events">No hay eventos hoy</string>
     <string name="calendar_event_allday">Todo el día</string>
     <string name="weather_condition_snow">Nieve</string>
     <string name="alert_delete_directory">El directorio %1$s y todo su contenido serán borrados permanentemente. ¿Continuar\?</string>
     <string name="default_websearch_3_name">Google Play</string>
     <string name="missing_permission_auto_location">Se requiere acceso a la ubicación para determinar la ubicación automáticamente</string>
-    <string name="missing_permission_calendar_widget">Se requiere el permiso de calendario para mostrar las próximas citas y eventos aquí</string>
     <string name="grant_permission">Otorgar</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="alert_delete_file">El archivo %1$s se eliminará de forma permanente. ¿Continuar\?</string>
@@ -95,11 +92,6 @@
     <string name="preference_location">Ubicación</string>
     <string name="preference_category_debug">Debug</string>
     <string name="preference_category_icons">Iconos</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d evento en ejecución de días anteriores</item>
-        <item quantity="many">+%1$d eventos en ejecución de días anteriores</item>
-        <item quantity="other">+%1$d eventos en ejecución de días anteriores</item>
-    </plurals>
     <string name="weather_condition_sleetshowers">Chubascos de aguanieve</string>
     <string name="weather_condition_heavysleet">Aguanieve pesada</string>
     <string name="weather_condition_heavyrain">Lluvia pesada</string>
@@ -144,12 +136,9 @@
     <string name="websearch_dialog_query_encoding">Codificación de consulta</string>
     <string name="websearch_dialog_query_encoding_url">Codificación-percentil</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
-    <string name="preference_edit_favorites_summary">Cambiar el orden de los elementos fijados</string>
     <string name="preference_category_grid">Cuadrícula</string>
     <string name="preference_force_themed_icons_summary">Aplicar esquema de color de la aplicación a todos los iconos, incluyendo los no soportados (no recomendado)</string>
     <string name="preference_force_themed_icons">Forzar iconos tematizados</string>
-    <string name="preference_favorites_frequently_used_summary">Mostrar elementos frecuentemente usados en favoritos</string>
-    <string name="preference_category_favorites_frequently_used">Frecuentemente usado</string>
     <string name="preference_edit_button">Botón de edición</string>
     <string name="preference_widgets_edit_button_summary">Mostar botón para añadir, eliminar y reordenar widgets</string>
     <string name="preference_icon_pack">Paquete de iconos</string>
@@ -184,11 +173,6 @@
     <string name="preference_hide_nav_bar">Ocultar barra de navegación</string>
     <string name="preference_category_wallpaper">Fondo de pantalla</string>
     <string name="preference_notification_badges_summary">Mostrar una insignia en aplicaciones con notificaciones no leídas</string>
-    <string name="preference_status_bar_icons">Iconos de barra de estado</string>
-    <string name="preference_nav_bar_icons">Iconos de barra de navegación</string>
-    <string name="preference_system_bar_icons_auto">Auto</string>
-    <string name="preference_system_bar_icons_light">Claro</string>
-    <string name="preference_system_bar_icons_dark">Oscuro</string>
     <string name="preference_screen_integrations_summary">Administrar cuentas y servicios conectados</string>
     <string name="preference_blur_wallpaper_unsupported">No soportado en este dispositivo</string>
     <string name="preference_suspended_badges_summary">Mostrar una insignia en aplicaciones suspendidas</string>
@@ -336,7 +320,6 @@
     <string name="skip">Omitir</string>
     <string name="action_next">Siguiente</string>
     <string name="edit_favorites_dialog_tags">Etiquetas</string>
-    <string name="calendar_widget_next_events">Siguiente evento</string>
     <string name="weather_condition_heavysleetshowers">Fuertes chubascos de aguanieve</string>
     <string name="weather_condition_lightssnowshowersandthunder">Chubascos ligeros de nieve y truenos</string>
     <string name="weather_condition_heavyrainshowersandthunder">Fuertes chubascos y truenos</string>
@@ -452,11 +435,6 @@
     <string name="preference_grid_list_icons">Mostrar íconos de aplicaciones en lista</string>
     <string name="preference_grid_list_icons_summary">Mostrar íconos en la vista de lista</string>
     <string name="preference_compact_tags">Etiquetas compactas</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d tarea sin terminar</item>
-        <item quantity="many">+%1$d tareas sin terminar</item>
-        <item quantity="other">+%1$d tareas sin terminar</item>
-    </plurals>
     <string name="preference_search_tasks">Tareas</string>
     <string name="preference_calendar_hide_completed">Ocultar tareas completadas</string>
     <string name="action_more_actions">Más acciones</string>
@@ -481,7 +459,6 @@
     <string name="provider_breezy">Breezy Weather</string>
     <string name="preference_location_breezy">Cambiar ubicación en Breezy Weather</string>
     <string name="music_widget_pause">Pausa</string>
-    <string name="calendar_widget_previous_day">Día anterior</string>
     <string name="missing_permission_tasks_search_settings">Se requiere permiso de Tasks para buscar tareas en la aplicación Tasks</string>
     <string name="missing_permission_tasks_integration">Se requiere permiso de Tasks para utilizar la integración con Tasks</string>
     <string name="contact_info_mobile">Móvil</string>
@@ -514,7 +491,6 @@
     </plurals>
     <string name="hint_drag_and_drop_reorder">Mantén presionado y arrastra los elementos para reorganizarlos</string>
     <string name="music_widget_open_player">Abrir reproductor</string>
-    <string name="calendar_widget_next_day">Siguiente día</string>
     <string name="profile_private_profile_state_locked">El espacio privado está bloqueado</string>
     <plurals name="contact_postal_addresses">
         <item quantity="one">%1$s dirección</item>
@@ -536,7 +512,6 @@
     <string name="preference_gesture_swipe_up">Deslizar arriba</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Barra de progreso interactiva</string>
-    <string name="preference_search_apps">Aplicaciones</string>
     <string name="preference_screen_locale">Idioma y región</string>
     <string name="preference_screen_locale_summary">Idioma, unidades y formato de hora</string>
     <string name="preference_language">Idioma</string>

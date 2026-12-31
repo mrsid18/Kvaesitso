@@ -71,6 +71,7 @@ import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.PeopleWidget
 import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
@@ -388,6 +389,7 @@ fun WidgetPickerSheet(
                                     AppsWidget.Type -> AppsWidget(id)
                                     NotesWidget.Type -> NotesWidget(id)
                                     TodayWidget.Type -> TodayWidget(id)
+                                    PeopleWidget.Type -> PeopleWidget(id)
                                     else -> return@clickable
                                 }
                                 onWidgetSelected(widget)
@@ -407,6 +409,7 @@ fun WidgetPickerSheet(
                                         AppsWidget.Type -> R.drawable.apps_24px
                                         NotesWidget.Type -> R.drawable.sticky_note_2_24px
                                         TodayWidget.Type -> R.drawable.article_24px
+                                        PeopleWidget.Type -> R.drawable.person_24px
                                         else -> R.drawable.widgets_24px
                                     }
                                 ),

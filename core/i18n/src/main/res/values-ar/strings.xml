@@ -95,8 +95,6 @@
     <string name="menu_item_edit_favs">تعديل المفضلة</string>
     <string name="edit_favorites_dialog_tags">علامات</string>
     <string name="date_tomorrow">غدا</string>
-    <string name="calendar_widget_pinned_events">القادمة</string>
-    <string name="calendar_widget_next_events">الحدث القادم</string>
     <string name="calendar_event_allday">طوال اليوم</string>
     <string name="weather_condition_lightssleetshowersandthunder">زخات خفيفة متجمدة ورعد</string>
     <string name="weather_condition_heavysnowshowers">زخات ثلجية غزيرة</string>
@@ -112,7 +110,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">ستظهر العلامات المثبتة هنا</string>
     <string name="edit_favorites_dialog_new_tag">إنشاء علامة</string>
     <string name="date_today">اليوم</string>
-    <string name="calendar_widget_no_events">لا توجد أحداث اليوم</string>
     <string name="music_widget_no_data">لم يتم تشغيل أي وسائط حتى الآن</string>
     <string name="music_widget_default_title">%1$s يقوم بتشغيل الوسائط</string>
     <string name="weather_condition_lightrain">مطر خفيف</string>
@@ -140,14 +137,6 @@
     <string name="weather_condition_heavysnowandthunder">ثلوج كثيفة ورعد</string>
     <string name="weather_condition_rainshowers">زخات مطر</string>
     <string name="weather_condition_lightsleetandthunder">صقيع خفيف ورعد</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="zero">لا أحداث جارية من الأيام السابقة</item>
-        <item quantity="one">حدث جاري من الأيام السابقة</item>
-        <item quantity="two">حدثان جاريان من الأيام السابقة</item>
-        <item quantity="few">+%1$d أحداث جارية من الأيام السابقة</item>
-        <item quantity="many">+%1$d حدث جاري من الأيام السابقة</item>
-        <item quantity="other">+%1$d حدث جاري من الأيام السابقة</item>
-    </plurals>
     <string name="file_type_launchertheme">سمة %1$s</string>
     <string name="weather_condition_lightrainshowersandthunder">زخات مطر خفيفة ورعد</string>
     <string name="weather_condition_heavyrain">أمطار غزيرة</string>
@@ -179,7 +168,6 @@
     <string name="preference_version">الاصدار</string>
     <string name="missing_permission_notification_badges">الوصول الى الاشعارات مطلوب لعرض شارات الاشعارات</string>
     <string name="missing_permission_contact_search_settings">أذونات جهات الاتصال مطلوبة للبحث في قائمة الاتصالات</string>
-    <string name="missing_permission_calendar_widget">منح اذن الوصول الى التقويم لعرض المواعيد و الأحداث القادمة</string>
     <string name="missing_permission_contact_search">يلزم الحصول على إذن الوصول إلى جهات الاتصال للبحث فيها</string>
     <string name="preference_screen_about">حول</string>
     <string name="open_webpage">فتح الموقع</string>
@@ -237,11 +225,6 @@
     <string name="preference_icon_pack_summary_empty">لم يتم تثبيت حزم رموز</string>
     <string name="preference_charging_animation_summary">تشغيل رسوم متحركة فقاعية أثناء شحن الجهاز</string>
     <string name="preference_category_system_bars">أشرطة النظام</string>
-    <string name="preference_status_bar_icons">رموز شريط الحالة</string>
-    <string name="preference_nav_bar_icons">رموز شريط التنقل</string>
-    <string name="preference_system_bar_icons_auto">تلقائي</string>
-    <string name="preference_system_bar_icons_light">فاتح</string>
-    <string name="preference_system_bar_icons_dark">داكن</string>
     <string name="preference_icon_shape_pentagon">خماسي</string>
     <string name="preference_category_wallpaper">خلفية الشاشة</string>
     <string name="preference_dim_wallpaper">تعتيم خلفية الشاشة</string>
@@ -380,7 +363,6 @@
     <string name="preference_search_unitconverter_summary">الاستخدام: 1.5 كجم أو 4 سم &gt;&gt; بوصة</string>
     <string name="preference_screen_buildinfo_summary">مزيد من المعلومات حول هذا الإصدار من هذا التطبيق</string>
     <string name="preference_hidden_items">نتائج البحث المستبعدة</string>
-    <string name="preference_favorites_frequently_used_summary">إظهار العناصر المستخدمة بشكل متكرر في المفضلة</string>
     <string name="create_search_action_pick_app">اختر تطبيقًا للبحث فيه:</string>
     <string name="search_action_app">التطبيق</string>
     <string name="tag_select_items">تحديد العناصر</string>
@@ -406,7 +388,6 @@
     <string name="preference_search_bar_auto_focus">فتح لوحة المفاتيح</string>
     <string name="preference_search_bar_launch_on_enter">التشغيل عند الإدخال</string>
     <string name="preference_screen_tags">العلامات</string>
-    <string name="preference_edit_favorites_summary">تغيير ترتيب العناصر المثبتة</string>
     <string name="preference_edit_button">زر التحرير</string>
     <string name="preference_widgets_edit_button_summary">إظهار زر لإضافة وإزالة وإعادة ترتيب الأدوات</string>
     <string name="preference_screen_homescreen">الشاشة الرئيسية</string>
@@ -424,7 +405,6 @@
     <string name="preference_suspended_badges">تطبيقات معلقة</string>
     <string name="preference_search_localfiles">الملفات المحلية</string>
     <string name="preference_search_localfiles_summary">البحث عن المستندات والصور والملفات الأخرى المخزنة على هذا الجهاز</string>
-    <string name="preference_category_favorites_frequently_used">مستخدم بشكل متكرر</string>
     <string name="preference_compact_tags">علامات مضغوطة</string>
     <string name="create_search_action_type_web">البحث في موقع ويب</string>
     <string name="create_search_action_type_app">البحث في تطبيق</string>
@@ -474,8 +454,6 @@
         <item quantity="other"/>
     </plurals>
     <string name="music_widget_open_player">فتح المشغل</string>
-    <string name="calendar_widget_previous_day">اليوم السابق</string>
-    <string name="calendar_widget_next_day">اليوم التالي</string>
     <plurals name="debug_cleanup_database_result">
         <item quantity="zero">تمت إزالة %1$d مُدخل</item>
         <item quantity="one">تمت إزالة %1$d مدخلات.</item>
@@ -574,7 +552,6 @@
     <string name="preference_measurement_system_us">النظام الأمريكي</string>
     <string name="preference_screen_locale">اللغة والتنسيق</string>
     <string name="preference_screen_locale_summary">اللغة، الوحدات، وتنسيق الوقت</string>
-    <string name="preference_search_apps">تطبيقات</string>
     <string name="preference_search_tasks">البحث في المهام</string>
     <string name="preference_search_tasks_summary">إظهار المهام من تطبيق المهام</string>
     <string name="preference_tasks_integration">تطبيق المهام</string>
@@ -600,12 +577,4 @@
     <string name="gesture_action_category_apps">التطبيقات والاختصارات</string>
     <string name="gesture_action_category_system">إجراءات النظام</string>
     <string name="gesture_action_category_launcher">صفحات المشغل</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="zero">+%1$d مهمة لم تُنجز</item>
-        <item quantity="one">مهمة لم تُنجز</item>
-        <item quantity="two">+%1$d مهام لم تكتمل</item>
-        <item quantity="few">+%1$d مهام لم تكتمل</item>
-        <item quantity="many">+%1$d مهمة لم تكتمل</item>
-        <item quantity="other">+%1$d مهمة لم تكتمل</item>
-    </plurals>
 </resources>

@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 
 internal val IconBarHeight = 48.dp
 
-/** Between the rows and the icon bar, on home and People alike, so that names stay put between the two. */
+/** Between the rows and the icon bar on home */
 internal val StripHeight = 72.dp
 
 /** Line icons on a 24 x 24 grid. Drawn here rather than as resources, as their weight varies. */

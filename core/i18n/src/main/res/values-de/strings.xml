@@ -143,7 +143,6 @@
     <string name="weather_condition_heavyrainandthunder">Starkregen und Gewitter</string>
     <string name="weather_condition_wind">Wind</string>
     <string name="weather_condition_unknown">Unbekannt</string>
-    <string name="missing_permission_calendar_widget">Kalender-Berechtigung wird benötigt, um Ihre nächsten Termine hier anzuzeigen</string>
     <string name="missing_permission_calendar_search">Kalender-Berechtigung wird benötigt, um Termine zu durchsuchen.</string>
     <string name="missing_permission_contact_search">Kontakt-Berechtigung wird benötigt, um Kontakte zu durchsuchen.</string>
     <string name="missing_permission_files_search">Speicher-Berechtigung wird benötigt, um Dateien auf diesem Gerät zu durchsuchen</string>
@@ -170,15 +169,9 @@
     <string name="edit_favorites_dialog_pinned_sorted">Angeheftet – manuell sortiert</string>
     <string name="date_today">Heute</string>
     <string name="date_tomorrow">Morgen</string>
-    <string name="calendar_widget_pinned_events">Demnächst</string>
-    <string name="calendar_widget_no_events">Heute keine Termine</string>
     <string name="preference_category_license">Lizenz</string>
     <string name="preference_about_license">Diese App ist freie Software.</string>
     <string name="preference_about_license_summary">Lizenziert unter der GNU General Public License 3.0</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d laufender Termin aus vergangenen Tagen</item>
-        <item quantity="other">+%1$d laufende Termine aus vergangenen Tagen</item>
-    </plurals>
     <string name="preference_themed_icons">Eingefärbte Icons</string>
     <string name="preference_themed_icons_summary">Icons an das Farbschema der App anpassen</string>
     <string name="weather_no_data">Keine Wetterdaten verfügbar</string>
@@ -233,7 +226,6 @@
     <string name="preference_search_currencyconverter">Währungsrechner</string>
     <string name="preference_search_currencyconverter_summary">Regelmäßig Wechselkurse herunterladen, um Währungen umzurechnen</string>
     <string name="action_undo">Rückgängig</string>
-    <string name="calendar_widget_next_events">Nächstes Ereignis</string>
     <string name="preference_hidden_items">Ausgeblendete Suchergebnisse</string>
     <string name="preference_hidden_items_summary">Ausgeblendete Apps und Suchergebnisse verwalten</string>
     <string name="preference_backup_summary">Einstellungen und Launcherdaten exportieren</string>
@@ -289,16 +281,8 @@
     <string name="websearch_dialog_query_encoding_none">Keine</string>
     <string name="websearch_dialog_query_encoding">Query-Kodierung</string>
     <string name="websearch_dialog_advanced">Erweitert</string>
-    <string name="preference_edit_favorites_summary">Die Reihenfolge angehefteter Elemente ändern</string>
-    <string name="preference_category_favorites_frequently_used">Häufig verwendet</string>
-    <string name="preference_favorites_frequently_used_summary">Häufig verwendete Elemente in den Favoriten anzeigen</string>
     <string name="preference_edit_button">Bearbeiten-Button</string>
     <string name="preference_widgets_edit_button_summary">Eine Schaltfläche zum Hinzufügen, Entfernen und Anordnen von Widgets anzeigen</string>
-    <string name="preference_status_bar_icons">Statusleistensymbole</string>
-    <string name="preference_nav_bar_icons">Navigationsleistensymbole</string>
-    <string name="preference_system_bar_icons_auto">Automatisch</string>
-    <string name="preference_system_bar_icons_light">Hell</string>
-    <string name="preference_system_bar_icons_dark">Dunkel</string>
     <string name="preference_icon_shape_pebble">Pebble</string>
     <string name="search_action_event">Termin planen</string>
     <string name="create_search_action_type_intent">Benutzerdefinierter Intent</string>
@@ -474,8 +458,6 @@
     <string name="music_widget_play">Wiedergabe</string>
     <string name="music_widget_pause">Pause</string>
     <string name="music_widget_open_player">App öffnen</string>
-    <string name="calendar_widget_previous_day">Vorheriger Tag</string>
-    <string name="calendar_widget_next_day">Nächster Tag</string>
     <string name="calendar_widget_create_event">Neuen Termin erstellen</string>
     <string name="calendar_widget_open_calendar">Kalender-App öffnen</string>
     <string name="profile_private_profile_state_locked">Der private Bereich ist gesperrt</string>
@@ -520,14 +502,9 @@
     <string name="preference_breezyweather_integration_instructions">Um Breezy Weather als Wetterdienst zu nutzen:\n\n1. Öffnen Sie Breezy Weather &gt; Einstellungen &gt; Widgets &amp; Live-Hintergrund &gt; Wetterdaten an Gadgetbridge senden &gt; %1$s aktivieren\n\n2. Wählen Sie Breezy Weather in %1$s als Wetterdienst aus</string>
     <string name="preference_launch_tasks_app">Tasks-App öffnen</string>
     <string name="provider_breezy">Breezy Weather</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d unerledigte Aufgabe</item>
-        <item quantity="other">+%1$d unerledigte Aufgaben</item>
-    </plurals>
     <string name="preference_gesture_swipe_up">Nach oben wischen</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Interaktiver Fortschrittsbalken</string>
-    <string name="preference_search_apps">Apps</string>
     <string name="preference_screen_locale">Sprache und Region</string>
     <string name="preference_screen_locale_summary">Sprache, Einheiten, Zeitformat</string>
     <string name="preference_language">Sprache</string>

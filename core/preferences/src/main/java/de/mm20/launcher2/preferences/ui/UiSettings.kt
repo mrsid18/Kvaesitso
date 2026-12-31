@@ -9,6 +9,7 @@ import de.mm20.launcher2.preferences.LauncherDataStore
 import de.mm20.launcher2.preferences.MetroLook
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
+import de.mm20.launcher2.preferences.PendingWidget
 import de.mm20.launcher2.preferences.ScreenOrientation
 import de.mm20.launcher2.preferences.SystemBarColors
 import de.mm20.launcher2.preferences.WidgetScreenTarget
@@ -262,6 +263,17 @@ class UiSettings internal constructor(
     fun setHomeScreenMetroLook(look: MetroLook) {
         launcherDataStore.update {
             it.copy(homeScreenMetroLook = look)
+        }
+    }
+
+    val pendingWidgets
+        get() = launcherDataStore.data.map {
+            it.pendingWidgets
+        }.distinctUntilChanged()
+
+    fun removePendingWidgets(widgets: Set<PendingWidget>) {
+        launcherDataStore.update {
+            it.copy(pendingWidgets = it.pendingWidgets - widgets)
         }
     }
 

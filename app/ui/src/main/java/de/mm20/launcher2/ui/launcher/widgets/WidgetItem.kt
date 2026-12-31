@@ -31,12 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.LauncherCard
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.launcher.sheets.ConfigureWidgetSheet
 import de.mm20.launcher2.ui.launcher.widgets.calendar.CalendarWidget
 import de.mm20.launcher2.ui.launcher.widgets.external.AppWidget
 import de.mm20.launcher2.ui.launcher.widgets.favorites.AppsWidget
 import de.mm20.launcher2.ui.launcher.widgets.music.MusicWidget
 import de.mm20.launcher2.ui.launcher.widgets.notes.NotesWidget
+import de.mm20.launcher2.ui.launcher.widgets.people.PeopleWidget
 import de.mm20.launcher2.ui.launcher.widgets.today.TodayWidget
 import de.mm20.launcher2.ui.launcher.widgets.weather.WeatherWidget
 import de.mm20.launcher2.ui.theme.transparency.transparency
@@ -45,6 +47,7 @@ import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.PeopleWidget
 import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
@@ -63,14 +66,20 @@ fun WidgetItem(
     val context = LocalContext.current
 
     var configure by rememberSaveable { mutableStateOf(false) }
-    // Today has no settings
-    val configurable = widget !is TodayWidget
+    // Today and People have no settings
+    val configurable = widget !is TodayWidget && widget !is PeopleWidget
 
     var isDragged by remember { mutableStateOf(false) }
     val elevation by animateDpAsState(if (isDragged) 8.dp else 0.dp)
 
+    val onPage = LocalPageTone.current != null
     val backgroundOpacity by animateFloatAsState(
-        if (widget is AppWidget && !widget.config.background && !editMode) 0f else MaterialTheme.transparency.surface,
+        when {
+            widget is AppWidget && !widget.config.background && !editMode -> 0f
+            // Straight on the page. Covers the others while it is dragged over them.
+            onPage && !isDragged && (widget !is AppWidget || editMode) -> 0f
+            else -> MaterialTheme.transparency.surface
+        },
         label = "widgetCardBackgroundOpacity",
     )
 
@@ -99,7 +108,7 @@ fun WidgetItem(
                                 isDragged = false
                                 onDragStopped()
                             }
-                        )
+                        ).padding(12.dp)
                     )
                     Text(
                         text = widget.getLabel(LocalContext.current),
@@ -163,6 +172,10 @@ fun WidgetItem(
 
                     is TodayWidget -> {
                         TodayWidget()
+                    }
+
+                    is PeopleWidget -> {
+                        PeopleWidget()
                     }
                 }
             }

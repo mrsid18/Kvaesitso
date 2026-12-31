@@ -68,14 +68,7 @@
     <string name="menu_item_edit_favs">Muuda lemmikuid</string>
     <string name="edit_favorites_dialog_new_tag">Loo silt…</string>
     <string name="date_tomorrow">Homme</string>
-    <string name="calendar_widget_pinned_events">Tulemas</string>
-    <string name="calendar_widget_next_events">Järgmine sündmus</string>
-    <string name="calendar_widget_no_events">Täna sündmusi pole</string>
     <string name="calendar_event_allday">kogu päev</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d lõpetamata ülesanne</item>
-        <item quantity="other">+%1$d lõpetamata ülesannet</item>
-    </plurals>
     <string name="task_due_today">Tähtaeg on täna</string>
     <string name="task_due_date">Tähtaeg: %1$s</string>
     <string name="weather_condition_lightsnow">Kerge vihmasadu</string>
@@ -127,11 +120,7 @@
     <string name="preference_icon_pack_summary_empty">Ühtegi ikoonipakki pole paigaldatud</string>
     <string name="preference_category_animations">Animatsioonid</string>
     <string name="preference_charging_animation">Laadimise animatsioon</string>
-    <string name="preference_system_bar_icons_light">Hele</string>
-    <string name="preference_system_bar_icons_dark">Tume</string>
     <string name="preference_category_system_bars">Süsteemiribad</string>
-    <string name="preference_status_bar_icons">Olekuriba ikoonid</string>
-    <string name="preference_nav_bar_icons">Navigeerimisriba ikoonid</string>
     <string name="preference_hide_nav_bar">Peida navigeerimisriba</string>
     <string name="preference_icon_shape_pentagon">Viisnurk</string>
     <string name="preference_category_wallpaper">Taustapilt</string>
@@ -176,7 +165,6 @@
     <string name="preference_hidden_items">Peidetud otsingu tulemused</string>
     <string name="preference_screen_tags">Sildid</string>
     <string name="preference_screen_tags_summary">Halda silte ja sildistatud kirjeid</string>
-    <string name="preference_category_favorites_frequently_used">Sageli kasutatud</string>
     <string name="preference_edit_button">Muutmise nupp</string>
     <string name="preference_compact_tags">Kompaktsed sildid</string>
     <string name="preference_screen_icons">Võrgustik ja ikoonid</string>
@@ -258,8 +246,6 @@
     <string name="music_widget_play">Esita</string>
     <string name="music_widget_pause">Paus</string>
     <string name="music_widget_open_player">Ava meediapleier</string>
-    <string name="calendar_widget_previous_day">Eelmine päev</string>
-    <string name="calendar_widget_next_day">Järgmine päev</string>
     <string name="calendar_widget_create_event">Loo uus sündmus</string>
     <string name="calendar_widget_open_calendar">Ava kalendri rakendus</string>
     <string name="preference_screen_backup_summary">Ekspordi ja impordi käivitaja infot</string>
@@ -300,7 +286,6 @@
     <string name="preference_location">Asukoht</string>
     <string name="weather_no_data">Ilma info pole saadaval.</string>
     <string name="preference_category_location">Asukoht</string>
-    <string name="preference_system_bar_icons_auto">Automaatne</string>
     <string name="preference_about_telegram">Telegrammi grupp</string>
     <string name="preference_clock_widget_time_format_12h">12-tundi</string>
     <string name="preference_debug_reinstall_iconpacks">Paigalda ikoonipaketid uuesti</string>

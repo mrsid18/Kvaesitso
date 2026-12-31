@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.MinimalColors
+import de.mm20.launcher2.ui.launcher.pages.colorScheme
 import de.mm20.launcher2.ui.launcher.pages.lerpPaint
 import de.mm20.launcher2.ui.launcher.today.DayPart
 import org.junit.Assert.assertEquals
@@ -44,6 +45,21 @@ class MinimalThemesTest {
                 val ink = contrast(tone.ink, behind)
                 val muted = contrast(tone.muted, behind)
                 assertTrue("$colors $part on $wallpaper: $ink $muted", ink >= 4.5f && muted >= 2.5f)
+            }
+        }
+    }
+
+    @Test
+    fun `widgets are readable on every look`() {
+        for (look in looks) for (part in DayPart.entries) {
+            val tone = look.tone(part)
+            val scheme = tone.colorScheme()
+            // On containers: menus, chips and sheets
+            val container = contrast(scheme.onSurface, scheme.surfaceContainerHighest)
+            assertTrue("$look $part: $container", container >= 4.5f)
+            if (look.background != MinimalBackground.Wallpaper) for (background in tone.paint.colors) {
+                val error = contrast(scheme.error, background)
+                assertTrue("$look $part error: $error", error >= 4.5f)
             }
         }
     }

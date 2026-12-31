@@ -51,7 +51,6 @@
     <string name="search_action_call">Telephonar</string>
     <string name="shortcut_label_unavailable">Non disponibile</string>
     <string name="search_action_email">Email</string>
-    <string name="calendar_widget_no_events">Necun eventos hodie</string>
     <string name="preference_screen_about">A proposito de</string>
     <string name="preference_about_fdroid">Repositorio de Telegram</string>
     <string name="preference_about_license_summary">Sub licentia GNU General Public License 3.0</string>
@@ -109,7 +108,6 @@
     <string name="edit_favorites_dialog_new_tag">Crear etiquetta…</string>
     <string name="weather_widget_set_location">Definir location</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
-    <string name="calendar_widget_next_events">Proxime evento</string>
     <string name="preference_mdy_color_source_system">Systema</string>
     <string name="music_widget_default_title">%1$s es in reproduction de medio</string>
     <string name="grant_permission">Conceder</string>

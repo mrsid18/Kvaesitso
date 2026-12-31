@@ -82,9 +82,6 @@
     <string name="edit_favorites_dialog_new_tag">Crea una etiqueta</string>
     <string name="date_today">Avui</string>
     <string name="date_tomorrow">Demà</string>
-    <string name="calendar_widget_pinned_events">Properament</string>
-    <string name="calendar_widget_next_events">Pròxim esdeveniment</string>
-    <string name="calendar_widget_no_events">Sense esdeveniments avui</string>
     <string name="calendar_event_allday">Tot el dia</string>
     <string name="weather_condition_sleetshowers">Xàfecs de neu</string>
     <string name="weather_condition_heavysleet">Pedregada</string>
@@ -136,7 +133,6 @@
     <string name="missing_permission_calendar_widget_settings">Aquest giny requereix permís d\'accés al calendari</string>
     <string name="widget_config_calendar_missing_calendars_hint">No trobeu els vostres calendaris\?</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s s\'ha de configurar com a aplicació d\'inici predeterminada per cercar dreceres d\'aplicacions</string>
-    <string name="missing_permission_calendar_widget">Cal permís de calendari per mostrar els propers esdeveniments aquí</string>
     <string name="missing_permission_notification_badges">Cal tenir permís d\'accés a les notificacions per mostrar les insígnies de notificació</string>
     <string name="missing_permission_calendar_search">Cal permís de Calendar per cercar al calendari</string>
     <string name="missing_permission_contact_search">Doneu permís d\'accés per cercar els vostres contactes</string>
@@ -178,11 +174,6 @@
     <string name="preference_icon_pack">Paquet d\'icones</string>
     <string name="preference_icon_pack_summary_empty">No hi ha paquets d\'icones instal·lats</string>
     <string name="preference_category_system_bars">Barres del sistema</string>
-    <string name="preference_status_bar_icons">Icones de la barra d\'estat</string>
-    <string name="preference_nav_bar_icons">Icones de la barra de navegació</string>
-    <string name="preference_system_bar_icons_auto">Automàtic</string>
-    <string name="preference_system_bar_icons_light">Clar</string>
-    <string name="preference_system_bar_icons_dark">Fosc</string>
     <string name="preference_hide_status_bar">Amaga la barra d\'estat</string>
     <string name="preference_hide_nav_bar">Amaga la barra de navegació</string>
     <string name="preference_screen_integrations_summary">Gestioneu els comptes i serveis connectats</string>
@@ -252,9 +243,6 @@
     <string name="preference_hidden_items_summary">Gestioneu les aplicacions ocultes i els resultats de la cerca</string>
     <string name="preference_screen_tags">Etiquetes</string>
     <string name="preference_screen_tags_summary">Gestioneu les etiquetes i els elements etiquetats</string>
-    <string name="preference_edit_favorites_summary">Canvia l\'ordre dels elements fixats</string>
-    <string name="preference_category_favorites_frequently_used">Freqüentment utilitzats</string>
-    <string name="preference_favorites_frequently_used_summary">Mostra els elements utilitzats freqüentment als preferits</string>
     <string name="preference_edit_button">Botó \"Edita\"</string>
     <string name="preference_screen_homescreen">Pantalla inicial</string>
     <string name="preference_screen_icons">Quadrícula i icones</string>
@@ -359,11 +347,6 @@
     <string name="provider_brightsky">Servei meteorològic alemany (només Alemanya)</string>
     <string name="menu_open_file">Obrir</string>
     <string name="file_type_source_code">fitxer de codi font</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d esdeveniment en curs</item>
-        <item quantity="many">+%1$d esdeveniments en curs</item>
-        <item quantity="other">+%1$d esdeveniments en curs</item>
-    </plurals>
     <string name="file_type_none">Fitxer</string>
     <string name="music_widget_default_title">%1$s està reproduint música</string>
     <string name="preference_category_location">Ubicació</string>
@@ -498,8 +481,6 @@
     <string name="music_widget_previous_track">Títol anterior</string>
     <string name="music_widget_play">Jugar</string>
     <string name="music_widget_open_player">Jugador</string>
-    <string name="calendar_widget_previous_day">Dia anterior</string>
-    <string name="calendar_widget_next_day">L\'endemà</string>
     <string name="calendar_widget_create_event">Crea un nou esdeveniment</string>
     <string name="calendar_widget_open_calendar">Obre l\'aplicació de calendari</string>
     <string name="preference_clock_widget_time_format">Format horari</string>
@@ -522,11 +503,6 @@
     <string name="preference_search_tasks">Tasques</string>
     <string name="preference_grid_list_icons">Mostra les icones de les aplicacions a la llista</string>
     <string name="preference_search_tasks_summary">Cercar tasques a l\'aplicació Tasques</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d tasca inacabada</item>
-        <item quantity="many">+%1$d tasques inacabades</item>
-        <item quantity="other">+%1$d tasques inacabades</item>
-    </plurals>
     <string name="preference_tasks_integration">Tasques</string>
     <string name="preference_breezyweather_integration_instructions">Per utilitzar Breezy Weather com a proveïdor meteorològic:\n\n1. Aneu a Breezy Weather &gt; Configuració &gt; Widgets i fons de pantalla animats &gt; Envia dades de Gadgetbridge &gt; Activa %1$s\n\n2. A %1$s, seleccioneu Breezy Weather com a proveïdor meteorològic</string>
     <string name="plugin_type_contacts">Contactes</string>

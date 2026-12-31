@@ -8,11 +8,17 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
@@ -36,25 +42,45 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.pages.IconBarHeight
+import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
+import de.mm20.launcher2.ui.launcher.pages.PageLook
+import de.mm20.launcher2.ui.launcher.pages.PageTheme
+import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.widgets.WidgetColumn
 import de.mm20.launcher2.ui.launcher.widgets.notes.LocalOnAsk
+import de.mm20.launcher2.ui.launcher.widgets.people.LocalPagePresses
+import de.mm20.launcher2.ui.launcher.widgets.people.LocalSearchContacts
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 internal class WidgetsComponent(
-    private val target: WidgetScreenTarget
+    private val target: WidgetScreenTarget,
+    private val look: PageLook?,
 ) : ScaffoldComponent() {
 
     companion object {
@@ -62,18 +88,24 @@ internal class WidgetsComponent(
          * Cache for widget component instances.
          * Components are created lazily only when needed.
          */
-        private val componentCache = mutableMapOf<WidgetScreenTarget, WidgetsComponent>()
+        private val componentCache = mutableMapOf<Pair<WidgetScreenTarget, PageLook?>, WidgetsComponent>()
 
         /**
-         * Get or create a WidgetsComponent for the given target.
-         * This ensures we reuse the same instance for each target.
+         * Get or create a WidgetsComponent for the given target and look.
+         * This ensures we reuse the same instance for each of them.
          */
-        fun forTarget(target: WidgetScreenTarget): WidgetsComponent {
-            return componentCache.getOrPut(target) {
-                WidgetsComponent(target)
+        fun forTarget(target: WidgetScreenTarget, look: PageLook?): WidgetsComponent {
+            return componentCache.getOrPut(target to look) {
+                WidgetsComponent(target, look)
             }
         }
     }
+
+    override val drawBackground = look == null
+    override val showSearchBar = look == null
+    override val reservesSearchBar = look == null
+    override val darkSystemBarIcons: Boolean? get() = look?.let { !it.tone.isDark }
+    override val backdrop: Modifier? get() = look?.backdrop
 
     private val scrollState = ScrollState(0)
 
@@ -97,6 +129,18 @@ internal class WidgetsComponent(
         modifier: Modifier,
         insets: PaddingValues,
         state: LauncherScaffoldState
+    ) {
+        val tone = look?.tone
+        if (tone == null) Page(modifier, insets, state, null)
+        else PageTheme(tone) { Page(modifier, insets, state, tone) }
+    }
+
+    @Composable
+    private fun Page(
+        modifier: Modifier,
+        insets: PaddingValues,
+        state: LauncherScaffoldState,
+        tone: PageTone?,
     ) {
         var editMode by rememberSaveable { mutableStateOf(false) }
 
@@ -126,16 +170,47 @@ internal class WidgetsComponent(
             }
         }
 
-        Column(
-            modifier = modifier
+        // For widgets that close something when the rest of the page is pressed
+        val presses = remember { MutableSharedFlow<Offset>(extraBufferCapacity = 1) }
+        val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
+        val observed = modifier
+            .onGloballyPositioned { coordinates.value = it }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    coordinates.value?.let { presses.tryEmit(it.localToRoot(down.position)) }
+                }
+            }
+
+        val content = if (tone == null) {
+            observed
                 .nestedScroll(scrollConnection)
                 .verticalScroll(scrollState)
                 .padding(horizontal = 8.dp)
                 .padding(top = topPadding)
-                .padding(insets),
+                .padding(insets)
+        } else {
+            // Nothing is drawn behind the system bars and the row below, so the widgets stay clear of them
+            observed
+                .padding(insets)
+                .padding(top = topPadding, bottom = if (editMode) 0.dp else IconBarHeight)
+                .nestedScroll(scrollConnection)
+                .verticalScroll(scrollState)
+                // With the 16 dp inside the widgets, the same edge as on the other pages
+                .padding(horizontal = 12.dp)
+        }
+        Column(
+            modifier = content,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CompositionLocalProvider(LocalOnAsk provides { asking = true }) {
+            CompositionLocalProvider(
+                LocalOnAsk provides { asking = true },
+                LocalPagePresses provides presses,
+                LocalSearchContacts provides {
+                    SearchPage.startWith = SearchPrefix.Contact
+                    scope.launch { state.onSearchBarTap() }
+                },
+            ) {
                 WidgetColumn(
                     modifier = Modifier.widthIn(max = 900.dp).fillMaxHeight(),
                     editMode = editMode,
@@ -144,6 +219,23 @@ internal class WidgetsComponent(
                         editMode = it
                     },
                     parentId = target.id.toString(),
+                )
+            }
+        }
+        if (tone != null && !editMode) Box(
+            modifier.padding(insets),
+            contentAlignment = Alignment.BottomStart,
+        ) {
+            Box(
+                Modifier
+                    .height(IconBarHeight)
+                    .clickable(role = Role.Button) { scope.launch { state.navigateBack() } }
+                    .padding(horizontal = 28.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                BasicText(
+                    stringResource(R.string.minimal_home),
+                    style = TextStyle(fontFamily = PageFontFamily, fontSize = 17.sp, fontWeight = FontWeight.W500, color = tone.ink),
                 )
             }
         }
@@ -172,7 +264,7 @@ internal class WidgetsComponent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = if (tone == null) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent
                 )
             )
         }

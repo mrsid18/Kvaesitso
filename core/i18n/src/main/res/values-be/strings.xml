@@ -102,9 +102,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Замацаваныя цэтлікі з\'явяцца тут</string>
     <string name="edit_favorites_dialog_new_tag">Стварыць цэтлік</string>
     <string name="date_tomorrow">Заўтра</string>
-    <string name="calendar_widget_pinned_events">Будучыя</string>
-    <string name="calendar_widget_next_events">Наступная падзея</string>
-    <string name="calendar_widget_no_events">Сёння няма падзей</string>
     <string name="calendar_event_allday">Увесь дзень</string>
     <string name="music_widget_default_title">%1$s грае медыя</string>
     <string name="music_widget_no_data">Пакуль што нічога не грала</string>
@@ -165,15 +162,8 @@
     <string name="weather_condition_sleet">Мокры снег</string>
     <string name="weather_condition_rain">Дождж</string>
     <string name="weather_condition_fair">Ясна</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d бягучая падзея з тых часоў</item>
-        <item quantity="few">+%1$d бягучых падзеі з тых часоў</item>
-        <item quantity="many">+%1$d бягучых падзей з тых часоў</item>
-        <item quantity="other">+%1$d бягучых падзей з тых часоў</item>
-    </plurals>
     <string name="missing_permission_file_search_settings_android10">Для пошуку праз лакальныя файлы патрэбны доступ да ўсіх файлаў</string>
     <string name="missing_permission_notification_badges">Для адлюстравання бэйджаў апавяшчэнняў на значках патрэбны доступ да апавяшчэнняў</string>
-    <string name="missing_permission_calendar_widget">Для паказу будучых падзей тут патрэбны доступ да календара</string>
     <string name="missing_permission_calendar_search">Для пошуку праз ваш каляндар патрэбны доступ да календара</string>
     <string name="missing_permission_files_search">Для пошуку праз файлы на гэтай прыладзе патрэбны доступ да сховішча</string>
     <string name="missing_permission_contact_search">Для пошуку праз вашы кантакты патрэбны доступ да кантактнай кнігі</string>
@@ -239,9 +229,6 @@
     <string name="preference_themed_icons">Значкі з тэмай</string>
     <string name="preference_themed_icons_summary">Прызначыць значкам колеравую схему праграмы</string>
     <string name="preference_force_themed_icons">Прымусовыя значкі з тэмай</string>
-    <string name="preference_system_bar_icons_auto">Аўтаматычна</string>
-    <string name="preference_system_bar_icons_light">Светлыя</string>
-    <string name="preference_system_bar_icons_dark">Цёмныя</string>
     <string name="preference_hide_status_bar">Схаваць панэль статусу</string>
     <string name="preference_icon_pack_summary_empty">Пакетаў значкоў не ўсталявана</string>
     <string name="preference_force_themed_icons_summary">Прызначыць тэму праграмы ўсім значкам, нават тым, якія не прдтрымліваюцца (не рэкамендуецца)</string>
@@ -250,8 +237,6 @@
     <string name="preference_charging_animation_summary">Прайграваць анімацыю бурбалак, калі прылада зараджаецца</string>
     <string name="preference_charging_animation">Анімацыя зарадкі</string>
     <string name="preference_enforce_icon_shape">Прымусовая форма</string>
-    <string name="preference_status_bar_icons">Значкі сістэмнай панэлі</string>
-    <string name="preference_nav_bar_icons">Значкі панэлі навігацыі</string>
     <string name="preference_hide_nav_bar">Схаваць панэль навігацыі</string>
     <string name="preference_screen_integrations_summary">Кіраванне злучанымі уліковымі запісамі і сэрвісамі</string>
     <string name="preference_icon_shape_pentagon">Пяцівугольнік</string>
@@ -332,15 +317,12 @@
     <string name="preference_search_supportedunits">Адзінкі, якія падтрымліваюцца</string>
     <string name="preference_screen_tags_summary">Кіраванне цэтлікамі і ярлыкамі</string>
     <string name="preference_screen_tags">Цэтлікі</string>
-    <string name="preference_category_favorites_frequently_used">Нядаўна выкарыстаныя</string>
     <string name="preference_screen_icons">Сетка і значкі</string>
     <string name="preference_screen_icons_summary">Памер сеткі, значкі, бэйджы</string>
     <string name="preference_widgets_edit_button_summary">Адлюстроўваць кнопку для дадавання, выдалення і змянення парадку віджэтаў</string>
     <string name="preference_screen_homescreen">Галоўны экран</string>
     <string name="preference_weather_integration">Надвор\'е</string>
     <string name="preference_media_integration">Кіраванне медыя</string>
-    <string name="preference_edit_favorites_summary">Змяненне парадку замацаваных ярлыкоў</string>
-    <string name="preference_favorites_frequently_used_summary">Паказваць нядаўна выкарыстаныя ярлыкі ў панэлі абранага</string>
     <string name="backup_complete">Рэзервовае капіяванне скончана.</string>
     <string name="restore_invalid_file">Здаецца, выбраны файл не з\'яўляецца рэзервовай копіяй. Вы ўпэўнены, што выбралі правільны файл?</string>
     <string name="restore_different_minor_version">Гэта рэзервовая копія была створана з іншай версіі %1$s. Некаторыя дадзеныя могуць не аднавіцца пэўна.</string>
@@ -490,8 +472,6 @@
     <string name="music_widget_open_player">Адкрыць прайгравальнік</string>
     <string name="music_widget_pause">Прыпыніць</string>
     <string name="contact_info_work">Працоўны</string>
-    <string name="calendar_widget_previous_day">Мінулы дзень</string>
-    <string name="calendar_widget_next_day">Наступны дзень</string>
     <string name="item_visibility_calendar_default">Віджэце календара і ў пошукавых выніках</string>
     <string name="item_visibility_search_only">Пошукавых выніках</string>
     <string name="item_visibility_hidden">Нідзе</string>
@@ -516,12 +496,6 @@
     <string name="action_install">Усталяваць</string>
     <string name="music_widget_interactive_progress_bar">Інтэрактыўная панэль выканання</string>
     <string name="missing_permission_tasks_integration">Для інтэграцыі з задачамі патрэбны доступ да заданняў</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d незавершаная задача</item>
-        <item quantity="few">+%1$d незавершаныя задачы</item>
-        <item quantity="many">+%1$d незавершаных задач</item>
-        <item quantity="other">+%1$d незавершаных задач</item>
-    </plurals>
     <string name="missing_permission_tasks_search_settings">Для пошуку праз праграму «Tasks» патрэбны доступ да заданняў</string>
     <string name="preference_grid_list_icons">Паказваць значкі праграм спісам</string>
     <string name="preference_grid_list_icons_summary">Паказваць значкі пры праглядзе спісам</string>
@@ -550,7 +524,6 @@
     <string name="widget_name_apps">Праграмы</string>
     <string name="preference_category_enabled_plugins">Уключана</string>
     <string name="preference_category_installed_plugins">Усталявана</string>
-    <string name="preference_search_apps">Праграмы</string>
     <string name="preference_feed_integration">Стужка</string>
     <string name="preference_category_feed_provider">Пастаўшчык стужкі</string>
     <string name="preference_feed_enable_summary">Чырканіце ўправа на галоўным экране, каб адкрыць стужку</string>

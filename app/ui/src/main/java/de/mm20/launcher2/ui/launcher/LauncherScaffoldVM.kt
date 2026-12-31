@@ -3,13 +3,22 @@ package de.mm20.launcher2.ui.launcher
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.preferences.ColorScheme
 import de.mm20.launcher2.preferences.GestureAction
+import de.mm20.launcher2.preferences.PendingWidget
 import de.mm20.launcher2.preferences.ScreenOrientation
+import de.mm20.launcher2.preferences.WidgetScreenTarget
 import de.mm20.launcher2.preferences.ui.GestureSettings
 import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.search.SavableSearchable
+import de.mm20.launcher2.widgets.CalendarWidget
+import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.NotesWidgetConfig
+import de.mm20.launcher2.widgets.PeopleWidget
+import de.mm20.launcher2.widgets.WidgetRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -18,14 +27,17 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.util.UUID
 
 class LauncherScaffoldVM : ViewModel(), KoinComponent {
 
     private val uiSettings: UiSettings by inject()
     private val gestureSettings: GestureSettings by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
+    private val widgetRepository: WidgetRepository by inject()
 
     private var isSystemInDarkMode = MutableStateFlow(false)
 
@@ -50,6 +62,31 @@ class LauncherScaffoldVM : ViewModel(), KoinComponent {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
     val hideStatusBar = uiSettings.hideStatusBar
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), false)
+
+    /** Adds the widgets that took the place of pages the user had, see Migration12 */
+    fun addPendingWidgets() {
+        viewModelScope.launch {
+            val pending = uiSettings.pendingWidgets.first()
+            if (pending.isEmpty()) return@launch
+            val widgets = pending.sorted().map {
+                val id = UUID.randomUUID()
+                when (it) {
+                    PendingWidget.Calendar -> CalendarWidget(id)
+                    PendingWidget.DailyNote -> NotesWidget(id, NotesWidgetConfig(dailyNote = true))
+                    PendingWidget.People -> PeopleWidget(id)
+                }
+            }
+            try {
+                widgetRepository.addMissing(widgets, WidgetScreenTarget.Default.id)
+                uiSettings.removePendingWidgets(pending)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Still pending, so it is tried again the next time
+                CrashReporter.logException(e)
+            }
+        }
+    }
 
     fun setSystemInDarkMode(darkMode: Boolean) {
         isSystemInDarkMode.value = darkMode

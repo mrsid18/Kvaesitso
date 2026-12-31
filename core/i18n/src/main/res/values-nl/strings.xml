@@ -77,8 +77,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Vastgezet - manueel gesorteerd</string>
     <string name="date_today">Vandaag</string>
     <string name="date_tomorrow">Morgen</string>
-    <string name="calendar_widget_pinned_events">Toekomstig</string>
-    <string name="calendar_widget_no_events">Geen afspraken vandaag</string>
     <string name="calendar_event_allday">Hele dag</string>
     <string name="music_widget_default_title">%1$s speelt media</string>
     <string name="music_widget_no_data">Nog geen media afgespeeld</string>
@@ -132,13 +130,8 @@
     <string name="preference_category_links">Koppelingen</string>
     <string name="preference_category_licenses">Open source licenties</string>
     <string name="open_webpage">Website openen</string>
-    <string name="calendar_widget_next_events">Volgende afspraak</string>
     <string name="weather_condition_lightrainshowers">Lichte regenbuien</string>
     <string name="preference_screen_appearance">Weergave</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d actieve afspraak uit het verleden</item>
-        <item quantity="other">+%1$d actieve afspraken uit het verleden</item>
-    </plurals>
     <string name="weather_condition_lightrainandthunder">Lichte regen en donder</string>
     <string name="weather_condition_sleetandthunder">Smeltende sneeuw en donder</string>
     <string name="weather_condition_hail">Hagel</string>
@@ -159,7 +152,6 @@
     <string name="preference_icon_shape_teardrop">Traan</string>
     <string name="preference_theme_system">Systeem volgen</string>
     <string name="missing_permission_notification_badges">Toegang tot meldingen is nodig om meldingsstipjes te tonen</string>
-    <string name="missing_permission_calendar_widget">Geef toegang tot de kalender om hier toekomstige afspraken te tonen</string>
     <string name="grant_permission">Geef toegang</string>
     <string name="preference_icon_shape_hexagon">Zeshoek</string>
     <string name="menu_remove">Verwijderen</string>
@@ -255,9 +247,6 @@
     <string name="preference_search_calendar">Kalender</string>
     <string name="websearch_dialog_advanced">Geavanceerd</string>
     <string name="frequently_used_show_in_favorites">In favorieten tonen</string>
-    <string name="preference_edit_favorites_summary">Volgorde van de vastgezette items aanpassen</string>
-    <string name="preference_category_favorites_frequently_used">Vaak gebruikt</string>
-    <string name="preference_favorites_frequently_used_summary">Vaak gebruikte items tonen in de favorieten</string>
     <string name="preference_edit_button">Bewerkknop</string>
     <string name="preference_search_websites">Websites</string>
     <string name="preference_search_websites_summary">Voorbeeld van een website tonen als de zoekterm een URL is</string>
@@ -291,11 +280,6 @@
     <string name="favorites_empty_tag">Er zijn geen items met dit label</string>
     <string name="preference_search_appshortcuts_summary">Applicatiesnelkoppelingen doorzoeken</string>
     <string name="preference_icon_shape_pebble">Kiezelsteen</string>
-    <string name="preference_status_bar_icons">Statusbalkpictogrammen</string>
-    <string name="preference_nav_bar_icons">Navigatiebalkpictogrammen</string>
-    <string name="preference_system_bar_icons_auto">Automatisch</string>
-    <string name="preference_system_bar_icons_light">Licht</string>
-    <string name="preference_system_bar_icons_dark">Donker</string>
     <string name="preference_logs">Logberichten</string>
     <string name="preference_logs_summary">Applicatielogs bekijken en exporteren</string>
     <string name="preference_screen_search_actions">Snelle acties</string>
@@ -475,8 +459,6 @@
     <string name="action_more_actions">Meer acties</string>
     <string name="music_widget_pause">Pauze</string>
     <string name="music_widget_open_player">Speler openen</string>
-    <string name="calendar_widget_previous_day">Vorige dag</string>
-    <string name="calendar_widget_next_day">Volgende dag</string>
     <string name="calendar_widget_open_calendar">Kalender-app openen</string>
     <string name="calendar_widget_create_event">Nieuwe afspraak aanmaken</string>
     <string name="preference_search_supportedunits">Ondersteunde eenheden</string>
@@ -519,15 +501,10 @@
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_tasks_integration_description">Tasks is een gratis en open-source to-do-lijst en herinneringen-app. Indien geïnstalleerd, kan %1$s je taken vanuit de Tasks-app weergeven en doorzoeken.</string>
     <string name="preference_tasks_integration_ready">Integratie met Tasks is volledig ingesteld en klaar voor gebruik.</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d onvoltooide taak</item>
-        <item quantity="other">+%1$d onvoltooide taken</item>
-    </plurals>
     <string name="preference_launch_tasks_app">Tasks app openen</string>
     <string name="preference_gesture_swipe_up">Naar boven vegen</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Interactieve voortgangsbalk</string>
-    <string name="preference_search_apps">Apps</string>
     <string name="preference_screen_locale">Taal en regio</string>
     <string name="preference_screen_locale_summary">Taal, eenheden, tijdformaat</string>
     <string name="preference_language">Taal</string>

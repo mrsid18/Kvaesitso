@@ -54,12 +54,12 @@ import de.mm20.launcher2.ui.component.DismissableBottomSheet
 import de.mm20.launcher2.ui.component.ShapedLauncherIcon
 import de.mm20.launcher2.ui.component.getShape
 import de.mm20.launcher2.ui.component.preferences.GuardedPreference
+import de.mm20.launcher2.ui.component.preferences.ListPreference
 import de.mm20.launcher2.ui.component.preferences.Preference
 import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.component.preferences.SliderPreference
 import de.mm20.launcher2.ui.component.preferences.SwitchPreference
-import de.mm20.launcher2.ui.settings.apps.AppListStylePreference
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 
@@ -71,6 +71,7 @@ fun IconsSettingsScreen() {
     val viewModel: IconsSettingsScreenVM = viewModel(factory = IconsSettingsScreenVM.Factory)
     val context = LocalContext.current
 
+    val showAppDetails by viewModel.showAppDetails.collectAsStateWithLifecycle(null)
     val grid by viewModel.grid.collectAsStateWithLifecycle(GridSettings())
     val icons by viewModel.icons.collectAsStateWithLifecycle(null)
     val density = LocalDensity.current
@@ -99,18 +100,17 @@ fun IconsSettingsScreen() {
 
     PreferenceScreen(title = stringResource(id = R.string.preference_screen_icons)) {
         item {
-            PreferenceCategory(title = stringResource(R.string.preference_category_grid)) {
+            PreferenceCategory(title = stringResource(R.string.preference_category_app_list)) {
+                AppListStylePreference(grid.appListStyle) { viewModel.setAppListStyle(it) }
                 SliderPreference(
-                    title = stringResource(R.string.preference_grid_icon_size),
-                    value = grid.iconSize,
-                    step = 8,
-                    min = 32,
-                    max = 64,
+                    title = stringResource(R.string.preference_grid_column_count),
+                    value = grid.columnCount,
+                    min = 3,
+                    max = 12,
                     onValueChanged = {
-                        viewModel.setIconSize(it)
+                        viewModel.setColumnCount(it)
                     }
                 )
-                AppListStylePreference(grid.appListStyle) { viewModel.setAppListStyle(it) }
                 AnimatedVisibility(
                     grid.appListStyle == AppListStyle.List
                 ) {
@@ -135,14 +135,11 @@ fun IconsSettingsScreen() {
                         }
                     )
                 }
-                SliderPreference(
-                    title = stringResource(R.string.preference_grid_column_count),
-                    value = grid.columnCount,
-                    min = 3,
-                    max = 12,
-                    onValueChanged = {
-                        viewModel.setColumnCount(it)
-                    }
+                SwitchPreference(
+                    title = stringResource(R.string.preference_search_apps_show_details),
+                    summary = stringResource(R.string.preference_search_apps_show_details_summary),
+                    value = showAppDetails == true,
+                    onValueChanged = viewModel::setShowAppDetails,
                 )
             }
         }
@@ -167,6 +164,16 @@ fun IconsSettingsScreen() {
                         }
                     }
                 }
+                SliderPreference(
+                    title = stringResource(R.string.preference_grid_icon_size),
+                    value = grid.iconSize,
+                    step = 8,
+                    min = 32,
+                    max = 64,
+                    onValueChanged = {
+                        viewModel.setIconSize(it)
+                    }
+                )
                 IconShapePreference(
                     title = stringResource(R.string.preference_icon_shape),
                     summary = getShapeName(iconShape),
@@ -211,7 +218,7 @@ fun IconsSettingsScreen() {
                     summary = if (items.size <= 1) {
                         stringResource(R.string.preference_icon_pack_summary_empty)
                     } else {
-                        iconPack?.name ?: "System"
+                        iconPack?.name ?: stringResource(R.string.preference_mdy_color_source_system)
                     },
                     enabled = installedIconPacks.size > 1,
                     onClick = {
@@ -492,5 +499,23 @@ private fun getShapeName(shape: IconShape?): String? {
             IconShape.Pebble -> R.string.preference_icon_shape_pebble
             else -> return null
         }
+    )
+}
+
+@Composable
+private fun AppListStylePreference(value: AppListStyle, onValueChanged: (AppListStyle) -> Unit) {
+    ListPreference(
+        title = stringResource(R.string.preference_app_list_style),
+        items = AppListStyle.entries.map {
+            stringResource(
+                when (it) {
+                    AppListStyle.Minimal -> R.string.home_layout_minimal
+                    AppListStyle.List -> R.string.app_list_style_list
+                    AppListStyle.Grid -> R.string.preference_category_grid
+                }
+            ) to it
+        },
+        value = value,
+        onValueChanged = onValueChanged,
     )
 }

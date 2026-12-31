@@ -57,7 +57,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * Data for the People page: who to call or answer, from the call log and from messaging notifications.
+ * Data for the People widget: who to call or answer, from the call log and from messaging notifications.
  * Names and numbers are never logged.
  */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -75,7 +75,7 @@ class PeopleVM : ViewModel(), KoinComponent {
 
     // ---- Call log ----
 
-    /** The newest rows only; older calls don't matter for six rows and today's sentence. */
+    /** The newest rows only; older calls don't matter for six rows. */
     private fun readCallLog(contacts: Boolean): List<CallEntry> {
         val names = HashMap<String, String?>()
         val result = mutableListOf<CallEntry>()
@@ -187,16 +187,9 @@ class PeopleVM : ViewModel(), KoinComponent {
         found.map { it.first }
     }.catch { emit(emptyList()) }.flowOn(Dispatchers.Default)
 
-    // ---- Lists and sentences ----
+    // ---- Lists ----
 
-    private class Snapshot(
-        val people: List<PersonEntry>,
-        val calls: List<PersonEntry>,
-        val peopleBrief: PeopleBrief,
-        val callsBrief: PeopleBrief,
-    )
-
-    /** For "6 min ago". Only runs while the page is watched. */
+    /** For "6 min ago". Only runs while the widget is watched. */
     private val minutes = flow {
         while (true) {
             emit(Unit)
@@ -208,34 +201,20 @@ class PeopleVM : ViewModel(), KoinComponent {
         val now = ZonedDateTime.now()
         // Resolved per read, so that a language change applies without a restart
         val strings = ResourcePeopleStrings(context.localized(), DateFormat.is24HourFormat(context))
-        val missed = missedCalls(calls, now)
-        Snapshot(
-            people = peopleList(calls, chats, now, strings),
-            calls = callsList(calls, now, strings),
-            peopleBrief = peopleBrief(chats, missed, now, strings),
-            callsBrief = callsBrief(missed, now, strings),
-        )
+        peopleList(calls, chats, now, strings) to callsList(calls, now, strings)
     }.flowOn(Dispatchers.Default).shareIn(viewModelScope, SharingStarted.WhileSubscribed(), replay = 1)
 
     /** Up to six people, null while loading. */
-    val people: StateFlow<List<PersonEntry>?> = snapshot.map { it.people }
+    val people: StateFlow<List<PersonEntry>?> = snapshot.map { it.first }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     /** The last six callers, null while loading. */
-    val calls: StateFlow<List<PersonEntry>?> = snapshot.map { it.calls }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    internal val peopleBrief: StateFlow<PeopleBrief?> = snapshot.map { it.peopleBrief }
-        .distinctUntilChanged { old, new -> old.sameAs(new) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    internal val callsBrief: StateFlow<PeopleBrief?> = snapshot.map { it.callsBrief }
-        .distinctUntilChanged { old, new -> old.sameAs(new) }
+    val calls: StateFlow<List<PersonEntry>?> = snapshot.map { it.second }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     // ---- Permissions ----
 
-    /** What the page needs most and lacks: the call log, then contacts for names, then notifications for messages. */
+    /** What the widget needs most and lacks: the call log, then contacts for names, then notifications for messages. */
     val missingPermission: StateFlow<PermissionGroup?> = combine(
         permissionsManager.hasPermission(PermissionGroup.CallLog),
         permissionsManager.hasPermission(PermissionGroup.Contacts),
@@ -263,7 +242,7 @@ class PeopleVM : ViewModel(), KoinComponent {
         false
     }
 
-    private fun dial(context: Context, person: PersonEntry, video: Boolean) {
+    private fun dial(context: Context, person: PersonEntry, video: Boolean, onAsk: () -> Unit) {
         val number = person.number ?: run {
             openChat(context, person)
             return
@@ -274,6 +253,7 @@ class PeopleVM : ViewModel(), KoinComponent {
             !permissionsManager.checkPermissionOnce(PermissionGroup.Call)
         ) {
             prefs.edit { putBoolean(ASKED_CALL, true) }
+            onAsk()
             permissionsManager.requestPermission(context, PermissionGroup.Call)
             return
         }
@@ -281,9 +261,9 @@ class PeopleVM : ViewModel(), KoinComponent {
     }
 
     /** Calls right away if permitted, else opens the dialer. Without a number, opens the conversation. */
-    fun call(context: Context, person: PersonEntry) = dial(context, person, video = false)
+    fun call(context: Context, person: PersonEntry, onAsk: () -> Unit) = dial(context, person, video = false, onAsk)
 
-    fun videoCall(context: Context, person: PersonEntry) = dial(context, person, video = true)
+    fun videoCall(context: Context, person: PersonEntry, onAsk: () -> Unit) = dial(context, person, video = true, onAsk)
 
     /** The conversation the notification belongs to; false if there is none to open. */
     private fun openChat(context: Context, person: PersonEntry): Boolean {
@@ -301,12 +281,6 @@ class PeopleVM : ViewModel(), KoinComponent {
         if (openChat(context, person)) return
         val number = person.number ?: return
         context.open(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)))
-    }
-
-    /** For someone in the sentence without a row to choose from: their conversation, else the dialer. Never calls. */
-    fun answer(context: Context, person: PersonEntry) {
-        if (person.icon == PersonIcon.Message && openChat(context, person)) return
-        person.number?.let { launcher.call(context, it, direct = false) }
     }
 
     fun openCallHistory(context: Context) {
@@ -332,8 +306,6 @@ class PeopleVM : ViewModel(), KoinComponent {
         override fun minutesAgo(minutes: Int): String = res.getString(R.string.minimal_minutes_ago, minutes)
         override val justNow: String = res.getString(R.string.minimal_just_now)
         override val yesterday: String = res.getString(R.string.minimal_yesterday)
-        override fun calledAt(time: LocalTime): String = res.getString(R.string.minimal_called_at, time(time))
-        override fun calledOn(date: LocalDate): String = pattern("EEEE").format(date)
         override val calledYesterday: String = res.getString(R.string.minimal_called_yesterday)
         override fun unread(count: Int): String = res.getQuantityString(R.plurals.minimal_person_new, count, count)
         override fun missed(label: String): String = res.getString(R.string.minimal_person_missed, label)
@@ -341,13 +313,6 @@ class PeopleVM : ViewModel(), KoinComponent {
         override fun number(number: String): String =
             PhoneNumberUtils.formatNumber(number, locale.country.ifEmpty { "US" }) ?: number
         override val notSaved: String = res.getString(R.string.minimal_person_not_saved)
-
-        // Not formatted, so that the placeholders stay for sentence()
-        override val waiting: String = res.getString(R.string.minimal_person_waiting)
-        override val calledOne: String = res.getString(R.string.minimal_called_one)
-        override val calledTwo: String = res.getString(R.string.minimal_called_two)
-        override val quietPeople: String = res.getString(R.string.minimal_people_quiet)
-        override val quietCalls: String = res.getString(R.string.minimal_calls_quiet)
     }
 
     private companion object {

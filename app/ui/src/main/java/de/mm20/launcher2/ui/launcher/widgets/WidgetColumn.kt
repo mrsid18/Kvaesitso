@@ -30,6 +30,9 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -38,6 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalAppWidgetHost
 import de.mm20.launcher2.ui.ktx.animateTo
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.launcher.sheets.WidgetPickerSheet
 import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.widgets.AppWidget
@@ -85,6 +89,8 @@ fun WidgetColumn(
 
                     val widgetHost = LocalAppWidgetHost.current
 
+                    val moveUp = stringResource(R.string.widget_move_up)
+                    val moveDown = stringResource(R.string.widget_move_down)
                     WidgetItem(
                         widget = widget,
                         editMode = editMode,
@@ -113,6 +119,18 @@ fun WidgetColumn(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .semantics(mergeDescendants = editMode) {
+                                if (editMode) customActions = buildList {
+                                    if (i > 0) add(CustomAccessibilityAction(moveUp) {
+                                        viewModel.moveUp(i)
+                                        true
+                                    })
+                                    if (i < widgets.lastIndex) add(CustomAccessibilityAction(moveDown) {
+                                        viewModel.moveDown(i)
+                                        true
+                                    })
+                                }
+                            }
                             .onPlaced {
                                 swapThresholds[i][0] = it.positionInParent().y
                                 swapThresholds[i][1] = it.positionInParent().y + it.size.height
@@ -162,6 +180,8 @@ fun WidgetColumn(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(vertical = 8.dp),
+                colors = if (LocalPageTone.current == null) ButtonDefaults.buttonColors()
+                else ButtonDefaults.textButtonColors(),
                 contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 onClick = {
                     if (!editMode) {

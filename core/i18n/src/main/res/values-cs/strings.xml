@@ -8,11 +8,6 @@
     <string name="weather_condition_lightrainshowers">Slabé dešťové přeháňky</string>
     <string name="missing_permission_file_search_settings_android10">Pro prohledávání místních souborů je vyžadován přístup ke všem souborům</string>
     <string name="weather_condition_heavysleetshowersandthunder">Silné sněhové přeháňky a bouřky</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d probíhající událost z nedávných dnů</item>
-        <item quantity="few">+%1$d probíhající události z nedávných dnů</item>
-        <item quantity="other">+%1$d probíhajících událostí z nedávných dnů</item>
-    </plurals>
     <string name="weather_condition_lightrainandthunder">Slabý déšť a bouřka</string>
     <string name="weather_condition_sleetandthunder">Sněžení a bouřka</string>
     <string name="preference_category_licenses">Licence open source</string>
@@ -105,9 +100,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Připnuto – ručně seřazeno</string>
     <string name="date_today">Dnes</string>
     <string name="date_tomorrow">Zítra</string>
-    <string name="calendar_widget_pinned_events">Nadcházející</string>
-    <string name="calendar_widget_next_events">Další událost</string>
-    <string name="calendar_widget_no_events">Dnes žádné události</string>
     <string name="calendar_event_allday">Celý den</string>
     <string name="music_widget_default_title">%1$s přehrává média</string>
     <string name="music_widget_no_data">Zatím nebyla přehrána žádná média</string>
@@ -156,7 +148,6 @@
     <string name="missing_permission_calendar_search_settings">Pro prohledávání kalendáře je vyžadován přístup ke kalendáři</string>
     <string name="missing_permission_appshortcuts_search_settings">%1$s musí být nastaven jako výchozí aplikace pro domácnost pro prohledávání záložek aplikací</string>
     <string name="missing_permission_file_search_settings">Pro prohledávání souborů na tomto zařízení je vyžadován přístup k externímu úložišti</string>
-    <string name="missing_permission_calendar_widget">Pro zobrazování nadcházejících schůzek a událostí zde je vyžadován přístup ke kalendáři</string>
     <string name="missing_permission_calendar_search">Pro prohledávání vašeho kalendáře je vyžadován přístup ke kalendáři</string>
     <string name="missing_permission_files_search">Pro prohledávání souborů na tomto zařízení je vyžadováno oprávnění k úložišti</string>
     <string name="missing_permission_contact_search">Pro prohledávání vašich kontaktů je vyžadován přístup ke kontaktům</string>
@@ -259,9 +250,6 @@
     <string name="create_search_action_website_invalid_url">Zadaný web nelze automaticky importovat jako webový vyhledávač. Můžete vyzkoušet jiný web nebo zadat požadovaná data ručně v dalším kroku</string>
     <string name="missing_permission_accessibility_gesture_settings">Tato akce vyžaduje povolení akce přístupnosti spouštěče.</string>
     <string name="preference_force_themed_icons">Vynutit tématické ikony</string>
-    <string name="preference_status_bar_icons">Ikony ve stavové liště</string>
-    <string name="preference_nav_bar_icons">Ikony v navigační liště</string>
-    <string name="preference_system_bar_icons_auto">Automaticky</string>
     <string name="preference_logs_summary">Zobrazit a exportovat protokoly aplikace</string>
     <string name="preference_logs">Protokoly</string>
     <string name="menu_remove">Odebrat</string>
@@ -288,10 +276,7 @@
         <item quantity="other">Odebráno %1$d položek</item>
     </plurals>
     <string name="preference_icon_shape_teardrop">Kapka</string>
-    <string name="preference_system_bar_icons_light">Světlé</string>
-    <string name="preference_system_bar_icons_dark">Tmavé</string>
     <string name="preference_grid_labels_summary">Zobrazit název aplikace pod ikonou</string>
-    <string name="preference_edit_favorites_summary">Změnit pořadí připnutých položek</string>
     <string name="favorites_empty">Zde se zobrazí připnuté a často používané položky</string>
     <string name="frequently_used_show_in_favorites">Zobrazit v oblíbených</string>
     <string name="frequently_used_rows">Počet řádků</string>
@@ -326,7 +311,6 @@
     <string name="favorites_empty_tag">Nejsou zde žádné položky s tímto štítkem</string>
     <string name="preference_screen_tags">Štítky</string>
     <string name="preference_screen_tags_summary">Spravovat štítky a označené položky</string>
-    <string name="preference_category_favorites_frequently_used">Často používané</string>
     <string name="preference_screen_search_actions">Rychlé akce</string>
     <string name="search_action_app">Aplikace</string>
     <string name="edit_favorites_dialog_empty_section">Sem přesuňte položky</string>
@@ -352,7 +336,6 @@
     <string name="missing_permission_accessibility_gesture_failed">Pro vykonání této akce musí být povolena služba přístupnosti spouštěče.</string>
     <string name="menu_customize">Přizpůsobit</string>
     <string name="help">Nápověda</string>
-    <string name="preference_favorites_frequently_used_summary">Zobrazit často používané položky v oblíbených</string>
     <string name="websearch_dialog_advanced">Pokročilé</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
     <string name="preference_layout_fixed_rotation_summary">Uzamknout rotaci obrazovky na režim na výšku</string>
@@ -481,8 +464,6 @@
     <string name="music_widget_play">Přehrát</string>
     <string name="music_widget_pause">Pozastavit</string>
     <string name="music_widget_open_player">Otevřít přehrávač</string>
-    <string name="calendar_widget_previous_day">Předchozí den</string>
-    <string name="calendar_widget_next_day">Další den</string>
     <string name="calendar_widget_create_event">Vytvořit novou událost</string>
     <string name="calendar_widget_open_calendar">Otevřít aplikaci kalendáře</string>
     <string name="plugin_type_calendar">Kalendář</string>
@@ -528,15 +509,9 @@
     <string name="preference_breezyweather_integration_description">Breezy Weather je bezplatná a otevřená aplikace pro počasí. Pokud je nainstalována, může %1$s používat Breezy Weather jako zdroj dat o počasí.</string>
     <string name="preference_breezyweather_integration_instructions">Pro použití Breezy Weather jako poskytovatele počasí:\n\n1. Přejděte do Breezy Weather &gt; Nastavení &gt; Widgety a živá tapeta &gt; Posílat data o počasí do Gadgetbridge &gt; Povolte %1$s\n\n2. V aplikaci %1$s zvolte Breezy Weather jako poskytovatele počasí</string>
     <string name="preference_launch_breezyweather_app">Otevřít Breezy Weather</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d nedokončený úkol</item>
-        <item quantity="few">+%1$d nedokončené úkoly</item>
-        <item quantity="other">+%1$d nedokončených úkolů</item>
-    </plurals>
     <string name="preference_gesture_swipe_up">Posun nahoru</string>
     <string name="gesture_action_widgets">Widgety</string>
     <string name="music_widget_interactive_progress_bar">Interaktivní lišta s postupem</string>
-    <string name="preference_search_apps">Aplikace</string>
     <string name="preference_screen_locale">Jazyk a oblast</string>
     <string name="preference_screen_locale_summary">Jazyk, jednotky, formát čaasu</string>
     <string name="preference_language">Jazyk</string>

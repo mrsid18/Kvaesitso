@@ -12,7 +12,7 @@ import java.util.UUID
 @Serializable
 @ConsistentCopyVisibility
 data class LauncherSettingsData internal constructor(
-    val schemaVersion: Int = 11,
+    val schemaVersion: Int = 12,
 
     val uiColorScheme: ColorScheme = ColorScheme.System,
     // The four theme ids are unused here, but kept so that backups still carry them for Kvaesitso.
@@ -122,10 +122,12 @@ data class LauncherSettingsData internal constructor(
     val surfacesShape: SurfaceShape = SurfaceShape.Rounded,
 
     val widgetsEditButton: Boolean = true,
+    /** Widgets the launcher still has to add to the first widgets page, see Migration12 */
+    val pendingWidgets: Set<PendingWidget> = emptySet(),
 
     val gesturesSwipeDown: GestureAction = GestureAction.Search,
-    val gesturesSwipeLeft: GestureAction = GestureAction.Plans,
-    val gesturesSwipeRight: GestureAction = GestureAction.People,
+    val gesturesSwipeLeft: GestureAction = GestureAction.Widgets(WidgetScreenTarget.Widgets1),
+    val gesturesSwipeRight: GestureAction = GestureAction.NoAction,
     val gesturesSwipeUp: GestureAction = GestureAction.AllApps,
     val gesturesDoubleTap: GestureAction = GestureAction.ScreenLock,
     val gesturesLongPress: GestureAction = GestureAction.NoAction,
@@ -297,6 +299,14 @@ enum class ScreenOrientation {
 }
 
 @Serializable
+enum class PendingWidget {
+    Calendar,
+    /** A note widget in daily note mode */
+    DailyNote,
+    People,
+}
+
+@Serializable
 sealed interface GestureAction {
     @Serializable
     @SerialName("no_action")
@@ -323,12 +333,19 @@ sealed interface GestureAction {
     @SerialName("all_apps")
     data object AllApps : GestureAction
 
-    /** The People page of the minimal home screen: recent calls and messages. */
+    /**
+     * The former People page. Never offered, but has to stay: a stored type that can't be read makes
+     * the whole settings file count as corrupt, which resets all settings.
+     */
+    @Deprecated("Only read from older settings")
     @Serializable
     @SerialName("people")
     data object People : GestureAction
 
-    /** The page with the week and today's notes of the minimal home screen. */
+    /**
+     * The former page with the week and today's notes. Has to stay for the same reason as [People].
+     */
+    @Deprecated("Only read from older settings")
     @Serializable
     @SerialName("plans")
     data object Plans : GestureAction

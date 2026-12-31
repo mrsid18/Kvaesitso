@@ -1,12 +1,12 @@
 package de.mm20.launcher2.ui.launcher.sheets
 
-import android.app.Activity
 import android.app.ActivityOptions
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -82,7 +82,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isUnspecified
 import androidx.compose.ui.zIndex
 import androidx.core.net.toUri
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import de.mm20.launcher2.calendar.CalendarRepository
 import de.mm20.launcher2.crashreporter.CrashReporter
 import de.mm20.launcher2.data.customattrs.CustomAttributesRepository
@@ -117,6 +116,7 @@ import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.PeopleWidget
 import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
@@ -154,6 +154,7 @@ fun ConfigureWidgetSheet(
                 is MusicWidget -> ConfigureMusicWidget(widget, onWidgetUpdated)
                 is NotesWidget -> ConfigureNotesWidget(widget, onWidgetUpdated)
                 is TodayWidget -> Unit
+                is PeopleWidget -> Unit
             }
         }
 
@@ -644,7 +645,7 @@ fun ColumnScope.ConfigureAppWidget(
     onWidgetUpdated: (Widget) -> Unit,
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
+    val activity = LocalActivity.current
     val widgetInfo = remember(widget.config.widgetId) {
         AppWidgetManager.getInstance(context).getAppWidgetInfo(widget.config.widgetId)
     }
@@ -696,6 +697,7 @@ fun ColumnScope.ConfigureAppWidget(
                     is AppsWidget -> it.copy(id = widget.id)
                     is NotesWidget -> it.copy(id = widget.id)
                     is TodayWidget -> it.copy(id = widget.id)
+                    is PeopleWidget -> it.copy(id = widget.id)
                 }
                 onWidgetUpdated(updatedWidget)
                 replaceWidget = false
@@ -840,7 +842,7 @@ fun ColumnScope.ConfigureAppWidget(
                 ),
                 onClick = {
                     appWidgetHost.startAppWidgetConfigureActivityForResult(
-                        lifecycleOwner as Activity,
+                        requireNotNull(activity),
                         widget.config.widgetId,
                         0,
                         0,
@@ -914,7 +916,7 @@ fun ColumnScope.ConfigureCalendarWidget(
             }
         }
     }
-    val context = LocalLifecycleOwner.current as AppCompatActivity
+    val context = LocalActivity.current as AppCompatActivity
     val excludedCalendars = remember(widget.config) {
         widget.config.excludedCalendarIds
             ?: widget.config.legacyExcludedCalendarIds?.map { "local:$it" } ?: emptyList()
