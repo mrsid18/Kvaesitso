@@ -21,6 +21,9 @@ interface WidgetRepository: Backupable {
     fun delete(widget: Widget)
     fun set(widgets: List<Widget>, parentId: UUID? = null)
 
+    /** Appends those of [widgets] to [parentId] that aren't on any page yet, in one transaction */
+    suspend fun addMissing(widgets: List<Widget>, parentId: UUID)
+
     fun exists(type: String): Flow<Boolean>
     fun count(type: String): Flow<Int>
 }
@@ -76,6 +79,18 @@ internal class WidgetRepositoryImpl(
                     widget.toDatabaseEntity(position = index, parentId = parentId)
                 })
             }
+        }
+    }
+
+    override suspend fun addMissing(widgets: List<Widget>, parentId: UUID) {
+        val dao = database.widgetDao()
+        database.withWriteTransaction {
+            val entities = dao.getAll()
+            val end = entities.filter { it.parentId == parentId }.maxOfOrNull { it.position + 1 } ?: 0
+            val missing = missingWidgets(widgets, entities.mapNotNull { Widget.fromDatabaseEntity(it) })
+            dao.insert(missing.mapIndexed { index, widget ->
+                widget.toDatabaseEntity(position = end + index, parentId = parentId)
+            })
         }
     }
 

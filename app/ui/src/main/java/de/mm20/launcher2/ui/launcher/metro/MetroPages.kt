@@ -10,8 +10,6 @@ import de.mm20.launcher2.ui.launcher.LayoutPages
 import de.mm20.launcher2.ui.launcher.pages.PagePaint
 import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.pages.apps.AppsPage
-import de.mm20.launcher2.ui.launcher.pages.people.PeoplePage
-import de.mm20.launcher2.ui.launcher.pages.plans.PlansPage
 import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
 import de.mm20.launcher2.ui.launcher.scaffold.components.ScaffoldComponent
 import kotlinx.coroutines.flow.Flow
@@ -21,8 +19,8 @@ import org.koin.core.component.inject
 import java.time.LocalTime
 
 /**
- * Metro brings its own home. All apps, People, Plans and search are shared pages, one set
- * to keep working, in the colors of Metro's look. The sky follows the day.
+ * Metro brings its own home. All apps and search are shared pages, one set to keep working,
+ * in the colors of Metro's look. The sky follows the day.
  */
 internal object MetroPages : LayoutPages, KoinComponent {
     private val uiSettings: UiSettings by inject()
@@ -35,8 +33,6 @@ internal object MetroPages : LayoutPages, KoinComponent {
 
     override val pages: Map<GestureAction, ScaffoldComponent> = mapOf(
         GestureAction.AllApps to AppsPage(MetroThemes),
-        GestureAction.People to PeoplePage(MetroThemes),
-        GestureAction.Plans to PlansPage(MetroThemes),
     )
 
     /** Once [MetroThemes] has the stored look, so the pages never start in another one */

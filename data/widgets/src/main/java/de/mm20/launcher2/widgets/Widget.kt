@@ -68,6 +68,7 @@ sealed class Widget {
                     NotesWidget(entity.id, config)
                 }
                 TodayWidget.Type -> TodayWidget(entity.id)
+                PeopleWidget.Type -> PeopleWidget(entity.id)
 
                 else -> null
             }

@@ -117,6 +117,7 @@ import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.PeopleWidget
 import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
@@ -154,6 +155,7 @@ fun ConfigureWidgetSheet(
                 is MusicWidget -> ConfigureMusicWidget(widget, onWidgetUpdated)
                 is NotesWidget -> ConfigureNotesWidget(widget, onWidgetUpdated)
                 is TodayWidget -> Unit
+                is PeopleWidget -> Unit
             }
         }
 
@@ -696,6 +698,7 @@ fun ColumnScope.ConfigureAppWidget(
                     is AppsWidget -> it.copy(id = widget.id)
                     is NotesWidget -> it.copy(id = widget.id)
                     is TodayWidget -> it.copy(id = widget.id)
+                    is PeopleWidget -> it.copy(id = widget.id)
                 }
                 onWidgetUpdated(updatedWidget)
                 replaceWidget = false

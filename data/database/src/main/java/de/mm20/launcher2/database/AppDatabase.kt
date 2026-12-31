@@ -143,17 +143,17 @@ abstract class AppDatabase : RoomDatabase() {
                             val defaultParentId = WidgetScreenTarget.Default.id
 
                             connection.prepare(
-                                "INSERT INTO Widget (`type`, `position`, `id`, `parentId`) VALUES " +
-                                        "('weather', 0, ?, ?)," +
-                                        "('music', 1, ?, ?)," +
-                                        "('calendar', 2, ?, ?);"
+                                "INSERT INTO Widget (`type`, `position`, `id`, `parentId`, `config`) VALUES " +
+                                        "('calendar', 0, ?, ?, NULL)," +
+                                        "('weather', 1, ?, ?, NULL)," +
+                                        "('music', 2, ?, ?, NULL)," +
+                                        "('notes', 3, ?, ?, '{\"dailyNote\":true}')," +
+                                        "('people', 4, ?, ?, NULL);"
                             ).use {
-                                it.bindBlob(1, UUID.randomUUID().toBytes())
-                                it.bindBlob(2, defaultParentId.toBytes())
-                                it.bindBlob(3, UUID.randomUUID().toBytes())
-                                it.bindBlob(4, defaultParentId.toBytes())
-                                it.bindBlob(5, UUID.randomUUID().toBytes())
-                                it.bindBlob(6, defaultParentId.toBytes())
+                                for (i in 0 until 5) {
+                                    it.bindBlob(2 * i + 1, UUID.randomUUID().toBytes())
+                                    it.bindBlob(2 * i + 2, defaultParentId.toBytes())
+                                }
                                 it.step()
                             }
                         }

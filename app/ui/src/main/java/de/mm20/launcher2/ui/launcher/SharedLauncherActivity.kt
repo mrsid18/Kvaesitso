@@ -401,6 +401,12 @@ abstract class SharedLauncherActivity(
     var leftByLock = false
         private set
 
+    override fun onResume() {
+        super.onResume()
+        // Never from settings: a backup restored there would replace the widgets again
+        if (mode == LauncherActivityMode.Launcher) viewModel.addPendingWidgets()
+    }
+
     override fun onPause() {
         super.onPause()
         isNewIntent = false

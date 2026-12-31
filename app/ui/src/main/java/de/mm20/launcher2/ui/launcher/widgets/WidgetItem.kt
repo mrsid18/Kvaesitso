@@ -38,6 +38,7 @@ import de.mm20.launcher2.ui.launcher.widgets.external.AppWidget
 import de.mm20.launcher2.ui.launcher.widgets.favorites.AppsWidget
 import de.mm20.launcher2.ui.launcher.widgets.music.MusicWidget
 import de.mm20.launcher2.ui.launcher.widgets.notes.NotesWidget
+import de.mm20.launcher2.ui.launcher.widgets.people.PeopleWidget
 import de.mm20.launcher2.ui.launcher.widgets.today.TodayWidget
 import de.mm20.launcher2.ui.launcher.widgets.weather.WeatherWidget
 import de.mm20.launcher2.ui.theme.transparency.transparency
@@ -46,6 +47,7 @@ import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.AppsWidget
 import de.mm20.launcher2.widgets.MusicWidget
 import de.mm20.launcher2.widgets.NotesWidget
+import de.mm20.launcher2.widgets.PeopleWidget
 import de.mm20.launcher2.widgets.TodayWidget
 import de.mm20.launcher2.widgets.WeatherWidget
 import de.mm20.launcher2.widgets.Widget
@@ -64,8 +66,8 @@ fun WidgetItem(
     val context = LocalContext.current
 
     var configure by rememberSaveable { mutableStateOf(false) }
-    // Today has no settings
-    val configurable = widget !is TodayWidget
+    // Today and People have no settings
+    val configurable = widget !is TodayWidget && widget !is PeopleWidget
 
     var isDragged by remember { mutableStateOf(false) }
     val elevation by animateDpAsState(if (isDragged) 8.dp else 0.dp)
@@ -170,6 +172,10 @@ fun WidgetItem(
 
                     is TodayWidget -> {
                         TodayWidget()
+                    }
+
+                    is PeopleWidget -> {
+                        PeopleWidget()
                     }
                 }
             }

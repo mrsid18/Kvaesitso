@@ -18,6 +18,9 @@ interface WidgetDao {
     @Query("SELECT * FROM Widget WHERE parentId = :parentId ORDER BY position ASC LIMIT :limit OFFSET :offset")
     fun queryByParent(parentId: UUID,limit: Int, offset: Int): Flow<List<WidgetEntity>>
 
+    @Query("SELECT * FROM Widget")
+    suspend fun getAll(): List<WidgetEntity>
+
     @Insert
     suspend fun insert(widget: WidgetEntity)
 
