@@ -698,31 +698,23 @@
     <string name="minimal_search_contacts">Search contacts</string>
     <string name="minimal_keypad">Keypad</string>
     <string name="minimal_show_choices">Show choices</string>
-    <string name="minimal_people_hold_hint">Tap a choice, or slide to it</string>
     <string name="minimal_person_message">Message</string>
     <string name="minimal_person_call">Call</string>
     <string name="minimal_person_video_call">Video call</string>
     <string name="minimal_person_call_history">Call history</string>
-    <!-- %1$s: name -->
-    <string name="minimal_person_waiting">%1$s is waiting for a reply.</string>
-    <!-- %1$s: name, %2$s: "at 10:02", "yesterday" or a weekday -->
-    <string name="minimal_called_one">%1$s called %2$s, and you haven’t called back.</string>
-    <string name="minimal_called_two">%1$s called %2$s. %3$s called %4$s. Neither has heard back.</string>
-    <!-- In the sentences above. %1$s: time -->
-    <string name="minimal_called_at">at %1$s</string>
     <string name="minimal_called_yesterday">yesterday</string>
     <string name="minimal_just_now">Just now</string>
     <string name="minimal_minutes_ago">%1$d min ago</string>
     <string name="minimal_yesterday">Yesterday</string>
     <!-- %1$s: "10:02", "yesterday", "Thu" or "6 min ago" -->
     <string name="minimal_person_missed">Missed %1$s</string>
+    <!-- Spoken for the icon of a missed call -->
+    <string name="minimal_missed_call">Missed call</string>
     <string name="minimal_person_not_saved">not saved</string>
     <plurals name="minimal_person_calls">
         <item quantity="one">%1$d call</item>
         <item quantity="other">%1$d calls</item>
     </plurals>
-    <string name="minimal_people_quiet">Nobody is waiting for you.</string>
-    <string name="minimal_calls_quiet">No missed calls to return.</string>
     <string name="minimal_people_empty">Nobody here yet</string>
     <string name="minimal_calls_empty">No calls yet</string>
     <plurals name="minimal_person_new">

@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -70,6 +71,7 @@ internal fun HomeRow(
     rest: String? = null,
     restColor: Color = ink,
     trailing: (@Composable RowScope.() -> Unit)? = null,
+    fontFamily: FontFamily = PageFontFamily,
 ) {
     val density = LocalDensity.current
     val memo = remember { RowMemo() }
@@ -116,7 +118,7 @@ internal fun HomeRow(
                     label,
                     modifier = Modifier.alignByBaseline(),
                     style = TextStyle(
-                        fontFamily = PageFontFamily,
+                        fontFamily = fontFamily,
                         fontWeight = weight,
                         color = ink,
                         fontSize = fontSize,
@@ -138,7 +140,7 @@ internal fun HomeRow(
                         // A letter or two and an ellipsis say nothing
                         .drawWithContent { if (!cut || size.width >= 48.dp.toPx()) drawContent() }
                         .padding(start = 8.dp),
-                    style = TextStyle(fontFamily = PageFontFamily, fontSize = 20.sp, color = restColor),
+                    style = TextStyle(fontFamily = fontFamily, fontSize = 20.sp, color = restColor),
                     maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis,
@@ -158,7 +160,7 @@ internal fun HomeRow(
                     }
                     .then(if (showShortcut) Modifier else Modifier.clearAndSetSemantics { }),
                 style = TextStyle(
-                    fontFamily = PageFontFamily,
+                    fontFamily = fontFamily,
                     fontWeight = if (lit) FontWeight.W700 else FontWeight.W300,
                     color = ink,
                     fontSize = 26.sp,

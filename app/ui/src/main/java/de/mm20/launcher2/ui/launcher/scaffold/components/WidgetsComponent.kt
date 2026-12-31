@@ -64,6 +64,17 @@ import de.mm20.launcher2.ui.launcher.pages.PageTone
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.widgets.WidgetColumn
 import de.mm20.launcher2.ui.launcher.widgets.notes.LocalOnAsk
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
+import de.mm20.launcher2.ui.launcher.widgets.people.LocalPagePresses
+import de.mm20.launcher2.ui.launcher.widgets.people.LocalSearchContacts
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -159,8 +170,20 @@ internal class WidgetsComponent(
             }
         }
 
+        // For widgets that close something when the rest of the page is pressed
+        val presses = remember { MutableSharedFlow<Offset>(extraBufferCapacity = 1) }
+        val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
+        val observed = modifier
+            .onGloballyPositioned { coordinates.value = it }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    coordinates.value?.let { presses.tryEmit(it.localToRoot(down.position)) }
+                }
+            }
+
         val content = if (tone == null) {
-            modifier
+            observed
                 .nestedScroll(scrollConnection)
                 .verticalScroll(scrollState)
                 .padding(horizontal = 8.dp)
@@ -168,7 +191,7 @@ internal class WidgetsComponent(
                 .padding(insets)
         } else {
             // Nothing is drawn behind the system bars and the row below, so the widgets stay clear of them
-            modifier
+            observed
                 .padding(insets)
                 .padding(top = topPadding, bottom = if (editMode) 0.dp else IconBarHeight)
                 .nestedScroll(scrollConnection)
@@ -180,7 +203,14 @@ internal class WidgetsComponent(
             modifier = content,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CompositionLocalProvider(LocalOnAsk provides { asking = true }) {
+            CompositionLocalProvider(
+                LocalOnAsk provides { asking = true },
+                LocalPagePresses provides presses,
+                LocalSearchContacts provides {
+                    SearchPage.startWith = SearchPrefix.Contact
+                    scope.launch { state.onSearchBarTap() }
+                },
+            ) {
                 WidgetColumn(
                     modifier = Modifier.widthIn(max = 900.dp).fillMaxHeight(),
                     editMode = editMode,
