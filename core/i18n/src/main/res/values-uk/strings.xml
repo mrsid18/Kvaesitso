@@ -67,9 +67,6 @@
     <string name="weather_condition_wind">Вітер</string>
     <string name="weather_condition_unknown">Невідомо</string>
     <string name="shortcut_summary">Від %1$s</string>
-    <string name="calendar_widget_next_events">Наступна подія</string>
-    <string name="calendar_widget_no_events">Сьогодні немає подій</string>
-    <string name="calendar_widget_pinned_events">Найближчі події</string>
     <string name="weather_condition_sleetshowers">Зливи з мокрим снігом</string>
     <string name="weather_condition_sleet">Мокрий сніг</string>
     <string name="weather_condition_sleetandthunder">Мокрий сніг із грозою</string>
@@ -124,12 +121,6 @@
     <string name="weather_condition_lightsleetandthunder">Легкий мокрий сніг із грозою</string>
     <string name="weather_condition_snowshowersandthunder">Сніжні зливи з грозою</string>
     <string name="weather_no_data">Немає даних про погоду</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d поточна подія з минулих днів</item>
-        <item quantity="few">+%1$d поточні події з минулих днів</item>
-        <item quantity="many">+%1$d поточних подій з минулих днів</item>
-        <item quantity="other">+%1$d поточних подій з минулих днів</item>
-    </plurals>
     <string name="music_widget_no_data">Поки не відтворено жодного медіа</string>
     <string name="task_due_date">Виконати до %1$s</string>
     <string name="weather_condition_lightrain">Легкий дощ</string>
@@ -145,12 +136,6 @@
     <string name="weather_condition_rainshowersandthunder">Злива з грозою</string>
     <string name="weather_condition_rainandthunder">Дощ із грозою</string>
     <string name="weather_condition_clearsky">Ясне небо</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d незавершене завдання</item>
-        <item quantity="few">+%1$d незавершені завдання</item>
-        <item quantity="many">+%1$d незавершених завдань</item>
-        <item quantity="other">+%1$d незавершених завдань</item>
-    </plurals>
     <string name="weather_condition_hail">Град</string>
     <string name="weather_condition_heavysleetshowersandthunder">Сильні зливи з мокрим снігом та грозою</string>
     <string name="weather_condition_lightsnowshowers">Легкі сніжні зливи</string>
@@ -197,7 +182,6 @@
     <string name="preference_screen_appearance">Зовнішній вигляд</string>
     <string name="missing_permission_files_search">Для пошуку локальних файлів потрібен доступ</string>
     <string name="missing_permission_tasks_search_settings">Для пошуку завдань у Tasks потрібен дозвіл</string>
-    <string name="missing_permission_calendar_widget">Для відображення майбутніх подій потрібен доступ до календаря</string>
     <string name="missing_permission_tasks_integration">Для інтеграції Tasks потрібен дозвіл</string>
     <string name="missing_permission_file_search_settings_android10">Для пошуку локальних файлів потрібен доступ до всіх файлів</string>
     <string name="missing_permission_calendar_search">Для пошуку в календарі потрібен дозвіл</string>

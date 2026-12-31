@@ -60,9 +60,6 @@
     <string name="menu_contacts_open_externally">Buka di aplikasi kontak</string>
     <string name="search_bar_placeholder">Cari</string>
     <string name="wallpaper">Wallpaper</string>
-    <string name="calendar_widget_pinned_events">Akan datang</string>
-    <string name="calendar_widget_next_events">Acara selanjutnya</string>
-    <string name="calendar_widget_no_events">Tidak ada acara hari ini</string>
     <string name="music_widget_no_data">Belum ada media yang diputar</string>
     <string name="weather_condition_sleetshowers">Hujan salju</string>
     <string name="weather_condition_heavysleet">Hujan salju lebat</string>
@@ -149,7 +146,6 @@
         <item quantity="other">Entri %1$d telah dibersihkan.</item>
     </plurals>
     <string name="preference_search_localfiles_summary">Cari dokumen, foto, dan berkas lain yang tersimpan di dalam perangkat ini</string>
-    <string name="missing_permission_calendar_widget">Berikan izin kalender untuk menampilkan janji temu dan acara mendatang di sini.</string>
     <string name="missing_permission_calendar_search">Berikan izin kalender untuk mencari kalender kamu.</string>
     <string name="missing_permission_files_search">Setujui izin penyimpanan untuk mencari foto, media, dan dokumen di perangkat ini.</string>
     <string name="missing_permission_contact_search">Berikan izin kontak untuk mencari kontak kamu.</string>

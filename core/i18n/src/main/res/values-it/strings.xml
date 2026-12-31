@@ -24,11 +24,6 @@
     <string name="preference_search_unitconverter_summary">Uso: 1.5 kg oppure 4 cm &gt;&gt; in</string>
     <string name="edit_favorites_dialog_unpinned">Non appuntati - usati frequentemente</string>
     <string name="edit_favorites_dialog_pinned_unsorted">Appuntati: ordinati automaticamente</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d evento in corso da giorni passati</item>
-        <item quantity="many">+%1$d eventi in corso da giorni passati</item>
-        <item quantity="other">+%1$d eventi in corso da giorni passati</item>
-    </plurals>
     <string name="menu_share">Condividi</string>
     <string name="file_meta_path">Percorso: %1$s</string>
     <string name="menu_share_apk_file">File pacchetto</string>
@@ -93,8 +88,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Appuntati: ordinati manualmente</string>
     <string name="date_today">Oggi</string>
     <string name="date_tomorrow">Domani</string>
-    <string name="calendar_widget_pinned_events">In arrivo</string>
-    <string name="calendar_widget_no_events">Nessun evento oggi</string>
     <string name="calendar_event_allday">Tutto il giorno</string>
     <string name="music_widget_default_title">%1$s sta riproducendo file multimediali</string>
     <string name="music_widget_no_data">Nessun file multimediale è stato ancora riprodotto</string>
@@ -129,7 +122,6 @@
     <string name="missing_permission_calendar_widget_settings">Questo widget richiede l\'autorizzazione Calendario</string>
     <string name="missing_permission_file_search_settings">È richiesta l\'autorizzazione Spazio di archiviazione esterno per cercare i file su questo dispositivo</string>
     <string name="missing_permission_notification_badges">È richiesto l\'accesso alle Notifiche per visualizzare i badge di notifica</string>
-    <string name="missing_permission_calendar_widget">È richiesta l\'autorizzazione Calendario per visualizzare gli eventi imminenti qui</string>
     <string name="missing_permission_calendar_search">È richiesta l\'autorizzazione Calendario per cercare nel tuo calendario</string>
     <string name="missing_permission_files_search">È richiesta l\'autorizzazione Spazio di archiviazione per cercare i file su questo dispositivo</string>
     <string name="weather_condition_fair">Soleggiato</string>
@@ -249,7 +241,6 @@
     <string name="preference_backup_summary">Esporta preferenze e dati del launcher</string>
     <string name="preference_search_currencyconverter_summary">Scarica periodicamente i tassi di cambio per convertire le valute</string>
     <string name="menu_customize">Personalizza</string>
-    <string name="calendar_widget_next_events">Evento successivo</string>
     <string name="weather_condition_heavysleetshowersandthunder">Rovesci di nevischio e tuoni</string>
     <string name="weather_condition_heavysnowshowersandthunder">Forti rovesci di neve e tuoni</string>
     <string name="weather_condition_snowshowersandthunder">Rovesci di neve e tuoni</string>
@@ -481,8 +472,6 @@
     <string name="music_widget_next_track">Titolo successivo</string>
     <string name="music_widget_pause">Pausa</string>
     <string name="music_widget_open_player">Apri lettore</string>
-    <string name="calendar_widget_previous_day">Giorno precedente</string>
-    <string name="calendar_widget_next_day">Giorno successivo</string>
     <string name="calendar_widget_create_event">Crea nuovo evento</string>
     <string name="calendar_widget_open_calendar">Apri app calendario</string>
     <string name="plugin_type_calendar">Calendario</string>
@@ -527,11 +516,6 @@
     <string name="preference_tasks_integration_ready">L\'integrazione con Tasks è completamente configurata e pronta all\'uso.</string>
     <string name="preference_tasks_integration_description">Tasks è un\'app gratuita e open source per liste di cose da fare e promemoria. Se installata, %1$s può visualizzare e cercare le tue attività dall\'app Tasks.</string>
     <string name="preference_breezyweather_integration">Breezy Weather</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d attività non completata</item>
-        <item quantity="many">+%1$d attività non completate</item>
-        <item quantity="other">+%1$d attività non completate</item>
-    </plurals>
     <string name="preference_launch_tasks_app">Apri app Tasks</string>
     <string name="preference_gesture_swipe_up">Scorri su</string>
     <string name="gesture_action_widgets">Widget</string>

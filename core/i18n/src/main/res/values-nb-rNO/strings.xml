@@ -88,9 +88,6 @@
     <string name="notes_widget_dismissed">Notat avvist</string>
     <string name="date_today">I dag</string>
     <string name="date_tomorrow">I morgen</string>
-    <string name="calendar_widget_pinned_events">Kommende</string>
-    <string name="calendar_widget_next_events">Neste hendelse</string>
-    <string name="calendar_widget_no_events">Ingen aktiviteter i dag</string>
     <string name="calendar_event_allday">hele dagen</string>
     <string name="music_widget_default_title">%1$s spiller media</string>
     <string name="music_widget_no_data">Ingen media har blitt spilt ennå</string>
@@ -168,7 +165,6 @@
     <string name="weather_condition_wind">Vind</string>
     <string name="weather_condition_unknown">Ukjent</string>
     <string name="widget_config_calendar_missing_calendars_hint">Kan du ikke finne dine kalendre?</string>
-    <string name="missing_permission_calendar_widget">Kalendertilgang kreves for å vise hendelser</string>
     <string name="missing_permission_calendar_search">Kalendertilgang kreves for å kunne søke i kalenderen</string>
     <string name="missing_permission_contact_search">Gi tilgang til kontakter for å søke i dine kontakter.</string>
     <string name="grant_permission">Tillat</string>
@@ -431,8 +427,6 @@
     <string name="music_widget_next_track">Neste tittel</string>
     <string name="music_widget_pause">Pause</string>
     <string name="music_widget_open_player">Åpne spiller</string>
-    <string name="calendar_widget_previous_day">Forrige dag</string>
-    <string name="calendar_widget_next_day">Neste dag</string>
     <string name="calendar_widget_create_event">Opprett ny hendelse</string>
     <string name="item_visibility_calendar_default">Kalenderwidget og søkeresultater</string>
     <string name="item_visibility_hidden">Aldri</string>

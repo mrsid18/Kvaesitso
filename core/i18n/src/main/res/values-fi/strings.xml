@@ -188,10 +188,6 @@
     </plurals>
     <string name="calendar_event_allday">koko päivän</string>
     <string name="music_widget_no_data">Mediaa ei ole soitettu vielä</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d keskeneräinen tapahtuma viime päiviltä</item>
-        <item quantity="other">+%1$d keskeneräistä tapahtumaa viime päiviltä</item>
-    </plurals>
     <string name="weather_condition_sleetshowers">Räntäkuuroja</string>
     <string name="weather_condition_heavysleet">Räntää</string>
     <string name="weather_condition_snowandthunder">Lumisadetta ja ukkosta</string>
@@ -326,9 +322,6 @@
     <string name="search_action_app">Sovellus</string>
     <string name="date_today">Tänään</string>
     <string name="date_tomorrow">Huomenna</string>
-    <string name="calendar_widget_pinned_events">Tulevat</string>
-    <string name="calendar_widget_next_events">Seuraava tapahtuma</string>
-    <string name="calendar_widget_no_events">Ei tapahtumia tänään</string>
     <string name="music_widget_default_title">%1$s toistaa mediaa</string>
     <string name="weather_condition_lightrainshowersandthunder">Pieniä sadekuuroja ja ukkosta</string>
     <string name="weather_condition_heavyrain">Kovaa sadetta</string>
@@ -363,7 +356,6 @@
     <string name="weather_condition_unknown">Tuntematon</string>
     <string name="weather_no_data">Säätietoja ei saatavilla.</string>
     <string name="missing_permission_notification_badges">Pääsy ilmoituksiin tarvitaan ilmoitusten pistemerkkien näyttämiseen</string>
-    <string name="missing_permission_calendar_widget">Anna kalenterin käyttöoikeus tulevien tapaamisten ja tapahtumien näyttämiseksi.</string>
     <string name="missing_permission_calendar_search">Anna kalenterin käyttöoikeus tapahtumien hakua varten.</string>
     <string name="missing_permission_files_search">Anna tallennustilan käyttöoikeus laitteella olevien kuvien, median ja asiakirjojen hakua varten.</string>
     <string name="missing_permission_contact_search">Anna yhteystietojen käyttöoikeus yhteystietojen hakua varten.</string>

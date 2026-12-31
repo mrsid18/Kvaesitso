@@ -65,12 +65,6 @@
     <string name="file_type_compressed">Komprimerad fil</string>
     <string name="date_today">Idag</string>
     <string name="date_tomorrow">Imorgon</string>
-    <string name="calendar_widget_pinned_events">Kommande</string>
-    <string name="calendar_widget_no_events">Inga aktiviteter idag</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d pågående aktivitet</item>
-        <item quantity="other">+%1$d pågående aktiviteter</item>
-    </plurals>
     <string name="calendar_event_allday">Hela dagen</string>
     <string name="music_widget_default_title">%1$s spelar upp media</string>
     <string name="music_widget_no_data">Ingen media har spelats ännu</string>
@@ -126,7 +120,6 @@
     <string name="missing_permission_calendar_widget_settings">Denna widget kräver kalenderåtkomst</string>
     <string name="missing_permission_file_search_settings">Lagringsåtkomst krävs för att söka bland lokala filer</string>
     <string name="missing_permission_notification_badges">Notifikationsåtkomst krävs för att visa aviseringsprickar</string>
-    <string name="missing_permission_calendar_widget">Tillåt kalenderåtkomst för att visa kommande aktiviteter här.</string>
     <string name="missing_permission_calendar_search">Tillåt kalenderåtkomst för att söka i din kalender.</string>
     <string name="missing_permission_contact_search">Tillåt kontaktåtkomst för att söka bland dina kontakter.</string>
     <string name="grant_permission">Tillåt</string>

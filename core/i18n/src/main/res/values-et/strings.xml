@@ -68,14 +68,7 @@
     <string name="menu_item_edit_favs">Muuda lemmikuid</string>
     <string name="edit_favorites_dialog_new_tag">Loo silt…</string>
     <string name="date_tomorrow">Homme</string>
-    <string name="calendar_widget_pinned_events">Tulemas</string>
-    <string name="calendar_widget_next_events">Järgmine sündmus</string>
-    <string name="calendar_widget_no_events">Täna sündmusi pole</string>
     <string name="calendar_event_allday">kogu päev</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d lõpetamata ülesanne</item>
-        <item quantity="other">+%1$d lõpetamata ülesannet</item>
-    </plurals>
     <string name="task_due_today">Tähtaeg on täna</string>
     <string name="task_due_date">Tähtaeg: %1$s</string>
     <string name="weather_condition_lightsnow">Kerge vihmasadu</string>
@@ -258,8 +251,6 @@
     <string name="music_widget_play">Esita</string>
     <string name="music_widget_pause">Paus</string>
     <string name="music_widget_open_player">Ava meediapleier</string>
-    <string name="calendar_widget_previous_day">Eelmine päev</string>
-    <string name="calendar_widget_next_day">Järgmine päev</string>
     <string name="calendar_widget_create_event">Loo uus sündmus</string>
     <string name="calendar_widget_open_calendar">Ava kalendri rakendus</string>
     <string name="preference_screen_backup_summary">Ekspordi ja impordi käivitaja infot</string>

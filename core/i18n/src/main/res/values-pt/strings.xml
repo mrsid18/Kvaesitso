@@ -101,8 +101,6 @@
     <string name="edit_favorites_dialog_pinned_sorted">Afixados - ordenados manualmente</string>
     <string name="date_today">Hoje</string>
     <string name="date_tomorrow">Amanhã</string>
-    <string name="calendar_widget_pinned_events">Brevemente</string>
-    <string name="calendar_widget_no_events">Não existem eventos hoje</string>
     <string name="calendar_event_allday">Dia completo</string>
     <string name="music_widget_default_title">%1$s está a reproduzir</string>
     <string name="music_widget_no_data">Ainda nada foi reproduzido</string>
@@ -131,12 +129,6 @@
     <string name="weather_condition_heavyrain">Chuva intensa</string>
     <string name="weather_condition_rainshowers">Aguaceiros</string>
     <string name="weather_condition_heavyrainandthunder">Chuva intensa e trovoada</string>
-    <string name="calendar_widget_next_events">Próximo evento</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d evento de datas passadas</item>
-        <item quantity="many">+%1$d eventos de datas passadas</item>
-        <item quantity="other">+%1$d eventos de datas passadas</item>
-    </plurals>
     <string name="weather_condition_lightrainandthunder">Chuva ligeira e trovoada</string>
     <string name="weather_condition_heavysnowandthunder">Neve intensa e trovoada</string>
     <string name="weather_condition_lightsnowandthunder">Neve ligeira e trovoada</string>
@@ -224,7 +216,6 @@
     <string name="no_plugins_installed">Nenhum plugin instalado</string>
     <string name="preference_force_themed_icons">Impor ícones coloridos</string>
     <string name="preference_charging_animation_summary">Mostrar bolha quando o dispositivo está a ser carregado</string>
-    <string name="missing_permission_calendar_widget">Requer acesso ao calendário para mostrar os eventos e os lembretes</string>
     <string name="widget_use_theme_colors">Tema colorido</string>
     <string name="missing_permission_contact_search">Requer acesso aos contactos para pesquisar contactos</string>
     <string name="preference_category_badges">Indicadores</string>
@@ -473,8 +464,6 @@
     <string name="music_widget_next_track">Título seguinte</string>
     <string name="music_widget_play">Reproduzir</string>
     <string name="music_widget_open_player">Abrir reprodutor</string>
-    <string name="calendar_widget_previous_day">Dia anterior</string>
-    <string name="calendar_widget_next_day">Dia seguinte</string>
     <string name="calendar_widget_create_event">Criar evento</string>
     <string name="calendar_widget_open_calendar">Abrir calendário</string>
     <string name="profile_private_profile_state_locked">O espaço privado está bloqueado</string>
@@ -507,11 +496,6 @@
     <string name="preference_tasks_integration">Tasks</string>
     <string name="preference_tasks_integration_description">Tasks é uma aplicação open souce para gerir tarefas, listas e lembretes. Se instalada, %1$s pode mostrar e pesquisar as tarefas na aplicação.</string>
     <string name="preference_tasks_integration_ready">Integração com Tasks finalizada e pronta para utilização.</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d tarefa por realizar</item>
-        <item quantity="many">+%1$d tarefas por realizar</item>
-        <item quantity="other">+%1$d tarefas por realizar</item>
-    </plurals>
     <string name="preference_breezyweather_integration_description">Breezy Weather é uma aplicação open source de meteorologia. Se instalada, %1$s pode utilizar Breezy Weather com a fonte de dados meteorológicos.</string>
     <string name="preference_gesture_swipe_up">Deslize acima</string>
     <string name="gesture_action_widgets">Widgets</string>

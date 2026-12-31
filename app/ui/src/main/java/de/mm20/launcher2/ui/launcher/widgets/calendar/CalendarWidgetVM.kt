@@ -1,235 +1,216 @@
 package de.mm20.launcher2.ui.launcher.widgets.calendar
 
-import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
+import android.text.format.DateFormat
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.calendar.CalendarRepository
-import de.mm20.launcher2.ktx.tryStartActivity
+import de.mm20.launcher2.calendar.TasksAccess
+import de.mm20.launcher2.calendar.TasksEditor
 import de.mm20.launcher2.permissions.PermissionGroup
 import de.mm20.launcher2.permissions.PermissionsManager
 import de.mm20.launcher2.search.CalendarEvent
-import de.mm20.launcher2.searchable.PinnedLevel
 import de.mm20.launcher2.searchable.SavableSearchableRepository
 import de.mm20.launcher2.searchable.VisibilityLevel
-import de.mm20.launcher2.services.favorites.FavoritesService
+import de.mm20.launcher2.ui.R
+import de.mm20.launcher2.ui.launcher.TimeFormat
+import de.mm20.launcher2.ui.launcher.changesOf
+import de.mm20.launcher2.ui.launcher.localized
+import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.openCalendarAt
+import de.mm20.launcher2.ui.launcher.pages.PageLauncher
 import de.mm20.launcher2.widgets.CalendarWidget
 import de.mm20.launcher2.widgets.CalendarWidgetConfig
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import java.lang.Integer.min
 import java.time.Instant
 import java.time.LocalDate
-import java.time.OffsetDateTime
+import java.time.LocalTime
 import java.time.ZoneId
-import kotlin.math.max
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
 
-class CalendarWidgetVM : ViewModel(), KoinComponent {
-
+/** One per widget, as each has its own settings and picked day. */
+@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+internal class CalendarWidgetVM : ViewModel(), KoinComponent {
+    private val context: Context by inject()
     private val calendarRepository: CalendarRepository by inject()
-    private val favoritesService: FavoritesService by inject()
     private val searchableRepository: SavableSearchableRepository by inject()
-
-    private val widgetConfig = MutableStateFlow(CalendarWidgetConfig())
-
-    val calendarEvents = mutableStateOf<List<CalendarEvent>>(emptyList())
-    val pinnedCalendarEvents =
-        favoritesService.getFavorites(
-            includeTypes = listOf("calendar", "tasks.org", "plugin.calendar"),
-            minPinnedLevel = PinnedLevel.AutomaticallySorted,
-        ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
-    val nextEvents = mutableStateOf<List<CalendarEvent>>(emptyList())
-    var availableDates = listOf(LocalDate.now())
-
     private val permissionsManager: PermissionsManager by inject()
-    val hasPermission = permissionsManager.hasPermission(PermissionGroup.Calendar)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+    private val tasksEditor: TasksEditor by inject()
+    private val launcher = PageLauncher()
 
-    private var showRunningPastDayEvents = false
-    private var showRunningTasks = false
-    val hiddenPastEvents = mutableStateOf(0)
-    val hiddenRunningTasks = mutableStateOf(0)
-
-    val selectedDate = mutableStateOf(LocalDate.now())
+    private val config = MutableStateFlow<CalendarWidgetConfig?>(null)
 
     fun updateWidget(widget: CalendarWidget) {
-        widgetConfig.value = widget.config
+        config.value = widget.config
     }
 
-    private var upcomingEvents: List<CalendarEvent> = emptyList()
-        set(value) {
-            field = value
-            val dates = value.flatMap {
-                val startDate =
-                    it.startTime?.let {
-                        Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
-                    }
-                val endDate =
-                    Instant.ofEpochMilli(it.endTime).atZone(ZoneId.systemDefault()).toLocalDate()
-                return@flatMap listOfNotNull(
-                    startDate,
-                    endDate
-                )
-            }.union(listOf(LocalDate.now()))
-                .distinct()
-                .sorted()
-            availableDates = dates
-            val date = selectedDate.value?.takeIf { dates.contains(it) } ?: LocalDate.now()
-            selectDate(date)
+    /** Looked at by the minute while the widget is watched, and right away when it is watched again. */
+    val today: StateFlow<LocalDate> = flow {
+        while (true) {
+            emit(LocalDate.now())
+            delay(60_000 - System.currentTimeMillis() % 60_000)
         }
+    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.WhileSubscribed(), LocalDate.now())
 
+    /** The day picked in the strip, see [pickedDay]. */
+    var picked by mutableStateOf<LocalDate?>(null)
 
-    fun nextDay() {
-        val dates = availableDates
-        val date = selectedDate.value ?: return
-        val currentIndex = dates.indexOf(date)
-        val index = min(currentIndex + 1, dates.lastIndex)
-        selectDate(dates[index])
-    }
+    private val calendarGranted = permissionsManager.hasPermission(PermissionGroup.Calendar)
+    private val tasksGranted = permissionsManager.hasPermission(PermissionGroup.Tasks)
 
-    fun previousDay() {
-        val dates = availableDates
-        val date = selectedDate.value ?: return
-        val currentIndex = dates.indexOf(date)
-        val index = max(currentIndex - 1, 0)
-        selectDate(dates[index])
-    }
+    /** What the widget lacks access to. */
+    val missingPermissions: StateFlow<List<PermissionGroup>> = combine(calendarGranted, tasksGranted) { calendar, _ ->
+        listOfNotNull(
+            PermissionGroup.Calendar.takeIf { !calendar },
+            PermissionGroup.Tasks.takeIf { tasksEditor.access() == TasksAccess.NeedsPermission },
+        )
+    }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    fun selectDate(date: LocalDate) {
-        val dates = availableDates
-        showRunningPastDayEvents = false
-        showRunningTasks = false
-        if (dates.contains(date)) {
-            selectedDate.value = date
-            updateEvents()
-        }
-    }
+    /** Counts up to read the calendar and tasks again. */
+    private val reloads = MutableStateFlow(0)
 
-    fun showAllEvents() {
-        showRunningPastDayEvents = true
-        updateEvents()
-    }
+    /** A box that was ticked, until the tasks say the same. */
+    private data class Tick(val done: Boolean, val due: Long)
 
-    fun showAllTasks() {
-        showRunningTasks = true
-        updateEvents()
-    }
+    private val ticks = MutableStateFlow<Map<String, Tick>>(emptyMap())
 
-    fun createEvent(context: Context) {
-        val intent = Intent(Intent.ACTION_EDIT)
-        intent.data = CalendarContract.Events.CONTENT_URI
-        val zoneOffset = OffsetDateTime.now().offset
-        val beginTime = selectedDate.value.atTime(12, 0).toInstant(zoneOffset).toEpochMilli()
-        val endTime = selectedDate.value.atTime(13, 0).toInstant(zoneOffset).toEpochMilli()
-        intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, beginTime)
-        intent.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endTime)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.tryStartActivity(intent)
-    }
+    /** Of the last read, to open or change them by their key. */
+    @Volatile
+    private var items: Map<String, CalendarEvent> = emptyMap()
 
-    fun openCalendarApp(context: Context) {
-        val zoneOffset = OffsetDateTime.now().offset
-        val startMillis = selectedDate.value.atTime(12, 0).toInstant(zoneOffset).toEpochMilli()
-        val builder = CalendarContract.CONTENT_URI.buildUpon()
-        builder.appendPath("time")
-        ContentUris.appendId(builder, startMillis)
-        val intent = Intent(Intent.ACTION_VIEW)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            .setData(builder.build())
-        context.tryStartActivity(intent)
-    }
+    private val hidden = searchableRepository.getKeys(
+        includeTypes = listOf("calendar", "tasks.org", "plugin.calendar"),
+        maxVisibility = VisibilityLevel.SearchOnly,
+        limit = 9999,
+    ).map { it.toSet() }
 
-    private fun updateEvents() {
-        val date = selectedDate.value ?: return
-        val now = System.currentTimeMillis()
-        val offset = OffsetDateTime.now().offset
-        val dayStart = max(now, date.atStartOfDay().toEpochSecond(offset) * 1000)
-        val dayEnd = date.plusDays(1).atStartOfDay().toEpochSecond(offset) * 1000
-        var events = upcomingEvents.filter {
-            if (it.isTask && it.isCompleted == true) {
-                it.endTime >= dayStart && it.endTime < dayEnd
-            } else {
-                it.endTime >= dayStart && (it.startTime ?: 0L) < dayEnd
-            }
-        }
-
-        val startOfDay = date.atStartOfDay().toEpochSecond(offset) * 1000
-        val startOfNextDay = date.atStartOfDay().plusDays(1).toEpochSecond(offset) * 1000
-
-        if (!showRunningPastDayEvents) {
-            val totalCount = events.size
-
-
-            events = events.filter {
-                ((it.startTime != null && it.startTime!! >= startOfDay) ||
-                        it.endTime < startOfNextDay) || it.isTask
-            }
-
-            val hiddenCount = totalCount - events.size
-            hiddenPastEvents.value = hiddenCount
-        } else {
-            hiddenPastEvents.value = 0
-        }
-        if (!showRunningTasks) {
-            val totalCount = events.size
-
-            events = events.filter {
-                ((it.startTime != null && it.startTime!! >= startOfDay) ||
-                        it.endTime < startOfNextDay) || !it.isTask
-            }
-
-            val hiddenCount = totalCount - events.size
-            hiddenRunningTasks.value = hiddenCount
-        } else {
-            hiddenRunningTasks.value = 0
-        }
-
-        calendarEvents.value = events
-        val e = this.upcomingEvents
-        if (events.isEmpty() && e.isNotEmpty()) {
-            nextEvents.value = listOfNotNull(
-                e.sortedBy { if (it.isTask) it.endTime else (it.startTime ?: 0L) }
-                    .find { now < if (it.isTask) it.endTime else (it.startTime ?: 0L) }
-            )
-        } else {
-            nextEvents.value = emptyList()
-        }
-    }
-
-    suspend fun onActive() {
-        selectDate(LocalDate.now())
-        widgetConfig.collectLatest { config ->
+    private val found: Flow<List<CalendarEvent>> = combine(
+        today, config.filterNotNull(), calendarGranted, tasksGranted,
+    ) { today, config, _, _ -> today to config }.flatMapLatest { (today, config) ->
+        val events = combine(
+            context.changesOf(CalendarContract.CONTENT_URI), context.changesOf("content://org.tasks.api/v0/tasks".toUri()), reloads,
+        ) { _, _, _ -> }.debounce(100.milliseconds).flatMapLatest {
+            val zone = ZoneId.systemDefault()
             calendarRepository.findMany(
-                from = System.currentTimeMillis(),
-                to = System.currentTimeMillis() + 14 * 24 * 60 * 60 * 1000L,
+                from = today.atStartOfDay(zone).toInstant().toEpochMilli(),
+                to = today.plusDays(PLAN_DAYS.toLong()).atStartOfDay(zone).toInstant().toEpochMilli() - 1,
                 excludeAllDayEvents = !config.allDayEvents,
-                excludeCalendars = config.excludedCalendarIds
-                    ?: config.legacyExcludedCalendarIds?.map { "local:$it" } ?: emptyList(),
-            ).collectLatest { events ->
-                searchableRepository.getKeys(
-                    includeTypes = listOf("calendar", "tasks.org", "plugin.calendar"),
-                    maxVisibility = VisibilityLevel.SearchOnly,
-                    limit = 9999,
-                ).collectLatest { hidden ->
-                    upcomingEvents = events
-                        .filter {
-                            !hidden.contains(it.key) && !(!config.completedTasks && it.isCompleted == true)
-                        }.sortedBy { it.startTime ?: it.endTime }
-                }
-            }
-
+                excludeCalendars = excludedCalendars(config),
+            )
+        }
+        combine(events, hidden) { list, hidden ->
+            list.filter { isShown(it.key, it.isCompleted == true, config, hidden) }
+        }
+    }.catch { emit(emptyList()) }.onEach { list ->
+        items = list.associateBy { it.key }
+        ticks.update { all ->
+            // A repeating task isn't done after it was completed, but due on another day
+            all.filter { (key, tick) -> items[key]?.let { it.isCompleted != tick.done && it.endTime == tick.due } == true }
         }
     }
 
-    fun requestCalendarPermission(context: AppCompatActivity) {
-        permissionsManager.requestPermission(context, PermissionGroup.Calendar)
+    /** Today and the next six days, null while loading. */
+    val week: StateFlow<List<PlanDay>?> = combine(today, found, ticks) { today, found, ticks ->
+        val zone = ZoneId.systemDefault()
+        fun local(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
+        val (tasks, events) = found.partition { it.isTask }
+        planWeek(
+            today,
+            events.mapNotNull {
+                val start = it.startTime ?: return@mapNotNull null
+                PlanEvent(it.key, it.labelOverride ?: it.label, local(start), local(it.endTime), it.allDay)
+            },
+            tasks.map {
+                PlanTodo(it.key, it.labelOverride ?: it.label, local(it.endTime).toLocalDate(), ticks[it.key]?.done ?: (it.isCompleted == true))
+            },
+        )
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
+
+    /** Ticks [todo] off, or back on. False if that failed. Opens it instead if it is from an app that can't be changed. */
+    suspend fun toggle(context: Context, todo: PlanTodo): Boolean {
+        val task = items[todo.key] ?: return true
+        if (!tasksEditor.canEdit(task)) {
+            open(context, todo.key)
+            return true
+        }
+        // Completing a repeating task twice would skip a date
+        if (todo.key in ticks.value) return true
+        val done = !todo.done
+        ticks.update { it + (todo.key to Tick(done, task.endTime)) }
+        // Goes on if the page is left meanwhile, so that a failure is undone
+        return viewModelScope.async {
+            tasksEditor.setCompleted(task, done).also { changed ->
+                if (changed) reloads.value++ else ticks.update { it - todo.key }
+            }
+        }.await()
+    }
+
+    fun requestPermission(activity: AppCompatActivity, group: PermissionGroup) {
+        permissionsManager.requestPermission(activity, group)
+    }
+
+    fun open(context: Context, key: String) {
+        items[key]?.let { launcher.launch(context, it) }
+    }
+
+    private fun millis(date: LocalDate, time: LocalTime) = date.atTime(time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    fun openCalendar(context: Context, date: LocalDate) {
+        context.openCalendarAt(millis(date, LocalTime.NOON))
+    }
+
+    fun createEvent(context: Context, date: LocalDate) {
+        context.open(
+            Intent(Intent.ACTION_EDIT)
+                .setData(CalendarContract.Events.CONTENT_URI)
+                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, millis(date, LocalTime.NOON))
+                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, millis(date, LocalTime.of(13, 0)))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
+
+    /** Resolved per read, so that a language change applies without a restart. */
+    fun strings(): EventStrings = ResourceEventStrings(context.localized(), DateFormat.is24HourFormat(context))
+
+    private class ResourceEventStrings(context: Context, is24Hour: Boolean) : EventStrings {
+        private val res = context.resources
+        private val locale = Locale.getDefault()
+        private val timeFormat = TimeFormat(locale, is24Hour)
+
+        override val allDay: String = res.getString(R.string.minimal_plans_all_day)
+        override fun until(time: String): String = res.getString(R.string.minimal_plans_until, time)
+        override fun shortTime(time: LocalTime): String =
+            DateTimeFormatter.ofPattern(timeFormat.pattern.replace("a", "").trim { it.isWhitespace() || it == '\u202F' }, locale).format(time)
     }
 }

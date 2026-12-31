@@ -102,9 +102,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Замацаваныя цэтлікі з\'явяцца тут</string>
     <string name="edit_favorites_dialog_new_tag">Стварыць цэтлік</string>
     <string name="date_tomorrow">Заўтра</string>
-    <string name="calendar_widget_pinned_events">Будучыя</string>
-    <string name="calendar_widget_next_events">Наступная падзея</string>
-    <string name="calendar_widget_no_events">Сёння няма падзей</string>
     <string name="calendar_event_allday">Увесь дзень</string>
     <string name="music_widget_default_title">%1$s грае медыя</string>
     <string name="music_widget_no_data">Пакуль што нічога не грала</string>
@@ -165,15 +162,8 @@
     <string name="weather_condition_sleet">Мокры снег</string>
     <string name="weather_condition_rain">Дождж</string>
     <string name="weather_condition_fair">Ясна</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d бягучая падзея з тых часоў</item>
-        <item quantity="few">+%1$d бягучых падзеі з тых часоў</item>
-        <item quantity="many">+%1$d бягучых падзей з тых часоў</item>
-        <item quantity="other">+%1$d бягучых падзей з тых часоў</item>
-    </plurals>
     <string name="missing_permission_file_search_settings_android10">Для пошуку праз лакальныя файлы патрэбны доступ да ўсіх файлаў</string>
     <string name="missing_permission_notification_badges">Для адлюстравання бэйджаў апавяшчэнняў на значках патрэбны доступ да апавяшчэнняў</string>
-    <string name="missing_permission_calendar_widget">Для паказу будучых падзей тут патрэбны доступ да календара</string>
     <string name="missing_permission_calendar_search">Для пошуку праз ваш каляндар патрэбны доступ да календара</string>
     <string name="missing_permission_files_search">Для пошуку праз файлы на гэтай прыладзе патрэбны доступ да сховішча</string>
     <string name="missing_permission_contact_search">Для пошуку праз вашы кантакты патрэбны доступ да кантактнай кнігі</string>
@@ -490,8 +480,6 @@
     <string name="music_widget_open_player">Адкрыць прайгравальнік</string>
     <string name="music_widget_pause">Прыпыніць</string>
     <string name="contact_info_work">Працоўны</string>
-    <string name="calendar_widget_previous_day">Мінулы дзень</string>
-    <string name="calendar_widget_next_day">Наступны дзень</string>
     <string name="item_visibility_calendar_default">Віджэце календара і ў пошукавых выніках</string>
     <string name="item_visibility_search_only">Пошукавых выніках</string>
     <string name="item_visibility_hidden">Нідзе</string>
@@ -516,12 +504,6 @@
     <string name="action_install">Усталяваць</string>
     <string name="music_widget_interactive_progress_bar">Інтэрактыўная панэль выканання</string>
     <string name="missing_permission_tasks_integration">Для інтэграцыі з задачамі патрэбны доступ да заданняў</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d незавершаная задача</item>
-        <item quantity="few">+%1$d незавершаныя задачы</item>
-        <item quantity="many">+%1$d незавершаных задач</item>
-        <item quantity="other">+%1$d незавершаных задач</item>
-    </plurals>
     <string name="missing_permission_tasks_search_settings">Для пошуку праз праграму «Tasks» патрэбны доступ да заданняў</string>
     <string name="preference_grid_list_icons">Паказваць значкі праграм спісам</string>
     <string name="preference_grid_list_icons_summary">Паказваць значкі пры праглядзе спісам</string>

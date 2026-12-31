@@ -81,8 +81,6 @@
     <string name="weather_widget_set_location">Definir localização</string>
     <string name="date_today">Hoje</string>
     <string name="date_tomorrow">Amanhã</string>
-    <string name="calendar_widget_pinned_events">Próximos</string>
-    <string name="calendar_widget_no_events">Sem eventos hoje</string>
     <string name="music_widget_default_title">%1$s está reproduzindo mídia</string>
     <string name="music_widget_no_data">Nenhuma mídia foi reproduzida ainda</string>
     <string name="weather_condition_lightrainshowersandthunder">Chuvas leves e trovões</string>
@@ -124,11 +122,6 @@
     <string name="preference_notification_badges">Selos de notificação</string>
     <string name="preference_category_wallpaper">Papel de parede</string>
     <string name="preference_about_telegram">Grupo do Telegram</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">+%1$d evento em andamento nos últimos dias</item>
-        <item quantity="many">+%1$d eventos em andamento nos últimos dias</item>
-        <item quantity="other">+%1$d eventos em andamento nos últimos dias</item>
-    </plurals>
     <string name="missing_permission_auto_location">O acesso à localização é necessário para determinar o local automaticamente</string>
     <string name="grant_permission">Conceder</string>
     <string name="preference_dim_wallpaper_summary">Escurece o papel de parede em temas escuros</string>
@@ -202,7 +195,6 @@
     <string name="duplicate">Duplicar</string>
     <string name="action_next">Próximo</string>
     <string name="action_undo">Desfazer</string>
-    <string name="calendar_widget_next_events">Próximo evento</string>
     <string name="missing_permission_calendar_search">Conceda permissão de calendário para pesquisar o seu calendário.</string>
     <string name="menu_customize">Personalizar</string>
     <string name="edit_favorites_dialog_new_tag">Criar etiqueta…</string>
@@ -213,7 +205,6 @@
     <string name="missing_permission_contact_search">Conceda permissão de contato para pesquisar seus contatos.</string>
     <string name="file_type_launcherbackup">Backup do %1$s</string>
     <string name="weather_location_search_no_result">Localização não encontrada.</string>
-    <string name="missing_permission_calendar_widget">Conceda permissão de calendário para exibir compromissos e eventos futuros aqui.</string>
     <string name="alert_delete_shortcut">O atalho %1$s será removido permanentemente. Continuar?</string>
     <string name="menu_remove">Remover</string>
     <string name="save">Salvar</string>
@@ -489,7 +480,6 @@
     <string name="preference_tasks_integration_ready">A integração com Tasks está totalmente configurada e pronta para uso.</string>
     <string name="preference_contacts_call_on_tap_summary">Iniciar a chamada imediatamente ao tocar em um número de telefone</string>
     <string name="profile_private_profile_state_locked">Espaço Privado está bloqueado.</string>
-    <string name="calendar_widget_previous_day">Dia anterior</string>
     <string name="preference_grid_list_icons">Exibir ícones de aplicativos em lista</string>
     <string name="preference_clock_widget_time_format_24h">24-horas</string>
     <string name="preference_grid_list_icons_summary">Mostrar ícones na exibição por lista</string>
@@ -505,11 +495,6 @@
         <item quantity="other">Listas %1$s selecionadas</item>
     </plurals>
     <string name="hint_drag_and_drop_reorder">Segure e arraste itens para reordená-los</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">+%1$d tarefa inacabada</item>
-        <item quantity="many">+%1$d tarefas inacabadas</item>
-        <item quantity="other">+%1$d tarefas inacabadas</item>
-    </plurals>
     <string name="preference_tasks_integration_description">Tasks é um aplicativo gratuito e open source de lista de tarefas e lembretes. Se instalado, %1$s poderá exibir e procurar suas tarefas do aplicativo Tasks.</string>
     <string name="no_feed_providers">Nenhum provedor de feed instalado</string>
     <string name="preference_contacts_call_on_tap">Toque para chamar</string>
@@ -518,7 +503,6 @@
     <string name="item_visibility_calendar_default">Widget de calendário e resultado de busca</string>
     <string name="item_visibility_app_default">Grade de apps e resultados de busca</string>
     <string name="preference_gesture_swipe_up">Deslize para cima</string>
-    <string name="calendar_widget_next_day">Próximo dia</string>
     <string name="preference_launch_tasks_app">Abrir aplicativo Tasks</string>
     <string name="preference_breezyweather_integration_instructions">Para usar o Breezy Weather como provedor de clima:\n\n1. Vá para Breezy Weather &gt; Configurações &gt; Widgets e papel de parede animado &gt; Enviar dados meteorológicos para Gadgetbridge &gt; Ativar %1$s\n\n2. No %1$s, selecione Breezy Weather como provedor de clima</string>
     <string name="provider_breezy">Breezy Weather</string>

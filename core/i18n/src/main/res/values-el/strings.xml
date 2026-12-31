@@ -61,7 +61,6 @@
     <string name="edit_favorites_dialog_tag_section_empty">Οι καρφιτσωμένες ετικέτες θα εμφανίζονται εδώ</string>
     <string name="edit_favorites_dialog_new_tag">Δημιουργία ετικέτας</string>
     <string name="date_today">Σήμερα</string>
-    <string name="calendar_widget_pinned_events">Επερχόμενα</string>
     <string name="calendar_event_allday">Όλη ημέρα</string>
     <string name="music_widget_default_title">Το %1$s αναπαράγει πολυμέσα</string>
     <string name="music_widget_no_data">Δεν έχει αναπαραχθεί ακόμα κανένα μέσο</string>
@@ -203,14 +202,8 @@
     <string name="file_meta_album">Άλμπουμ: %1$s</string>
     <string name="date_tomorrow">Αύριο</string>
     <string name="file_meta_type">Τύπος: %1$s</string>
-    <string name="calendar_widget_next_events">Επόμενη εκδήλωση</string>
-    <string name="calendar_widget_no_events">Καμία εκδήλωση σήμερα</string>
     <string name="file_type_source_code">Αρχείο πηγαίου κώδικα</string>
     <string name="file_type_spreadsheet">Υπολογιστικό φύλλο</string>
-    <plurals name="calendar_widget_running_events">
-        <item quantity="one">%1$d εκτελούμενη εκδήλωση από προηγούμενες ημέρες</item>
-        <item quantity="other">%1$d εκτελούμενες εκδηλώσεις από προηγούμενες ημέρες</item>
-    </plurals>
     <string name="menu_share_store_link">%1$s σύνδεσμος</string>
     <string name="file_type_drawing">Ζωγραφιά</string>
     <string name="weather_condition_lightrainshowersandthunder">Ασθενείς βροχές και κεραυνοί</string>
@@ -242,7 +235,6 @@
     <string name="missing_permission_file_search_settings_android10">Απαιτείται άδεια πρόσβασης σε όλα τα αρχέια για αναζήτηση αρχείων στη συσκευή σας</string>
     <string name="provider_openweathermap">OpenWeatherMap</string>
     <string name="preference_category_location">Τοποθεσία</string>
-    <string name="missing_permission_calendar_widget">Απαιτείται άδεια πρόσβασης στο ημερολόγιο για εμφάνιση προσεχών συναντήσεων και εκδηλώσεων εδώ</string>
     <string name="preference_automatic_location_summary">Χρήση υπηρεσιών τοποθεσίας για προσδιορισμό τοποθεσίας αυτόματα</string>
     <string name="preference_shortcut_badges_summary">Εμφάνιση ενός σήματος που υποδεικνύει σε ποια εφαρμογή ανήκει μια συντόμευση</string>
     <string name="preference_category_debug_tools">Εργαλεία</string>
@@ -364,10 +356,6 @@
     <string name="uv_index">UV %1$d</string>
     <string name="widget_name_apps">Εφαρμογές</string>
     <string name="widget_removed">Το Widget αφαιρέθηκε</string>
-    <plurals name="calendar_widget_running_tasks">
-        <item quantity="one">%1$d μη ολοκληρωμένη εργασία</item>
-        <item quantity="other">%1$d μη ολοκληρωμένες εργασίες</item>
-    </plurals>
     <string name="task_due_time">Λήξη στις %1$s</string>
     <string name="task_due_date">Λήξη στις %1$s</string>
     <string name="task_due_today">Λήξη σήμερα</string>
