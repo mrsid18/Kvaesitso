@@ -15,11 +15,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.Icon
@@ -53,6 +55,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.Quintuple
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.MissingPermissionBanner
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.launcher.search.common.list.SearchResultList
 import de.mm20.launcher2.ui.locals.LocalCalendarSystems
 import de.mm20.launcher2.widgets.CalendarWidget
@@ -80,26 +83,30 @@ fun CalendarWidget(
         viewModel.updateWidget(widget)
     }
 
+    // Straight on a page the text starts at its edge, instead of in frames on a card
+    val onPage = LocalPageTone.current != null
+    val listPadding = if (onPage) 0.dp else 12.dp
+    val headingPadding = if (onPage) 16.dp else 4.dp
+
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)
         ) {
-            IconButton(onClick = { viewModel.previousDay() }) {
-                Icon(
-                    painter = painterResource(R.drawable.chevron_backward_24px),
-                    contentDescription = stringResource(R.string.calendar_widget_previous_day)
-                )
-            }
+            if (!onPage) PreviousDay(viewModel)
             Box(
                 modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.Center
+                contentAlignment = if (onPage) Alignment.CenterStart else Alignment.Center
             ) {
                 var showDropdown by remember { mutableStateOf(false) }
-                TextButton(onClick = { showDropdown = true }) {
+                TextButton(
+                    onClick = { showDropdown = true },
+                    contentPadding = if (onPage) PaddingValues(8.dp) else ButtonDefaults.TextButtonContentPadding,
+                ) {
                     Text(
+                        modifier = Modifier.weight(1f, fill = false),
                         text = formatDay(context, selectedDate, LocalCalendarSystems.current[0]!!),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = if (onPage) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -145,6 +152,7 @@ fun CalendarWidget(
                     }
                 }
             }
+            if (onPage) PreviousDay(viewModel)
             IconButton(onClick = { viewModel.nextDay() }) {
                 Icon(
                     painter = painterResource(R.drawable.chevron_forward_24px),
@@ -225,7 +233,7 @@ fun CalendarWidget(
             ) { (_, events, runningEvents, runningTasks, nextEvents) ->
                 Column(
                     modifier = Modifier
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = listPadding)
                         .padding(bottom = 12.dp)
                 ) {
                     if (events.isEmpty() && hasPermission == true) {
@@ -267,8 +275,8 @@ fun CalendarWidget(
                         Text(
                             stringResource(R.string.calendar_widget_next_events),
                             modifier = Modifier.padding(
-                                start = 4.dp,
-                                end = 4.dp,
+                                start = headingPadding,
+                                end = headingPadding,
                                 top = 8.dp,
                                 bottom = 4.dp
                             ),
@@ -287,14 +295,14 @@ fun CalendarWidget(
             if (pinnedEvents.isNotEmpty()) {
                 Column(
                     modifier = Modifier
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = listPadding)
                         .padding(bottom = 12.dp)
                 ) {
                     Text(
                         stringResource(R.string.calendar_widget_pinned_events),
                         modifier = Modifier.padding(
-                            start = 4.dp,
-                            end = 4.dp,
+                            start = headingPadding,
+                            end = headingPadding,
                             top = 8.dp,
                             bottom = 4.dp
                         ),
@@ -313,18 +321,31 @@ fun CalendarWidget(
 }
 
 @Composable
+private fun PreviousDay(viewModel: CalendarWidgetVM) {
+    IconButton(onClick = { viewModel.previousDay() }) {
+        Icon(
+            painter = painterResource(R.drawable.chevron_backward_24px),
+            contentDescription = stringResource(R.string.calendar_widget_previous_day)
+        )
+    }
+}
+
+@Composable
 private fun Info(
     text: String,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
 ) {
+    val onPage = LocalPageTone.current != null
+    val frame = if (onPage) Modifier else Modifier
+        .clip(MaterialTheme.shapes.small)
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
+            .then(frame)
             .clickable(enabled = onClick != null, onClick = { onClick?.invoke() })
-            .padding(12.dp)
+            .padding(horizontal = if (onPage) 16.dp else 12.dp, vertical = 12.dp)
     ) {
         Text(text, style = MaterialTheme.typography.bodySmall)
     }

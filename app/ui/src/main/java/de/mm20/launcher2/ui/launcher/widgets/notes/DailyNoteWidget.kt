@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -23,6 +25,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -35,6 +40,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.launcher.open
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.widgets.NotesWidget
 import kotlinx.coroutines.launch
@@ -113,9 +119,20 @@ internal fun DailyNoteWidget(widget: NotesWidget) {
             }
         }
 
+        // As on the other pages: only a line, and the text at the edge
+        val onPage = LocalPageTone.current != null
+        val colors = if (!onPage) OutlinedTextFieldDefaults.colors() else OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
+        )
+        val ink = MaterialTheme.colorScheme.onSurface
         OutlinedTextField(
             state = vm.field,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = if (!onPage) Modifier.fillMaxWidth() else Modifier
+                .fillMaxWidth()
+                .drawBehind { drawRect(ink, size = Size(size.width, 2.dp.toPx())) },
+            colors = colors,
+            contentPadding = if (onPage) PaddingValues(vertical = 16.dp) else OutlinedTextFieldDefaults.contentPadding(),
             placeholder = { Text(stringResource(R.string.minimal_plans_field_note)) },
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),

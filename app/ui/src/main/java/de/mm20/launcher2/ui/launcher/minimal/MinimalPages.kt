@@ -34,6 +34,8 @@ internal object MinimalPages : LayoutPages, KoinComponent {
         GestureAction.Plans to PlansPage(MinimalThemes),
     )
 
+    override val widgetsLook = MinimalThemes
+
     /** Once [MinimalThemes] has the stored look, so the pages never start in another one */
     override val ready: Flow<Unit>
         get() = combine(

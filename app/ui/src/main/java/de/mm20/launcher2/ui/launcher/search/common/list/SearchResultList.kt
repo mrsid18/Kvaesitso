@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import de.mm20.launcher2.search.SavableSearchable
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.layout.BottomReversed
 
 @Composable
@@ -28,15 +29,17 @@ fun SearchResultList(
     highlightedItem: SavableSearchable? = null
 ) {
     var selectedIndex by remember { mutableIntStateOf(-1) }
+    // Rows straight on the page need no frame
+    val framed = LocalPageTone.current == null
     Column(
-        modifier = modifier
+        modifier = if (!framed) modifier else modifier
             .clip(MaterialTheme.shapes.small)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small),
         verticalArrangement = if (reverse) Arrangement.BottomReversed else Arrangement.Top
     ) {
         for ((i, item) in items.withIndex()) {
             key(item.key) {
-                if (i != 0) {
+                if (i != 0 && framed) {
                     HorizontalDivider()
                 }
                 ListItem(

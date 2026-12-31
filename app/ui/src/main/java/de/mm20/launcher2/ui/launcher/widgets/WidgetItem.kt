@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.component.LauncherCard
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.launcher.sheets.ConfigureWidgetSheet
 import de.mm20.launcher2.ui.launcher.widgets.calendar.CalendarWidget
 import de.mm20.launcher2.ui.launcher.widgets.external.AppWidget
@@ -69,8 +70,14 @@ fun WidgetItem(
     var isDragged by remember { mutableStateOf(false) }
     val elevation by animateDpAsState(if (isDragged) 8.dp else 0.dp)
 
+    val onPage = LocalPageTone.current != null
     val backgroundOpacity by animateFloatAsState(
-        if (widget is AppWidget && !widget.config.background && !editMode) 0f else MaterialTheme.transparency.surface,
+        when {
+            widget is AppWidget && !widget.config.background && !editMode -> 0f
+            // Straight on the page. Covers the others while it is dragged over them.
+            onPage && !isDragged && (widget !is AppWidget || editMode) -> 0f
+            else -> MaterialTheme.transparency.surface
+        },
         label = "widgetCardBackgroundOpacity",
     )
 

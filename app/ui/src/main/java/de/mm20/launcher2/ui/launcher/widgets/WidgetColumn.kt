@@ -38,6 +38,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalAppWidgetHost
 import de.mm20.launcher2.ui.ktx.animateTo
+import de.mm20.launcher2.ui.launcher.pages.LocalPageTone
 import de.mm20.launcher2.ui.launcher.sheets.WidgetPickerSheet
 import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.widgets.AppWidget
@@ -162,6 +163,8 @@ fun WidgetColumn(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(vertical = 8.dp),
+                colors = if (LocalPageTone.current == null) ButtonDefaults.buttonColors()
+                else ButtonDefaults.textButtonColors(),
                 contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 onClick = {
                     if (!editMode) {
