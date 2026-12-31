@@ -16,13 +16,19 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.app.GrammaticalInflectionManagerCompat
@@ -38,16 +44,20 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import de.mm20.launcher2.ui.base.BaseActivity
 import de.mm20.launcher2.ui.base.ProvideCompositionLocals
+import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheetManager
+import de.mm20.launcher2.ui.launcher.sheets.LauncherBottomSheets
+import de.mm20.launcher2.ui.launcher.sheets.LocalBottomSheetManager
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.locals.LocalDarkTheme
+import de.mm20.launcher2.ui.locals.LocalPreferDarkContentOverWallpaper
+import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
 import de.mm20.launcher2.ui.locals.LocalWallpaperColors
+import de.mm20.launcher2.ui.locals.LocalWindowSize
 import de.mm20.launcher2.ui.overlays.OverlayHost
 import de.mm20.launcher2.ui.settings.about.AboutSettingsRoute
 import de.mm20.launcher2.ui.settings.about.AboutSettingsScreen
 import de.mm20.launcher2.ui.settings.appearance.AppearanceSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.AppearanceSettingsScreen
-import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsRoute
-import de.mm20.launcher2.ui.settings.apps.AppSearchSettingsScreen
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsRoute
 import de.mm20.launcher2.ui.settings.appshortcuts.AppShortcutsSettingsScreen
 import de.mm20.launcher2.ui.settings.backup.BackupSettingsRoute
@@ -70,8 +80,6 @@ import de.mm20.launcher2.ui.settings.debug.DebugSettingsRoute
 import de.mm20.launcher2.ui.settings.debug.DebugSettingsScreen
 import de.mm20.launcher2.ui.settings.debug.StringNormalizerTestRoute
 import de.mm20.launcher2.ui.settings.debug.StringNormalizerTestScreen
-import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsRoute
-import de.mm20.launcher2.ui.settings.favorites.FavoritesSettingsScreen
 import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.feed.FeedIntegrationSettingsScreen
 import de.mm20.launcher2.ui.settings.filesearch.FileSearchSettingsRoute
@@ -80,6 +88,8 @@ import de.mm20.launcher2.ui.settings.gestures.GestureSettingsScreen
 import de.mm20.launcher2.ui.settings.gestures.GesturesSettingsRoute
 import de.mm20.launcher2.ui.settings.hiddenitems.HiddenItemsSettingsRoute
 import de.mm20.launcher2.ui.settings.hiddenitems.HiddenItemsSettingsScreen
+import de.mm20.launcher2.ui.settings.homescreen.EditWidgetsRoute
+import de.mm20.launcher2.ui.settings.homescreen.EditWidgetsScreen
 import de.mm20.launcher2.ui.settings.homescreen.HomescreenSettingsRoute
 import de.mm20.launcher2.ui.settings.homescreen.HomescreenSettingsScreen
 import de.mm20.launcher2.ui.settings.icons.IconsSettingsRoute
@@ -102,6 +112,8 @@ import de.mm20.launcher2.ui.settings.main.MainRoute
 import de.mm20.launcher2.ui.settings.main.MainSettingsScreen
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.media.MediaIntegrationSettingsScreen
+import de.mm20.launcher2.ui.settings.notes.NotesSettingsRoute
+import de.mm20.launcher2.ui.settings.notes.NotesSettingsScreen
 import de.mm20.launcher2.ui.settings.plugins.PluginSettingsRoute
 import de.mm20.launcher2.ui.settings.plugins.PluginSettingsScreen
 import de.mm20.launcher2.ui.settings.plugins.PluginsSettingsRoute
@@ -146,6 +158,9 @@ class SettingsActivity : BaseActivity() {
             entry<HomescreenSettingsRoute> {
                 HomescreenSettingsScreen()
             }
+            entry<EditWidgetsRoute> {
+                EditWidgetsScreen(it.target)
+            }
             entry<IconsSettingsRoute> {
                 IconsSettingsScreen()
             }
@@ -185,11 +200,11 @@ class SettingsActivity : BaseActivity() {
             entry<WeatherIntegrationSettingsRoute> {
                 WeatherIntegrationSettingsScreen()
             }
+            entry<NotesSettingsRoute> {
+                NotesSettingsScreen()
+            }
             entry<MediaIntegrationSettingsRoute> {
                 MediaIntegrationSettingsScreen()
-            }
-            entry<FavoritesSettingsRoute> {
-                FavoritesSettingsScreen()
             }
             entry<AppShortcutsSettingsRoute> {
                 AppShortcutsSettingsScreen()
@@ -251,15 +266,12 @@ class SettingsActivity : BaseActivity() {
             entry<LicenseRoute> {
                 LicenseScreen(it.libraryName)
             }
-            entry<AppSearchSettingsRoute> {
-                AppSearchSettingsScreen()
-            }
             entry<FeedIntegrationSettingsRoute> {
                 FeedIntegrationSettingsScreen()
             }
         }
 
-
+        val sheets = LauncherBottomSheetManager(this)
         setContent {
             val backStack = rememberNavBackStack(MainRoute)
 
@@ -270,8 +282,14 @@ class SettingsActivity : BaseActivity() {
                 }
             }
 
+            val snackbar = remember { SnackbarHostState() }
+            val metrics = resources.displayMetrics
             val wallpaperColors by wallpaperColorsAsState()
             CompositionLocalProvider(
+                LocalBottomSheetManager provides sheets,
+                LocalSnackbarHostState provides snackbar,
+                LocalWindowSize provides Size(metrics.widthPixels.toFloat(), metrics.heightPixels.toFloat()),
+                LocalPreferDarkContentOverWallpaper provides wallpaperColors.supportsDarkText,
                 LocalWallpaperColors provides wallpaperColors,
                 LocalBackStack provides backStack,
             ) {
@@ -317,6 +335,8 @@ class SettingsActivity : BaseActivity() {
                                         )
                                 },
                             )
+                            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+                            LauncherBottomSheets()
                         }
                     }
                 }

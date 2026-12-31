@@ -237,10 +237,6 @@
     <string name="preference_hide_status_bar">הסתרת שורת המצב</string>
     <string name="preference_hide_nav_bar">הסתרת סרגל הניווט</string>
     <string name="preference_screen_integrations_summary">ניהול חשבונות ושירותים מחוברים</string>
-    <string name="preference_nav_bar_icons">סמלי שורת הניווט</string>
-    <string name="preference_system_bar_icons_auto">אוטומטי</string>
-    <string name="preference_system_bar_icons_light">בהיר</string>
-    <string name="preference_system_bar_icons_dark">כהה</string>
     <string name="preference_blur_wallpaper">טשטוש תמונת הרקע</string>
     <string name="preference_blur_wallpaper_summary">החלת אפקט טשטוש על תמונת הרקע</string>
     <string name="preference_blur_wallpaper_unsupported">לא נתמך במכשיר זה</string>
@@ -295,10 +291,7 @@
     <string name="preference_screen_tags">תגיות</string>
     <string name="preference_hidden_items_summary">ניהול יישומים ותוצאות חיפוש שהוחרגו</string>
     <string name="preference_screen_tags_summary">ניהול תגיות ופריטים מתוייגים</string>
-    <string name="preference_favorites_frequently_used_summary">הצגת פריטים בשימוש תדיר במועדפים</string>
     <string name="preference_edit_button">מקש עריכה</string>
-    <string name="preference_edit_favorites_summary">שינוי סדר הפריטים הנעוצים</string>
-    <string name="preference_category_favorites_frequently_used">בשימוש תדיר</string>
     <string name="preference_media_integration">בקרת מדיה</string>
     <string name="preference_screen_homescreen">מסך הבית</string>
     <string name="preference_tasks_integration">Tasks</string>
@@ -341,7 +334,6 @@
     <string name="preference_category_animations">הנפשות</string>
     <string name="preference_charging_animation_summary">הצגת הנפשת בועות כשהמכשיר נטען</string>
     <string name="preference_category_system_bars">סרגלי המערכת</string>
-    <string name="preference_status_bar_icons">סמלי שורת המצב</string>
     <string name="preference_icon_shape_pentagon">מחומש</string>
     <string name="preference_category_wallpaper">תמונת הרקע</string>
     <string name="preference_dim_wallpaper">עמעום תמונת הרקע</string>
@@ -536,7 +528,6 @@
     <string name="unavailable_searchable">פריט זה אינו קיים עוד</string>
     <string name="plugin_type_calendar">לוח שנה</string>
     <string name="music_widget_interactive_progress_bar">סרגל התקדמות אינטראקטיבי</string>
-    <string name="preference_search_apps">יישומים</string>
     <string name="preference_screen_locale">שפה ואיזור</string>
     <string name="preference_screen_locale_summary">שפה, יחידות-מידה, תבנית הזמן</string>
     <string name="preference_language">שפה</string>

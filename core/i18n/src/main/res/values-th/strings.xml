@@ -126,12 +126,9 @@
     <string name="preference_screen_integrations">การเชื่อมต่อ</string>
     <string name="preference_theme_system">ทำตามระบบ</string>
     <string name="preference_icon_pack_summary_empty">ไม่ได้ติดตั้งชุดไอคอนใด</string>
-    <string name="preference_status_bar_icons">ไอคอนบนแถบสถานะ</string>
     <string name="preference_charging_animation">ภาพเคลื่อนไหวขณะชาร์จ</string>
     <string name="preference_charging_animation_summary">เล่นภาพฟองน้ำเคลื่อนไหวขณะชาร์จอุปกรณ์</string>
     <string name="preference_category_system_bars">แถบระบบ</string>
-    <string name="preference_system_bar_icons_light">สว่าง</string>
-    <string name="preference_system_bar_icons_dark">มืด</string>
     <string name="preference_icon_shape_pentagon">ห้าเหลี่ยม</string>
     <string name="preference_hide_status_bar">ซ่อนแถบสถานะ</string>
     <string name="preference_hide_nav_bar">ซ่อนแถบนำทาง</string>
@@ -180,9 +177,6 @@
     <string name="preference_hidden_items_summary">จัดการแอปและผลการค้นหาที่ถูกตัดออก</string>
     <string name="preference_screen_tags">แท็ก</string>
     <string name="preference_screen_tags_summary">จัดการแท็ก และสิ่งที่ถูกแท็ก</string>
-    <string name="preference_edit_favorites_summary">เปลี่ยนการเรียงของสิ่งที่ถูกปักหมุด</string>
-    <string name="preference_category_favorites_frequently_used">ใช้บ่อย</string>
-    <string name="preference_favorites_frequently_used_summary">แสดงสิ่งที่ถูกใช้บ่อยๆในรายการโปรด</string>
     <string name="preference_edit_button">แก้ไขปุ่ม</string>
     <string name="restore_meta">สร้างเมื่อ %1$s บนอุปกรณ์ %2$s ด้วยแอป %3$s</string>
     <string name="restore_complete">กู้คืนข้อมูลสำรองสำเร็จ</string>
@@ -259,9 +253,7 @@
     <string name="file_type_source_code">ไฟล์โค้ดโปรแกรม</string>
     <string name="preference_force_themed_icons_summary">ปรับสีไอคอนทั้งหมดให้เข้ากับโทนสีของแอป ถึงแม้ว่าตัวไอคอนจะไม่รองรับก็ตาม (ไม่แนะนำ)</string>
     <string name="file_type_generic">ไฟล์ %1$s</string>
-    <string name="preference_nav_bar_icons">ไอคอนบนแถบนำทาง</string>
     <string name="alert_delete_directory">โฟลเดอร์ %1$s และข้อมูลในโฟลเดอร์จะถูกลบอย่างถาวร ทำต่อหรือไม่\?</string>
-    <string name="preference_system_bar_icons_auto">อัตโนมัติ</string>
     <string name="alert_delete_shortcut">ทางลัด %1$s จะถูกลบอย่างถาวร ทำต่อหรือไม่\?</string>
     <string name="preference_enforce_icon_shape">บังคับรูปร่าง</string>
     <string name="preference_enforce_icon_shape_summary">บังคับให้ไอคอนทั้งหมดใช้รูปร่างนี้ ถึงแม้ว่าตัวไอคอนจะไม่รองรับก็ตาม</string>
@@ -523,7 +515,6 @@
     <string name="widget_name_apps">แอป</string>
     <string name="preference_category_enabled_plugins">เปิดใช้งานแล้ว</string>
     <string name="preference_category_installed_plugins">ติดตั้งแล้ว</string>
-    <string name="preference_search_apps">แอป</string>
     <string name="preference_search_apps_show_details">แสดงข้อมูลแอป</string>
     <string name="preference_search_apps_show_details_summary">แสดงเวอร์ชันและชื่อแพ็กเกจของแอปในเมนูกดค้าง</string>
     <string name="preference_currency_settings">การตั้งค่าสกุลเงิน</string>

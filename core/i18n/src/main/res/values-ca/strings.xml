@@ -178,11 +178,6 @@
     <string name="preference_icon_pack">Paquet d\'icones</string>
     <string name="preference_icon_pack_summary_empty">No hi ha paquets d\'icones instal·lats</string>
     <string name="preference_category_system_bars">Barres del sistema</string>
-    <string name="preference_status_bar_icons">Icones de la barra d\'estat</string>
-    <string name="preference_nav_bar_icons">Icones de la barra de navegació</string>
-    <string name="preference_system_bar_icons_auto">Automàtic</string>
-    <string name="preference_system_bar_icons_light">Clar</string>
-    <string name="preference_system_bar_icons_dark">Fosc</string>
     <string name="preference_hide_status_bar">Amaga la barra d\'estat</string>
     <string name="preference_hide_nav_bar">Amaga la barra de navegació</string>
     <string name="preference_screen_integrations_summary">Gestioneu els comptes i serveis connectats</string>
@@ -252,9 +247,6 @@
     <string name="preference_hidden_items_summary">Gestioneu les aplicacions ocultes i els resultats de la cerca</string>
     <string name="preference_screen_tags">Etiquetes</string>
     <string name="preference_screen_tags_summary">Gestioneu les etiquetes i els elements etiquetats</string>
-    <string name="preference_edit_favorites_summary">Canvia l\'ordre dels elements fixats</string>
-    <string name="preference_category_favorites_frequently_used">Freqüentment utilitzats</string>
-    <string name="preference_favorites_frequently_used_summary">Mostra els elements utilitzats freqüentment als preferits</string>
     <string name="preference_edit_button">Botó \"Edita\"</string>
     <string name="preference_screen_homescreen">Pantalla inicial</string>
     <string name="preference_screen_icons">Quadrícula i icones</string>

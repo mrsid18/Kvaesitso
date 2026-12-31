@@ -9,9 +9,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.mm20.launcher2.ktx.isAtLeastApiLevel
 import de.mm20.launcher2.preferences.ColorScheme
-import de.mm20.launcher2.preferences.SystemBarColors
+import de.mm20.launcher2.preferences.HomeLayout
+import de.mm20.launcher2.preferences.MetroLook
+import de.mm20.launcher2.preferences.MinimalBackground
 import de.mm20.launcher2.preferences.ui.UiSettings
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -31,6 +34,17 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
 
     fun setCompatModeColors(enabled: Boolean) {
         uiSettings.setCompatModeColors(enabled)
+    }
+
+    val showsWallpaper = combine(
+        uiSettings.homeScreenLayout,
+        uiSettings.homeScreenMinimalBackground,
+        uiSettings.homeScreenMetroLook,
+    ) { layout, background, look ->
+        when (layout) {
+            HomeLayout.Minimal -> background == MinimalBackground.Wallpaper
+            HomeLayout.Metro -> look == MetroLook.Wallpaper
+        }
     }
 
     val dimWallpaper = uiSettings.dimWallpaper
@@ -61,20 +75,6 @@ class AppearanceSettingsScreenVM : ViewModel(), KoinComponent {
     fun isBlurAvailable(context: Context): Boolean {
         if (!isAtLeastApiLevel(31)) return false
         return context.getSystemService<WindowManager>()?.isCrossWindowBlurEnabled == true
-    }
-
-    val statusBarIcons = uiSettings.statusBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setLightStatusBar(statusBarColor: SystemBarColors) {
-        uiSettings.setStatusBarColor(statusBarColor)
-    }
-
-    val navBarIcons = uiSettings.navigationBarColor
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
-
-    fun setLightNavBar(navBarColors: SystemBarColors) {
-        uiSettings.setNavigationBarColor(navBarColors)
     }
 
     val hideStatusBar = uiSettings.hideStatusBar

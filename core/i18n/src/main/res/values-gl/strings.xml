@@ -261,11 +261,6 @@
     <string name="preference_charging_animation">Animación de carga</string>
     <string name="preference_charging_animation_summary">Reproducir unha animación de burbullas mentres o dispositivo se está a cargar</string>
     <string name="preference_category_system_bars">Barras do sistema</string>
-    <string name="preference_status_bar_icons">Iconas da barra de estado</string>
-    <string name="preference_nav_bar_icons">Iconas da barra de navegación</string>
-    <string name="preference_system_bar_icons_auto">Automático</string>
-    <string name="preference_system_bar_icons_light">Claro</string>
-    <string name="preference_system_bar_icons_dark">Escuro</string>
     <string name="preference_hide_status_bar">Agochar a barra de estado</string>
     <string name="preference_hide_nav_bar">Agochar a barra de navegación</string>
     <string name="preference_screen_integrations_summary">Xestionar contas e servizos conectados</string>
@@ -322,7 +317,6 @@
     <string name="preference_screen_search">Busca</string>
     <string name="preference_screen_search_summary">Busca, etiquetas, resultados rexeitados</string>
     <string name="preference_search_favorites">Favoritos</string>
-    <string name="preference_search_apps">Aplicacións</string>
     <string name="preference_search_apps_show_details">Amosar información da aplicación</string>
     <string name="preference_search_apps_show_details_summary">Amosar a versión e o nome do paquete dunha aplicación no seu menú contextual</string>
     <string name="preference_search_files">Ficheiros</string>
@@ -359,9 +353,6 @@
     <string name="preference_hidden_items_summary">Xestionar as aplicacións e os resultados de busca excluídos</string>
     <string name="preference_screen_tags">Etiquetas</string>
     <string name="preference_screen_tags_summary">Xestionar etiquetas e elementos etiquetados</string>
-    <string name="preference_edit_favorites_summary">Cambiar a orde dos elementos fixados</string>
-    <string name="preference_category_favorites_frequently_used">De uso frecuente</string>
-    <string name="preference_favorites_frequently_used_summary">Amosar os elementos usados con frecuencia nos favoritos</string>
     <string name="preference_edit_button">Botón de edición</string>
     <string name="preference_compact_tags">Etiquetas compactas</string>
     <string name="preference_widgets_edit_button_summary">Amosar un botón para engadir, eliminar e reorganizar os widgets</string>

@@ -411,11 +411,6 @@
     <string name="preference_charging_animation">Şarj animasyonu</string>
     <string name="preference_charging_animation_summary">Cihaz şarj olurken bir baloncuk animasyonu oynat</string>
     <string name="preference_category_system_bars">Sistem çubukları</string>
-    <string name="preference_status_bar_icons">Durum çubuğu simgeleri</string>
-    <string name="preference_nav_bar_icons">Gezinme çubuğu simgeleri</string>
-    <string name="preference_system_bar_icons_auto">Oto</string>
-    <string name="preference_system_bar_icons_light">Açık</string>
-    <string name="preference_system_bar_icons_dark">Koyu</string>
     <string name="preference_hide_status_bar">Durum çubuğunu gizle</string>
     <string name="preference_hide_nav_bar">Gezinme çubuğunu gizle</string>
     <string name="preference_screen_integrations_summary">Bağlı hesapları ve hizmetleri yönet</string>
@@ -505,9 +500,6 @@
     <string name="preference_hidden_items_summary">Hariç tutulan uygulamaları ve arama sonuçlarını yönet</string>
     <string name="preference_screen_tags">Etiketler</string>
     <string name="preference_screen_tags_summary">Etiketleri ve etiketlenmiş öğeleri yönet</string>
-    <string name="preference_edit_favorites_summary">Sabitlenmiş öğelerin sırasını değiştir</string>
-    <string name="preference_category_favorites_frequently_used">Sık kullanılanlar</string>
-    <string name="preference_favorites_frequently_used_summary">Sık kullanılan öğeleri favorilerde göster</string>
     <string name="preference_edit_button">Düzenle düğmesi</string>
     <string name="preference_compact_tags">Kompakt etiketler</string>
     <string name="preference_widgets_edit_button_summary">Araç eklemek, kaldırmak ve yeniden düzenlemek için bir düğme göster</string>
@@ -692,7 +684,6 @@
     <string name="widget_name_apps">Uygulamalar</string>
     <string name="preference_category_enabled_plugins">Etkin</string>
     <string name="preference_category_installed_plugins">Yüklendi</string>
-    <string name="preference_search_apps">Uygulamalar</string>
     <string name="preference_feed_integration">Akış</string>
     <string name="preference_category_feed_provider">Akış sağlayıcısı</string>
     <string name="preference_feed_enable_summary">Akışı açmak için ana ekranda sağa kaydırın</string>

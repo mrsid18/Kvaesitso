@@ -144,12 +144,9 @@
     <string name="websearch_dialog_query_encoding">Codificación de consulta</string>
     <string name="websearch_dialog_query_encoding_url">Codificación-percentil</string>
     <string name="websearch_dialog_query_encoding_form">application/x-www-form-urlencoded</string>
-    <string name="preference_edit_favorites_summary">Cambiar el orden de los elementos fijados</string>
     <string name="preference_category_grid">Cuadrícula</string>
     <string name="preference_force_themed_icons_summary">Aplicar esquema de color de la aplicación a todos los iconos, incluyendo los no soportados (no recomendado)</string>
     <string name="preference_force_themed_icons">Forzar iconos tematizados</string>
-    <string name="preference_favorites_frequently_used_summary">Mostrar elementos frecuentemente usados en favoritos</string>
-    <string name="preference_category_favorites_frequently_used">Frecuentemente usado</string>
     <string name="preference_edit_button">Botón de edición</string>
     <string name="preference_widgets_edit_button_summary">Mostar botón para añadir, eliminar y reordenar widgets</string>
     <string name="preference_icon_pack">Paquete de iconos</string>
@@ -184,11 +181,6 @@
     <string name="preference_hide_nav_bar">Ocultar barra de navegación</string>
     <string name="preference_category_wallpaper">Fondo de pantalla</string>
     <string name="preference_notification_badges_summary">Mostrar una insignia en aplicaciones con notificaciones no leídas</string>
-    <string name="preference_status_bar_icons">Iconos de barra de estado</string>
-    <string name="preference_nav_bar_icons">Iconos de barra de navegación</string>
-    <string name="preference_system_bar_icons_auto">Auto</string>
-    <string name="preference_system_bar_icons_light">Claro</string>
-    <string name="preference_system_bar_icons_dark">Oscuro</string>
     <string name="preference_screen_integrations_summary">Administrar cuentas y servicios conectados</string>
     <string name="preference_blur_wallpaper_unsupported">No soportado en este dispositivo</string>
     <string name="preference_suspended_badges_summary">Mostrar una insignia en aplicaciones suspendidas</string>
@@ -536,7 +528,6 @@
     <string name="preference_gesture_swipe_up">Deslizar arriba</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="music_widget_interactive_progress_bar">Barra de progreso interactiva</string>
-    <string name="preference_search_apps">Aplicaciones</string>
     <string name="preference_screen_locale">Idioma y región</string>
     <string name="preference_screen_locale_summary">Idioma, unidades y formato de hora</string>
     <string name="preference_language">Idioma</string>

@@ -106,7 +106,7 @@ fun WidgetItem(
                                 isDragged = false
                                 onDragStopped()
                             }
-                        )
+                        ).padding(12.dp)
                     )
                     Text(
                         text = widget.getLabel(LocalContext.current),

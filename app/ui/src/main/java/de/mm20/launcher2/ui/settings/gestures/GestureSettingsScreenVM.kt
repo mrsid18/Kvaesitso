@@ -37,8 +37,10 @@ internal class GestureSettingsScreenVM : ViewModel(), KoinComponent {
     val hasPermission = permissionsManager.hasPermission(PermissionGroup.Accessibility)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
+    val layout = uiSettings.homeScreenLayout
+
     /** Opens pages that only the layout in use has */
-    val layoutActions: Flow<Set<GestureAction>> = uiSettings.homeScreenLayout.map { it.pages.pages.keys }
+    val layoutActions: Flow<Set<GestureAction>> = layout.map { it.pages.pages.keys }
 
     val swipeDown = gestureSettings.swipeDown
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)

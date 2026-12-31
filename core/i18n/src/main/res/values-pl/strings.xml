@@ -251,10 +251,6 @@
     <string name="preference_force_themed_icons_summary">Zastosuj schemat kolorów aplikacji do wszystkich ikon, również tych nieobsługiwanych (niezalecane)</string>
     <string name="preference_blur_wallpaper">Rozmywaj tapetę</string>
     <string name="preference_screen_backup">Kopia zapasowa i przywracanie</string>
-    <string name="preference_status_bar_icons">Ikony paska stanu</string>
-    <string name="preference_nav_bar_icons">Ikony paska nawigacyjnego</string>
-    <string name="preference_system_bar_icons_auto">Automatycznie</string>
-    <string name="preference_system_bar_icons_light">Jasny</string>
     <string name="preference_theme_system">Systemowe</string>
     <string name="preference_search_appshortcuts">Skróty aplikacji</string>
     <string name="edit_favorites_dialog_empty_section">Przeciągnij elementy tutaj</string>
@@ -318,9 +314,6 @@
     <string name="preference_search_appshortcuts_summary">Przeszukuj skróty aplikacji</string>
     <string name="preference_screen_buildinfo">Informacje o wersji</string>
     <string name="preference_screen_buildinfo_summary">Więcej informacji o tej wersji aplikacji</string>
-    <string name="preference_edit_favorites_summary">Zmiana kolejności przypiętych elementów</string>
-    <string name="preference_category_favorites_frequently_used">Często używane</string>
-    <string name="preference_favorites_frequently_used_summary">Pokaż często używane elementy w ulubionych</string>
     <string name="preference_edit_button">Przycisk \"Edytuj\"</string>
     <string name="restore_meta">Utworzono %1$s na %2$s przez %3$s.</string>
     <string name="icon_picker_suggestions">Sugestie</string>
@@ -359,7 +352,6 @@
     <string name="missing_permission_accessibility_gesture_failed">Usługa dostępności launchera musi być włączona, aby wykonać to działanie.</string>
     <string name="missing_permission_accessibility_gesture_settings">Ta czynność wymaga włączenia usługi dostępności launchera.</string>
     <string name="help">Pomoc</string>
-    <string name="preference_system_bar_icons_dark">Ciemny</string>
     <string name="file_type_launchertheme">%1$s temat</string>
     <string name="preference_use_system_default">Użyj domyślnych ustawień systemowych</string>
     <string name="preference_mdy_color_source_system">System</string>

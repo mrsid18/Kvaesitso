@@ -186,13 +186,8 @@
     <string name="preference_force_themed_icons">Paksa ikon bertema</string>
     <string name="preference_icon_pack">Paket ikon</string>
     <string name="preference_force_themed_icons_summary">Terapkan skema warna ke semua ikon, termasuk ikon yang tidak didukung (tidak direkomendasikan)</string>
-    <string name="preference_system_bar_icons_auto">Otomatis</string>
-    <string name="preference_status_bar_icons">Ikon status bar</string>
-    <string name="preference_nav_bar_icons">Ikon bar navigasi</string>
     <string name="preference_icon_pack_summary_empty">Paket ikon tidak terpasang</string>
     <string name="preference_category_system_bars">Bar sistem</string>
-    <string name="preference_system_bar_icons_light">Cerah</string>
-    <string name="preference_system_bar_icons_dark">Gelap</string>
     <string name="preference_hide_status_bar">Sembunyikan status bar</string>
     <string name="preference_screen_integrations_summary">Mengelola akun dan layanan yang tesambung</string>
     <string name="preference_icon_shape_pentagon">Segi lima</string>
