@@ -3,7 +3,6 @@ package de.mm20.launcher2.ui.launcher.pages
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -14,7 +13,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,7 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -38,9 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import de.mm20.launcher2.ui.launcher.pages.PageMotion.out
-import de.mm20.launcher2.ui.launcher.today.BriefPart
-import de.mm20.launcher2.ui.launcher.today.BriefStyle
-import de.mm20.launcher2.ui.launcher.today.BriefText
 
 internal val HomeRowHeight = 54.dp
 
@@ -171,48 +165,5 @@ internal fun HomeRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-    }
-}
-
-/** [BriefText] in the colors of the page. */
-@Composable
-internal fun SentenceText(brief: List<BriefPart>, tone: PageTone, muted: State<Color>) {
-    val style = remember(tone) {
-        BriefStyle(
-            ink = tone.ink,
-            background = tone.background,
-            muted = tone.muted,
-            fontFamily = PageFontFamily,
-            fontWeight = FontWeight.W300,
-            boldWeight = FontWeight.W600,
-            letterSpacing = (-0.015).em,
-            lineHeight = (40 / 31f).em,
-            minSize = 20.sp,
-            maxSize = 31.sp,
-        )
-    }
-    BriefText(brief, style, muted)
-}
-
-/** A line of small text on the page, a button if there is an [onClick]. */
-@Composable
-internal fun PageLine(text: String, tone: PageTone, modifier: Modifier, onClick: (() -> Unit)?) {
-    Box(
-        modifier
-            .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        BasicText(
-            text,
-            style = TextStyle(
-                fontFamily = PageFontFamily,
-                fontSize = 17.sp,
-                fontWeight = if (onClick != null) FontWeight.W500 else FontWeight.W400,
-                color = if (onClick != null) tone.ink else tone.muted,
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
     }
 }

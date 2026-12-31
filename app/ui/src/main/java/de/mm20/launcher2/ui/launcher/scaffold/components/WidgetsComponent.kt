@@ -9,6 +9,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +46,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -61,21 +67,15 @@ import de.mm20.launcher2.ui.launcher.pages.PageFontFamily
 import de.mm20.launcher2.ui.launcher.pages.PageLook
 import de.mm20.launcher2.ui.launcher.pages.PageTheme
 import de.mm20.launcher2.ui.launcher.pages.PageTone
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
+import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.scaffold.LauncherScaffoldState
 import de.mm20.launcher2.ui.launcher.widgets.WidgetColumn
 import de.mm20.launcher2.ui.launcher.widgets.notes.LocalOnAsk
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
-import de.mm20.launcher2.ui.launcher.pages.search.SearchPage
-import de.mm20.launcher2.ui.launcher.pages.search.SearchPrefix
 import de.mm20.launcher2.ui.launcher.widgets.people.LocalPagePresses
 import de.mm20.launcher2.ui.launcher.widgets.people.LocalSearchContacts
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 internal class WidgetsComponent(

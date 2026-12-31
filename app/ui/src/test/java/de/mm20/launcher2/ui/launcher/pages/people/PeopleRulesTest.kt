@@ -189,11 +189,4 @@ class PeopleRulesTest {
         assertEquals(listOf(null, 3, 2, 1, 0, null), choiceSlots(5, 4))
         assertEquals(List(6) { null }, choiceSlots(-1, 4))
     }
-
-    @Test
-    fun aTranslationMayPutTheTimeFirst() {
-        val swapped = sentence("At %2\$s you missed %1\$s.", listOf(SentenceArg("Priya", 0), SentenceArg("2:10")))
-        assertEquals(listOf("At ", "2:10", " you missed ", "Priya", "."), swapped.map { it.text })
-        assertEquals(listOf(null, null, null, 0, null), swapped.map { it.tap })
-    }
 }

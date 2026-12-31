@@ -2,8 +2,6 @@ package de.mm20.launcher2.ui.launcher.pages.people
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.font.FontWeight
-import de.mm20.launcher2.ui.launcher.today.BriefArg
-import de.mm20.launcher2.ui.launcher.today.fill
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -14,7 +12,7 @@ import java.time.temporal.ChronoUnit
 enum class PersonIcon { Message, Missed, Incoming, Outgoing }
 
 /**
- * A row on the People page. [first] is drawn large and [rest] small after it. [number] is null when only a
+ * A row of the People widget. [first] is drawn large and [rest] small after it. [number] is null when only a
  * notification knows the person. [due] means they wait for the user: unread messages or a call not returned.
  */
 @Immutable
@@ -258,21 +256,4 @@ internal fun peopleList(
                 weight = PEOPLE_WEIGHTS[rank],
             )
         }
-}
-
-/** A piece of a sentence. [tap] says which of the brief's people a name opens. */
-internal data class SentencePart(val text: String, val tap: Int? = null)
-
-internal class SentenceArg(val text: String, val tap: Int? = null)
-
-// Control characters can't be part of a translation or a name
-private fun marker(i: Int) = "${1.toChar()}$i${2.toChar()}"
-
-/** Fills [template] with [args], keeping the translation's word order. Args with a [SentenceArg.tap] come out as parts of their own. */
-internal fun sentence(template: String, args: List<SentenceArg>): List<SentencePart> {
-    val marked = args.mapIndexed { i, a -> BriefArg(if (a.tap != null) marker(i) else a.text, a.tap != null) }
-    return fill(template, marked).map { segment ->
-        val arg = args.indices.firstOrNull { segment.text == marker(it) }?.let { args[it] }
-        if (arg != null) SentencePart(arg.text, arg.tap) else SentencePart(segment.text)
-    }
 }
